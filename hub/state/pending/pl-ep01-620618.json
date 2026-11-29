@@ -1,10 +1,10 @@
 {
- "key": "pl-ep01",
+ "key": "pl-ep01-620618",
  "agent": "playlist",
  "title": "새 플레이리스트 영상 어때요?",
- "asked": 1795638234.5085173,
- "message_id": 167,
- "reminded": false,
+ "asked": 1795649033.02266,
+ "message_id": 187,
+ "reminded": true,
  "buttons": [
   [
    "✅ 올리기",
@@ -19,6 +19,12 @@
    "drop"
   ]
  ],
- "on_choice": null,
+ "on_choice": {
+  "workflow": "upload.yml",
+  "inputs": {
+   "run_id": "45712620618",
+   "episode": "ep01"
+  }
+ },
  "repo": "jacobhong082-cmd/playlist-agent"
 }

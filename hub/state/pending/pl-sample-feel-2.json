@@ -1,10 +1,10 @@
 {
- "key": "pl-sample-feel-1",
+ "key": "pl-sample-feel-2",
  "agent": "playlist",
- "title": "시험곡 2개 어땠어요?",
- "asked": 1795611168.4244468,
- "message_id": 137,
- "reminded": false,
+ "title": "이번 연주곡들은 어땠어요?",
+ "asked": 1795756866.9135103,
+ "message_id": 235,
+ "reminded": true,
  "buttons": [
   [
    "👍 좋아",
@@ -15,8 +15,8 @@
    "calmer"
   ],
   [
-   "🎹 보컬 빼고",
-   "novocal"
+   "🎷 재즈 더 진하게",
+   "jazzier"
   ]
  ],
  "on_choice": null,
