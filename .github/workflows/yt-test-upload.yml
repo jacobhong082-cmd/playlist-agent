@@ -1,0 +1,47 @@
+name: 유튜브 10초 비공개 테스트 업로드
+
+on:
+  push:
+    branches: ["claude/**"]
+    paths: ["music/yt-test.txt"]
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install -q requests && sudo apt-get -qq install -y ffmpeg >/dev/null
+      - name: 10초 영상 만들기
+        run: ffmpeg -loglevel error -f lavfi -i "color=c=0x1f2a22:s=1280x720:d=10" -f lavfi -i "sine=frequency=220:duration=10" -shortest -c:v libx264 -pix_fmt yuv420p -c:a aac t.mp4
+      - name: 비공개로 올리고 5분 동안 지켜보기
+        env:
+          GOOGLE_CLIENT_ID: ${{ secrets.GOOGLE_CLIENT_ID }}
+          GOOGLE_CLIENT_SECRET: ${{ secrets.GOOGLE_CLIENT_SECRET }}
+          GOOGLE_REFRESH_TOKEN: ${{ secrets.GOOGLE_REFRESH_TOKEN }}
+        run: |
+          python3 - <<'PY'
+          import sys, time, json, requests
+          sys.path.insert(0, "hub")
+          import youtube
+          youtube.upload  # AI 표시 등은 upload() 안에서 항상 켜짐
+          # 비공개 테스트: publish_at 대신 status 직접 지정
+          t = youtube.token()
+          body = {"snippet": {"title": "upload test (private)", "description": "API upload test. Will be deleted.", "categoryId": "10"},
+                  "status": {"privacyStatus": "private", "selfDeclaredMadeForKids": False, "containsSyntheticMedia": True}}
+          import os
+          size = os.path.getsize("t.mp4")
+          r = requests.post(youtube.YT_UP + "/videos", params={"uploadType": "resumable", "part": "snippet,status"},
+                            headers={"Authorization": f"Bearer {t}", "X-Upload-Content-Type": "video/mp4", "X-Upload-Content-Length": str(size)}, json=body, timeout=60)
+          print("start", r.status_code, r.text[:300]); r.raise_for_status()
+          r = requests.put(r.headers["Location"], data=open("t.mp4", "rb"), headers={"Authorization": f"Bearer {t}", "Content-Type": "video/mp4"}, timeout=300)
+          print("put", r.status_code); j = r.json(); vid = j["id"]
+          print("uploaded", vid, json.dumps(j.get("status"), ensure_ascii=False))
+          for i in range(10):
+              time.sleep(30)
+              v = requests.get(youtube.YT + "/videos", params={"part": "status,processingDetails", "id": vid},
+                               headers={"Authorization": f"Bearer {youtube.token()}"}, timeout=30).json().get("items", [])
+              print(f"+{(i+1)*30}s", json.dumps(v[0] if v else "GONE", ensure_ascii=False)[:600])
+          PY
