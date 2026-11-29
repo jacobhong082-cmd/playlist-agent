@@ -1,0 +1,30 @@
+name: 시장 조사 (유튜브 공개 데이터)
+
+on:
+  workflow_dispatch:
+  push:
+    branches: ["claude/**"]
+    paths: ["music/research/queries.json"]
+
+permissions:
+  contents: write
+
+jobs:
+  research:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install -q requests
+      - name: 검색
+        env:
+          GOOGLE_CLIENT_ID: ${{ secrets.GOOGLE_CLIENT_ID }}
+          GOOGLE_CLIENT_SECRET: ${{ secrets.GOOGLE_CLIENT_SECRET }}
+          GOOGLE_REFRESH_TOKEN: ${{ secrets.GOOGLE_REFRESH_TOKEN }}
+        run: python music/research/yt_market.py
+      - name: research 브랜치에 저장
+        run: |
+          mkdir -p /tmp/r && cp out/market.* /tmp/r/
+          git config user.name "playlist-bot"; git config user.email "actions@users.noreply.github.com"
+          git checkout -q --orphan research && git rm -rqf --cached . && rm -rf out
+          cp /tmp/r/* . && git add market.md market.json && git commit -qm "market research" && git push -qf origin research

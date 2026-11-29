@@ -442,6 +442,150 @@
     "Lazy Christmas Day",
     "Thank You for This Year"
    ]
+  },
+  {
+   "key": "cafe_cozy",
+   "genre": "cafe",
+   "title": "Cozy Coffee Shop Jazz ☕ Smooth Piano & Bossa Nova | Cafe Music for Work, Study & Relax",
+   "thumb_line1": "cozy coffee shop jazz",
+   "thumb_line2": "",
+   "mood": "cozy coffee shop, warm wood and soft lamps, steam from the cup, calm and focused",
+   "tags": [
+    "cafe_interior",
+    "cafe_coffee",
+    "cafe_window",
+    "vinyl"
+   ],
+   "titles": [
+    "First Sip",
+    "Warm Wooden Table",
+    "Steam Over the Cup",
+    "Corner Booth",
+    "The Quiet Grinder",
+    "Oat Milk Latte",
+    "Notebook Open",
+    "Soft Lamp Light",
+    "Second Refill",
+    "Afternoon Slowdown",
+    "Milk Foam Heart",
+    "Window Seat Reading",
+    "Cinnamon Toast",
+    "Espresso and Sunlight",
+    "Pages Turning",
+    "Sugar Cube",
+    "Half Past Three",
+    "Barista's Playlist",
+    "Last Cup of the Day",
+    "Closing Up Slowly"
+   ]
+  },
+  {
+   "key": "cafe_rainy",
+   "genre": "cafe",
+   "title": "Rainy Day Jazz Cafe 🌧 Slow Jazz & Bossa Nova in a Cozy Coffee Shop | Music for Work, Study & Relax",
+   "thumb_line1": "rainy day jazz cafe",
+   "thumb_line2": "",
+   "mood": "rainy day in a cozy cafe, raindrops on the window, warm cup in hand, calm and slow",
+   "tags": [
+    "cafe_window",
+    "cafe_interior",
+    "cafe_coffee",
+    "rain"
+   ],
+   "titles": [
+    "Raindrops on the Glass",
+    "Umbrella by the Door",
+    "Grey Sky, Warm Cup",
+    "Puddles Outside",
+    "Wet Streets, Dry Pages",
+    "Slow Drizzle",
+    "Foggy Window",
+    "Hot Americano",
+    "The Rain Won't Stop",
+    "Cozy Inside",
+    "Soft Thunder Far Away",
+    "Drip Coffee",
+    "Listening to the Rain",
+    "Damp Coat on the Chair",
+    "Afternoon Shower",
+    "Steam and Rain",
+    "One More Hour Here",
+    "Rain Lets Up",
+    "Walking Home After Rain",
+    "Clear Sky Tomorrow"
+   ]
+  },
+  {
+   "key": "cafe_bookstore",
+   "genre": "cafe",
+   "title": "Bookstore Cafe Jazz 📚 Calm Piano & Acoustic Guitar | Quiet Music for Reading & Study",
+   "thumb_line1": "bookstore cafe jazz",
+   "thumb_line2": "",
+   "mood": "quiet bookstore cafe, shelves of old books, soft daylight, calm and thoughtful",
+   "tags": [
+    "cafe_books",
+    "cafe_interior",
+    "cafe_coffee",
+    "candle"
+   ],
+   "titles": [
+    "Dusty Shelves",
+    "The Poetry Corner",
+    "Bookmark",
+    "Margins Full of Notes",
+    "Old Paper Smell",
+    "Reading Lamp",
+    "Chapter Two",
+    "Quiet Aisle",
+    "A Borrowed Novel",
+    "Tea Beside the Books",
+    "Spine Cracked Open",
+    "Ladder to the Top Shelf",
+    "Library Hush",
+    "Underlined Sentences",
+    "Lost in a Story",
+    "Rainy Reading Day",
+    "The Last Page",
+    "Coffee Ring on the Cover",
+    "Closing Time at the Bookstore",
+    "Goodnight, Story"
+   ]
+  },
+  {
+   "key": "cafe_seoul_morning",
+   "genre": "cafe",
+   "title": "Seoul Morning Cafe ☕ Bossa Nova & Happy Jazz by the Han River | Cafe Music for a Good Day",
+   "thumb_line1": "seoul morning cafe",
+   "thumb_line2": "",
+   "mood": "bright morning in Seoul, sunlight on the Han River, a calm cafe by the window, fresh and happy",
+   "tags": [
+    "seoul_day",
+    "cafe_coffee",
+    "cafe_window",
+    "cafe_interior"
+   ],
+   "titles": [
+    "Good Morning, Seoul",
+    "Sunlight on the Han River",
+    "Bike Path Breeze",
+    "Fresh Bread, Fresh Coffee",
+    "Window Over the River",
+    "Bright Bridge",
+    "Morning Market",
+    "Iced Latte in Winter",
+    "Seongsu Side Street",
+    "Quiet Before the Crowd",
+    "Slow Morning Walk",
+    "Sunny Window Seat",
+    "Namsan in the Distance",
+    "Light on the Water",
+    "Hello Weekend",
+    "Cafe With a View",
+    "Clear Blue Sky",
+    "Pastry and Bossa",
+    "Midday Sun",
+    "See You Tomorrow, Seoul"
+   ]
   }
  ],
  "extra_titles": {
@@ -488,6 +632,28 @@
    "Starlight on the Tree",
    "Coming Home in December",
    "Season of Light"
+  ],
+  "cafe": [
+   "Morning Glow",
+   "Sweet Crema",
+   "Soft Breeze",
+   "Little Joys",
+   "Daylight Waltz",
+   "Cozy Afternoon",
+   "Sun Through the Blinds",
+   "Caramel Drizzle",
+   "Easy Monday",
+   "Sunday Paper",
+   "Warm Mug",
+   "Golden Toast",
+   "Lazy Hour",
+   "Steamed Milk",
+   "Gentle Start",
+   "Window Plants",
+   "Fresh Beans",
+   "Slow Sunday",
+   "Bright Idea",
+   "Happy Little Day"
   ]
  }
 }
