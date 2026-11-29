@@ -416,6 +416,26 @@ def handle_member(m: dict) -> None:
 
 
 # ---------------------------------------------------------------- 24시간 리마인드
+def send_due_reminders() -> None:
+    """hub/state/reminders.json 에 적어 둔 '나중에 알려 줘'를 그 시각이 지나면 보냄 (토큰 0, 비서실이 깨어 있을 때마다 확인)."""
+    items, sha = s.state_get("reminders", [])
+    if not items:
+        return
+    now, keep, sent = time.time(), [], 0
+    for it in items:
+        if it.get("at", 0) <= now:
+            try:
+                s.notify(it.get("agent", "hub"), it["title"], it.get("body", ""), level="urgent")
+                sent += 1
+                continue
+            except Exception as e:
+                print(f"(리마인더 전송 실패: {e})")
+        keep.append(it)
+    if sent:
+        s.state_put("reminders", keep, sha, f"리마인더 {sent}건 보냄")
+        print(f"리마인더 {sent}건 보냄")
+
+
 def remind_pending() -> None:
     for it in pending_items():
         if it.get("reminded") or time.time() - it.get("asked", 0) < 24 * 3600:
@@ -525,6 +545,7 @@ def main() -> None:
             break
     print(f"새 소식 {total}개 처리 · {round((time.time() - start) / 60, 1)}분 대기")
     remind_pending()
+    send_due_reminders()
     keep_listening()
 
 
