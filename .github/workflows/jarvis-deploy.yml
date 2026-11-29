@@ -45,7 +45,7 @@ jobs:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
-          GH_TOKEN: ${{ secrets.STOCK_ACTIONS_TOKEN }}
+          GH_TOKEN: ${{ secrets.STOCK_ACTIONS_TOKEN || 'none' }}   # 없으면 'none' (주식 상태는 '기록 없음'으로 표시)
       - name: 직접 물어보고 결과를 텔레그램으로 보내기
         env:
           URL: ${{ steps.cf.outputs.deployment-url }}
