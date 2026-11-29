@@ -22,7 +22,7 @@ jobs:
           GOOGLE_REFRESH_TOKEN: ${{ secrets.GOOGLE_REFRESH_TOKEN }}
         run: |
           python3 - <<'PY'
-          import os, sys, requests
+          import os, sys, json, requests
           for k in ("GOOGLE_CLIENT_ID", "GOOGLE_CLIENT_SECRET", "GOOGLE_REFRESH_TOKEN"):
               print(k, "set" if os.environ.get(k, "").strip() else "MISSING")
           sys.path.insert(0, "hub")
@@ -43,4 +43,7 @@ jobs:
           for it in items:
               sn = it["snippet"]
               print("video:", sn["resourceId"]["videoId"], sn["publishedAt"], it.get("status", {}).get("privacyStatus"), sn["title"][:60])
+              v = requests.get(youtube.YT + "/videos", params={"part": "status,processingDetails,snippet", "id": sn["resourceId"]["videoId"]},
+                               headers={"Authorization": f"Bearer {t}"}, timeout=30).json()
+              print("  detail:", json.dumps(v.get("items", [])[:1], ensure_ascii=False)[:1500])
           PY
