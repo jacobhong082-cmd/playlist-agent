@@ -4,7 +4,7 @@ on:
   workflow_dispatch:
   push:
     branches: ["claude/**"]
-    paths: ["music/research/queries.json"]
+    paths: ["music/research/queries.json", "music/research/names.json"]
 
 permissions:
   contents: write
@@ -15,16 +15,18 @@ jobs:
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
+        with: { fetch-depth: 2 }
       - run: pip install -q requests
       - name: 검색
         env:
           GOOGLE_CLIENT_ID: ${{ secrets.GOOGLE_CLIENT_ID }}
           GOOGLE_CLIENT_SECRET: ${{ secrets.GOOGLE_CLIENT_SECRET }}
           GOOGLE_REFRESH_TOKEN: ${{ secrets.GOOGLE_REFRESH_TOKEN }}
-        run: python music/research/yt_market.py
+        run: |
+          if git diff --name-only HEAD~1 HEAD | grep -q names.json; then python music/research/name_check.py; else python music/research/yt_market.py; fi
       - name: research 브랜치에 저장
         run: |
-          mkdir -p /tmp/r && cp out/market.* /tmp/r/
+          mkdir -p /tmp/r && cp out/* /tmp/r/
           git config user.name "playlist-bot"; git config user.email "actions@users.noreply.github.com"
           git checkout -q --orphan research && git rm -rqf --cached . && rm -rf out
-          cp /tmp/r/* . && git add market.md market.json && git commit -qm "market research" && git push -qf origin research
+          cp /tmp/r/* . && git add $(ls /tmp/r) && git commit -qm "market research" && git push -qf origin research
