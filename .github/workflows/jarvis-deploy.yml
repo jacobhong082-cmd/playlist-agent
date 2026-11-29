@@ -68,16 +68,20 @@ jobs:
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
         run: |
           python3 - <<'PY'
-          import html, json, os, time, urllib.parse, urllib.request
+          import html, json, os, time, urllib.error, urllib.parse, urllib.request
           url = os.environ["URL"].rstrip("/")
           k = os.environ["K"]
           q = urllib.parse.quote("지금 현황 짧게 알려줘")
           ans = "(대답 없음)"
           for i in range(4):  # 막 올린 직후엔 몇 초 걸릴 수 있음
               try:
-                  with urllib.request.urlopen(f"{url}/ask?k={k}&q={q}", timeout=40) as r:
+                  req = urllib.request.Request(f"{url}/ask?k={k}&q={q}", headers={"User-Agent": "Mozilla/5.0 (jarvis-test)"})
+                  with urllib.request.urlopen(req, timeout=40) as r:
                       ans = r.read().decode()
                   break
+              except urllib.error.HTTPError as e:
+                  ans = f"(오류: {e.code} {e.read().decode(errors='ignore')[:200]})"
+                  time.sleep(5)
               except Exception as e:
                   ans = f"(오류: {e})"
                   time.sleep(5)
