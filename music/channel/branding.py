@@ -46,7 +46,7 @@ for key, (cid, t) in SCENES.items():
     b = cover(base, W, H)
     b = ImageEnhance.Brightness(b).enhance(0.82)
     ov = Image.new("RGBA", (W, H), (0, 0, 0, 0)); d = ImageDraw.Draw(ov)
-    d.rectangle((0, H // 2 - 260, W, H // 2 + 260), fill=(8, 10, 20, 95))  # 글자 뒤 은은한 띠
+    d.rectangle((0, H // 2 - 240, W, H // 2 + 220), fill=(8, 10, 20, 135))  # 글자 뒤 은은한 띠
     ov = ov.filter(ImageFilter.GaussianBlur(40)); d = ImageDraw.Draw(ov)
     text_c(d, (W / 2, H / 2 - 70), "Yunseul Coffee", ImageFont.truetype(str(FONTS / "DMSerifDisplay-italic.ttf"), 150), (255, 240, 220, 255))
     text_c(d, (W / 2, H / 2 + 40), "Seoul night jazz  ·  café bossa nova  ·  cozy seasonal playlists",
@@ -57,10 +57,8 @@ for key, (cid, t) in SCENES.items():
 
     # 프로필: 장면을 원형 안에 + 가운데 '윤슬'
     p = cover(base, 800, 800)
-    p = ImageEnhance.Brightness(p).enhance(0.7)
-    ov = Image.new("RGBA", (800, 800), (0, 0, 0, 0)); d = ImageDraw.Draw(ov)
-    d.ellipse((150, 150, 650, 650), fill=(8, 10, 20, 120))
-    ov = ov.filter(ImageFilter.GaussianBlur(30)); d = ImageDraw.Draw(ov)
+    p = ImageEnhance.Brightness(p).enhance(0.55)
+    ov = Image.new("RGBA", (800, 800), (8, 10, 20, 60)); d = ImageDraw.Draw(ov)
     text_c(d, (400, 370), "윤슬", ImageFont.truetype(KO, 190), (255, 240, 220, 255))
     text_c(d, (400, 520), "Yunseul Coffee", ImageFont.truetype(str(FONTS / "DMSerifDisplay-italic.ttf"), 64), (245, 225, 195, 240))
     Image.alpha_composite(p.convert("RGBA"), ov).convert("RGB").save(OUT / f"profile_{key}.jpg", quality=92)
