@@ -33,6 +33,7 @@ export default {
       return say(await answer(q, env));
     } catch (e) {
       console.log("error", (e && e.stack) || e);
+      if (p.get("debug")) return say(`오류: ${(e && e.message) || e}`, 500);
       return say("지금은 대답을 못 만들었어요. 잠시 뒤에 다시 물어봐 주세요.");
     }
   },
@@ -123,7 +124,8 @@ async function models(env) {
 
 async function gemini(prompt, env) {
   let last = "모델 없음";
-  for (const m of await models(env)) {
+  const list = await models(env);
+  for (const m of [...list, ...list]) {
     const r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${m}:generateContent?key=${env.GEMINI_API_KEY}`, {
       method: "POST",
       headers: { "content-type": "application/json" },
@@ -134,9 +136,21 @@ async function gemini(prompt, env) {
     });
     if (r.ok) {
       const j = await r.json();
-      return JSON.parse(j.candidates[0].content.parts[0].text);
+      const t = (((j.candidates || [])[0] || {}).content || {}).parts;
+      const txt = t && t[0] && t[0].text;
+      if (txt) {
+        try {
+          const o = JSON.parse(txt.replace(/^```(json)?|```$/g, "").trim());
+          return Array.isArray(o) ? o[0] : o;
+        } catch (e) {
+          return { say: txt.replace(/[{}"`]/g, "").slice(0, 300), action: "none" };
+        }
+      }
+      last = `${m} 빈 대답`;
+    } else {
+      last = `${m} ${r.status}`;
+      await new Promise((ok) => setTimeout(ok, 800));
     }
-    last = `${m} ${r.status}`;
   }
   throw new Error(`Gemini 실패: ${last}`);
 }
@@ -152,7 +166,15 @@ const esc = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replac
 
 async function answer(q, env) {
   const ctx = await context(env);
-  const out = await gemini(`${PROMPT}${ctx.text}\n\nJacob이 시리에게 한 말: ${q}`, env);
+  let out;
+  try {
+    out = await gemini(`${PROMPT}${ctx.text}\n\nJacob이 시리에게 한 말: ${q}`, env);
+  } catch (e) {
+    console.log("gemini", e.message);
+    const soxl = ctx.text.match(/SOXL \$([\d.]+) \(전일 대비 (-?[\d.]+)%/);
+    return `지금 AI가 바빠서 숫자만 알려 드려요. 승인 대기는 ${ctx.pend.length}건이에요.` +
+      (soxl ? ` SOXL은 ${soxl[1]}달러, 전일 대비 ${soxl[2]}퍼센트예요.` : "");
+  }
   let text = (out.say || "").trim() || "잘 못 알아들었어요. 다시 말씀해 주세요.";
   let buttons = null;
   let line = "";

@@ -75,7 +75,9 @@ jobs:
           ans = "(대답 없음)"
           for i in range(4):  # 막 올린 직후엔 몇 초 걸릴 수 있음
               try:
-                  req = urllib.request.Request(f"{url}/ask?k={k}&q={q}", headers={"User-Agent": "Mozilla/5.0 (jarvis-test)"})
+                  # 아이폰 단축어와 똑같이 POST + JSON 으로 물어봄
+                  req = urllib.request.Request(f"{url}/ask?k={k}&debug=1", json.dumps({"q": "지금 현황 알려줘"}).encode(),
+                                               {"User-Agent": "Mozilla/5.0 (jarvis-test)", "Content-Type": "application/json"})
                   with urllib.request.urlopen(req, timeout=40) as r:
                       ans = r.read().decode()
                   break
