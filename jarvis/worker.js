@@ -46,7 +46,7 @@ const kst = (d) => new Date(new Date(d).getTime() + 9 * 3600e3).toISOString().sl
 
 async function gh(path, env, priv) {
   const h = { "user-agent": "jarvis", accept: "application/vnd.github+json" };
-  if (priv && env.GH_TOKEN) h.authorization = `Bearer ${env.GH_TOKEN}`;
+  if (priv && env.GH_TOKEN && env.GH_TOKEN !== "none") h.authorization = `Bearer ${env.GH_TOKEN}`;
   const r = await fetch(`https://api.github.com${path}`, { headers: h });
   return r.ok ? r.json() : null;
 }
