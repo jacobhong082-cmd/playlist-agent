@@ -53,7 +53,7 @@ async function gh(path, env, priv) {
 
 async function quote(sym) {
   try {
-    const r = await fetch(`https://query1.finance.yahoo.com/v8/finance/chart/${encodeURIComponent(sym)}?range=5d&interval=1d`,
+    const r = await fetch(`https://query1.finance.yahoo.com/v8/finance/chart/${encodeURIComponent(sym)}?range=1d&interval=1d`,
       { headers: { "user-agent": "Mozilla/5.0" } });
     const m = (await r.json()).chart.result[0].meta;
     const prev = m.chartPreviousClose || m.previousClose;
