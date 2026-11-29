@@ -2,3 +2,7 @@ name = "jarvis"
 main = "worker.js"
 compatibility_date = "2025-06-01"
 workers_dev = true
+
+# 한국에서 부르면 홍콩·도쿄 서버에서 돌 수 있는데, 거기선 Gemini가 막혀요. 미국 구글 근처에서 실행하게 고정.
+[placement]
+region = "gcp:us-central1"
