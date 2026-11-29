@@ -56,7 +56,28 @@ XMAS_STYLES = [  # 크리스마스: 실제 캐럴 멜로디는 쓰지 않고 '�
     ("soft music box and piano, sleepy christmas lullaby", 60, "C major"),
     ("slowest christmas lullaby, solo piano and soft strings, peaceful ending", 52, "F major"),
 ]
-GENRE_STYLES = {"night": STYLES, "xmas": XMAS_STYLES}
+CAFE_STYLES = [  # 카페: 보사노바·어쿠스틱·아침 재즈 (인기곡 커버 금지, 전부 새 곡)
+    ("bossa nova, nylon guitar, soft brushed drums, upright bass, light flute, sunny cafe morning", 84, "D major"),
+    ("smooth jazz piano trio, bright and warm, gentle swing, coffee shop", 92, "F major"),
+    ("acoustic guitar duo, fingerstyle, warm and calm, cafe background", 78, "G major"),
+    ("bossa nova with soft rhodes and vibraphone, light shaker, relaxed", 80, "A major"),
+    ("happy jazz piano, walking bass, brushed snare, cheerful morning", 100, "C major"),
+    ("slow bossa ballad, nylon guitar and soft piano, gentle and cozy", 70, "E minor"),
+    ("acoustic cafe pop instrumental, soft guitar, light piano, cajon", 88, "D major"),
+    ("jazz guitar and piano, medium swing, warm coffee shop ambience", 96, "Bb major"),
+    ("samba jazz, soft percussion, nylon guitar, clarinet melody", 104, "G major"),
+    ("solo piano, light and airy, morning sunlight", 72, "Eb major"),
+    ("bossa nova, muted trumpet melody, soft guitar, light drums", 82, "F major"),
+    ("acoustic guitar and cello, calm and woody, quiet bookstore", 66, "A minor"),
+    ("vibraphone jazz quartet, gentle groove, bright and relaxed", 90, "C major"),
+    ("soft jazz waltz, piano and upright bass, light brushes", 76, "Ab major"),
+    ("bossa nova with soft saxophone, nylon guitar, easy groove", 86, "Bb major"),
+    ("acoustic folk jazz, guitar and soft piano, warm and gentle", 74, "E major"),
+    ("rainy day jazz piano, slow and cozy, soft bass", 64, "Db major"),
+    ("light jazz piano and acoustic guitar duet, calm afternoon", 70, "G major"),
+    ("slowest bossa nova lullaby, soft guitar and piano, calm ending", 60, "F major"),
+]
+GENRE_STYLES = {"night": STYLES, "xmas": XMAS_STYLES, "cafe": CAFE_STYLES}
 SAFE = "instrumental, no vocals, steady volume, no sudden drops"
 
 
@@ -85,7 +106,10 @@ def genre_for(day, sched):
     for p in sched.get("periods", []):
         if p["from"] <= md <= p["to"]:
             return p["genre"]
-    return sched.get("default", "night")
+    d = sched.get("default", "night")
+    if isinstance(d, list):  # 번갈아: 주(week) 단위로 장르를 바꿔서, 같은 주의 화(1시간)·금(3시간)은 같은 장르
+        return d[day.isocalendar()[1] % len(d)]
+    return d
 
 
 def main():
