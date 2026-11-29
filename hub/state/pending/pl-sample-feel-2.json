@@ -2,9 +2,9 @@
  "key": "pl-sample-feel-2",
  "agent": "playlist",
  "title": "이번 연주곡들은 어땠어요?",
- "asked": 1795756866.9135103,
- "message_id": 235,
- "reminded": true,
+ "asked": 1795953577.3639748,
+ "message_id": 45,
+ "reminded": false,
  "buttons": [
   [
    "👍 좋아",
