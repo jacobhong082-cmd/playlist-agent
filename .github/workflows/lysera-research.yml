@@ -1,0 +1,30 @@
+name: LYSERA 시장 조사
+
+on:
+  workflow_dispatch:
+  push:
+    branches: ["claude/**"]
+    paths: ["lysera/research/queries.json", "lysera/research/yt_kpop.py"]
+
+permissions:
+  contents: write
+
+jobs:
+  research:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install -q requests
+      - name: 검색
+        env:
+          GOOGLE_CLIENT_ID: ${{ secrets.GOOGLE_CLIENT_ID }}
+          GOOGLE_CLIENT_SECRET: ${{ secrets.GOOGLE_CLIENT_SECRET }}
+          GOOGLE_REFRESH_TOKEN: ${{ secrets.GOOGLE_REFRESH_TOKEN }}
+        run: python lysera/research/yt_kpop.py
+      - name: research-lysera 브랜치에 저장
+        run: |
+          mkdir -p /tmp/r && cp out/* /tmp/r/
+          git config user.name "playlist-bot"; git config user.email "actions@users.noreply.github.com"
+          git checkout -q --orphan research-lysera && git rm -rqf --cached . && rm -rf out
+          cp /tmp/r/* . && git add $(ls /tmp/r) && git commit -qm "lysera market research" && git push -qf origin research-lysera
