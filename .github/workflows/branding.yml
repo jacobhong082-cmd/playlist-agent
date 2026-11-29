@@ -21,7 +21,7 @@ jobs:
       - name: 한국 무료 글씨체 받기 (Google Fonts, OFL)
         run: |
           mkdir -p kfonts && cd kfonts
-          for f in nanumbrushscript/NanumBrushScript-Regular.ttf songmyung/SongMyung-Regular.ttf gowunbatang/GowunBatang-Bold.ttf yeonsung/YeonSung-Regular.ttf eastseadokdo/EastSeaDokdo-Regular.ttf; do
+          for f in nanumbrushscript/NanumBrushScript-Regular.ttf songmyung/SongMyung-Regular.ttf gowunbatang/GowunBatang-Bold.ttf yeonsung/YeonSung-Regular.ttf eastseadokdo/EastSeaDokdo-Regular.ttf nanumpenscript/NanumPenScript-Regular.ttf himelody/HiMelody-Regular.ttf dokdo/Dokdo-Regular.ttf diphylleia/Diphylleia-Regular.ttf nanummyeongjo/NanumMyeongjo-ExtraBold.ttf grandifloraone/GrandifloraOne-Regular.ttf; do
             curl -fsSLO "https://raw.githubusercontent.com/google/fonts/main/ofl/$f" || echo "miss $f"
           done; ls -la
       - run: python music/channel/profile_kr.py out kfonts

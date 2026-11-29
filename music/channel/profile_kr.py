@@ -7,12 +7,13 @@ from PIL import Image, ImageDraw, ImageEnhance, ImageFont
 
 OUT, KF = Path(sys.argv[1]), Path(sys.argv[2])
 EN = Path(__file__).resolve().parents[1] / "fonts"
-FONTS = [  # (번호, 파일, 크기, 이름)
-    ("K1", "NanumBrushScript-Regular.ttf", 260, "나눔손글씨 붓"),
-    ("K2", "SongMyung-Regular.ttf", 200, "송명 (옛 활자)"),
-    ("K3", "GowunBatang-Bold.ttf", 190, "고운바탕"),
-    ("K4", "YeonSung-Regular.ttf", 210, "연성 (붓펜)"),
-    ("K5", "EastSeaDokdo-Regular.ttf", 280, "동해독도 (거친 붓)"),
+FONTS = [  # (번호, 파일, 크기, 이름)  K1~K5(나눔붓·송명·고운바탕·연성·동해독도)는 1차 시안
+    ("K6", "NanumPenScript-Regular.ttf", 250, "나눔손글씨 펜"),
+    ("K7", "HiMelody-Regular.ttf", 210, "하이멜로디"),
+    ("K8", "Dokdo-Regular.ttf", 230, "독도"),
+    ("K9", "Diphylleia-Regular.ttf", 190, "산하엽"),
+    ("K10", "NanumMyeongjo-ExtraBold.ttf", 190, "나눔명조"),
+    ("K11", "GrandifloraOne-Regular.ttf", 200, "능소화"),
 ]
 base = Image.open(OUT / "37522118.png").convert("RGB")
 s = 800 / min(base.size)
@@ -39,7 +40,7 @@ for key, fn, size, _ in FONTS:
     names.append(key)
 
 # 미리보기: 폰처럼 원형으로 (큰 것 + 실제 채널 크기 작은 것)
-prev = Image.new("RGB", (1700, 520), (250, 250, 250)); pd = ImageDraw.Draw(prev)
+prev = Image.new("RGB", (2040, 520), (250, 250, 250)); pd = ImageDraw.Draw(prev)
 lab = ImageFont.truetype("/usr/share/fonts/opentype/noto/NotoSansCJK-Bold.ttc", 30)
 for i, key in enumerate(names):
     for sz, oy in ((300, 20), (90, 380)):
