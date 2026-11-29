@@ -22,7 +22,8 @@ assert meta.get("ai") is True and meta.get("made_for_kids") is False, "AI 표시
 vid = youtube.upload(f"{folder}/video.mp4", title=meta["title"], description=meta["description"],
                      tags=["late night jazz", "jazz playlist", "whiskey jazz", "city night", "Seoul night",
                            "relaxing jazz", "work music"],
-                     thumbnail=f"{folder}/thumb.jpg", category="10", language="en")
+                     thumbnail=f"{folder}/thumb.jpg", category="10", language="en",
+                     privacy=os.environ.get("YT_PRIVACY") or None)
 print("uploaded", vid)
 extra = ""
 if getattr(youtube.upload, "thumbnail_error", None):

@@ -57,11 +57,12 @@ def _check(r, what):
 
 def upload(video: str, *, title: str, description: str, tags: list[str] | None = None,
            category: str = "10", thumbnail: str | None = None, captions: dict | None = None,
-           publish_at: str | None = None, language: str = "en", playlist_id: str | None = None) -> str:
+           publish_at: str | None = None, language: str = "en", playlist_id: str | None = None,
+           privacy: str | None = None) -> str:
     """영상을 올리고 영상 ID 를 돌려줍니다. category 10 = 음악."""
     if AI_NOTE.strip() not in description:
         description = description.rstrip() + AI_NOTE
-    status = {"privacyStatus": "private" if publish_at else "public",
+    status = {"privacyStatus": privacy or ("private" if publish_at else "public"),
               "selfDeclaredMadeForKids": False,
               "containsSyntheticMedia": True}  # ← AI 표시 (항상 켬)
     if publish_at:
