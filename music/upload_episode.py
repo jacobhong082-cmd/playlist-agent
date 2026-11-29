@@ -18,6 +18,15 @@ if not all(os.environ.get(k, "").strip() for k in ("GOOGLE_CLIENT_ID", "GOOGLE_C
     sys.exit(0)
 import youtube  # noqa: E402
 meta = json.load(open(f"{folder}/meta.json"))
+# 15분 넘는 영상은 채널 '중급 기능'(전화 인증)이 켜져야 올라감. 안 켜져 있으면 유튜브가 바로 삭제함.
+import requests  # noqa: E402
+_st = requests.get(youtube.YT + "/channels", params={"part": "status", "mine": "true"},
+                   headers={"Authorization": f"Bearer {youtube.token()}"}, timeout=30).json()["items"][0]["status"]
+if _st.get("longUploadsStatus") != "allowed":
+    s.notify("playlist", "올리기 보류 · 채널 전화 인증이 필요해요",
+             "15분 넘는 영상은 유튜브 '중급 기능'을 켜야 올라가요.\nStudio → 설정 → 채널 → 기능 사용 자격 → 2. 중급 기능 → 전화 인증\n인증 후 승인 버튼을 다시 누르면 올릴게요.", level="urgent")
+    print("longUploadsStatus =", _st.get("longUploadsStatus"), "→ upload skipped")
+    sys.exit(0)
 assert meta.get("ai") is True and meta.get("made_for_kids") is False, "AI 표시/아동용 설정 확인 실패"
 vid = youtube.upload(f"{folder}/video.mp4", title=meta["title"], description=meta["description"],
                      tags=["late night jazz", "jazz playlist", "whiskey jazz", "city night", "Seoul night",
