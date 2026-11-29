@@ -126,6 +126,8 @@ jobs:
         run: python music/real/fetch_clips.py music/episodes/$EP.json clips
       - name: 영상 만들기
         run: python music/make_video.py music/episodes/$EP.json songs out clips
+      - name: 장면 한눈에 보기 사진 (승인 카드용)
+        run: python music/real/scene_grid.py music/episodes/$EP.json clips out/scenes.jpg || true
       - name: 완성본 보관 (Actions 보관함, 90일)
         uses: actions/upload-artifact@v4
         with:
