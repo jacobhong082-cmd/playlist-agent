@@ -57,11 +57,12 @@ def _check(r, what):
 
 def upload(video: str, *, title: str, description: str, tags: list[str] | None = None,
            category: str = "10", thumbnail: str | None = None, captions: dict | None = None,
-           publish_at: str | None = None, language: str = "en", playlist_id: str | None = None) -> str:
+           publish_at: str | None = None, language: str = "en", playlist_id: str | None = None,
+           privacy: str | None = None) -> str:
     """영상을 올리고 영상 ID 를 돌려줍니다. category 10 = 음악."""
     if AI_NOTE.strip() not in description:
         description = description.rstrip() + AI_NOTE
-    status = {"privacyStatus": "private" if publish_at else "public",
+    status = {"privacyStatus": privacy or ("private" if publish_at else "public"),
               "selfDeclaredMadeForKids": False,
               "containsSyntheticMedia": True}  # ← AI 표시 (항상 켬)
     if publish_at:
@@ -92,9 +93,14 @@ def upload(video: str, *, title: str, description: str, tags: list[str] | None =
     if not vid:
         raise RuntimeError("영상 업로드가 계속 실패했어요")
     if thumbnail:
+        # 썸네일은 실패해도 영상은 이미 올라갔으니 멈추지 않음 (채널 전화 인증 전이면 403)
+        ctype = "image/jpeg" if thumbnail.lower().endswith((".jpg", ".jpeg")) else "image/png"
         with open(thumbnail, "rb") as fh:
-            _check(requests.post(f"{YT_UP}/thumbnails/set", params={"videoId": vid}, data=fh,
-                                 headers=_h({"Content-Type": "image/png"}), timeout=120), "썸네일")
+            r = requests.post(f"{YT_UP}/thumbnails/set", params={"videoId": vid}, data=fh,
+                              headers=_h({"Content-Type": ctype}), timeout=120)
+        if not r.ok:
+            print(f"(썸네일 건너뜀 {r.status_code}: {r.text[:200]})")
+            upload.thumbnail_error = r.status_code
     for lang, path in (captions or {}).items():
         meta = {"snippet": {"videoId": vid, "language": lang, "name": lang.upper()}}
         with open(path, "rb") as fh:

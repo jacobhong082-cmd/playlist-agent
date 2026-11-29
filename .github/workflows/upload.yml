@@ -11,6 +11,9 @@ on:
       choice:
         description: "approve / redo / drop"
         default: "approve"
+  push:
+    branches: ["claude/**"]
+    paths: ["music/upload-now.json"]
 
 permissions:
   contents: read
@@ -23,16 +26,25 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: actions/checkout@v4
-        with: { ref: main, path: hub_main }
+        with: { ref: "${{ github.event_name == 'push' && github.ref_name || 'main' }}", path: hub_main }
+      - id: v
+        run: |
+          python3 - >> "$GITHUB_OUTPUT" <<'PY'
+          import json, os
+          j = json.load(open("music/upload-now.json")) if "${{ github.event_name }}" == "push" else {}
+          print("run_id=" + str(j.get("run_id") or "${{ inputs.run_id }}"))
+          print("episode=" + str(j.get("episode") or "${{ inputs.episode }}"))
+          print("choice=" + str(j.get("choice") or "${{ inputs.choice }}" or "approve"))
+          PY
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
       - run: pip install -q requests
       - uses: actions/download-artifact@v4
-        if: inputs.choice == 'approve'
+        if: steps.v.outputs.choice == 'approve'
         with:
-          name: ${{ inputs.episode }}-video
-          run-id: ${{ inputs.run_id }}
+          name: ${{ steps.v.outputs.episode }}-video
+          run-id: ${{ steps.v.outputs.run_id }}
           github-token: ${{ secrets.GITHUB_TOKEN }}
           path: ep
       - name: 올리기
@@ -42,7 +54,9 @@ jobs:
           GOOGLE_CLIENT_ID: ${{ secrets.GOOGLE_CLIENT_ID }}
           GOOGLE_CLIENT_SECRET: ${{ secrets.GOOGLE_CLIENT_SECRET }}
           GOOGLE_REFRESH_TOKEN: ${{ secrets.GOOGLE_REFRESH_TOKEN }}
-        run: python music/upload_episode.py ep "${{ inputs.choice }}"
+          # 유튜브 API 심사 통과 전에는 공개 업로드가 삭제됨 → 비공개로 올림. 통과 후 저장소 변수 YT_PRIVACY=public
+          YT_PRIVACY: ${{ vars.YT_PRIVACY || 'private' }}
+        run: python music/upload_episode.py ep "${{ steps.v.outputs.choice }}"
       - name: 실패 알림
         if: failure()
         env:

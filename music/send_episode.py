@@ -1,4 +1,5 @@
 """완성된 회차를 텔레그램으로 미리보기 + 승인 버튼."""
+import time
 import json, sys
 sys.path.insert(0, "hub_main/hub")
 import secretary as s
@@ -24,7 +25,10 @@ if rel:
     body += f"\n\n전체 영상: {rel}"
 checks = [(meta.get("ai") is True, "AI 표시"), (meta.get("made_for_kids") is False, "아동용 아님"),
           (len(meta["tracks"]) >= 3, "챕터"), (mins >= 55, "1시간 분량")]
-k = s.ask("playlist", f"pl-{meta['id']}" + (f"-{run_id[-6:]}" if run_id else ""), "새 플레이리스트 영상 어때요?", body[:900],
+key = f"pl-{meta['id']}" + (f"-{run_id[-6:]}" if run_id else "")
+if s.decision(key):  # 같은 회차를 다시 보낼 때: 이전 카드의 응답에 막히지 않도록 새 이름
+    key += time.strftime("-%H%M")
+k = s.ask("playlist", key, "새 플레이리스트 영상 어때요?", body[:900],
           photo=f"{out}/thumb.jpg", checks=checks,
           on_choice={"workflow": "upload.yml", "inputs": {"run_id": run_id, "episode": meta["id"]}} if run_id else None)
 print("asked key", k)
