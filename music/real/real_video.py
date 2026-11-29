@@ -124,9 +124,10 @@ def build(ep: dict, tracks: list, starts: list, total: float, out: Path, clips_d
          "-c:v", "libx264", "-preset", "veryfast", "-crf", "28", "-c:a", "aac", "-b:a", "96k",
          "-movflags", "+faststart", str(out / "preview.mp4")])
 
-    # 썸네일: 첫 장면 3초 화면
+    # 썸네일: thumb_clip 장면(없으면 첫 장면)의 3초 화면
     fr = out / "thumb_src.png"
-    run(["ffmpeg", "-y", "-v", "error", "-ss", "3", "-i", str(loops / f"{tracks[0]['clip']}.mp4"),
+    tclip = ep.get("thumb_clip") if (loops / f"{ep.get('thumb_clip')}.mp4").exists() else tracks[0]["clip"]
+    run(["ffmpeg", "-y", "-v", "error", "-ss", "3", "-i", str(loops / f"{tclip}.mp4"),
          "-frames:v", "1", str(fr)])
     thumbnail(fr, ep["thumb_line1"], ep["thumb_line2"], out / "thumb.jpg")
     # 확인용: 장면 모음 한 장

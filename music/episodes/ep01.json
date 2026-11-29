@@ -1,7 +1,7 @@
 {
  "id": "ep01",
- "title": "pov: you poured a whiskey and watched the Han River until 2 a.m. | late night jazz playlist",
- "thumb_line1": "whiskey, han river, 2 a.m.",
+ "title": "pov: you poured a whiskey and watched Seoul's lights until 2 a.m. | late night jazz playlist",
+ "thumb_line1": "whiskey, seoul lights, 2 a.m.",
  "thumb_line2": "1 hour of late night jazz",
  "seconds": 210,
  "crossfade": 3,
@@ -10,7 +10,7 @@
    "slug": "r2_01_han_river_lights",
    "title": "Han River Lights",
    "reuse": "samples/r2_01_han_river_lights.mp3",
-   "clip": "35991482"
+   "clip": "37522118"
   },
   {
    "slug": "r2_02_amber_glass",
@@ -22,7 +22,7 @@
    "slug": "r2_03_after_midnight_bridge",
    "title": "After Midnight Bridge",
    "reuse": "samples/r2_03_after_midnight_bridge.mp3",
-   "clip": "18674366"
+   "clip": "7855643"
   },
   {
    "slug": "ep01_04_second_pour",
@@ -42,7 +42,7 @@
    "bpm": 76,
    "keyscale": "G major",
    "instrumental": true,
-   "clip": "37050676"
+   "clip": "16046525"
   },
   {
    "slug": "ep01_06_last_call_at_the_window",
@@ -72,7 +72,7 @@
    "bpm": 80,
    "keyscale": "E minor",
    "instrumental": true,
-   "clip": "32005879"
+   "clip": "26690702"
   },
   {
    "slug": "ep01_09_taxi_lights_passing",
@@ -82,7 +82,7 @@
    "bpm": 78,
    "keyscale": "D minor",
    "instrumental": true,
-   "clip": "10986155"
+   "clip": "26690701"
   },
   {
    "slug": "ep01_10_quiet_bridge",
@@ -92,7 +92,7 @@
    "bpm": 62,
    "keyscale": "A major",
    "instrumental": true,
-   "clip": "4604126"
+   "clip": "19847005"
   },
   {
    "slug": "ep01_11_oak___smoke",
@@ -112,7 +112,7 @@
    "bpm": 74,
    "keyscale": "D major",
    "instrumental": true,
-   "clip": "11336687"
+   "clip": "40806778"
   },
   {
    "slug": "ep01_13_golden_hour_was_hours_ago",
@@ -122,7 +122,7 @@
    "bpm": 60,
    "keyscale": "Bb major",
    "instrumental": true,
-   "clip": "32537512"
+   "clip": "6984384"
   },
   {
    "slug": "ep01_14_slow_ripples",
@@ -142,7 +142,7 @@
    "bpm": 72,
    "keyscale": "C major",
    "instrumental": true,
-   "clip": "31042229"
+   "clip": "40806775"
   },
   {
    "slug": "ep01_16_a_glass_half_full_of_night",
@@ -162,7 +162,7 @@
    "bpm": 76,
    "keyscale": "A minor",
    "instrumental": true,
-   "clip": "5683159"
+   "clip": "28987855"
   },
   {
    "slug": "ep01_18_lamp_still_on",
@@ -182,10 +182,12 @@
    "bpm": 54,
    "keyscale": "Db major",
    "instrumental": true,
-   "clip": "5606315"
+   "clip": "10312216"
   }
  ],
  "visual": "real",
  "library": "music/real/library.json",
- "check_note": "🔎 장면 19개 직접 점검 완료: 낮 장면·상표 로고·TV 화면 등 어색한 7개를 밤 분위기 장면으로 교체했어요."
+ "check_note": "🔎 서울로 다시 만든 회차: 한강·남산타워·강남·청계천·서울역 등 진짜 서울 밤 장면 10개 + 위스키·촛불 같은 실내 장면 9개.",
+ "story": "Pour something warm, dim the lights, and let Seoul's night do the talking. From the Han River at dusk to Namsan Tower, rainy Gangnam and the quiet Cheonggyecheon stream.",
+ "thumb_clip": "7855643"
 }
