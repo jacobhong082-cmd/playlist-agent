@@ -1,6 +1,6 @@
 # playlist-agent
 
-**playlist-agent** is a personal automation tool for the **Calm Coffee Playlist** YouTube channel. It prepares the owner's own instrumental night-jazz playlist videos and, after the owner approves each one, uploads it to the owner's own channel.
+**playlist-agent** is a personal automation tool for the **Yunseul Coffee** YouTube channel (formerly Calm Coffee Playlist). It prepares the owner's own instrumental night-jazz playlist videos and, after the owner approves each one, uploads it to the owner's own channel.
 
 **This tool uses YouTube API Services.** By using it you agree to the [YouTube Terms of Service](https://www.youtube.com/t/terms).
 

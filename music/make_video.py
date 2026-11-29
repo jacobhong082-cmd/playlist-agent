@@ -127,7 +127,7 @@ def write_meta(ep, tracks, starts, total, missing, out):
     desc = (ep.get("story") or "Pour something warm, dim the lights, and let the night play on.") + \
         "\n\nTracklist\n" + "\n".join(lines) + \
         "\n\nAll music in this video is original and was created with AI (ACE-Step), " \
-        f"then selected and arranged by {os.environ.get('CHANNEL_NAME', 'Calm Coffee Playlist')}. " + \
+        f"then selected and arranged by {os.environ.get('CHANNEL_NAME', 'Yunseul Coffee')}. " + \
         ("Footage: Pexels (free license), edited and color graded for this mix." if ep.get("visual") == "real"
          else "The scene is an original illustration.")
     (out / "description.txt").write_text(desc)

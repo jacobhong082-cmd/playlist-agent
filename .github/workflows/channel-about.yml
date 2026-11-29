@@ -1,0 +1,42 @@
+name: 채널 소개글 바꾸기
+
+on:
+  workflow_dispatch:
+  push:
+    branches: ["claude/**"]
+    paths: ["music/channel/about.txt"]
+
+permissions:
+  contents: read
+
+jobs:
+  about:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install -q requests
+      - name: 소개글 업데이트 (유튜브 API)
+        env:
+          GOOGLE_CLIENT_ID: ${{ secrets.GOOGLE_CLIENT_ID }}
+          GOOGLE_CLIENT_SECRET: ${{ secrets.GOOGLE_CLIENT_SECRET }}
+          GOOGLE_REFRESH_TOKEN: ${{ secrets.GOOGLE_REFRESH_TOKEN }}
+        run: |
+          python3 - <<'PY'
+          import sys, requests
+          sys.path.insert(0, "hub")
+          import youtube
+          H = {"Authorization": f"Bearer {youtube.token()}"}
+          ch = requests.get(youtube.YT + "/channels", headers=H, timeout=30,
+                            params={"part": "brandingSettings", "mine": "true"}).json()["items"][0]
+          bs = ch["brandingSettings"]
+          bs.setdefault("channel", {})["description"] = open("music/channel/about.txt").read().strip()
+          bs["channel"]["keywords"] = '"seoul jazz" "coffee shop jazz" "bossa nova" "cafe music" "night jazz" "study music" "relaxing jazz"'
+          bs["channel"]["defaultLanguage"] = "en"
+          r = requests.put(youtube.YT + "/channels", headers=H, timeout=30, params={"part": "brandingSettings"},
+                           json={"id": ch["id"], "brandingSettings": {"channel": bs["channel"]}})
+          print(r.status_code, r.text[:300])
+          r.raise_for_status()
+          got = requests.get(youtube.YT + "/channels", headers=H, timeout=30,
+                             params={"part": "snippet", "mine": "true"}).json()["items"][0]["snippet"]
+          print("title now:", got["title"]); print("description now:\n" + got["description"])
+          PY
