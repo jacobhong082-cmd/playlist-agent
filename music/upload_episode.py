@@ -29,7 +29,7 @@ if _st.get("longUploadsStatus") != "allowed":
     sys.exit(0)
 assert meta.get("ai") is True and meta.get("made_for_kids") is False, "AI 표시/아동용 설정 확인 실패"
 vid = youtube.upload(f"{folder}/video.mp4", title=meta["title"], description=meta["description"],
-                     tags=["late night jazz", "jazz playlist", "whiskey jazz", "city night", "Seoul night",
+                     tags=meta.get("tags") or ["late night jazz", "jazz playlist", "whiskey jazz", "city night", "Seoul night",
                            "relaxing jazz", "work music"],
                      thumbnail=f"{folder}/thumb.jpg", category="10", language="en",
                      privacy=os.environ.get("YT_PRIVACY") or None)

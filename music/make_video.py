@@ -130,10 +130,13 @@ def write_meta(ep, tracks, starts, total, missing, out):
         f"then selected and arranged by {os.environ.get('CHANNEL_NAME', 'Yunseul Coffee')}. " + \
         ("Footage: Pexels (free license), edited and color graded for this mix." if ep.get("visual") == "real"
          else "The scene is an original illustration.")
+    if ep.get("hashtags"):  # 설명 맨 끝 해시태그 3개 → 유튜브가 제목 위에 보여줌
+        desc += "\n\n" + " ".join("#" + h for h in ep["hashtags"][:3])
     (out / "description.txt").write_text(desc)
     meta = {"id": ep["id"], "title": ep["title"], "description": desc, "duration": round(total),
             "tracks": [{"title": tr["title"], "start": round(st), "slug": tr["slug"]} for tr, st in zip(tracks, starts)],
-            "missing": missing, "check_note": ep.get("check_note", ""), "ai": True, "made_for_kids": False}
+            "missing": missing, "check_note": ep.get("check_note", ""), "ai": True, "made_for_kids": False,
+            "tags": ep.get("tags")}
     (out / "meta.json").write_text(json.dumps(meta, ensure_ascii=False, indent=1))
     for p in ["video.mp4", "preview.mp4", "thumb.jpg"]:
         print(p, f"{(out / p).stat().st_size / 1e6:.1f} MB", flush=True)
