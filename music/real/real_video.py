@@ -2,6 +2,7 @@
 각 장면은 끝과 시작을 겹쳐 이어 붙인 '끊김 없는 반복'으로 곡 길이만큼 돕니다. 1920x1080.
 """
 from __future__ import annotations
+import os
 
 import subprocess
 import time
@@ -64,7 +65,7 @@ def thumbnail(frame_png: Path, line1: str, line2: str, out: Path):
 
 
 def build(ep: dict, tracks: list, starts: list, total: float, out: Path, clips_dir: Path, cf: float,
-          channel: str = "Window Seat Tapes"):
+          channel: str = os.environ.get("CHANNEL_NAME", "Calm Coffee Playlist")):
     loops = out / "loops"
     loops.mkdir(exist_ok=True)
     t0 = time.time()
@@ -123,9 +124,10 @@ def build(ep: dict, tracks: list, starts: list, total: float, out: Path, clips_d
          "-c:v", "libx264", "-preset", "veryfast", "-crf", "28", "-c:a", "aac", "-b:a", "96k",
          "-movflags", "+faststart", str(out / "preview.mp4")])
 
-    # 썸네일: 첫 장면 3초 화면
+    # 썸네일: thumb_clip 장면(없으면 첫 장면)의 3초 화면
     fr = out / "thumb_src.png"
-    run(["ffmpeg", "-y", "-v", "error", "-ss", "3", "-i", str(loops / f"{tracks[0]['clip']}.mp4"),
+    tclip = ep.get("thumb_clip") if (loops / f"{ep.get('thumb_clip')}.mp4").exists() else tracks[0]["clip"]
+    run(["ffmpeg", "-y", "-v", "error", "-ss", "3", "-i", str(loops / f"{tclip}.mp4"),
          "-frames:v", "1", str(fr)])
     thumbnail(fr, ep["thumb_line1"], ep["thumb_line2"], out / "thumb.jpg")
     # 확인용: 장면 모음 한 장

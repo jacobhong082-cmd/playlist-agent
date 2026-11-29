@@ -1,0 +1,9 @@
+{
+ "_note": "장르 일정. 날짜(서울 기준)가 기간 안에 있으면 그 장르로 만듭니다. 기간에 없으면 default.",
+ "periods": [
+  {"genre": "xmas", "from": "11-25", "to": "12-25"}
+ ],
+ "default": "night",
+ "long_weekdays": [4],
+ "_long_note": "long_weekdays: 3시간짜리를 만드는 요일 (0=월 … 4=금). 나머지 요일은 1시간."
+}

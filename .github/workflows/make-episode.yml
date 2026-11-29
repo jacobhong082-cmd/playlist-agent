@@ -92,7 +92,7 @@ jobs:
     needs: [prep, compose]
     if: always() && needs.prep.result == 'success'
     runs-on: ubuntu-latest
-    timeout-minutes: 150
+    timeout-minutes: 330  # 3시간짜리 회차는 인코딩이 2시간 가까이 걸려요
     steps:
       - uses: actions/checkout@v4
       - uses: actions/checkout@v4

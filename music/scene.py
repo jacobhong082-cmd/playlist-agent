@@ -3,6 +3,7 @@
 - frame(t) 는 0 <= t < LOOP 구간에서 1280x720 RGB 이미지를 돌려줍니다.
 """
 from __future__ import annotations
+import os
 
 import math
 import random
@@ -30,7 +31,7 @@ def lerp(a, b, k):
 
 
 class Scene:
-    def __init__(self, seed: int = 7, channel: str = "Window Seat Tapes"):
+    def __init__(self, seed: int = 7, channel: str = os.environ.get("CHANNEL_NAME", "Calm Coffee Playlist")):
         self.rng = random.Random(seed)
         self.channel = channel
         self.bg = self._background()
