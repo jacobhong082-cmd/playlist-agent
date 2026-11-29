@@ -523,7 +523,9 @@ def main() -> None:
                 break
             raise
         updates = res.get("result", [])
-        for u in updates:
+        # 버튼·메뉴는 바로바로, 시간이 걸리는 음성(자비스)은 맨 뒤에 처리
+        slow = lambda u: "voice" in (u.get("message") or {}) or "audio" in (u.get("message") or {})
+        for u in sorted(updates, key=slow):
             try:
                 CTX.clear()
                 if "callback_query" in u:
