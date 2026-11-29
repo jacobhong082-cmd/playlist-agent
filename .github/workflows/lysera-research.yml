@@ -4,7 +4,7 @@ on:
   workflow_dispatch:
   push:
     branches: ["claude/**"]
-    paths: ["lysera/research/queries.json", "lysera/research/yt_kpop.py"]
+    paths: ["lysera/research/queries.json", "lysera/research/yt_kpop.py", "lysera/research/names.json"]
 
 permissions:
   contents: write
@@ -15,13 +15,15 @@ jobs:
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
+        with: { fetch-depth: 2 }
       - run: pip install -q requests
       - name: 검색
         env:
           GOOGLE_CLIENT_ID: ${{ secrets.GOOGLE_CLIENT_ID }}
           GOOGLE_CLIENT_SECRET: ${{ secrets.GOOGLE_CLIENT_SECRET }}
           GOOGLE_REFRESH_TOKEN: ${{ secrets.GOOGLE_REFRESH_TOKEN }}
-        run: python lysera/research/yt_kpop.py
+        run: |
+          if git diff --name-only HEAD~1 HEAD | grep -q names.json; then python lysera/research/name_check.py; else python lysera/research/yt_kpop.py; fi
       - name: research-lysera 브랜치에 저장
         run: |
           mkdir -p /tmp/r && cp out/* /tmp/r/
