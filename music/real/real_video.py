@@ -48,8 +48,9 @@ def ui_layer(path: Path, channel: str):
         d.line([(0, y), (W, y)], fill=(5, 5, 10, int(175 * ((y - (H - 300)) / 300) ** 1.4)))
     for y in range(0, 140):
         d.line([(0, y), (W, y)], fill=(5, 5, 10, int(90 * (1 - y / 140))))
-    f = ImageFont.truetype(str(FONTS / "DMSerifDisplay-normal.ttf"), 32)
-    d.text((W / 2, 54), channel, font=f, fill=(255, 236, 210, 190), anchor="mm")
+    if channel:  # 화면 위 채널 이름은 기본으로 넣지 않음 (Jacob 요청, 2026-11-29)
+        f = ImageFont.truetype(str(FONTS / "DMSerifDisplay-normal.ttf"), 32)
+        d.text((W / 2, 54), channel, font=f, fill=(255, 236, 210, 190), anchor="mm")
     img.save(path)
 
 
@@ -65,7 +66,7 @@ def thumbnail(frame_png: Path, line1: str, line2: str, out: Path):
 
 
 def build(ep: dict, tracks: list, starts: list, total: float, out: Path, clips_dir: Path, cf: float,
-          channel: str = os.environ.get("CHANNEL_NAME", "Calm Coffee Playlist")):
+          channel: str = os.environ.get("ON_SCREEN_NAME", "")):
     loops = out / "loops"
     loops.mkdir(exist_ok=True)
     t0 = time.time()
