@@ -89,7 +89,7 @@ def ask_gemini(parts: list[dict]) -> dict:
 def quote(sym: str) -> str:
     try:
         req = urllib.request.Request(
-            f"https://query1.finance.yahoo.com/v8/finance/chart/{sym}?range=5d&interval=1d",
+            f"https://query1.finance.yahoo.com/v8/finance/chart/{sym}?range=1d&interval=1d",
             headers={"User-Agent": "Mozilla/5.0"})
         with urllib.request.urlopen(req, timeout=15) as r:
             meta = json.loads(r.read())["chart"]["result"][0]["meta"]
