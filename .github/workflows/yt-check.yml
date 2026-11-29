@@ -36,4 +36,11 @@ jobs:
           for c in r.json().get("items", []):
               print("channel:", c["snippet"]["title"], "| longUploads:", c.get("status", {}).get("longUploadsStatus"))
           r.raise_for_status()
+          up = requests.get(youtube.YT + "/channels", params={"part": "contentDetails", "mine": "true"},
+                            headers={"Authorization": f"Bearer {t}"}, timeout=30).json()["items"][0]["contentDetails"]["relatedPlaylists"]["uploads"]
+          items = requests.get(youtube.YT + "/playlistItems", params={"part": "snippet,status", "playlistId": up, "maxResults": 5},
+                               headers={"Authorization": f"Bearer {t}"}, timeout=30).json().get("items", [])
+          for it in items:
+              sn = it["snippet"]
+              print("video:", sn["resourceId"]["videoId"], sn["publishedAt"], it.get("status", {}).get("privacyStatus"), sn["title"][:60])
           PY

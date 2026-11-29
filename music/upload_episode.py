@@ -23,5 +23,9 @@ vid = youtube.upload(f"{folder}/video.mp4", title=meta["title"], description=met
                      tags=["late night jazz", "jazz playlist", "whiskey jazz", "city night", "Seoul night",
                            "relaxing jazz", "work music"],
                      thumbnail=f"{folder}/thumb.jpg", category="10", language="en")
-s.notify("playlist", "유튜브에 올렸어요 🎉", f"https://youtu.be/{vid}\n고정 댓글(곡 목록)과 하트는 유튜브 앱에서 직접 눌러 주세요.")
+print("uploaded", vid)
+extra = ""
+if getattr(youtube.upload, "thumbnail_error", None):
+    extra = "\n⚠️ 썸네일은 못 넣었어요: 채널 전화 인증(youtube.com/verify)을 한 번 해 주시면 다음부터 자동으로 들어가요."
+s.notify("playlist", "유튜브에 올렸어요 🎉", f"https://youtu.be/{vid}\n고정 댓글(곡 목록)과 하트는 유튜브 앱에서 직접 눌러 주세요." + extra)
 print("uploaded", vid)

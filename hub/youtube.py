@@ -92,9 +92,14 @@ def upload(video: str, *, title: str, description: str, tags: list[str] | None =
     if not vid:
         raise RuntimeError("영상 업로드가 계속 실패했어요")
     if thumbnail:
+        # 썸네일은 실패해도 영상은 이미 올라갔으니 멈추지 않음 (채널 전화 인증 전이면 403)
+        ctype = "image/jpeg" if thumbnail.lower().endswith((".jpg", ".jpeg")) else "image/png"
         with open(thumbnail, "rb") as fh:
-            _check(requests.post(f"{YT_UP}/thumbnails/set", params={"videoId": vid}, data=fh,
-                                 headers=_h({"Content-Type": "image/png"}), timeout=120), "썸네일")
+            r = requests.post(f"{YT_UP}/thumbnails/set", params={"videoId": vid}, data=fh,
+                              headers=_h({"Content-Type": ctype}), timeout=120)
+        if not r.ok:
+            print(f"(썸네일 건너뜀 {r.status_code}: {r.text[:200]})")
+            upload.thumbnail_error = r.status_code
     for lang, path in (captions or {}).items():
         meta = {"snippet": {"videoId": vid, "language": lang, "name": lang.upper()}}
         with open(path, "rb") as fh:
