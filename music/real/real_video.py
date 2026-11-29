@@ -2,6 +2,7 @@
 각 장면은 끝과 시작을 겹쳐 이어 붙인 '끊김 없는 반복'으로 곡 길이만큼 돕니다. 1920x1080.
 """
 from __future__ import annotations
+import os
 
 import subprocess
 import time
@@ -64,7 +65,7 @@ def thumbnail(frame_png: Path, line1: str, line2: str, out: Path):
 
 
 def build(ep: dict, tracks: list, starts: list, total: float, out: Path, clips_dir: Path, cf: float,
-          channel: str = "Window Seat Tapes"):
+          channel: str = os.environ.get("CHANNEL_NAME", "Calm Coffee Playlist")):
     loops = out / "loops"
     loops.mkdir(exist_ok=True)
     t0 = time.time()

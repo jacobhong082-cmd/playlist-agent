@@ -3,6 +3,7 @@
 곡 폴더에는 <slug>.mp3 가 있어야 합니다. 없는 곡은 건너뛰고 기록합니다.
 """
 from __future__ import annotations
+import os
 
 import json
 import subprocess
@@ -123,10 +124,10 @@ def paint(ep, tracks, starts, total, out):
 
 def write_meta(ep, tracks, starts, total, missing, out):
     lines = [f"{ts(st)} {tr['title']}" for tr, st in zip(tracks, starts)]
-    desc = (ep.get("story") or "Pour something warm, dim the lights, and let the river do the talking.") + \
+    desc = (ep.get("story") or "Pour something warm, dim the lights, and let the night play on.") + \
         "\n\nTracklist\n" + "\n".join(lines) + \
         "\n\nAll music in this video is original and was created with AI (ACE-Step), " \
-        "then selected and arranged by Window Seat Tapes. " + \
+        f"then selected and arranged by {os.environ.get('CHANNEL_NAME', 'Calm Coffee Playlist')}. " + \
         ("Footage: Pexels (free license), edited and color graded for this mix." if ep.get("visual") == "real"
          else "The scene is an original illustration.")
     (out / "description.txt").write_text(desc)
