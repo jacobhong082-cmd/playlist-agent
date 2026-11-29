@@ -1,0 +1,43 @@
+name: 채널 배너 올리기
+
+on:
+  workflow_dispatch:
+  push:
+    branches: ["claude/**"]
+    paths: ["music/channel/banner.txt"]
+
+permissions:
+  contents: read
+
+jobs:
+  banner:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with: { ref: branding, path: b }
+      - run: pip install -q requests
+      - env:
+          GOOGLE_CLIENT_ID: ${{ secrets.GOOGLE_CLIENT_ID }}
+          GOOGLE_CLIENT_SECRET: ${{ secrets.GOOGLE_CLIENT_SECRET }}
+          GOOGLE_REFRESH_TOKEN: ${{ secrets.GOOGLE_REFRESH_TOKEN }}
+        run: |
+          python3 - <<'PY'
+          import sys, requests
+          sys.path.insert(0, "hub")
+          import youtube
+          H = {"Authorization": f"Bearer {youtube.token()}"}
+          key = open("music/channel/banner.txt").read().strip()
+          img = open(f"b/banner_{key}.jpg", "rb").read()
+          r = requests.post("https://www.googleapis.com/upload/youtube/v3/channelBanners/insert",
+                            headers={**H, "Content-Type": "image/jpeg"}, data=img, timeout=120)
+          print("insert", r.status_code, r.text[:200]); r.raise_for_status()
+          url = r.json()["url"]
+          ch = requests.get(youtube.YT + "/channels", headers=H, timeout=30,
+                            params={"part": "brandingSettings", "mine": "true"}).json()["items"][0]
+          bs = ch["brandingSettings"]
+          bs.setdefault("image", {})["bannerExternalUrl"] = url
+          r = requests.put(youtube.YT + "/channels", headers=H, timeout=30, params={"part": "brandingSettings"},
+                           json={"id": ch["id"], "brandingSettings": {"channel": bs["channel"], "image": {"bannerExternalUrl": url}}})
+          print("update", r.status_code, r.text[:300]); r.raise_for_status()
+          PY

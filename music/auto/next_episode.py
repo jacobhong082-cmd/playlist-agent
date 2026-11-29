@@ -78,6 +78,17 @@ CAFE_STYLES = [  # 카페: 보사노바·어쿠스틱·아침 재즈 (인기곡 
     ("slowest bossa nova lullaby, soft guitar and piano, calm ending", 60, "F major"),
 ]
 GENRE_STYLES = {"night": STYLES, "xmas": XMAS_STYLES, "cafe": CAFE_STYLES}
+GENRE_TAGS = {  # 검색 보조용 태그 (유튜브: 비중 작음, 철자 실수 검색에 도움) + 설명 끝 해시태그 3개
+    "night": (["seoul night jazz", "late night jazz", "jazz for sleep", "relaxing jazz", "jazz piano", "night city jazz",
+               "han river", "seoul", "korea night", "study music", "smooth jazz", "jazz playlist"],
+              ["SeoulJazz", "NightJazz", "RelaxingJazz"]),
+    "xmas": (["christmas jazz", "christmas coffee shop", "cozy christmas", "christmas music instrumental",
+              "christmas cafe ambience", "winter jazz", "fireplace jazz", "relaxing christmas music", "jazz playlist"],
+             ["ChristmasJazz", "CozyChristmas", "CoffeeShopJazz"]),
+    "cafe": (["coffee shop jazz", "cafe music", "bossa nova", "morning jazz", "cozy coffee shop", "study music",
+              "work music", "relaxing jazz", "jazz playlist", "seoul cafe"],
+             ["CafeMusic", "BossaNova", "CoffeeShopJazz"]),
+}
 SAFE = "instrumental, no vocals, steady volume, no sudden drops"
 
 
@@ -173,7 +184,8 @@ def main():
     title = fit_title(title)
     ep = {"id": ep_id, "title": title, "thumb_line1": th["thumb_line1"], "thumb_line2": th["thumb_line2"],
           "seconds": sec, "crossfade": 3, "songs": songs, "visual": "real", "library": "music/auto/clips.json",
-          "theme": th["key"], "genre": genre, "length": "3h" if long else "1h",
+          "theme": th["key"], "genre": genre,
+          "tags": GENRE_TAGS.get(genre, GENRE_TAGS["night"])[0], "hashtags": GENRE_TAGS.get(genre, GENRE_TAGS["night"])[1], "length": "3h" if long else "1h",
           "check_note": f"🤖 자동으로 만든 회차예요 ({'3시간' if long else '1시간'}). "
                         "위 장면 사진을 보고 어색한 장면이 있으면 ❌를 눌러 주세요."}
     (EPS / f"{ep_id}.json").write_text(json.dumps(ep, ensure_ascii=False, indent=1) + "\n")
