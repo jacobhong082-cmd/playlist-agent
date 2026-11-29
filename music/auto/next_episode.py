@@ -123,15 +123,17 @@ def main():
     taken = set()
 
     def pick(tag):
-        for tags in ([tag], th["tags"], list(pool)):
+        for tags in ([tag], th["tags"]):
             cand = [c for t in tags for c in pool.get(t, []) if c not in taken]
             if cand:
                 c = min(cand, key=lambda c: (used[c], cand.index(c)))
                 taken.add(c)
                 used[c] += 1
                 return c
-        taken.clear()  # 장면이 모자라면 (3시간짜리) 다시 처음부터 돌려 씀
-        return pick(tag)
+        if taken:  # 주제 장면을 다 썼으면 (3시간짜리) 같은 주제 장면을 다시 돌려 씀 — 다른 주제 장면은 안 섞음
+            taken.clear()
+            return pick(tag)
+        return None
 
     songs = []
     for i, (title, (style, bpm, key)) in enumerate(zip(titles, seq), 1):
