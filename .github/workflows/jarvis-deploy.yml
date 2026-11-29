@@ -48,6 +48,7 @@ jobs:
           apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
           workingDirectory: jarvis
+          wranglerVersion: "4.169.1"
           secrets: |
             JARVIS_KEY
             GEMINI_API_KEY
