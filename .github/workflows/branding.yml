@@ -1,0 +1,26 @@
+name: 채널 배너·프로필 시안
+
+on:
+  workflow_dispatch:
+  push:
+    branches: ["claude/**"]
+    paths: ["music/channel/branding.py"]
+
+permissions:
+  contents: write
+
+jobs:
+  make:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          sudo apt-get update -q && sudo apt-get install -y -q ffmpeg fonts-noto-cjk
+          pip install -q pillow
+      - run: python music/channel/branding.py out
+      - name: branding 브랜치에 저장
+        run: |
+          mkdir -p /tmp/b && cp out/*.jpg /tmp/b/
+          git config user.name "playlist-bot"; git config user.email "actions@users.noreply.github.com"
+          git checkout -q --orphan branding && git rm -rqf --cached . && rm -rf out
+          cp /tmp/b/*.jpg . && git add $(cd /tmp/b && ls) && git commit -qm "branding drafts" && git push -qf origin branding
