@@ -1,0 +1,15 @@
+{
+ "_note": "시장 조사용 유튜브 검색어. 이 파일을 바꿔서 올리면 market-research.yml 이 돌아요 (검색 1번 = 할당량 100, 하루 10,000).",
+ "queries": [
+  "coffee shop bossa nova",
+  "morning coffee jazz",
+  "cafe music",
+  "cozy coffee shop ambience jazz",
+  "bossa nova cafe music",
+  "acoustic cafe music",
+  "january coffee shop jazz",
+  "winter morning coffee jazz",
+  "korean cafe music",
+  "seoul cafe music"
+ ]
+}
