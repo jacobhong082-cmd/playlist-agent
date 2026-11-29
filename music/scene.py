@@ -31,7 +31,7 @@ def lerp(a, b, k):
 
 
 class Scene:
-    def __init__(self, seed: int = 7, channel: str = os.environ.get("CHANNEL_NAME", "Calm Coffee Playlist")):
+    def __init__(self, seed: int = 7, channel: str = os.environ.get("ON_SCREEN_NAME", "")):
         self.rng = random.Random(seed)
         self.channel = channel
         self.bg = self._background()
