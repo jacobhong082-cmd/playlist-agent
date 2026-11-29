@@ -55,6 +55,12 @@
    "workflow": "weekly-report.yml"
   },
   {
+   "group": "🎵 플레이리스트",
+   "name": "🎬 새 회차 (화·금 자동)",
+   "repo": "playlist-agent",
+   "workflow": "auto-episode.yml"
+  },
+  {
    "group": "💤 잠시 멈춤",
    "name": "AI K-pop 그룹",
    "repo": "",

@@ -15,6 +15,10 @@ r = s.send("playlist", "sendVideo", {"caption": f"🎬 미리보기 (곡이 바�
          file=("video", f"{out}/preview.mp4"), timeout=180)
 assert r.get("ok"), r
 print("sent preview message_id", r["result"]["message_id"])
+import os
+if os.path.exists(f"{out}/scenes.jpg"):  # 곡별 장면 한 장 (번호 = 곡 순서)
+    s.send("playlist", "sendPhoto", {"caption": "🖼 곡별 장면 (번호 = 곡 순서)", "disable_notification": "true"},
+           file=("photo", f"{out}/scenes.jpg"), timeout=120)
 tracks = "\n".join(f"{t['start'] // 60}:{t['start'] % 60:02d} {t['title']}" for t in meta["tracks"])
 body = f"{meta['title']}\n\n{tracks}"
 if meta.get("check_note"):

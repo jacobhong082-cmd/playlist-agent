@@ -34,7 +34,9 @@ jobs:
           pip install -q pillow
           python music/real/fetch_clips.py "$SRC" clips
       - name: 사진 만들기
-        run: python music/real/contact_sheet.py "$SRC" clips sheets
+        run: |
+          python music/real/contact_sheet.py "$SRC" clips sheets
+          python music/real/scene_grid.py music/episodes/ep01.json clips sheets/grid.jpg
       - name: scene-check 브랜치에 저장
         run: |
           mkdir -p /tmp/sh && cp sheets/*.jpg /tmp/sh/

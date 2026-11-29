@@ -1,0 +1,39 @@
+name: 플레이리스트 새 회차 자동 시작 (주 2회)
+
+# 화·금 오전 9시(한국 시간)에 다음 주제로 회차 파일을 만들고, 작곡 → 영상 → 텔레그램 승인 카드까지 이어서 돌려요.
+# 공개 저장소라 Actions 시간은 무료예요. 잠시 멈추려면 저장소 변수 AUTO_EPISODES = off
+on:
+  schedule:
+    - cron: "0 0 * * 2,5"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  actions: write
+
+jobs:
+  start:
+    if: vars.AUTO_EPISODES != 'off'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with: { ref: main }
+      - id: ep
+        run: echo "id=$(python3 music/auto/next_episode.py)" >> "$GITHUB_OUTPUT"
+      - name: 회차 파일 저장
+        run: |
+          git config user.name "playlist-bot"; git config user.email "actions@users.noreply.github.com"
+          git add music/episodes/${{ steps.ep.outputs.id }}.json
+          git commit -qm "auto: ${{ steps.ep.outputs.id }}"
+          for i in 1 2 3; do git pull -q --rebase origin main && git push -q origin HEAD:main && break; sleep 5; done
+      - name: 작곡 → 영상 → 텔레그램 시작
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: gh workflow run make-episode.yml --ref main -f episode=${{ steps.ep.outputs.id }}
+      - name: 실패 알림
+        if: failure()
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: |
+          cd hub && python -c "import secretary as s; s.fail('playlist', '새 회차 자동 시작', '새 회차를 시작하지 못했어요. Claude가 확인 중이에요.')"
