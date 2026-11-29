@@ -35,7 +35,8 @@
     "Drifting Clouds Over Seoul",
     "Last Walk Home",
     "Until the River Sleeps"
-   ]
+   ],
+   "genre": "night"
   },
   {
    "key": "gangnam_rain",
@@ -71,7 +72,8 @@
     "Last Train Before One",
     "Damp Streets, Warm Heart",
     "Rain Says Goodnight"
-   ]
+   ],
+   "genre": "night"
   },
   {
    "key": "namsan",
@@ -107,7 +109,8 @@
     "The Tower Never Sleeps",
     "Fading City Hum",
     "Lights Off on the Hill"
-   ]
+   ],
+   "genre": "night"
   },
   {
    "key": "seoul_alleys",
@@ -142,7 +145,8 @@
     "Euljiro Echoes",
     "Quiet After Closing",
     "Dawn Is Still Far"
-   ]
+   ],
+   "genre": "night"
   },
   {
    "key": "seoul_snow",
@@ -178,7 +182,8 @@
     "Fireside Thoughts",
     "Blanket of White",
     "Snow Keeps Falling"
-   ]
+   ],
+   "genre": "night"
   },
   {
    "key": "last_bus",
@@ -213,7 +218,8 @@
     "Traffic Lights Turning",
     "Getting Off Early",
     "Walking the Last Block"
-   ]
+   ],
+   "genre": "night"
   },
   {
    "key": "cheonggyecheon",
@@ -248,7 +254,8 @@
     "One More Bridge",
     "Stream Goes On",
     "Heading Home"
-   ]
+   ],
+   "genre": "night"
   },
   {
    "key": "seoul_skyline",
@@ -284,7 +291,203 @@
     "Neighbor's Light Goes Off",
     "Almost Sleepy",
     "Seoul, Goodnight"
+   ],
+   "genre": "night"
+  },
+  {
+   "key": "xmas_coffee_shop",
+   "genre": "xmas",
+   "title": "Christmas Coffee Shop Jazz 🎄 Snowy Night Café | Smooth Christmas Jazz to Relax & Study",
+   "thumb_line1": "christmas coffee shop jazz",
+   "thumb_line2": "",
+   "mood": "cozy christmas coffee shop at night, snow outside the window, warm string lights, hot cocoa, gentle and festive",
+   "tags": [
+    "xmas_cafe",
+    "xmas_table",
+    "xmas_tree",
+    "snow",
+    "candle"
+   ],
+   "titles": [
+    "Snow on the Café Window",
+    "Hot Cocoa, Extra Cream",
+    "Gingerbread and Espresso",
+    "String Lights Above the Counter",
+    "Corner Table by the Tree",
+    "Peppermint Latte",
+    "Last Order Before Christmas",
+    "Frosted Glass",
+    "Warm Mittens on the Chair",
+    "Cinnamon in the Air",
+    "Quiet Carol Hour",
+    "The Barista Hums Along",
+    "Snowflakes and Steam",
+    "Wrapped Gifts at the Door",
+    "Candle on Every Table",
+    "Little Bell Over the Door",
+    "Marshmallows Melting",
+    "Window Seat in December",
+    "Closing Time on Christmas Eve",
+    "Goodnight, Little Café"
+   ]
+  },
+  {
+   "key": "xmas_fireplace",
+   "genre": "xmas",
+   "title": "Christmas Jazz by the Fireplace 🔥 Cozy Winter Night | Relaxing Jazz Piano for Sleep",
+   "thumb_line1": "fireplace christmas jazz",
+   "thumb_line2": "",
+   "mood": "crackling fireplace on a winter night, christmas tree glowing, warm blankets, calm and tender",
+   "tags": [
+    "xmas_fire",
+    "xmas_tree",
+    "fire",
+    "candle",
+    "snow"
+   ],
+   "titles": [
+    "Crackling Logs",
+    "Stockings on the Mantel",
+    "Tree Lights Glow",
+    "Blanket and a Book",
+    "Embers at Midnight",
+    "Pine and Woodsmoke",
+    "Mistletoe Doorway",
+    "Warm Socks, Cold Night",
+    "The Last Ornament",
+    "Fire Burning Low",
+    "Snow Against the Glass",
+    "Cocoa by the Hearth",
+    "Quiet Living Room",
+    "Ribbons and Paper",
+    "Soft Glow of the Star",
+    "Family Asleep Upstairs",
+    "Holding Your Hands Near the Fire",
+    "Silent Snowfall Outside",
+    "One More Log",
+    "Dreaming of Christmas Morning"
+   ]
+  },
+  {
+   "key": "xmas_seoul",
+   "genre": "xmas",
+   "title": "Christmas in Seoul 🎄 Snowy Night Jazz | Cozy Christmas Jazz for Relax, Study & Sleep",
+   "thumb_line1": "christmas in seoul",
+   "thumb_line2": "",
+   "mood": "christmas night in Seoul, snow over city lights, festive streets, warm cafes, magical and calm",
+   "tags": [
+    "seoul_xmas",
+    "seoul_street",
+    "xmas_cafe",
+    "seoul_aerial",
+    "snow",
+    "xmas_tree"
+   ],
+   "titles": [
+    "First Snow in Seoul",
+    "Lights Over the City",
+    "Christmas Eve on the Street",
+    "Warm Hands in a Seoul Café",
+    "Bells Down the Alley",
+    "Snow on the Han River",
+    "Cathedral Lights",
+    "Night Market Glow",
+    "Last Subway on Christmas Eve",
+    "Rooftop Snowfall",
+    "Neon and Snowflakes",
+    "Gift Wrapped in Red",
+    "Waiting at the Crosswalk",
+    "Tree Lights in the Square",
+    "Steam From the Street Stall",
+    "Walking Home in the Snow",
+    "Seoul Under White",
+    "Window of a Bakery",
+    "Quiet After Midnight",
+    "Merry Christmas, Seoul"
+   ]
+  },
+  {
+   "key": "xmas_morning",
+   "genre": "xmas",
+   "title": "Christmas Morning Coffee ☕ Bossa Nova & Jazz | Warm Christmas Café Music for a Happy Morning",
+   "thumb_line1": "christmas morning coffee",
+   "thumb_line2": "",
+   "mood": "bright christmas morning, fresh coffee, sunlight on snow, cheerful and warm, gentle bossa nova",
+   "tags": [
+    "xmas_table",
+    "xmas_cafe",
+    "xmas_tree",
+    "vinyl",
+    "snow"
+   ],
+   "titles": [
+    "Good Morning, Christmas",
+    "Fresh Snow, Fresh Coffee",
+    "Pancakes and Presents",
+    "Sunlight on the Tree",
+    "Slippers and Bossa",
+    "Morning Bells",
+    "Opening Gifts Slowly",
+    "Cinnamon Rolls in the Oven",
+    "Bright Window, Cold Air",
+    "Little Snowman Outside",
+    "Second Cup of Coffee",
+    "Wrapping Paper Everywhere",
+    "Sweater Weather",
+    "Ribbon on the Door",
+    "Holiday Breakfast",
+    "Sleepy Cat by the Tree",
+    "Music on the Record Player",
+    "Snowy Rooftops",
+    "Lazy Christmas Day",
+    "Thank You for This Year"
    ]
   }
- ]
+ ],
+ "extra_titles": {
+  "night": [
+   "Warm Lamp Glow",
+   "Whiskey, Neat",
+   "Empty Booth",
+   "Slow Taxi Ride",
+   "Late Reply",
+   "Ice in the Glass",
+   "Window Fog",
+   "Quiet Elevator",
+   "Rain on the Awning",
+   "After the Last Call",
+   "Soft Neon",
+   "Back Seat Dreams",
+   "Low Light Lounge",
+   "Half-Empty Cup",
+   "Streetlight Waltz",
+   "Midnight Laundromat",
+   "Closing the Blinds",
+   "Slow Dance Alone",
+   "Blue Hour Again",
+   "Goodnight, City"
+  ],
+  "xmas": [
+   "Holly on the Windowsill",
+   "Wreath on the Door",
+   "Bells Far Away",
+   "Peppermint Swing",
+   "Candy Cane Waltz",
+   "Snow Globe",
+   "Mittens and Scarves",
+   "Pine Needles",
+   "Sled Down the Hill",
+   "Twinkle Lights",
+   "Frost on the Glass",
+   "Christmas Card From Afar",
+   "December Lullaby",
+   "Warm Spiced Cider",
+   "Velvet Ribbon",
+   "Cozy Corner",
+   "Midnight Snowfall",
+   "Starlight on the Tree",
+   "Coming Home in December",
+   "Season of Light"
+  ]
+ }
 }

@@ -1,7 +1,11 @@
 """다음 회차 파일(music/episodes/epNN.json)을 자동으로 만듭니다. AI 호출 없음(무료).
-- 주제: music/auto/themes.json 에서 차례로
+- 장르: music/auto/schedule.json 기간표 (예: 11/25~12/25 크리스마스, 그 외 밤 재즈)
+- 주제: music/auto/themes.json 에서 그 장르 주제를 차례로
+- 길이: 금요일(schedule.json long_weekdays)은 약 3시간(36곡), 나머지는 약 1시간(19곡)
+- 곡 제목: 주제 제목 + 장르 공용 제목 중 예전 회차에 안 쓴 것부터
 - 장면: music/auto/clips.json 의 점검된 장면 중 덜 쓴 것부터 (한 회차 안에서 겹치지 않게)
 사용: python music/auto/next_episode.py   → 만든 회차 이름(ep02 등)을 출력"""
+import datetime as dt
 import json, re
 from collections import Counter
 from pathlib import Path
@@ -31,6 +35,28 @@ STYLES = [  # (악기 구성, bpm, 조성) — 마지막 곡은 항상 가장 �
     ("soft solo piano, sparse and calm, gentle sustain pedal", 56, "E major"),
     ("slowest lullaby jazz ballad, piano and soft bass, fading calm ending", 54, "Db major"),
 ]
+XMAS_STYLES = [  # 크리스마스: 실제 캐럴 멜로디는 쓰지 않고 '분위기'만 (저작권 신고 방지)
+    ("christmas jazz piano trio, soft sleigh bells, brushed snare, warm upright bass, cozy and festive", 76, "F major"),
+    ("celesta and piano lullaby, gentle music box feel, soft strings, wintry", 66, "C major"),
+    ("christmas swing, muted trumpet, walking bass, brushed drums, warm and cheerful", 92, "Bb major"),
+    ("vibraphone and rhodes, soft jingle bells, snowy evening, mellow", 72, "G major"),
+    ("warm acoustic guitar and glockenspiel, fireside folk jazz, gentle", 70, "D major"),
+    ("tenor saxophone christmas ballad, piano comping, soft bass, candlelight", 64, "Eb major"),
+    ("christmas bossa nova, nylon guitar, light shaker, soft flute, sleigh bells", 80, "A major"),
+    ("solo felt piano, slow and tender, winter night, soft sustain", 60, "Ab major"),
+    ("lofi christmas jazz hop, dusty piano, vinyl crackle, soft bells, gentle drums", 78, "E minor"),
+    ("clarinet and celesta waltz, light strings, snowfall, sweet and calm", 84, "F major"),
+    ("jazz guitar trio, chord melody, brushed snare, cozy cafe at christmas", 74, "C major"),
+    ("flugelhorn and piano, warm holiday ballad, soft bass", 62, "Db major"),
+    ("hammond organ and bells, gentle swing, warm winter cheer", 88, "G major"),
+    ("strings and harp, soft piano, silent snowy night, peaceful", 58, "D major"),
+    ("vibraphone bossa, soft rhodes, gentle percussion, festive morning", 82, "Bb major"),
+    ("upright bass and piano duo, sparse and warm, fireplace crackle feel", 66, "E major"),
+    ("cello and piano, tender winter melody, soft and slow", 56, "A minor"),
+    ("soft music box and piano, sleepy christmas lullaby", 60, "C major"),
+    ("slowest christmas lullaby, solo piano and soft strings, peaceful ending", 52, "F major"),
+]
+GENRE_STYLES = {"night": STYLES, "xmas": XMAS_STYLES}
 SAFE = "instrumental, no vocals, steady volume, no sudden drops"
 
 
@@ -38,15 +64,62 @@ def slug(n, i, title):
     return f"{n}_{i:02d}_" + re.sub(r"[^a-z0-9]+", "_", title.lower()).strip("_")
 
 
+def fit_title(t, limit=100):
+    """유튜브 제목 100자 제한: 넘으면 끝의 '& Relax', ', Study' 같은 꼬리부터 줄입니다."""
+    while len(t) > limit:
+        cut = max(t.rfind(" & "), t.rfind(", "))
+        if cut <= t.find(" | "):
+            break
+        t = t[:cut]
+    if len(t) > limit and " for " in t:
+        t = t[:t.rfind(" for ")]
+    return t[:limit].rstrip()
+
+
+def kst_today():
+    return (dt.datetime.utcnow() + dt.timedelta(hours=9)).date()
+
+
+def genre_for(day, sched):
+    md = day.strftime("%m-%d")
+    for p in sched.get("periods", []):
+        if p["from"] <= md <= p["to"]:
+            return p["genre"]
+    return sched.get("default", "night")
+
+
 def main():
     nums = sorted(int(p.stem[2:]) for p in EPS.glob("ep[0-9]*.json"))
     num = (nums[-1] if nums else 0) + 1
     ep_id = f"ep{num:02d}"
-    themes = json.load(open(AUTO / "themes.json"))["themes"]
-    th = themes[(num - 2) % len(themes)]
+    old = [json.load(open(p)) for p in sorted(EPS.glob("ep*.json"))]
+    data = json.load(open(AUTO / "themes.json"))
+    sched = json.load(open(AUTO / "schedule.json"))
+    day = kst_today()
+    genre = genre_for(day, sched)
+    themes = [t for t in data["themes"] if t.get("genre", "night") == genre] or data["themes"]
+    done = sum(1 for e in old if any(e.get("theme") == t["key"] for t in themes))
+    th = themes[done % len(themes)]
+    long = day.weekday() in sched.get("long_weekdays", [4])
+    n_songs, sec = (36, 305) if long else (19, 210)
+
+    styles = GENRE_STYLES.get(genre, STYLES)
+    body = styles[:-1]
+    seq = [body[i % len(body)] for i in range(n_songs - 1)] + [styles[-1]]  # 마지막은 가장 느린 곡
+
+    used_titles = {s["title"] for e in old for s in e["songs"]}
+    cand = list(dict.fromkeys(th["titles"] + data.get("extra_titles", {}).get(genre, [])))
+    titles = [t for t in cand if t not in used_titles]
+    titles += [t for t in cand if t not in titles]
+    k = 2
+    while len(titles) < n_songs:  # 그래도 모자라면 번호를 붙여서
+        titles += [f"{t} II" if k == 2 else f"{t} {k}" for t in cand][: n_songs - len(titles)]
+        k += 1
+    last = th["titles"][-1]  # 주제의 마지막 제목은 항상 마지막 곡으로
+    titles = [t for t in titles if t != last][: n_songs - 1] + [last]
 
     pool = json.load(open(AUTO / "clips.json"))["clips"]  # {tag: [clip ids]}
-    used = Counter(s.get("clip") for p in EPS.glob("ep*.json") for s in json.load(open(p))["songs"])
+    used = Counter(s.get("clip") for e in old for s in e["songs"])
     taken = set()
 
     def pick(tag):
@@ -55,21 +128,28 @@ def main():
             if cand:
                 c = min(cand, key=lambda c: (used[c], cand.index(c)))
                 taken.add(c)
+                used[c] += 1
                 return c
-        return None
+        taken.clear()  # 장면이 모자라면 (3시간짜리) 다시 처음부터 돌려 씀
+        return pick(tag)
 
     songs = []
-    for i, (title, (style, bpm, key)) in enumerate(zip(th["titles"], STYLES), 1):
+    for i, (title, (style, bpm, key)) in enumerate(zip(titles, seq), 1):
         songs.append({
             "slug": slug(ep_id, i, title), "title": title,
             "caption": f"{style}, {SAFE}, {th['mood']}",
             "lyrics": "[Instrumental]", "bpm": bpm, "keyscale": key, "instrumental": True,
             "clip": pick(th["tags"][(i - 1) % len(th["tags"])]),
         })
-    ep = {"id": ep_id, "title": th["title"], "thumb_line1": th["thumb_line1"], "thumb_line2": th["thumb_line2"],
-          "seconds": 210, "crossfade": 3, "songs": songs, "visual": "real", "library": "music/auto/clips.json",
-          "theme": th["key"],
-          "check_note": "🤖 자동으로 만든 회차예요. 위 장면 사진을 보고 어색한 장면이 있으면 ❌를 눌러 주세요."}
+    title = th["title"]
+    if long:
+        title = title.replace(" | ", " | 3 Hours of ", 1) if " | " in title else title + " | 3 Hours"
+    title = fit_title(title)
+    ep = {"id": ep_id, "title": title, "thumb_line1": th["thumb_line1"], "thumb_line2": th["thumb_line2"],
+          "seconds": sec, "crossfade": 3, "songs": songs, "visual": "real", "library": "music/auto/clips.json",
+          "theme": th["key"], "genre": genre, "length": "3h" if long else "1h",
+          "check_note": f"🤖 자동으로 만든 회차예요 ({'3시간' if long else '1시간'}). "
+                        "위 장면 사진을 보고 어색한 장면이 있으면 ❌를 눌러 주세요."}
     (EPS / f"{ep_id}.json").write_text(json.dumps(ep, ensure_ascii=False, indent=1) + "\n")
     print(ep_id)
 
