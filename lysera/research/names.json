@@ -1,5 +1,5 @@
 {
- "_note": "LYSERA 새 그룹·멤버 이름 후보 중복 확인. 그룹 이름은 채널+영상(kpop 붙여서) 검색, 멤버 이름은 'kpop idol 이름' 영상 검색.",
- "groups": ["SPOTLITE", "YESSA", "LUMIQ", "NOVELLE", "ROOM7", "MOODIE", "ALMOST"],
- "members": ["SORI", "ARAM", "DANBI", "MIO", "JADE"]
+ "_note": "2차: 겹친 멤버 이름(SORI, ARAM) 대체 후보 확인.",
+ "groups": [],
+ "members": ["SEOHA", "HAJIN", "YEBIN", "SOAH", "AOI", "RIO", "SKYE", "QUINN"]
 }
