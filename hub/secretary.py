@@ -45,6 +45,7 @@ AGENTS = {
     "kdp": "🟡 KDP",
     "stock": "🔵 주식",
     "hub": "🟢 비서실",
+    "yessa": "🩷 YESSA",
 }
 # 텔레그램 그룹 주제(Topics): 이름 · 아이콘 색 (텔레그램이 허용하는 6색 중)
 TOPICS = {
