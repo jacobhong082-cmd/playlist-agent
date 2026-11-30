@@ -1,0 +1,17 @@
+{
+  "_설명": "YESSA 멤버 얼굴 후보용 그림 설명. 실제 연예인 얼굴을 닮지 않은 '새 인물'만 만들어요. 멤버를 고르면 yessa-assets 브랜치 faces/ 에 저장돼요.",
+  "style": "photorealistic upper-body portrait photo of an original fictional character (not a real person, not a celebrity), looking at the camera, natural skin texture with light freckles and pores, subtle natural makeup, standing in a small basement dance practice room with a wall mirror and warm fluorescent light, shallow depth of field, 85mm lens, candid documentary photo, high detail",
+  "members": [
+    {"id": "hajin", "name": "HAJIN", "ko": "하진", "role": "리더 · 메인보컬 · 한국 21세",
+     "look": "21-year-old Korean woman, calm steady eyes with a hint of worry, waist-length straight glossy black hair, oval face, wearing a plain black oversized t-shirt, quiet confident expression"},
+    {"id": "serin", "name": "SERIN", "ko": "세린", "role": "메인댄서 · 부산 20세",
+     "look": "20-year-old Korean woman from Busan, sharp lively eyes, brown wolf-cut hair with messy layers, athletic build, wearing a grey zip-up track jacket and sports bra top, a cheeky half smile, a little sweaty after dancing"},
+    {"id": "danbi", "name": "DANBI", "ko": "단비", "role": "비주얼 · 서브보컬 · 한국 19세",
+     "look": "19-year-old Korean woman, soft gentle round eyes, long light-brown wavy hair, soft delicate features, wearing a cream knit cardigan over a white tee, shy warm smile"},
+    {"id": "mio", "name": "MIO", "ko": "미오", "role": "보컬 · 오사카 19세",
+     "look": "19-year-old Japanese woman from Osaka, bright playful eyes, black chin-length bob haircut with straight blunt bangs, round cheeks, wearing a pastel yellow hoodie, cheerful grin"},
+    {"id": "skye", "name": "SKYE", "ko": "스카이", "role": "막내 · 래퍼 · LA 17세",
+     "look": "17-year-old Korean-American girl from Los Angeles, curious wide eyes, ash-blonde hair in a high ponytail, wearing an oversized navy hoodie and a thin silver chain, playful confident expression"}
+  ],
+  "per_member": 4
+}

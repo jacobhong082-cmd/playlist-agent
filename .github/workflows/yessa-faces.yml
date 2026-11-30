@@ -1,0 +1,122 @@
+name: 🩷 YESSA 멤버 얼굴 후보
+
+# 무료 Cloudflare Workers AI(FLUX.1 schnell)로 멤버마다 후보 4장을 만들어 비서실로 보내요.
+# 번호 버튼을 누르면 이 워크플로가 다시 실행돼서 고른 얼굴을 yessa-assets 브랜치에 저장해요.
+on:
+  workflow_dispatch:
+    inputs:
+      member:
+        description: "멤버 id (비워 두면 5명 모두 새로)"
+        default: ""
+      round:
+        description: "후보 회차"
+        default: "1"
+      choice:
+        description: "버튼 결과 (1~4 / redo)"
+        default: ""
+  push:
+    branches: ["claude/**"]
+    paths: ["yessa/**", ".github/workflows/yessa-faces.yml"]
+
+concurrency:
+  group: yessa-faces-${{ inputs.member || github.ref }}
+  cancel-in-progress: false
+
+permissions:
+  contents: write   # yessa-assets 브랜치에 얼굴 저장 + 비서실 승인 대기 목록
+  actions: write    # 비서실 '듣기 모드' 켜기
+
+jobs:
+  faces:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - name: 그림 공장 열쇠 (봇 열쇠에서 계산)
+        id: key
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+        run: |
+          k=$(printf '%s' "yessa-img:${TELEGRAM_BOT_TOKEN}" | sha256sum | cut -c1-24)
+          echo "::add-mask::$k"
+          echo "k=$k" >> "$GITHUB_OUTPUT"
+      - name: 그림 공장(Cloudflare Worker) 올리기
+        id: cf
+        uses: cloudflare/wrangler-action@v3
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          workingDirectory: yessa/worker
+          wranglerVersion: "4.169.1"
+          secrets: |
+            IMG_KEY
+        env:
+          IMG_KEY: ${{ steps.key.outputs.k }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install pillow==11.3.0
+      - name: 저장 브랜치 꺼내기
+        run: |
+          git config --global user.name "yessa-agent"
+          git config --global user.email "yessa-agent@users.noreply.github.com"
+          if git ls-remote --exit-code origin yessa-assets >/dev/null; then
+            git clone --depth 1 --branch yessa-assets "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" assets
+          else
+            mkdir assets && cd assets && git init -b yessa-assets && git remote add origin "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git"
+          fi
+      - name: 얼굴 후보 만들기 / 버튼 처리
+        env:
+          IMG_URL: ${{ steps.cf.outputs.deployment-url }}
+          IMG_KEY: ${{ steps.key.outputs.k }}
+          ASSETS: ${{ github.workspace }}/assets
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          GITHUB_TOKEN: ${{ github.token }}
+          MEMBER: ${{ inputs.member }}
+          ROUND: ${{ inputs.round }}
+          CHOICE: ${{ inputs.choice }}
+        run: |
+          if [ "${{ github.event_name }}" = "push" ]; then
+            python yessa/faces/make.py preview
+          elif [ -n "$CHOICE" ]; then
+            python yessa/faces/make.py choice --member "$MEMBER" --round "${ROUND:-1}" --choice "$CHOICE"
+          else
+            python yessa/faces/make.py all --round "${ROUND:-1}"
+          fi
+      - name: 얼굴 저장 (yessa-assets 브랜치)
+        if: github.event_name != 'push'
+        run: |
+          cd assets
+          git add -A
+          git diff --cached --quiet && exit 0
+          git commit -qm "YESSA 얼굴 ${MEMBER:-후보} ${CHOICE}"
+          for i in 1 2 3 4 5; do
+            git pull -q --rebase origin yessa-assets 2>/dev/null || true
+            git push -q origin HEAD:yessa-assets && exit 0
+            sleep $((i * 3))
+          done
+          exit 1
+        env:
+          MEMBER: ${{ inputs.member }}
+          CHOICE: ${{ inputs.choice }}
+      - name: 다섯 명 다 골랐으면 단체 사진 보내기
+        if: github.event_name != 'push' && inputs.choice != '' && inputs.choice != 'redo'
+        env:
+          ASSETS: ${{ github.workspace }}/assets
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          GITHUB_TOKEN: ${{ github.token }}
+        run: |
+          cd assets && git pull -q --rebase origin yessa-assets || true; cd ..
+          python yessa/faces/make.py finish
+          cd assets
+          git add -A
+          git diff --cached --quiet && exit 0
+          git commit -qm "YESSA 단체 사진" && git push -q origin HEAD:yessa-assets || echo "(다른 실행이 먼저 보냄)"
+      - name: 점검용 미리보기 올리기 (브랜치 yessa-preview)
+        if: github.event_name == 'push'
+        run: |
+          mkdir pv && cp out/sheet_*.jpg pv/ && cd pv
+          git init -q -b yessa-preview && git add -A && git commit -qm preview
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" HEAD:yessa-preview
