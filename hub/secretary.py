@@ -145,7 +145,19 @@ def route(agent: str = "hub") -> dict:
     return {"chat_id": chat}
 
 
+_MEDIA: list = []  # 이번 실행에서 보낸 미리보기(사진·영상·음악·파일) → 다음 승인 요청에 '시안'으로 묶임
+MEDIA_METHODS = {"sendAudio", "sendVideo", "sendPhoto", "sendDocument", "sendVoice", "sendAnimation"}
+
+
 def send(agent: str, method: str, params: dict, file=None, timeout: int = 60) -> dict:
+    r = _send_routed(agent, method, params, file, timeout)
+    if method in MEDIA_METHODS and r.get("ok") and not params.get("reply_markup"):
+        res = r["result"]
+        _MEDIA.append({"chat": res.get("chat", {}).get("id"), "mid": res.get("message_id")})
+    return r
+
+
+def _send_routed(agent: str, method: str, params: dict, file=None, timeout: int = 60) -> dict:
     """프로젝트 주제로 보내기. 주제가 지워졌거나 그룹에서 빠졌으면 1:1 대화방으로 대신 보냄."""
     r = route(agent)
     try:
@@ -262,8 +274,12 @@ def ask(agent: str, key: str, title: str, body: str = "", *, photo: str | None =
         if not all(ok for ok, _ in checks):
             text += "\n⚠️ 확인 안 된 항목이 있어요"
     kb = [[{"text": label, "callback_data": f"a|{key}|{choice}"} for label, choice in buttons]]
+    attach = _MEDIA[-10:]
+    _MEDIA.clear()
     msg = _send(text, silent=False, buttons=kb, photo=photo, agent=agent)
+    photo_id = ((msg or {}).get("photo") or [{}])[-1].get("file_id")
     register_pending({
+        "body": body[:900], "attach": attach, "photo_id": photo_id,
         "key": key, "agent": agent, "title": title, "asked": time.time(),
         "message_id": (msg or {}).get("message_id"), "reminded": False,
         "buttons": buttons, "on_choice": on_choice,
@@ -339,6 +355,14 @@ def register_pending(item: dict) -> None:
     if not (os.environ.get("HUB_TOKEN") or os.environ.get("GITHUB_TOKEN")):
         print("(GITHUB_TOKEN 이 없어 승인 대기 목록 등록은 건너뜀)")
         return
+    # 같은 이름으로 새로 묻는 것 → 예전 답은 지워야 버튼이 다시 먹힘
+    for _ in range(3):
+        d, dsha = state_get("decisions", {})
+        if not d or item["key"] not in d:
+            break
+        d.pop(item["key"])
+        if state_put("decisions", d, dsha, f"새로 물음: {item['key']}"):
+            break
     _, sha = state_get(f"pending/{item['key']}")
     state_put(f"pending/{item['key']}", item, sha, f"승인 요청: {item['title'][:40]}")
 
@@ -377,3 +401,29 @@ def preflight(meta: dict) -> list[tuple[bool, str]]:
         (meta.get("made_for_kids") is False, "아동용 아님 표시"),
         (len(meta.get("description", "")) >= 100, "설명 100자+"),
     ]
+
+
+def resend_ask(item: dict, header: str) -> dict | None:
+    """승인 요청을 '시안'(처음 함께 보낸 사진·영상·음악)과 함께 다시 보냄. 새 메시지 정보를 돌려줌."""
+    agent = item.get("agent", "hub")
+    dest = route(agent)
+    for a in item.get("attach") or []:
+        try:
+            tg("copyMessage", {**dest, "from_chat_id": a["chat"], "message_id": a["mid"],
+                               "disable_notification": "true"})
+        except RuntimeError as e:
+            print(f"(시안 다시 보내기 실패 {a}: {e})")
+    btns = item.get("buttons") or APPROVE_BUTTONS
+    kb = [[{"text": lab, "callback_data": f"a|{item['key']}|{ch}"} for lab, ch in btns]]
+    text = f"{header}\n{_tag(agent)} · ✋ <b>{esc(item['title'])}</b>"
+    if item.get("body"):
+        text += f"\n{esc(item['body'])}"
+    if not item.get("attach") and not item.get("photo_id"):
+        text += "\n<i>(이 요청엔 따로 보낸 시안이 없어요)</i>"
+    if item.get("photo_id"):
+        try:
+            return send(agent, "sendPhoto", {"photo": item["photo_id"], "caption": text[:1000], "parse_mode": "HTML",
+                                             "reply_markup": {"inline_keyboard": kb}})["result"]
+        except RuntimeError as e:
+            print(f"(사진 다시 보내기 실패, 글로: {e})")
+    return _send(text, silent=False, buttons=kb, agent=agent)
