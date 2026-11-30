@@ -67,21 +67,24 @@ def candidates(mid: str, rnd: int) -> list[Path]:
     vary = CFG["variations"]
     d = ASSETS / "faces" / "candidates" / mid
     d.mkdir(parents=True, exist_ok=True)
-    paths = []
-    for n in range(1, CFG.get("per_member", 4) + 1):
+    want = CFG.get("per_member", 4)
+    paths = sorted(d.glob(f"r{rnd}_*.jpg"))
+    tries = 0
+    while len(paths) < want and tries < want * 3:  # 안전 필터에 걸리면 다른 표정·조명으로 다시
+        v = vary[(rnd * want + tries) % len(vary)] + ("" if tries < want else ", fully clothed, wholesome")
+        tries += 1
+        n = len(paths) + 1
+        try:
+            img = draw(f"{m['look']}, {v}. {CFG['style']}", seed_for(mid, rnd, n))
+        except RuntimeError as e:
+            print(f"  {mid} #{n} 다시 시도: {e}")
+            continue
         p = d / f"r{rnd}_{n}.jpg"
-        if not p.exists():
-            for k in range(6):  # 안전 필터에 걸리면 다른 표정·조명으로 다시
-                v = vary[(rnd * 4 + n - 1 + k * 3) % len(vary)] + ("" if k < 3 else ", fully clothed, wholesome")
-                try:
-                    p.write_bytes(draw(f"{m['look']}, {v}. {CFG['style']}", seed_for(mid, rnd, n)))
-                    break
-                except RuntimeError as e:
-                    print(f"  {mid} #{n} 다시 시도: {e}")
-            else:
-                raise RuntimeError(f"{mid} 후보 {n}번을 못 만들었어요")
-            print(f"  {mid} r{rnd} #{n} ✓ ({p.stat().st_size // 1024}KB)")
+        p.write_bytes(img)
+        print(f"  {mid} r{rnd} #{n} ✓ ({len(img) // 1024}KB)")
         paths.append(p)
+    if len(paths) < 2:
+        raise RuntimeError(f"{mid} 후보를 2장도 못 만들었어요")
     return paths
 
 
@@ -123,12 +126,12 @@ def lineup(picked: dict) -> Path:  # noqa: ARG001
 
 
 # ---------------------------------------------------------------- 텔레그램
-def ask_pick(mid: str, rnd: int, sheet_path: Path) -> None:
+def ask_pick(mid: str, rnd: int, sheet_path: Path, n: int = 4) -> None:
     m = MEMBERS[mid]
     s.ask(AGENT, f"yessa-face-{mid}-r{rnd}", f"{m['name']} ({m['ko']}) 얼굴 고르기",
           f"{m['role']}\n마음에 드는 번호를 눌러 주세요. 다 별로면 🔁 (새 후보 4장)",
           photo=str(sheet_path),
-          buttons=[("1", "1"), ("2", "2"), ("3", "3"), ("4", "4"), ("🔁 다시", "redo")],
+          buttons=[(str(i), str(i)) for i in range(1, n + 1)] + [("🔁 다시", "redo")],
           on_choice={"workflow": "yessa-faces.yml", "inputs": {"member": mid, "round": str(rnd)}})
 
 
@@ -151,7 +154,7 @@ def main() -> None:
             paths = candidates(mid, rnd)
             sp = sheet(mid, paths, OUT / f"sheet_{mid}_r{rnd}.jpg")
             if a.mode == "all":
-                ask_pick(mid, rnd, sp)
+                ask_pick(mid, rnd, sp, len(paths))
         return
 
     if a.mode == "finish":
@@ -164,8 +167,8 @@ def main() -> None:
     m = MEMBERS[mid]
     if ch == "redo":
         rnd += 1
-        sp = sheet(mid, candidates(mid, rnd), OUT / f"sheet_{mid}_r{rnd}.jpg")
-        ask_pick(mid, rnd, sp)
+        paths = candidates(mid, rnd)
+        ask_pick(mid, rnd, sheet(mid, paths, OUT / f"sheet_{mid}_r{rnd}.jpg"), len(paths))
         return
     if not ch.isdigit():
         raise SystemExit(f"모르는 선택: {ch}")
