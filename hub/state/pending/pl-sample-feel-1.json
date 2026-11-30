@@ -2,9 +2,9 @@
  "key": "pl-sample-feel-1",
  "agent": "playlist",
  "title": "시험곡 2개 어땠어요?",
- "asked": 1795952353.1097176,
- "message_id": 40,
- "reminded": true,
+ "asked": 1796041025.6752315,
+ "message_id": 71,
+ "reminded": false,
  "buttons": [
   [
    "👍 좋아",
