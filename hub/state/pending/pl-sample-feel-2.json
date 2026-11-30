@@ -4,7 +4,7 @@
  "title": "이번 연주곡들은 어땠어요?",
  "asked": 1795953577.3639748,
  "message_id": 45,
- "reminded": false,
+ "reminded": true,
  "buttons": [
   [
    "👍 좋아",
