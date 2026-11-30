@@ -62,14 +62,15 @@ def seed_for(mid: str, rnd: int, n: int) -> int:
 
 def candidates(mid: str, rnd: int) -> list[Path]:
     m = MEMBERS[mid]
-    prompt = f"{m['look']}. {CFG['style']}"
+    vary = CFG["variations"]
     d = ASSETS / "faces" / "candidates" / mid
     d.mkdir(parents=True, exist_ok=True)
     paths = []
     for n in range(1, CFG.get("per_member", 4) + 1):
         p = d / f"r{rnd}_{n}.jpg"
         if not p.exists():
-            p.write_bytes(draw(prompt, seed_for(mid, rnd, n)))
+            v = vary[(rnd * 4 + n - 1) % len(vary)]
+            p.write_bytes(draw(f"{m['look']}, {v}. {CFG['style']}", seed_for(mid, rnd, n)))
             print(f"  {mid} r{rnd} #{n} ✓ ({p.stat().st_size // 1024}KB)")
         paths.append(p)
     return paths
