@@ -1,6 +1,6 @@
 {
  "_설명": "YESSA 멤버 얼굴 후보용 그림 설명. 실제 연예인 얼굴을 닮지 않은 '새 인물'만 만들어요. 멤버를 고르면 yessa-assets 브랜치 faces/ 에 저장돼요.",
- "style": "photorealistic upper-body portrait photo of an original fictional character (not a real person, not a celebrity), looking at the camera, natural skin texture with light freckles and pores, subtle natural makeup, standing in a small basement dance practice room with a wall mirror and warm fluorescent light, shallow depth of field, 85mm lens, candid documentary photo, high detail",
+ "style": "photorealistic upper-body portrait photo of an original fictional character (not a real person, not a celebrity), looking at the camera, realistic natural look, subtle natural makeup, standing in a small basement dance practice room with a wall mirror and warm fluorescent light, shallow depth of field, 85mm lens, candid documentary photo, high detail",
  "members": [
   {
    "id": "hajin",
@@ -35,7 +35,7 @@
    "name": "SKYE",
    "ko": "스카이",
    "role": "막내 · 래퍼 · LA 17세",
-   "look": "17-year-old Korean-American girl from Los Angeles, curious wide eyes, ash-blonde hair in a high ponytail, wearing an oversized navy hoodie and a thin silver chain, playful confident expression"
+   "look": "youthful Korean-American young woman from Los Angeles, curious wide eyes, ash-blonde hair in a high ponytail, wearing an oversized navy hoodie and a thin silver chain, playful confident expression"
   }
  ],
  "per_member": 4,

@@ -71,8 +71,8 @@ def candidates(mid: str, rnd: int) -> list[Path]:
     for n in range(1, CFG.get("per_member", 4) + 1):
         p = d / f"r{rnd}_{n}.jpg"
         if not p.exists():
-            for k in range(3):  # 안전 필터에 걸리면 다른 표정·조명으로 다시
-                v = vary[(rnd * 4 + n - 1 + k * 3) % len(vary)]
+            for k in range(6):  # 안전 필터에 걸리면 다른 표정·조명으로 다시
+                v = vary[(rnd * 4 + n - 1 + k * 3) % len(vary)] + ("" if k < 3 else ", fully clothed, wholesome")
                 try:
                     p.write_bytes(draw(f"{m['look']}, {v}. {CFG['style']}", seed_for(mid, rnd, n)))
                     break
