@@ -38,5 +38,9 @@
  "pl-ep01-620618-1218": {
   "choice": "approve",
   "time": 1796041120.2175112
+ },
+ "pl-sample-feel-1": {
+  "choice": "good",
+  "time": 1796041128.394315
  }
 }
