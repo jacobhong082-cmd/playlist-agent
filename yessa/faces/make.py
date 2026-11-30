@@ -50,6 +50,8 @@ def draw(prompt: str, seed: int, steps: int = 4) -> bytes:
             last = str(j)[:200]
         except urllib.error.HTTPError as e:
             last = f"{e.code} {e.read().decode(errors='ignore')[:200]}"
+            if "NSFW" in last:  # 안전 필터가 막으면 같은 설명으로 다시 해도 소용없음
+                raise RuntimeError(last)
         except Exception as e:  # 막 올린 워커는 몇 초 걸릴 수 있어요
             last = str(e)
         time.sleep(5 * (i + 1))
@@ -69,8 +71,15 @@ def candidates(mid: str, rnd: int) -> list[Path]:
     for n in range(1, CFG.get("per_member", 4) + 1):
         p = d / f"r{rnd}_{n}.jpg"
         if not p.exists():
-            v = vary[(rnd * 4 + n - 1) % len(vary)]
-            p.write_bytes(draw(f"{m['look']}, {v}. {CFG['style']}", seed_for(mid, rnd, n)))
+            for k in range(3):  # 안전 필터에 걸리면 다른 표정·조명으로 다시
+                v = vary[(rnd * 4 + n - 1 + k * 3) % len(vary)]
+                try:
+                    p.write_bytes(draw(f"{m['look']}, {v}. {CFG['style']}", seed_for(mid, rnd, n)))
+                    break
+                except RuntimeError as e:
+                    print(f"  {mid} #{n} 다시 시도: {e}")
+            else:
+                raise RuntimeError(f"{mid} 후보 {n}번을 못 만들었어요")
             print(f"  {mid} r{rnd} #{n} ✓ ({p.stat().st_size // 1024}KB)")
         paths.append(p)
     return paths
