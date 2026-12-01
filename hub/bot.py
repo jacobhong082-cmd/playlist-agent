@@ -107,7 +107,43 @@ def status_text() -> str:
     return "\n".join(lines)
 
 
-def pending_items() -> list[dict]:
+DONE_CHOICES = {"approve", "posted"}
+
+
+def group_of(key: str, item: dict | None = None) -> str:
+    """같은 일(예: 같은 회차 ep01)의 승인 요청 묶음 이름. pl-ep01-071264 → pl-ep01"""
+    return (item or {}).get("group") or re.sub(r"(-\d{4,})+$", "", key or "")
+
+
+def group_done(decided: dict, group: str, except_key: str = "") -> str | None:
+    """이 묶음에서 이미 승인(업로드)된 요청이 있으면 그 key."""
+    for k, v in decided.items():
+        if k != except_key and v.get("choice") in DONE_CHOICES and group_of(k) == group:
+            return k
+    return None
+
+
+def close_siblings(key: str, group: str) -> int:
+    """같은 묶음의 다른 승인 요청: 목록에서 지우고 텔레그램 카드의 버튼도 없앰 → 다시 안 옴."""
+    n = 0
+    for it in pending_items(clean=False):
+        if it["key"] == key or group_of(it["key"], it) != group:
+            continue
+        s.state_delete(f"pending/{it['key']}", it["_sha"])
+        n += 1
+        if it.get("message_id"):
+            dest = s.route(it.get("agent", "hub"))
+            try:
+                s.tg("editMessageReplyMarkup", {"chat_id": dest["chat_id"], "message_id": it["message_id"],
+                                                "reply_markup": {"inline_keyboard": []}})
+            except RuntimeError:
+                pass
+    if n:
+        print(f"같은 묶음 {group} 의 다른 승인 요청 {n}건 정리")
+    return n
+
+
+def pending_items(clean: bool = True) -> list[dict]:
     code, j = s._gh("GET", f"/repos/{s.HUB_REPO}/contents/hub/state/pending?ref={s.HUB_BRANCH}")
     if code != 200 or not isinstance(j, list):
         return []
@@ -119,7 +155,8 @@ def pending_items() -> list[dict]:
             data, sha = s.state_get(f"pending/{f['name'][:-5]}")
             if data:
                 d = decided.get(data.get("key"))
-                if d and d.get("time", 0) >= data.get("asked", 0):  # 이미 누른 요청 → 목록에서 정리
+                if clean and ((d and d.get("time", 0) >= data.get("asked", 0))  # 이미 누른 요청
+                              or group_done(decided, group_of(data.get("key"), data), data.get("key"))):  # 같은 회차가 이미 승인됨
                     s.state_delete(f"pending/{f['name'][:-5]}", sha)
                     continue
                 data["_sha"] = sha
@@ -200,13 +237,23 @@ def handle_callback(cb: dict) -> None:
     if parts[0] == "a" and len(parts) == 3:
         key, choice = parts[1], parts[2]
         label = s.CHOICE_LABEL.get(choice, choice)
+        decided, _ = s.state_get("decisions", {})
+        done_by = group_done(decided or {}, group_of(key), key) if choice in DONE_CHOICES else None
         if s.decision(key):
             toast = "이미 처리된 요청이에요"
+        elif done_by:  # 같은 회차가 이미 승인·업로드됨 → 중복 업로드 막기
+            toast = "같은 건이 이미 승인돼서 건너뛰어요"
+            result = f"⏭ 이미 다른 카드에서 승인된 건이라 건너뜀 · {kst(time.time())}"
+            item, psha = s.state_get(f"pending/{key}")
+            if item and psha:
+                s.state_delete(f"pending/{key}", psha)
         else:
             answer(cb, f"{label} 접수됐어요")
             toast = None
             item = record_decision(key, choice)
             result = f"{label} · {kst(time.time())}"
+            if choice in DONE_CHOICES:
+                close_siblings(key, group_of(key, item))
             oc = (item or {}).get("on_choice")
             if oc and oc.get("workflow"):
                 ok, why = dispatch(oc.get("repo") or item.get("repo") or s.HUB_REPO, oc["workflow"],
