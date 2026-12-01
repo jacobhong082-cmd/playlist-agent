@@ -3,8 +3,12 @@ name: 플레이리스트 새 회차 자동 시작 (주 2회)
 # 화·금 오전 9시(한국 시간)에 다음 주제로 회차 파일을 만들고, 작곡 → 영상 → 텔레그램 승인 카드까지 이어서 돌려요.
 # 공개 저장소라 Actions 시간은 무료예요. 잠시 멈추려면 저장소 변수 AUTO_EPISODES = off
 on:
-  schedule:
-    - cron: "0 0 * * 2,5"
+  schedule:  # 정각(00:00 UTC)은 GitHub가 자주 건너뜀 → 9시 13분부터 여러 번 시도, 오늘 이미 시작했으면 건너뜀
+    - cron: "13 0 * * 2,5"
+    - cron: "41 0 * * 2,5"
+    - cron: "19 1 * * 2,5"
+    - cron: "47 2 * * 2,5"
+    - cron: "29 4 * * 2,5"
   workflow_dispatch:
 
 permissions:
@@ -17,16 +21,26 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-        with: { ref: main }
+        with: { ref: main, fetch-depth: 50 }
+      - id: guard
+        name: 오늘(한국 시간) 이미 시작했는지 확인
+        run: |
+          today=$(TZ=Asia/Seoul date +%F)
+          if git log --since="${today}T00:00:00+09:00" --format=%s HEAD | grep -q "^auto: ep"; then
+            echo "오늘 회차는 이미 시작됨 → 건너뜀"; echo "skip=1" >> "$GITHUB_OUTPUT"
+          fi
       - id: ep
+        if: steps.guard.outputs.skip != '1'
         run: echo "id=$(python3 music/auto/next_episode.py)" >> "$GITHUB_OUTPUT"
       - name: 회차 파일 저장
+        if: steps.guard.outputs.skip != '1'
         run: |
           git config user.name "playlist-bot"; git config user.email "actions@users.noreply.github.com"
           git add music/episodes/${{ steps.ep.outputs.id }}.json
           git commit -qm "auto: ${{ steps.ep.outputs.id }}"
           for i in 1 2 3; do git pull -q --rebase origin main && git push -q origin HEAD:main && break; sleep 5; done
       - name: 작곡 → 영상 → 텔레그램 시작
+        if: steps.guard.outputs.skip != '1'
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: gh workflow run make-episode.yml --ref main -f episode=${{ steps.ep.outputs.id }}
