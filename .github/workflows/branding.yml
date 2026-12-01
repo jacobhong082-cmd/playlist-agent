@@ -4,7 +4,7 @@ on:
   workflow_dispatch:
   push:
     branches: ["claude/**"]
-    paths: ["music/channel/branding.py"]
+    paths: ["music/channel/branding.py", "music/channel/profile_kr.py"]
 
 permissions:
   contents: write
@@ -18,6 +18,13 @@ jobs:
           sudo apt-get update -q && sudo apt-get install -y -q ffmpeg fonts-noto-cjk
           pip install -q pillow
       - run: python music/channel/branding.py out
+      - name: 한국 무료 글씨체 받기 (Google Fonts, OFL)
+        run: |
+          mkdir -p kfonts && cd kfonts
+          for f in nanumbrushscript/NanumBrushScript-Regular.ttf songmyung/SongMyung-Regular.ttf gowunbatang/GowunBatang-Bold.ttf yeonsung/YeonSung-Regular.ttf eastseadokdo/EastSeaDokdo-Regular.ttf nanumpenscript/NanumPenScript-Regular.ttf himelody/HiMelody-Regular.ttf dokdo/Dokdo-Regular.ttf diphylleia/Diphylleia-Regular.ttf nanummyeongjo/NanumMyeongjo-ExtraBold.ttf grandifloraone/GrandifloraOne-Regular.ttf; do
+            curl -fsSLO "https://raw.githubusercontent.com/google/fonts/main/ofl/$f" || echo "miss $f"
+          done; ls -la
+      - run: python music/channel/profile_kr.py out kfonts
       - name: branding 브랜치에 저장
         run: |
           mkdir -p /tmp/b && cp out/*.jpg /tmp/b/
