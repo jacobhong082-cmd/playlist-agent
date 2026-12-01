@@ -27,6 +27,17 @@ if _st.get("longUploadsStatus") != "allowed":
              "15분 넘는 영상은 유튜브 '중급 기능'을 켜야 올라가요.\nStudio → 설정 → 채널 → 기능 사용 자격 → 2. 중급 기능 → 전화 인증\n인증 후 승인 버튼을 다시 누르면 올릴게요.", level="urgent")
     print("longUploadsStatus =", _st.get("longUploadsStatus"), "→ upload skipped")
     sys.exit(0)
+# 같은 제목 영상이 이미 채널에 있으면 다시 올리지 않음 (승인 카드를 다시 눌러도 중복 업로드 방지)
+_h = {"Authorization": f"Bearer {youtube.token()}"}
+_up = requests.get(youtube.YT + "/channels", params={"part": "contentDetails", "mine": "true"}, headers=_h,
+                   timeout=30).json()["items"][0]["contentDetails"]["relatedPlaylists"]["uploads"]
+_items = requests.get(youtube.YT + "/playlistItems", params={"part": "snippet", "playlistId": _up, "maxResults": 50},
+                      headers=_h, timeout=30).json().get("items", [])
+_same = [i["snippet"]["resourceId"]["videoId"] for i in _items if i["snippet"]["title"].strip() == meta["title"].strip()]
+if _same:
+    s.notify("playlist", "이미 올라간 영상이에요 · 다시 올리지 않았어요", f"https://youtu.be/{_same[0]}\n같은 제목 영상이 채널에 이미 있어서 중복 업로드를 막았어요.")
+    print("already uploaded", _same, "→ skip")
+    sys.exit(0)
 assert meta.get("ai") is True and meta.get("made_for_kids") is False, "AI 표시/아동용 설정 확인 실패"
 vid = youtube.upload(f"{folder}/video.mp4", title=meta["title"], description=meta["description"],
                      tags=meta.get("tags") or ["late night jazz", "jazz playlist", "whiskey jazz", "city night", "Seoul night",
