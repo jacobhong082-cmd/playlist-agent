@@ -1,0 +1,36 @@
+{
+ "body": "들어보시고 눌러 주세요. 다음 곡들 만들 때 반영해요.",
+ "attach": [
+  {
+   "chat": -1005908909533,
+   "mid": 92
+  },
+  {
+   "chat": -1005908909533,
+   "mid": 93
+  }
+ ],
+ "photo_id": null,
+ "key": "pl-sample-feel-1",
+ "agent": "playlist",
+ "title": "시험곡 2개 어땠어요?",
+ "asked": 1796086963.0311015,
+ "message_id": 94,
+ "reminded": false,
+ "buttons": [
+  [
+   "👍 좋아",
+   "good"
+  ],
+  [
+   "🌙 더 잔잔하게",
+   "calmer"
+  ],
+  [
+   "🎹 보컬 빼고",
+   "novocal"
+  ]
+ ],
+ "on_choice": null,
+ "repo": "jacobhong082-cmd/playlist-agent"
+}
