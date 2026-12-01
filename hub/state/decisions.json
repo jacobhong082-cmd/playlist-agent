@@ -19,10 +19,6 @@
   "choice": "approve",
   "time": 1795647981.6554387
  },
- "pl-sample-feel-1": {
-  "choice": "good",
-  "time": 1795755624.6559255
- },
  "kdp-korean-new-year-1-r0": {
   "choice": "approve",
   "time": 1795755658.7629082
@@ -34,5 +30,17 @@
  "pl-ep01-009276": {
   "choice": "approve",
   "time": 1795985286.8951614
+ },
+ "kdp-korean-new-year-1-posted-2026-11-29": {
+  "choice": "posted",
+  "time": 1796032535.9930248
+ },
+ "pl-ep01-620618-1218": {
+  "choice": "approve",
+  "time": 1796041120.2175112
+ },
+ "pl-sample-feel-1": {
+  "choice": "good",
+  "time": 1796041128.394315
  }
 }

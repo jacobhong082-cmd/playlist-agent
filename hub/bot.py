@@ -112,10 +112,16 @@ def pending_items() -> list[dict]:
     if code != 200 or not isinstance(j, list):
         return []
     out = []
+    decided, _ = s.state_get("decisions", {})
+    decided = decided or {}
     for f in j:
         if f["name"].endswith(".json"):
             data, sha = s.state_get(f"pending/{f['name'][:-5]}")
             if data:
+                d = decided.get(data.get("key"))
+                if d and d.get("time", 0) >= data.get("asked", 0):  # 이미 누른 요청 → 목록에서 정리
+                    s.state_delete(f"pending/{f['name'][:-5]}", sha)
+                    continue
                 data["_sha"] = sha
                 out.append(data)
     return sorted(out, key=lambda x: x.get("asked", 0))
@@ -440,10 +446,8 @@ def remind_pending() -> None:
     for it in pending_items():
         if it.get("reminded") or time.time() - it.get("asked", 0) < 24 * 3600:
             continue
-        btns = it.get("buttons") or s.APPROVE_BUTTONS
-        s._send(f"⏰ 하루 동안 답이 없어서 한 번만 다시 여쭤요.\n{s._tag(it['agent'])} <b>{s.esc(it['title'])}</b>\n"
-                "누르기 전까지는 다음 단계를 멈춰 둘게요.", silent=False, agent=it.get("agent", "hub"),
-                buttons=[[{"text": lab, "callback_data": f"a|{it['key']}|{ch}"} for lab, ch in btns]])
+        msg = s.resend_ask(it, "⏰ 하루 동안 답이 없어서 한 번만 다시 여쭤요. 시안 보고 눌러 주세요.")
+        it["message_id"] = (msg or {}).get("message_id", it.get("message_id"))
         sha = it.pop("_sha")
         it["reminded"] = True
         s.state_put(f"pending/{it['key']}", it, sha, f"리마인드: {it['title'][:40]}")
@@ -475,10 +479,7 @@ def main() -> None:
             if not item:
                 print(f"(승인 대기에 없는 요청: {key})")
                 continue
-            btns = item.get("buttons") or s.APPROVE_BUTTONS
-            msg = s._send(f"{s._tag(item['agent'])} · ✋ <b>승인 필요</b> (다시 보내요)\n<b>{s.esc(item['title'])}</b>\n"
-                          "누르자마자 '접수됐어요'가 떠요.", silent=False, agent=item.get("agent", "hub"),
-                          buttons=[[{"text": lab, "callback_data": f"a|{key}|{ch}"} for lab, ch in btns]])
+            msg = s.resend_ask(item, "🔁 다시 보내요. 누르자마자 '접수됐어요'가 떠요.")
             item["message_id"] = (msg or {}).get("message_id")
             s.state_put(f"pending/{key}", item, isha, f"다시 보냄: {item['title'][:40]}")
             print(f"다시 보냄: {key}")

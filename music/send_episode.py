@@ -20,7 +20,7 @@ if os.path.exists(f"{out}/scenes.jpg"):  # 곡별 장면 한 장 (번호 = 곡 �
     s.send("playlist", "sendPhoto", {"caption": "🖼 곡별 장면 (번호 = 곡 순서)", "disable_notification": "true"},
            file=("photo", f"{out}/scenes.jpg"), timeout=120)
 tracks = "\n".join(f"{t['start'] // 60}:{t['start'] % 60:02d} {t['title']}" for t in meta["tracks"])
-body = f"{meta['title']}\n\n{tracks}"
+body = f"🖼 이 사진 = 유튜브 썸네일 · 위 영상 = 미리보기\n{meta['title']}\n\n{tracks}"
 if meta.get("check_note"):
     body = meta["check_note"] + "\n\n" + body
 if meta.get("missing"):
