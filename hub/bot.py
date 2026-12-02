@@ -306,7 +306,8 @@ def kdp_keyboard(week: str, big: bool = False) -> list:
 def ask_kdp(week: str | None = None) -> None:
     week = week or week_key()
     reply(f"📚 <b>이번 주({week[5:].replace('-', '/')}~) KDP 몇 권 팔렸나요?</b>\n"
-          "KDP 앱이나 사이트의 '보고서'에서 확인하고 숫자를 눌러 주세요.", buttons=kdp_keyboard(week))
+          "아래 링크(KDP 보고서)를 열어 '이번 주' 판매 권수를 보고 숫자를 눌러 주세요.\n"
+          "👉 https://kdpreports.amazon.com/dashboard", buttons=kdp_keyboard(week))
 
 
 def save_kdp(week: str, books: int) -> None:
