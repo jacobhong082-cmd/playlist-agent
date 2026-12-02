@@ -3,20 +3,20 @@
  "attach": [
   {
    "chat": -1005908909533,
-   "mid": 92
+   "mid": 116
   },
   {
    "chat": -1005908909533,
-   "mid": 93
+   "mid": 117
   }
  ],
  "photo_id": null,
  "key": "pl-sample-feel-1",
  "agent": "playlist",
  "title": "시험곡 2개 어땠어요?",
- "asked": 1796086963.0311015,
- "message_id": 115,
- "reminded": true,
+ "asked": 1796203810.1186206,
+ "message_id": 118,
+ "reminded": false,
  "buttons": [
   [
    "👍 좋아",
