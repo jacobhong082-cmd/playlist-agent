@@ -15,8 +15,8 @@
  "agent": "playlist",
  "title": "시험곡 2개 어땠어요?",
  "asked": 1796086963.0311015,
- "message_id": 94,
- "reminded": false,
+ "message_id": 115,
+ "reminded": true,
  "buttons": [
   [
    "👍 좋아",
