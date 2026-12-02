@@ -23,6 +23,15 @@ body{{background:#cfd5c8;padding:0;font-family:"NanumGothic","Nanum Gothic",sans
 .vd{{font-family:"NanumMyeongjo","Nanum Myeongjo",serif;font-size:13.5px;line-height:1.55}}
 .vd div{{padding:8px 0;border-top:1px solid var(--line);display:flex}}
 .vd em{{font-style:normal;font-weight:700;font-size:11.5px;flex:0 0 64px;color:var(--acc);font-family:"NanumGothic","Nanum Gothic",sans-serif;padding-top:2px}}
+.pj{{border-top:1px solid var(--line);padding:11px 0 10px}}
+.pj .nm{{display:flex;align-items:center;gap:8px;font-weight:700;font-size:14px;margin-bottom:7px}}
+.pj .dot{{width:10px;height:10px;border-radius:50%;display:inline-block}}
+.pj .st{{margin-left:auto;font-size:11px;font-weight:700;padding:2px 8px;border-radius:10px}}
+.ok{{background:#e3efe5;color:#2f5d46}}.mid{{background:#f6ecd2;color:#8a6414}}.no{{background:#f4e1dc;color:#9a3b2b}}
+.gl{{display:grid;grid-template-columns:44px 1fr 92px;align-items:center;gap:8px;font-size:12.5px;margin:3px 0}}
+.gl em{{font-style:normal;color:var(--mute);font-size:11.5px}}.gl b{{text-align:right;font-size:12px}}
+.pj .dn{{font-family:"NanumMyeongjo","Nanum Myeongjo",serif;font-size:13px;line-height:1.5;margin-top:5px}}
+.pj .dn em{{font-style:normal;color:var(--mute);font-size:11.5px;font-family:"NanumGothic","Nanum Gothic",sans-serif;margin-right:6px}}
 .ft{{font-size:10.5px;margin-top:14px;text-align:right;color:var(--mute)}}
 </style></head><body><div class="sheet">
 <div class="hd"><div class="eyebrow">WEEKLY REPORT</div><div class="date">{range}</div></div>
@@ -32,6 +41,8 @@ body{{background:#cfd5c8;padding:0;font-family:"NanumGothic","Nanum Gothic",sans
  <div class="h"><div class="l">구독자</div><div class="v">{subs}</div><div class="c">{subs_d}</div></div>
  <div class="h"><div class="l">KDP 판매</div><div class="v">{kdp}</div><div class="c">{kdp_d}</div></div>
 </div>
+<div class="sec">프로젝트별 · 목표 대비 결과</div>
+{projects}
 <div class="sec">수익화까지</div>
 <div class="pg"><span>구독자</span>{subs_bar}<b>{subs_txt}</b></div>
 <div class="pg"><span>시청 시간</span>{hours_bar}<b>{hours_txt}</b></div>
@@ -45,5 +56,5 @@ body{{background:#cfd5c8;padding:0;font-family:"NanumGothic","Nanum Gothic",sans
 </div>
 <div class="sec">판정</div>
 <div class="vd"><div><em>키울 것</em><span>{grow}</span></div><div><em>접을 것</em><span>{drop}</span></div><div><em>내 할 일</em><span>{todo}</span></div></div>
-<div class="ft">비서실 · 매주 월 07:00 자동 발송</div>
+<div class="ft">비서실 · 매주 일요일 저녁 자동 발송 (판매 입력 후)</div>
 </div></body></html>
