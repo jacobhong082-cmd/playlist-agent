@@ -16,6 +16,8 @@ ROUNDS = {
                      ("samples/r2_03_after_midnight_bridge.mp3", "After Midnight Bridge", "연주곡 · 자정 넘은 다리")]),
 }
 r = ROUNDS[(sys.argv[1] if len(sys.argv) > 1 else "1").strip() or "1"]
+if s.decision(r["key"]):  # 이미 답한 시험곡은 다시 보내지 않음
+    print("already answered", r["key"], s.decision(r["key"]), "→ skip"); sys.exit(0)
 for i, (path, title, desc) in enumerate(r["songs"], 1):
     res = s.send("playlist", "sendAudio", {"title": title, "performer": "AI 시험곡",
                                            "caption": f"🎵 시안 {i} · {desc}", "disable_notification": "true"},
