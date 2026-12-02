@@ -1,0 +1,50 @@
+name: 중복 영상 정리
+
+on:
+  workflow_dispatch:
+  push:
+    branches: ["claude/**"]
+    paths: ["music/channel/dedupe.json"]
+
+permissions:
+  contents: read
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install -q requests
+      - env:
+          GOOGLE_CLIENT_ID: ${{ secrets.GOOGLE_CLIENT_ID }}
+          GOOGLE_CLIENT_SECRET: ${{ secrets.GOOGLE_CLIENT_SECRET }}
+          GOOGLE_REFRESH_TOKEN: ${{ secrets.GOOGLE_REFRESH_TOKEN }}
+        run: |
+          python3 - <<'PY'
+          import json, sys, requests
+          sys.path.insert(0, "hub")
+          import youtube
+          H = {"Authorization": f"Bearer {youtube.token()}"}
+          cfg = json.load(open("music/channel/dedupe.json"))
+          up = requests.get(youtube.YT + "/channels", headers=H, timeout=30, params={"part": "contentDetails", "mine": "true"}
+                            ).json()["items"][0]["contentDetails"]["relatedPlaylists"]["uploads"]
+          items = requests.get(youtube.YT + "/playlistItems", headers=H, timeout=30,
+                               params={"part": "snippet", "playlistId": up, "maxResults": 50}).json().get("items", [])
+          ids = [i["snippet"]["resourceId"]["videoId"] for i in items]
+          vids = requests.get(youtube.YT + "/videos", headers=H, timeout=30,
+                              params={"part": "snippet,contentDetails,status,processingDetails", "id": ",".join(ids)}).json().get("items", [])
+          for v in vids:
+              print("VIDEO", v["id"], v["snippet"]["publishedAt"], v["contentDetails"]["duration"], v["status"]["privacyStatus"],
+                    v["status"].get("uploadStatus"), "|", v["snippet"]["title"])
+          if cfg.get("mode") == "delete":
+              by = {v["id"]: v for v in vids}
+              for vid in cfg["ids"]:
+                  v = by.get(vid)
+                  if not v:
+                      print("SKIP not found", vid); continue
+                  twins = [w["id"] for w in vids if w["id"] != vid and w["snippet"]["title"] == v["snippet"]["title"]]
+                  if not twins:
+                      print("SKIP no other copy remains", vid); continue
+                  r = requests.delete(youtube.YT + "/videos", headers=H, timeout=30, params={"id": vid})
+                  print("DELETE", vid, r.status_code, r.text[:200], "kept", twins)
+          PY

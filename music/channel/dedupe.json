@@ -1,0 +1,2 @@
+{"_note": "채널 영상 정리. mode=list 면 목록만, mode=delete 면 ids 를 지움(같은 제목의 다른 영상이 남아 있을 때만).",
+ "mode": "list", "ids": []}
