@@ -30,7 +30,8 @@ jobs:
                             ).json()["items"][0]["contentDetails"]["relatedPlaylists"]["uploads"]
           items = requests.get(youtube.YT + "/playlistItems", headers=H, timeout=30,
                                params={"part": "snippet", "playlistId": up, "maxResults": 50}).json().get("items", [])
-          ids = [i["snippet"]["resourceId"]["videoId"] for i in items]
+          ids = list(dict.fromkeys([i["snippet"]["resourceId"]["videoId"] for i in items] + cfg.get("check", [])))
+          print("in uploads list:", len(items))
           vids = requests.get(youtube.YT + "/videos", headers=H, timeout=30,
                               params={"part": "snippet,contentDetails,status,processingDetails", "id": ",".join(ids)}).json().get("items", [])
           for v in vids:

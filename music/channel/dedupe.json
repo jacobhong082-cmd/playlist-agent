@@ -1,2 +1,2 @@
-{"_note": "채널 영상 정리. mode=list 면 목록만, mode=delete 면 ids 를 지움(같은 제목의 다른 영상이 남아 있을 때만).",
- "mode": "list", "ids": []}
+{"_note": "채널 영상 정리. mode=list 면 목록만, mode=delete 면 ids 를 지움(같은 제목의 다른 영상이 남아 있을 때만). check = 목록에 없어도 직접 확인할 영상",
+ "mode": "list", "ids": [], "check": ["08Et5LH1eRE", "7A_VD4Sz84w", "-_aKldCRNbw"]}

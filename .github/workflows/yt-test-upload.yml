@@ -1,6 +1,7 @@
 name: 유튜브 10초 비공개 테스트 업로드
 
 on:
+  workflow_dispatch:
   # (브랜치 push 트리거 제거: main을 브랜치에 합칠 때마다 옛 승인 요청·업로드가 다시 실행돼 중복 알림이 갔음)
 
 permissions:
