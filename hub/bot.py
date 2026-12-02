@@ -277,6 +277,8 @@ def handle_callback(cb: dict) -> None:
             toast = None
             save_kdp(week, int(val))
             result = f"📚 {week[5:].replace('-', '/')}~ 주 KDP {val}권 기록 완료"
+            if send_weekly_once(week, "판매 입력 직후"):
+                result += " · 📊 주간 성적표 만드는 중 (2~3분)"
     elif parts[0] == "x":
         result = "🔕 알겠어요. 오늘은 그대로 둘게요."
         toast = "오늘은 쉬어요"
@@ -305,6 +307,7 @@ def kdp_keyboard(week: str, big: bool = False) -> list:
 
 def ask_kdp(week: str | None = None) -> None:
     week = week or week_key()
+    CTX.pop("route", None)
     reply(f"📚 <b>이번 주({week[5:].replace('-', '/')}~) KDP 몇 권 팔렸나요?</b>\n"
           "아래 링크(KDP 보고서)를 열어 '이번 주' 판매 권수를 보고 숫자를 눌러 주세요.\n"
           "👉 https://kdpreports.amazon.com/dashboard", buttons=kdp_keyboard(week))
@@ -469,6 +472,43 @@ def handle_member(m: dict) -> None:
         maybe_setup(m.get("chat", {}), (m.get("from") or {}).get("id"))
 
 
+# ---------------------------------------------------------------- 일요일 = 그 주 마감
+# GitHub 예약 실행은 몇 시간씩 늦어서, 항상 깨어 있는 비서실이 직접 시각을 봐요.
+ASK_AT = (20, 0)      # 일요일 20:00 KST: KDP 판매 몇 권?
+SEND_BY = (21, 30)    # 21:30 까지 답이 없으면 '입력 전' 으로 성적표 발송
+
+
+def send_weekly_once(week: str, why: str) -> bool:
+    w, sha = s.state_get("weekly", {})
+    w = w or {}
+    if w.get(week, {}).get("sent"):
+        return False
+    ok, msg = dispatch(s.HUB_REPO, "weekly-report.yml", {"mode": "now"})
+    if ok:
+        w.setdefault(week, {})["sent"] = time.time()
+        s.state_put("weekly", w, sha, f"주간 성적표 발송 ({why})")
+    print(f"주간 성적표 발송 ({why}): {msg}")
+    return ok
+
+
+def sunday_close(now: datetime | None = None) -> None:
+    now = now or datetime.now(KST)
+    if now.weekday() != 6 or (now.hour, now.minute) < ASK_AT:
+        return
+    week = week_key(now)
+    w, sha = s.state_get("weekly", {})
+    w = w or {}
+    st = w.get(week, {})
+    if not st.get("asked"):
+        ask_kdp(week)
+        st["asked"] = time.time()
+        w[week] = st
+        s.state_put("weekly", w, sha, "일요일 마감: KDP 판매 질문")
+        return
+    if not st.get("sent") and (now.hour, now.minute) >= SEND_BY:
+        send_weekly_once(week, "21:30 자동")
+
+
 # ---------------------------------------------------------------- 24시간 리마인드
 def send_due_reminders() -> None:
     """hub/state/reminders.json 에 적어 둔 '나중에 알려 줘'를 그 시각이 지나면 보냄 (토큰 0, 비서실이 깨어 있을 때마다 확인)."""
@@ -561,7 +601,14 @@ def main() -> None:
     off, sha = s.state_get("offset", {"offset": 0})
     offset = (off or {}).get("offset", 0)
     total = 0
+    last_check = 0.0
     while True:
+        if time.time() - last_check > 240:  # 4분마다 일요일 마감 확인
+            last_check = time.time()
+            try:
+                sunday_close()
+            except Exception as e:
+                print(f"(일요일 마감 확인 실패: {e})")
         wait = int(max(0, min(50, deadline - time.time())))
         try:
             res = s.tg("getUpdates", {"offset": offset, "timeout": wait,
