@@ -19,8 +19,8 @@
  "agent": "playlist",
  "title": "이번 연주곡들은 어땠어요?",
  "asked": 1796205114.706433,
- "message_id": 126,
- "reminded": false,
+ "message_id": 148,
+ "reminded": true,
  "buttons": [
   [
    "👍 좋아",
