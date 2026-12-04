@@ -3,7 +3,7 @@
  "title": "Christmas Jazz by the Fireplace 🔥 Cozy Winter Night | 3 Hours of Relaxing Jazz Piano for Sleep",
  "thumb_line1": "fireplace christmas jazz",
  "thumb_line2": "",
- "seconds": 305,
+ "seconds": 210,
  "crossfade": 3,
  "songs": [
   {
@@ -357,14 +357,184 @@
    "clip": "30819865"
   },
   {
-   "slug": "ep03_36_dreaming_of_christmas_morning",
+   "slug": "ep03_36_midnight_snowfall",
+   "title": "Midnight Snowfall",
+   "caption": "soft music box and piano, sleepy christmas lullaby, instrumental, no vocals, steady volume, no sudden drops, crackling fireplace on a winter night, christmas tree glowing, warm blankets, calm and tender",
+   "lyrics": "[Instrumental]",
+   "bpm": 60,
+   "keyscale": "C major",
+   "instrumental": true,
+   "clip": "14716750"
+  },
+  {
+   "slug": "ep03_37_starlight_on_the_tree",
+   "title": "Starlight on the Tree",
+   "caption": "christmas jazz piano trio, soft sleigh bells, brushed snare, warm upright bass, cozy and festive, instrumental, no vocals, steady volume, no sudden drops, crackling fireplace on a winter night, christmas tree glowing, warm blankets, calm and tender",
+   "lyrics": "[Instrumental]",
+   "bpm": 76,
+   "keyscale": "F major",
+   "instrumental": true,
+   "clip": "6135316"
+  },
+  {
+   "slug": "ep03_38_coming_home_in_december",
+   "title": "Coming Home in December",
+   "caption": "celesta and piano lullaby, gentle music box feel, soft strings, wintry, instrumental, no vocals, steady volume, no sudden drops, crackling fireplace on a winter night, christmas tree glowing, warm blankets, calm and tender",
+   "lyrics": "[Instrumental]",
+   "bpm": 66,
+   "keyscale": "C major",
+   "instrumental": true,
+   "clip": "6507523"
+  },
+  {
+   "slug": "ep03_39_season_of_light",
+   "title": "Season of Light",
+   "caption": "christmas swing, muted trumpet, walking bass, brushed drums, warm and cheerful, instrumental, no vocals, steady volume, no sudden drops, crackling fireplace on a winter night, christmas tree glowing, warm blankets, calm and tender",
+   "lyrics": "[Instrumental]",
+   "bpm": 92,
+   "keyscale": "Bb major",
+   "instrumental": true,
+   "clip": "5767251"
+  },
+  {
+   "slug": "ep03_40_crackling_logs_ii",
+   "title": "Crackling Logs II",
+   "caption": "vibraphone and rhodes, soft jingle bells, snowy evening, mellow, instrumental, no vocals, steady volume, no sudden drops, crackling fireplace on a winter night, christmas tree glowing, warm blankets, calm and tender",
+   "lyrics": "[Instrumental]",
+   "bpm": 72,
+   "keyscale": "G major",
+   "instrumental": true,
+   "clip": "14744268"
+  },
+  {
+   "slug": "ep03_41_stockings_on_the_mantel_ii",
+   "title": "Stockings on the Mantel II",
+   "caption": "warm acoustic guitar and glockenspiel, fireside folk jazz, gentle, instrumental, no vocals, steady volume, no sudden drops, crackling fireplace on a winter night, christmas tree glowing, warm blankets, calm and tender",
+   "lyrics": "[Instrumental]",
+   "bpm": 70,
+   "keyscale": "D major",
+   "instrumental": true,
+   "clip": "6306001"
+  },
+  {
+   "slug": "ep03_42_tree_lights_glow_ii",
+   "title": "Tree Lights Glow II",
+   "caption": "tenor saxophone christmas ballad, piano comping, soft bass, candlelight, instrumental, no vocals, steady volume, no sudden drops, crackling fireplace on a winter night, christmas tree glowing, warm blankets, calm and tender",
+   "lyrics": "[Instrumental]",
+   "bpm": 64,
+   "keyscale": "Eb major",
+   "instrumental": true,
+   "clip": "6305999"
+  },
+  {
+   "slug": "ep03_43_blanket_and_a_book_ii",
+   "title": "Blanket and a Book II",
+   "caption": "christmas bossa nova, nylon guitar, light shaker, soft flute, sleigh bells, instrumental, no vocals, steady volume, no sudden drops, crackling fireplace on a winter night, christmas tree glowing, warm blankets, calm and tender",
+   "lyrics": "[Instrumental]",
+   "bpm": 80,
+   "keyscale": "A major",
+   "instrumental": true,
+   "clip": "3928833"
+  },
+  {
+   "slug": "ep03_44_embers_at_midnight_ii",
+   "title": "Embers at Midnight II",
+   "caption": "solo felt piano, slow and tender, winter night, soft sustain, instrumental, no vocals, steady volume, no sudden drops, crackling fireplace on a winter night, christmas tree glowing, warm blankets, calm and tender",
+   "lyrics": "[Instrumental]",
+   "bpm": 60,
+   "keyscale": "Ab major",
+   "instrumental": true,
+   "clip": "35342049"
+  },
+  {
+   "slug": "ep03_45_pine_and_woodsmoke_ii",
+   "title": "Pine and Woodsmoke II",
+   "caption": "lofi christmas jazz hop, dusty piano, vinyl crackle, soft bells, gentle drums, instrumental, no vocals, steady volume, no sudden drops, crackling fireplace on a winter night, christmas tree glowing, warm blankets, calm and tender",
+   "lyrics": "[Instrumental]",
+   "bpm": 78,
+   "keyscale": "E minor",
+   "instrumental": true,
+   "clip": "35419800"
+  },
+  {
+   "slug": "ep03_46_mistletoe_doorway_ii",
+   "title": "Mistletoe Doorway II",
+   "caption": "clarinet and celesta waltz, light strings, snowfall, sweet and calm, instrumental, no vocals, steady volume, no sudden drops, crackling fireplace on a winter night, christmas tree glowing, warm blankets, calm and tender",
+   "lyrics": "[Instrumental]",
+   "bpm": 84,
+   "keyscale": "F major",
+   "instrumental": true,
+   "clip": "6547523"
+  },
+  {
+   "slug": "ep03_47_warm_socks_cold_night_ii",
+   "title": "Warm Socks, Cold Night II",
+   "caption": "jazz guitar trio, chord melody, brushed snare, cozy cafe at christmas, instrumental, no vocals, steady volume, no sudden drops, crackling fireplace on a winter night, christmas tree glowing, warm blankets, calm and tender",
+   "lyrics": "[Instrumental]",
+   "bpm": 74,
+   "keyscale": "C major",
+   "instrumental": true,
+   "clip": "10312216"
+  },
+  {
+   "slug": "ep03_48_the_last_ornament_ii",
+   "title": "The Last Ornament II",
+   "caption": "flugelhorn and piano, warm holiday ballad, soft bass, instrumental, no vocals, steady volume, no sudden drops, crackling fireplace on a winter night, christmas tree glowing, warm blankets, calm and tender",
+   "lyrics": "[Instrumental]",
+   "bpm": 62,
+   "keyscale": "Db major",
+   "instrumental": true,
+   "clip": "3138263"
+  },
+  {
+   "slug": "ep03_49_fire_burning_low_ii",
+   "title": "Fire Burning Low II",
+   "caption": "hammond organ and bells, gentle swing, warm winter cheer, instrumental, no vocals, steady volume, no sudden drops, crackling fireplace on a winter night, christmas tree glowing, warm blankets, calm and tender",
+   "lyrics": "[Instrumental]",
+   "bpm": 88,
+   "keyscale": "G major",
+   "instrumental": true,
+   "clip": "7034332"
+  },
+  {
+   "slug": "ep03_50_snow_against_the_glass_ii",
+   "title": "Snow Against the Glass II",
+   "caption": "strings and harp, soft piano, silent snowy night, peaceful, instrumental, no vocals, steady volume, no sudden drops, crackling fireplace on a winter night, christmas tree glowing, warm blankets, calm and tender",
+   "lyrics": "[Instrumental]",
+   "bpm": 58,
+   "keyscale": "D major",
+   "instrumental": true,
+   "clip": "30152712"
+  },
+  {
+   "slug": "ep03_51_cocoa_by_the_hearth_ii",
+   "title": "Cocoa by the Hearth II",
+   "caption": "vibraphone bossa, soft rhodes, gentle percussion, festive morning, instrumental, no vocals, steady volume, no sudden drops, crackling fireplace on a winter night, christmas tree glowing, warm blankets, calm and tender",
+   "lyrics": "[Instrumental]",
+   "bpm": 82,
+   "keyscale": "Bb major",
+   "instrumental": true,
+   "clip": "39336652"
+  },
+  {
+   "slug": "ep03_52_quiet_living_room_ii",
+   "title": "Quiet Living Room II",
+   "caption": "upright bass and piano duo, sparse and warm, fireplace crackle feel, instrumental, no vocals, steady volume, no sudden drops, crackling fireplace on a winter night, christmas tree glowing, warm blankets, calm and tender",
+   "lyrics": "[Instrumental]",
+   "bpm": 66,
+   "keyscale": "E major",
+   "instrumental": true,
+   "clip": "855167"
+  },
+  {
+   "slug": "ep03_53_dreaming_of_christmas_morning",
    "title": "Dreaming of Christmas Morning",
    "caption": "slowest christmas lullaby, solo piano and soft strings, peaceful ending, instrumental, no vocals, steady volume, no sudden drops, crackling fireplace on a winter night, christmas tree glowing, warm blankets, calm and tender",
    "lyrics": "[Instrumental]",
    "bpm": 52,
    "keyscale": "F major",
    "instrumental": true,
-   "clip": "14716750"
+   "clip": "6611724"
   }
  ],
  "visual": "real",
