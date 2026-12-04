@@ -42,5 +42,13 @@
  "pl-ep02-154035": {
   "choice": "approve",
   "time": 1796215208.2149847
+ },
+ "pl-sample-feel-1": {
+  "choice": "good",
+  "time": 1796394788.0104158
+ },
+ "pl-sample-feel-2": {
+  "choice": "good",
+  "time": 1796394788.010417
  }
 }
