@@ -77,6 +77,15 @@ CAFE_STYLES = [  # 카페: 보사노바·어쿠스틱·아침 재즈 (인기곡 
     ("light jazz piano and acoustic guitar duet, calm afternoon", 70, "G major"),
     ("slowest bossa nova lullaby, soft guitar and piano, calm ending", 60, "F major"),
 ]
+XMAS_UPBEAT = [  # 밝고 신나는 크리스마스 스윙 (진짜 캐럴 멜로디 없이)
+    ("upbeat christmas big band swing, bright brass, sleigh bells, walking bass, joyful and festive", 132, "Bb major"),
+    ("cheerful christmas jazz piano trio, bouncy swing, jingle bells, playful", 120, "F major"),
+    ("festive gypsy jazz, fast acoustic guitar, violin, sleigh bells, merry", 140, "G major"),
+    ("happy christmas boogie woogie piano, upright bass, snappy drums", 126, "C major"),
+    ("upbeat christmas bossa, bright flute, shaker, jingle bells, sunny winter", 112, "D major"),
+    ("swinging hammond organ christmas groove, handclaps, sleigh bells, warm and fun", 116, "Eb major"),
+]
+GENRE_UPBEAT = {"xmas": XMAS_UPBEAT}
 GENRE_STYLES = {"night": STYLES, "xmas": XMAS_STYLES, "cafe": CAFE_STYLES}
 GENRE_TAGS = {  # 검색 보조용 태그 (유튜브: 비중 작음, 철자 실수 검색에 도움) + 설명 끝 해시태그 3개
     "night": (["seoul night jazz", "late night jazz", "jazz for sleep", "relaxing jazz", "jazz piano", "night city jazz",
@@ -140,7 +149,18 @@ def main():
 
     styles = GENRE_STYLES.get(genre, STYLES)
     body = styles[:-1]
-    seq = [body[i % len(body)] for i in range(n_songs - 1)] + [styles[-1]]  # 마지막은 가장 느린 곡
+    up = GENRE_UPBEAT.get(genre)
+    if up:  # 잔잔한 곡 2 : 밝은 스윙 1 (Jacob 12/4), 첫 곡과 마지막 곡은 잔잔하게
+        calm = [x for x in body if x[1] < 86]
+        seq, ci, ui = [], 0, 0
+        for i in range(n_songs - 1):
+            if i % 3 == 2:
+                seq.append(up[ui % len(up)]); ui += 1
+            else:
+                seq.append(calm[ci % len(calm)]); ci += 1
+        seq.append(styles[-1])
+    else:
+        seq = [body[i % len(body)] for i in range(n_songs - 1)] + [styles[-1]]  # 마지막은 가장 느린 곡
 
     used_titles = {s["title"] for e in old for s in e["songs"]}
     cand = list(dict.fromkeys(th["titles"] + data.get("extra_titles", {}).get(genre, [])))

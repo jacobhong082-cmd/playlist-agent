@@ -71,6 +71,8 @@ jobs:
         run: |
           if [ -d models ]; then mv models ace/checkpoints; else python music/download_models.py ace/checkpoints; fi
       - name: 작곡
+        env:
+          ACESTEP_GENERATION_TIMEOUT: "3000"  # ACE-Step 기본 10분 제한 → 무료 CPU에서 곡이 자주 멈춤(12/4). 50분으로
         run: |
           SEC=$(python3 -c "import json;print(json.load(open('music/episodes/$EP.json'))['seconds'])")
           python music/test_compose.py ace out "$SEC" "${{ matrix.song }}" "music/episodes/$EP.json"
