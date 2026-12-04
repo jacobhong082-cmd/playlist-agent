@@ -1,5 +1,5 @@
 """
-📊 주간 성적표 — 매주 월요일 아침 7시(한국시간), 한 장짜리 카드로 텔레그램에 보냅니다.
+📊 주간 성적표 — 매주 일요일 저녁(그 주 마감), KDP 판매를 누른 직후 또는 21:30에 한 장짜리 카드로 보냅니다.
 
 모으는 숫자 (모두 무료, AI 안 씀):
   · 유튜브 조회수·구독자 (YOUTUBE_API_KEY + YOUTUBE_CHANNEL_ID 가 있을 때)
@@ -124,7 +124,9 @@ def delta(now, before, pct=False) -> str:
 
 def collect() -> dict:
     now = datetime.now(KST)
-    start = (now - timedelta(days=now.weekday() + 7)).replace(hour=0, minute=0, second=0, microsecond=0)
+    # 일요일 = 그 주 마감 → 이번 주 월~일. (월~토에 누르면 지난주)
+    back = now.weekday() if now.weekday() == 6 else now.weekday() + 7
+    start = (now - timedelta(days=back)).replace(hour=0, minute=0, second=0, microsecond=0)
     end = start + timedelta(days=6)
     snap, snap_sha = s.state_get("yt_snapshot", None)
     yt = None
@@ -146,6 +148,7 @@ def collect() -> dict:
             age = (now - datetime.fromisoformat(v["published"].replace("Z", "+00:00"))).days
             week.append((gained, age, v["title"]))
         week.sort(reverse=True)
+        d["views_gain"] = sum(max(0, w[0]) for w in week)
         if week and week[0][0] > 0:
             verdict["grow"] = f"{week[0][2][:28]} · 이번 주 조회 {week[0][0]:,} → 비슷한 영상 더"
         weak = [w for w in week if w[1] >= 21 and w[0] < 50]
@@ -181,22 +184,125 @@ def collect() -> dict:
     if bad:
         todo.append(f"실패 {bad}건 확인")
     d["todo"] = " · ".join(todo) or "없어요. 푹 쉬세요 🙌"
+    d["projects"] = project_rows(start, now, d, entry, pend)
     d["grow"] = verdict["grow"] or ("채널 연결 후 자동 판정" if not yt else "아직 눈에 띄는 영상 없음")
     d["drop"] = verdict["drop"] or ("—" if not yt else "접을 것 없음")
     return d
+
+
+def goals() -> dict:
+    g = json.loads((HERE / "agents.json").read_text()).get("weekly_goals") or {}
+    return {"kdp_books": 1, "kdp_sales": 5, "playlist_uploads": 2, "playlist_views": 1000,
+            "stock_briefings": 5, **g}
+
+
+def runs_between(repo: str, wf: str, start: datetime, end: datetime) -> list[dict] | None:
+    if not bot.repo_token(repo if "/" in repo else f"{bot.OWNER_REPO}/{repo}"):
+        return None
+    out = []
+    for r in bot.latest_runs(repo, wf, n=60):
+        t = datetime.fromisoformat(r["created_at"].replace("Z", "+00:00"))
+        if start <= t <= end:
+            out.append(r)
+    return out
+
+
+def nice(book_id: str) -> str:
+    return book_id.replace("-", " ").title()
+
+
+def project_rows(start: datetime, now: datetime, d: dict, kdp_entry, pend: list) -> list[dict]:
+    G = goals()
+    t0, t1 = start.timestamp(), now.timestamp()
+    in_week = lambda day: day and start.strftime("%Y-%m-%d") <= day <= now.strftime("%Y-%m-%d")  # noqa: E731
+    wait = lambda agent: [p["title"] for p in pend if p.get("agent") == agent]  # noqa: E731
+    rows = []
+    # KDP
+    books, _ = s.state_get("kdp_books", {})
+    books = books or {}
+    posted = [k for k, v in books.items() if in_week(v.get("posted"))]
+    made = [k for k, v in books.items() if in_week(v.get("delivered") or v.get("asked")) and k not in posted]
+    sold = kdp_entry["books"] if kdp_entry else None
+    done = []
+    if posted:
+        done.append("출간 " + ", ".join(nice(k) for k in posted))
+    if made:
+        done.append("준비 " + ", ".join(nice(k) for k in made))
+    w = wait("kdp")
+    rows.append({"id": "kdp", "goals": [
+        ("출간", len(posted), G["kdp_books"], f"{len(posted)} / {G['kdp_books']}권"),
+        ("판매", sold, G["kdp_sales"], f"{sold} / {G['kdp_sales']}권" if sold is not None else "입력 전")],
+        "done": " · ".join(done) or "이번 주 출간 없음",
+        "next": (f"승인 대기 {len(w)}건 · " if w else "") + "다음 책은 일요일 오전 10시 자동 제작"})
+    # 플레이리스트
+    dec, _ = s.state_get("decisions", {})
+    eps = sorted({bot.group_of(k) for k, v in (dec or {}).items()
+                  if k.startswith("pl-ep") and v.get("choice") == "approve" and t0 <= v.get("time", 0) <= t1})
+    views = d.get("views_gain")
+    w = wait("playlist")
+    rows.append({"id": "playlist", "goals": [
+        ("업로드", len(eps), G["playlist_uploads"], f"{len(eps)} / {G['playlist_uploads']}편"),
+        ("조회", views, G["playlist_views"], f"{views:,} / {G['playlist_views']:,}" if views is not None else "채널 연결 후")],
+        "done": ("업로드 " + ", ".join(e.replace("pl-", "") for e in eps)) if eps else "이번 주 업로드 없음",
+        "next": (f"승인 대기 {len(w)}건 · " if w else "") + "새 회차 화·금 오전 9시"})
+    # 주식
+    br = runs_between("stock-agent", "daily-briefing.yml", start, now)
+    al = runs_between("stock-agent", "alerts.yml", start, now)
+    if br is None:
+        rows.append({"id": "stock", "goals": [("브리핑", None, G["stock_briefings"], "열쇠 넣으면 자동")],
+                     "done": "알림은 정상 발송 중 (실행 기록은 STOCK_ACTIONS_TOKEN 필요)", "next": "",
+                     "status": ("mid", "확인 불가")})
+    else:
+        days = len({r["created_at"][:10] for r in br if r.get("conclusion") == "success"})
+        fails = sum(r.get("conclusion") == "failure" for r in br + (al or []))
+        rows.append({"id": "stock", "goals": [
+            ("브리핑", days, G["stock_briefings"], f"{days} / {G['stock_briefings']}일"),
+            ("무실패", 1 if not fails else 0, 1, "실패 0번" if not fails else f"실패 {fails}번")],
+            "done": f"브리핑 {days}일 · 급변 알림 확인 {len(al or [])}번", "next": "알림 기준 그대로 유지"})
+    return rows
 
 
 def sample() -> dict:
     return {"range": "11.17 — 11.23", "yt": True, "views": 3820, "views_d": "+48%", "subs": 146, "subs_d": "+38",
             "kdp": 7, "kdp_d": "+4", "hours": 212, "royalty": 18, "runs": 98, "fails": 2, "rate": "98%",
             "grow": "Rainy Cafe Jazz · 이번 주 조회 1,910 → 비슷한 영상 더",
-            "drop": "Morning Classic · 3주 넘게 주간 조회 50 미만", "todo": "KDP 표지 승인 1건"}
+            "drop": "Morning Classic · 3주 넘게 주간 조회 50 미만", "todo": "KDP 표지 승인 1건",
+            "projects": [
+                {"id": "kdp", "goals": [("출간", 1, 1, "1 / 1권"), ("판매", 0, 5, "0 / 5권")],
+                 "done": "설날 책 출간 (아마존 심사 통과) · 해외 가격 60% 로열티로", "next": "크리스마스 책 승인 · 출간"},
+                {"id": "playlist", "goals": [("업로드", 1, 2, "1 / 2편"), ("조회", None, 1000, "채널 연결 후")],
+                 "done": "ep01 서울 밤 재즈 업로드 · ep02 크리스마스 승인 대기", "next": "ep02 · ep03 (화·금 오전 9시)"},
+                {"id": "stock", "goals": [("브리핑", 5, 5, "5 / 5일 정시"), ("모의수익", 2.4, 1, "+2.4% / +1%")],
+                 "done": "SOXL 급변 알림 3번 · 실적 일정 알림 2번", "next": "엔비디아 실적 주간 · 알림 기준 유지"},
+            ]}
 
 
 # ---------------------------------------------------------------- 카드 그리기
 def bar(now, goal) -> str:
     w = 0 if not now else min(100, now / goal * 100)
     return f'<div class="tr"><i style="width:{max(w, 1.5 if now else 0):.1f}%"></i></div>'
+
+
+PJ_COLOR = {"kdp": "#e0b13a", "playlist": "#a05cc0", "stock": "#3d8fd6", "hub": "#4fae63"}
+PJ_NAME = {"kdp": "KDP 책", "playlist": "플레이리스트 유튜브", "stock": "주식", "hub": "비서실"}
+
+
+def projects_html(pjs: list[dict]) -> str:
+    """pjs: [{id, goals:[(라벨, 실제, 목표, 표시)], done: '이번 주 한 일', next: '다음 주'}]"""
+    e = lambda x: html.escape(str(x))  # noqa: E731
+    out = []
+    for p in pjs:
+        hit = [bool(g) and a >= g for _, a, g, _ in p["goals"] if a is not None] or [False]
+        st = ("ok", "목표 달성") if all(hit) else (("mid", "일부 달성") if any(hit) else ("no", "목표 미달"))
+        if p.get("status"):
+            st = p["status"]
+        rows = "".join(f'<div class="gl"><em>{e(lab)}</em>{bar(a, g)}<b>{e(txt)}</b></div>'
+                       for lab, a, g, txt in p["goals"])
+        out.append(f'<div class="pj"><div class="nm"><i class="dot" style="background:{PJ_COLOR.get(p["id"], "#888")}"></i>'
+                   f'{e(PJ_NAME.get(p["id"], p["id"]))}<span class="st {st[0]}">{e(st[1])}</span></div>{rows}'
+                   f'<div class="dn"><em>한 일</em>{e(p["done"])}</div>'
+                   + (f'<div class="dn"><em>다음 주</em>{e(p["next"])}</div>' if p.get("next") else "") + '</div>')
+    return "".join(out)
 
 
 def render(d: dict, out: Path) -> Path:
@@ -213,6 +319,7 @@ def render(d: dict, out: Path) -> Path:
         roy_txt=e(f"${d['royalty']:g} / $100" if d.get("royalty") is not None else "가격 정해지면 자동"),
         rate=e(d["rate"]), runs=e(d["runs"]), fails=e(d["fails"]),
         grow=e(d["grow"]), drop=e(d["drop"]), todo=e(d["todo"]),
+        projects=projects_html(d.get("projects") or []),
     )
     page = HERE / "_card_render.html"
     page.write_text(body)
