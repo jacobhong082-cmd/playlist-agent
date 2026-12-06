@@ -1,0 +1,38 @@
+{
+ "body": "올리고 'Publish' 까지 누르셨으면 ✅ 를 눌러 주세요. 심사는 보통 72시간이에요.",
+ "attach": [
+  {
+   "chat": -1005908909533,
+   "mid": 217
+  },
+  {
+   "chat": -1005908909533,
+   "mid": 218
+  }
+ ],
+ "photo_id": null,
+ "key": "kdp-taste-of-korea-1-posted",
+ "agent": "kdp",
+ "title": "'Korea Word Search' KDP에 올리셨나요?",
+ "asked": 1796531565.1581395,
+ "message_id": 221,
+ "reminded": false,
+ "buttons": [
+  [
+   "✅ KDP에 올렸음",
+   "posted"
+  ],
+  [
+   "⏰ 나중에",
+   "later"
+  ]
+ ],
+ "on_choice": {
+  "workflow": "kdp-book.yml",
+  "inputs": {
+   "book": "taste-of-korea-1",
+   "redo": "0"
+  }
+ },
+ "repo": "jacobhong082-cmd/playlist-agent"
+}
