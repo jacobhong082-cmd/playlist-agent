@@ -1,0 +1,33 @@
+{
+ "body": "Korea Word Search\n퍼즐북 · 50쪽 · 퍼즐 36개 · 단어 432개\n정가 $9.99 → 1권당 약 $3.15 (추정)",
+ "attach": [],
+ "photo_id": "AgACAgUAAyEGAAMBYDLN3QADw2sU4e45qymztvIWsAX2je7juKcdAAKHFGsbViGoVGTnsJ68QbvoAQADAgADdwADPQQ",
+ "key": "kdp-taste-of-korea-1-r0",
+ "agent": "kdp",
+ "title": "이번 주 책, 올릴까요?",
+ "asked": 1796530670.6748264,
+ "message_id": 195,
+ "reminded": false,
+ "buttons": [
+  [
+   "✅ 올리기",
+   "approve"
+  ],
+  [
+   "🔁 다시 만들기",
+   "redo"
+  ],
+  [
+   "❌ 버리기",
+   "drop"
+  ]
+ ],
+ "on_choice": {
+  "workflow": "kdp-book.yml",
+  "inputs": {
+   "book": "taste-of-korea-1",
+   "redo": "0"
+  }
+ },
+ "repo": "jacobhong082-cmd/playlist-agent"
+}
