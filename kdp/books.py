@@ -166,15 +166,22 @@ def puzzle_page(no, theme, g, place):
     _draw_grid(d, g, place, gx, gy, cell, 82, False)
     d.rounded_rectangle([gx - 26, gy - 26, gx + cell * N + 26, gy + cell * N + 26], 36, outline=90, width=7)
     ly = gy + cell * N + 70
-    wm = int(0.4 * DPI)            # 단어 목록만 여백 0.4" (KDP 최소 0.375") → 긴 단어도 16pt+로 들어감
-    cols, colw = 3, (PW - 2 * wm) / 3
-    for i, (w, k) in enumerate(theme["words"]):
-        x = wm + (i % cols) * colw
+    wm = int(0.4 * DPI)            # 단어 목록 최소 여백 0.4" (KDP 최소 0.375")
+    cols = 3
+    wf, kf = font(F_BOLD, LP), font(F_REG, LP)
+    words = theme["words"]
+    # 칸마다 가장 긴 단어 폭에 맞춰 열 너비를 정하고, 목록 전체를 퍼즐 가운데에 맞춤
+    widths = [max([max(d.textlength(w, font=wf), d.textlength(k, font=kf)) + 54
+                   for j, (w, k) in enumerate(words) if j % cols == c] or [0]) for c in range(cols)]
+    gap = min(110, (PW - 2 * wm - sum(widths)) / (cols - 1))
+    x0 = (PW - (sum(widths) + gap * (cols - 1))) / 2
+    xs = [x0 + sum(widths[:c]) + gap * c for c in range(cols)]
+    for i, (w, k) in enumerate(words):
+        x = xs[i % cols]
         y = ly + (i // cols) * 158
         d.rectangle([x, y + 14, x + 40, y + 54], outline=INK, width=4)     # 찾으면 체크하는 칸
-        wf = font(F_BOLD, LP)
         d.text((x + 54, y), w, font=wf, fill=INK)
-        d.text((x + 54, y + 76), k, font=font(F_REG, LP), fill=GRAY)
+        d.text((x + 54, y + 76), k, font=kf, fill=GRAY)
     return im
 
 
@@ -584,7 +591,10 @@ def build_cover(spec: dict, kind: str, pages: int, seed: int, back_sample: Image
         im.paste(sp_img.rotate(-90, expand=True), (b + PW + 20, b + 200))
     # 뒤표지
     bx0 = b
-    ctext(d, (bx0 + PW / 2, b + 420), spec["back_title"], font(F_SERIF, 150), INK_RGB)
+    bt = 150   # 뒤표지 제목: 재단선 안쪽 0.5"씩 여유를 두고 들어가게 크기 자동 조절
+    while d.textlength(spec["back_title"], font=font(F_SERIF, bt)) > PW - DPI and bt > 60:
+        bt -= 4
+    ctext(d, (bx0 + PW / 2, b + 420), spec["back_title"], font(F_SERIF, bt), INK_RGB)
     y = b + 640
     for line in spec["back_lines"]:
         ctext(d, (bx0 + PW / 2, y), line, font(F_REG, 66), (70, 70, 70))
