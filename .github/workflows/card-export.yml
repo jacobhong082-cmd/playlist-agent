@@ -1,0 +1,35 @@
+name: 승인 카드 재료 내보내기 (Claude 앱용)
+
+on:
+  push:  # (다시 돌아도 같은 파일을 덮어쓸 뿐이라 안전)
+    branches: ["claude/**"]
+    paths: ["music/card-export.json"]
+  workflow_dispatch:
+    inputs:
+      run_id:
+        required: true
+      episode:
+        required: true
+
+permissions:
+  contents: write
+  actions: read
+
+jobs:
+  export:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - id: v
+        run: |
+          if [ -n "${{ inputs.run_id }}" ]; then echo "run=${{ inputs.run_id }}" >> $GITHUB_OUTPUT; echo "ep=${{ inputs.episode }}" >> $GITHUB_OUTPUT
+          else python3 -c "import json;j=json.load(open('music/card-export.json'));print('run='+str(j['run_id']));print('ep='+j['episode'])" >> $GITHUB_OUTPUT; fi
+      - uses: actions/download-artifact@v4
+        with:
+          name: ${{ steps.v.outputs.ep }}-video
+          run-id: ${{ steps.v.outputs.run }}
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: ep
+      - env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: bash music/push_card.sh ep "${{ steps.v.outputs.ep }}"

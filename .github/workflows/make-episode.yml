@@ -140,6 +140,10 @@ jobs:
             out/preview.mp4
           compression-level: 0
           retention-days: 90
+      - name: 승인 카드 재료를 cards 브랜치에 (Claude 앱에도 보여 주기용)
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: bash music/push_card.sh out "$EP" || true
       - id: rel
         run: echo "url=https://github.com/${{ github.repository }}/actions/runs/${{ github.run_id }}" >> "$GITHUB_OUTPUT"
       - name: 텔레그램 미리보기 + 승인 버튼
