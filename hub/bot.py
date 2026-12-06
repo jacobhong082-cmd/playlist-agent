@@ -546,7 +546,7 @@ def main() -> None:
     if "--hello" in sys.argv:  # 설치 확인용: 메뉴 버튼 + 시험 승인 요청
         reply("🗂 <b>비서실</b> 연결 완료!\n이제 모든 에이전트의 보고와 결재가 여기로 와요. 아래 버튼만 누르면 돼요.", menu=True)
         s.ask("hub", f"hello-{int(time.time())}", "시험 승인 요청이에요", "아무 버튼이나 눌러 보세요. 바로 '접수됐어요'가 뜨고 결과가 이 메시지에 붙어요.",
-              buttons=[("👍 잘 보여요", "approve"), ("👎 이상해요", "drop")])
+              buttons=[("👍 잘 보여요", "approve"), ("👎 이상해요", "drop")], confirm=True)
         return
     if "--voice-test" in sys.argv:  # 자비스 시험: 시세 + 목소리 (AI 없이)
         import voice

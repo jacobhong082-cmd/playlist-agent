@@ -80,7 +80,13 @@ def ask_approval(book_id: str, redo: int):
             f"정가 ${lst['price_usd']} → 1권당 약 ${lst['royalty_estimate_usd']} (추정)")
     if redo:
         body += f"\n🔁 {redo}번째 다시 만든 판"
+    # Jacob: 무슨 책이 올라가는지 직접 봐야 함 → 속지 PDF · 표지 PDF · 아마존 문구를 카드 위에 같이 보냄
+    s.send_text(AGENT, f"{s._tag(AGENT)} · <b>아마존에 올라갈 문구</b>\n"
+                f"제목: {s.esc(lst['title'])}\n부제: {s.esc(lst['subtitle'])}\n"
+                f"키워드: {s.esc(', '.join(lst['keywords']))}\n\n설명:\n{s.esc(re.sub(r'<[^>]+>', ' ', lst['description'])[:2500])}")
     key = s.ask(AGENT, f"kdp-{book_id}-r{redo}", "이번 주 책, 올릴까요?", body,
+                files=[(str(out / "interior.pdf"), f"📖 속지 전체 ({info['pages']}쪽) · 눌러서 넘겨 보세요"),
+                       (str(out / "cover.pdf"), "📕 표지 (뒤 · 책등 · 앞)")],
                 photo=str(out / "preview.png"), checks=[tuple(c) for c in info["checks"]],
                 on_choice={"workflow": WORKFLOW, "inputs": {"book": book_id, "redo": str(redo)}})
     mark(book_id, status="asked", redo=redo, asked=time.strftime("%Y-%m-%d"), fingerprint=info["fingerprint"])
@@ -131,7 +137,7 @@ def deliver(book_id: str, redo: int):
         s.send_text(AGENT, desc)
     s.ask(AGENT, f"kdp-{book_id}-posted", f"'{lst['title']}' KDP에 올리셨나요?",
           "올리고 'Publish' 까지 누르셨으면 ✅ 를 눌러 주세요. 심사는 보통 72시간이에요.",
-          buttons=[("✅ KDP에 올렸음", "posted"), ("⏰ 나중에", "later")],
+          buttons=[("✅ KDP에 올렸음", "posted"), ("⏰ 나중에", "later")], confirm=True,
           on_choice={"workflow": WORKFLOW, "inputs": {"book": book_id, "redo": str(redo)}})
     mark(book_id, status="delivered", redo=redo, delivered=time.strftime("%Y-%m-%d"),
          pages=info["pages"], price=lst["price_usd"], royalty=lst["royalty_estimate_usd"])
@@ -167,7 +173,8 @@ def weekly():
         if rec.get("status") in ("delivered", "delivered_waiting"):
             s.ask(AGENT, f"kdp-{bid}-posted-{today}", f"'{spec_of(bid)['title']}' 아직 안 올리셨나요?",
                   "지난번 보낸 파일·문구로 올리면 돼요. 올렸으면 ✅",
-                  buttons=[("✅ KDP에 올렸음", "posted"), ("⏰ 나중에", "later")],
+                  buttons=[("✅ KDP에 올렸음", "posted"), ("⏰ 나중에", "later")], confirm=True,
+                  attach_from=f"kdp-{bid}-r{rec.get('redo', 0)}",
                   on_choice={"workflow": WORKFLOW, "inputs": {"book": bid, "redo": str(rec.get("redo", 0))}})
             return
     todo = [b for b in plan() if data.get(b, {}).get("status") not in ("posted", "dropped", "delivered", "delivered_waiting")]
