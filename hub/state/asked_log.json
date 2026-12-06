@@ -62,5 +62,21 @@
   "title": "이번 주 책, 올릴까요?",
   "agent": "kdp",
   "asked": 1796531386.9839692
+ },
+ "kdp-taste-of-korea-1-posted": {
+  "attach": [
+   {
+    "chat": -1005908909533,
+    "mid": 217
+   },
+   {
+    "chat": -1005908909533,
+    "mid": 218
+   }
+  ],
+  "photo_id": null,
+  "title": "'Korea Word Search' KDP에 올리셨나요?",
+  "agent": "kdp",
+  "asked": 1796531565.1581395
  }
 }
