@@ -69,16 +69,19 @@ def _auth():
     return token, chat
 
 
-def _multipart(fields: dict, file_field: str, path: str):
+def _multipart(fields: dict, file_field, path=None):
+    """file_field 가 {이름: 경로} 사전이면 파일 여러 개 (사진 앨범 sendMediaGroup 용)."""
     boundary = uuid.uuid4().hex
     out = []
     for k, v in fields.items():
         out.append(f'--{boundary}\r\nContent-Disposition: form-data; name="{k}"\r\n\r\n{v}\r\n'.encode())
-    with open(path, "rb") as f:
-        data = f.read()
-    name = os.path.basename(path)
-    out.append(f'--{boundary}\r\nContent-Disposition: form-data; name="{file_field}"; filename="{name}"\r\n'
-               f"Content-Type: application/octet-stream\r\n\r\n".encode() + data + b"\r\n")
+    files = file_field if isinstance(file_field, dict) else {file_field: path}
+    for field, fpath in files.items():
+        with open(fpath, "rb") as f:
+            data = f.read()
+        name = os.path.basename(str(fpath))
+        out.append(f'--{boundary}\r\nContent-Disposition: form-data; name="{field}"; filename="{name}"\r\n'
+                   f"Content-Type: application/octet-stream\r\n\r\n".encode() + data + b"\r\n")
     out.append(f"--{boundary}--\r\n".encode())
     return b"".join(out), f"multipart/form-data; boundary={boundary}"
 
@@ -95,7 +98,9 @@ def tg(method: str, params: dict | None = None, file: tuple[str, str] | None = N
     last = None
     for wait in (10, 30, 60, None):
         try:
-            if file:
+            if isinstance(file, dict):
+                body, ctype = _multipart(params, file)
+            elif file:
                 body, ctype = _multipart(params, file[0], file[1])
             else:
                 body, ctype = urllib.parse.urlencode(params).encode(), "application/x-www-form-urlencoded"
@@ -287,7 +292,7 @@ def ask(agent: str, key: str, title: str, body: str = "", *, photo: str | None =
             send(agent, method, {"caption": cap[:1000], "disable_notification": "true"}, file=(field, path), timeout=300)
         except Exception as e:  # noqa: BLE001
             print(f"(시안 보내기 실패 {path}: {e})")
-    attach = _MEDIA[-10:]
+    attach = _MEDIA[-20:]  # KDP: 사진 앨범 10 + 내용 목록 + PDF 2
     _MEDIA.clear()
     prev_photo = None
     if attach_from:
