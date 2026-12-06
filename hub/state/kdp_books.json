@@ -12,9 +12,13 @@
   "live_checked": "2026-12-06"
  },
  "taste-of-korea-1": {
-  "status": "asked",
+  "status": "delivered",
   "redo": 0,
   "asked": "2026-12-06",
-  "fingerprint": "867940f957bcda28"
+  "fingerprint": "867940f957bcda28",
+  "delivered": "2026-12-06",
+  "pages": 50,
+  "price": 9.99,
+  "royalty": 3.15
  }
 }
