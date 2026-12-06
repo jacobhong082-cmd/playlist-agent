@@ -1,0 +1,28 @@
+name: 승인 카드 재료 내보내기 (Claude 앱용)
+
+on:
+  workflow_dispatch:
+    inputs:
+      run_id:
+        required: true
+      episode:
+        required: true
+
+permissions:
+  contents: write
+  actions: read
+
+jobs:
+  export:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: ${{ inputs.episode }}-video
+          run-id: ${{ inputs.run_id }}
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: ep
+      - env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: bash music/push_card.sh ep "${{ inputs.episode }}"
