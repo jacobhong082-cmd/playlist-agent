@@ -12,7 +12,7 @@ on:
         description: "다시 만든 횟수"
         default: "0"
       choice:
-        description: "버튼 결과 (approve/redo/drop/posted/later). 비워 두면 주간 실행"
+        description: "버튼 결과 (approve/redo/drop/posted/later/resend). 비워 두면 주간 실행"
         default: ""
 
 concurrency:

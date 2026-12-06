@@ -69,6 +69,62 @@ def build(book_id: str, redo: int, out: Path | None = None) -> tuple[dict, Path]
     return info, out
 
 
+def contents_text(spec: dict, info: dict, lst: dict) -> str:
+    """이 책에 무엇이 들어가는지 한눈에 (Jacob 이 내용이 적절한지 판단할 수 있게)."""
+    lines = [f"📖 {lst['title']}", lst.get("subtitle", ""), f"시리즈: {lst.get('series', '')} #{lst.get('series_no', 1)}", ""]
+    if spec.get("themes"):
+        lines.append(f"🔤 단어찾기 {len(spec['themes'])}개 주제 (주제 · 들어가는 단어)")
+        for n, t in enumerate(spec["themes"], 1):
+            words = ", ".join(f"{en.title()}({ko})" for en, ko in t["words"])
+            lines.append(f"{n}. {t['title']} {t.get('ko', '')}: {words}")
+        lines.append("")
+    if spec.get("coloring"):
+        lines.append(f"🎨 색칠 {len(spec['coloring'])}장")
+        lines.append(", ".join((c.get("ko") or c.get("kind", "")) + (f"({c['en']})" if c.get("en") else "") for c in spec["coloring"]))
+        lines.append("")
+    if spec.get("designs"):
+        d = spec["designs"]
+        lines.append(f"🎨 색칠 무늬 {len(d) if isinstance(d, list) else d}장 (한 면 인쇄)")
+        lines.append("")
+    lines.append("📝 아마존 설명")
+    lines.append(re.sub(r"<[^>]+>", " ", lst["description"]).replace("  ", " ").strip())
+    lines.append("")
+    lines.append("🔎 키워드: " + " · ".join(lst["keywords"]))
+    return "\n".join(lines)
+
+
+def show_contents(book_id: str, spec: dict, info: dict, lst: dict, out: Path):
+    """승인 버튼 전에 '시안 자체'를 보냄: 표지+속지 사진 앨범, 책 내용 목록 (PDF 2개는 ask(files=)가 보냄).
+    모두 승인 요청에 묶여서, 다시 알림이 올 때도 같이 와요."""
+    _, chat = s._auth()
+    pics = sorted((out / "pages").glob("*.jpg"))
+    if not chat:
+        print("(텔레그램 설정 없음) 사진", len(pics), "장")
+        print(contents_text(spec, info, lst))
+        return
+    if pics:
+        media, files = [], {}
+        for i, p in enumerate(pics[:10]):
+            name = f"f{i}"
+            files[name] = p
+            cap = "표지 (앞·책등·뒤)" if p.name.startswith("00") else f"{int(p.stem[1:])}쪽"
+            media.append({"type": "photo", "media": f"attach://{name}", "caption": cap})
+        try:
+            r = s._send_routed(AGENT, "sendMediaGroup", {"media": json.dumps(media), "disable_notification": "true"},
+                               file=files, timeout=300)
+            for m in r.get("result", []):
+                s._MEDIA.append({"chat": m.get("chat", {}).get("id"), "mid": m.get("message_id")})
+        except Exception as e:  # 앨범이 안 되면 한 장씩
+            print("(앨범 전송 실패, 한 장씩:", e, ")")
+            for p in pics[:6]:
+                s.send(AGENT, "sendPhoto", {"caption": p.stem, "disable_notification": "true"}, file=("photo", str(p)))
+    text = contents_text(spec, info, lst)
+    for i in range(0, len(text), 3800):
+        r = s.send(AGENT, "sendMessage", {"text": text[i:i + 3800], "disable_notification": "true"})
+        res = r.get("result", {})
+        s._MEDIA.append({"chat": res.get("chat", {}).get("id"), "mid": res.get("message_id")})
+
+
 def ask_approval(book_id: str, redo: int):
     info, out = build(book_id, redo)
     spec = spec_of(book_id)
@@ -80,10 +136,7 @@ def ask_approval(book_id: str, redo: int):
             f"정가 ${lst['price_usd']} → 1권당 약 ${lst['royalty_estimate_usd']} (추정)")
     if redo:
         body += f"\n🔁 {redo}번째 다시 만든 판"
-    # Jacob: 무슨 책이 올라가는지 직접 봐야 함 → 속지 PDF · 표지 PDF · 아마존 문구를 카드 위에 같이 보냄
-    s.send_text(AGENT, f"{s._tag(AGENT)} · <b>아마존에 올라갈 문구</b>\n"
-                f"제목: {s.esc(lst['title'])}\n부제: {s.esc(lst['subtitle'])}\n"
-                f"키워드: {s.esc(', '.join(lst['keywords']))}\n\n설명:\n{s.esc(re.sub(r'<[^>]+>', ' ', lst['description'])[:2500])}")
+    show_contents(book_id, spec, info, lst, out)
     key = s.ask(AGENT, f"kdp-{book_id}-r{redo}", "이번 주 책, 올릴까요?", body,
                 files=[(str(out / "interior.pdf"), f"📖 속지 전체 ({info['pages']}쪽) · 눌러서 넘겨 보세요"),
                        (str(out / "cover.pdf"), "📕 표지 (뒤 · 책등 · 앞)")],
@@ -146,6 +199,8 @@ def deliver(book_id: str, redo: int):
 def handle_choice(book_id: str, redo: int, choice: str):
     if choice == "approve":
         deliver(book_id, redo)
+    elif choice == "resend":   # 같은 판을 시안과 함께 다시 물어봄 (승인 카드 형식이 바뀌었을 때 등)
+        ask_approval(book_id, redo)
     elif choice == "redo":
         ask_approval(book_id, redo + 1)
     elif choice == "drop":

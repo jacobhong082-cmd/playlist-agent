@@ -635,6 +635,33 @@ def listing(spec: dict, kind: str, pages: int) -> dict:
     }
 
 
+def save_page_previews(pages: list, cover_img, folder: Path, n: int = 9) -> list[Path]:
+    """승인 카드용: 표지 + 속지를 고르게 뽑아 폰에서 보기 좋은 크기(JPG)로 저장 (최대 10장 = 텔레그램 앨범 한 묶음)."""
+    folder.mkdir(parents=True, exist_ok=True)
+    for f in folder.glob("*.jpg"):
+        f.unlink()
+    total = len(pages)
+    # 빈 면(거의 흰 페이지)은 건너뛰고 내용 있는 쪽만 고름
+    def blank(im):
+        g = im.convert("L").resize((60, 78))
+        return sum(1 for v in g.getdata() if v < 200) < 20
+    idx = [i for i in range(total) if not blank(pages[i])]
+    pick = sorted({idx[round(k * (len(idx) - 1) / (n - 1))] for k in range(n)}) if len(idx) > n else idx
+    paths = []
+    c = cover_img.convert("RGB")
+    c.thumbnail((1600, 1600))
+    p0 = folder / "00_cover.jpg"
+    c.save(p0, "JPEG", quality=85)
+    paths.append(p0)
+    for i in pick[: n]:
+        im = pages[i].convert("RGB")
+        im.thumbnail((1100, 1400))
+        pth = folder / f"p{i + 1:03d}.jpg"
+        im.save(pth, "JPEG", quality=85)
+        paths.append(pth)
+    return paths
+
+
 def make_book(spec: dict, out: Path, seed: int | None = None) -> dict:
     out.mkdir(parents=True, exist_ok=True)
     seed = seed if seed is not None else int(hashlib.sha1(spec["id"].encode()).hexdigest()[:6], 16)
@@ -653,6 +680,7 @@ def make_book(spec: dict, out: Path, seed: int | None = None) -> dict:
     save_pdf(pages, out / "interior.pdf")
     cover_img.save(out / "cover.pdf", "PDF", resolution=DPI)
     preview(cover_img, samples, out / "preview.png")
+    save_page_previews(pages, cover_img, out / "pages")
     lst = listing(spec, kind, len(pages))
     (out / "listing.json").write_text(json.dumps(lst, ensure_ascii=False, indent=1))
     return {"id": spec["id"], "kind": kind, "seed": seed, "pages": len(pages), "cover": cinfo,
