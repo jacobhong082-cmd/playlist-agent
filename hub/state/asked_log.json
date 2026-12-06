@@ -78,5 +78,69 @@
   "title": "'Korea Word Search' KDP에 올리셨나요?",
   "agent": "kdp",
   "asked": 1796531614.0145144
+ },
+ "kdp-taste-of-korea-1-posted-2026-12-06": {
+  "attach": [
+   {
+    "chat": -1005908909533,
+    "mid": 196
+   },
+   {
+    "chat": -1005908909533,
+    "mid": 197
+   },
+   {
+    "chat": -1005908909533,
+    "mid": 198
+   },
+   {
+    "chat": -1005908909533,
+    "mid": 199
+   },
+   {
+    "chat": -1005908909533,
+    "mid": 200
+   },
+   {
+    "chat": -1005908909533,
+    "mid": 201
+   },
+   {
+    "chat": -1005908909533,
+    "mid": 202
+   },
+   {
+    "chat": -1005908909533,
+    "mid": 203
+   },
+   {
+    "chat": -1005908909533,
+    "mid": 204
+   },
+   {
+    "chat": -1005908909533,
+    "mid": 205
+   },
+   {
+    "chat": -1005908909533,
+    "mid": 206
+   },
+   {
+    "chat": -1005908909533,
+    "mid": 207
+   },
+   {
+    "chat": -1005908909533,
+    "mid": 208
+   },
+   {
+    "chat": -1005908909533,
+    "mid": 209
+   }
+  ],
+  "photo_id": "AgACAgUAAyEGAAMBYDLN3QADw2sU4e45qymztvIWsAX2je7juKcdAAKHFGsbViGoVGTnsJ68QbvoAQADAgADdwADPQQ",
+  "title": "'Korea Word Search' 아직 안 올리셨나요?",
+  "agent": "kdp",
+  "asked": 1796545357.515399
  }
 }
