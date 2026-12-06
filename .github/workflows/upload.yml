@@ -14,7 +14,7 @@ on:
   # (브랜치 push 트리거 제거: main을 브랜치에 합칠 때마다 옛 승인 요청·업로드가 다시 실행돼 중복 알림이 갔음)
 
 permissions:
-  contents: read
+  contents: write
   actions: read
 
 jobs:
@@ -45,7 +45,35 @@ jobs:
           run-id: ${{ steps.v.outputs.run_id }}
           github-token: ${{ secrets.GITHUB_TOKEN }}
           path: ep
+      - name: 폰으로 올릴 파일 만들기 (API 심사 전 · 2GB 이하로)
+        id: phone
+        if: steps.v.outputs.choice == 'approve' && (vars.UPLOAD_MODE || 'manual') == 'manual'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          EP: ${{ steps.v.outputs.episode }}
+          RUN: ${{ steps.v.outputs.run_id }}
+        run: |
+          sudo apt-get update -q && sudo apt-get install -y -q ffmpeg
+          SIZE=$(stat -c %s ep/video.mp4); DUR=$(ffprobe -v error -show_entries format=duration -of csv=p=0 ep/video.mp4)
+          if [ "$SIZE" -gt 1900000000 ]; then
+            KB=$(python3 -c "print(int(1850e6*8/$DUR/1000) - 200)")
+            ffmpeg -y -v error -i ep/video.mp4 -c:v libx264 -preset veryfast -b:v ${KB}k -maxrate ${KB}k -bufsize $((KB*2))k \
+              -c:a copy -movflags +faststart ep/phone.mp4
+          else cp ep/video.mp4 ep/phone.mp4; fi
+          ls -la ep/phone.mp4
+          TAG="$EP-$RUN"; FILE="Yunseul_$EP.mp4"; cp ep/phone.mp4 "$FILE"
+          gh release view "$TAG" -R "$GITHUB_REPOSITORY" >/dev/null 2>&1 || \
+            gh release create "$TAG" -R "$GITHUB_REPOSITORY" --prerelease --target main -t "$EP 폰 업로드용" -n "유튜브 앱으로 직접 올리기 위한 파일"
+          gh release upload "$TAG" "$FILE" -R "$GITHUB_REPOSITORY" --clobber
+          echo "url=https://github.com/$GITHUB_REPOSITORY/releases/download/$TAG/$FILE" >> "$GITHUB_OUTPUT"
+      - name: 폰 업로드 안내 보내기
+        if: steps.phone.outcome == 'success'
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: python music/manual_upload.py ep "${{ steps.phone.outputs.url }}"
       - name: 올리기
+        if: steps.v.outputs.choice != 'approve' || (vars.UPLOAD_MODE || 'manual') != 'manual'
         env:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
