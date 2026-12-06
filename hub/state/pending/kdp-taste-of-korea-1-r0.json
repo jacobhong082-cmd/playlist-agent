@@ -1,12 +1,69 @@
 {
  "body": "Korea Word Search\n퍼즐북 · 50쪽 · 퍼즐 36개 · 단어 432개\n정가 $9.99 → 1권당 약 $3.15 (추정)",
- "attach": [],
+ "attach": [
+  {
+   "chat": -1005908909533,
+   "mid": 196
+  },
+  {
+   "chat": -1005908909533,
+   "mid": 197
+  },
+  {
+   "chat": -1005908909533,
+   "mid": 198
+  },
+  {
+   "chat": -1005908909533,
+   "mid": 199
+  },
+  {
+   "chat": -1005908909533,
+   "mid": 200
+  },
+  {
+   "chat": -1005908909533,
+   "mid": 201
+  },
+  {
+   "chat": -1005908909533,
+   "mid": 202
+  },
+  {
+   "chat": -1005908909533,
+   "mid": 203
+  },
+  {
+   "chat": -1005908909533,
+   "mid": 204
+  },
+  {
+   "chat": -1005908909533,
+   "mid": 205
+  },
+  {
+   "chat": -1005908909533,
+   "mid": 206
+  },
+  {
+   "chat": -1005908909533,
+   "mid": 207
+  },
+  {
+   "chat": -1005908909533,
+   "mid": 208
+  },
+  {
+   "chat": -1005908909533,
+   "mid": 209
+  }
+ ],
  "photo_id": "AgACAgUAAyEGAAMBYDLN3QADw2sU4e45qymztvIWsAX2je7juKcdAAKHFGsbViGoVGTnsJ68QbvoAQADAgADdwADPQQ",
  "key": "kdp-taste-of-korea-1-r0",
  "agent": "kdp",
  "title": "이번 주 책, 올릴까요?",
- "asked": 1796530670.6748264,
- "message_id": 195,
+ "asked": 1796531386.9839692,
+ "message_id": 210,
  "reminded": false,
  "buttons": [
   [
