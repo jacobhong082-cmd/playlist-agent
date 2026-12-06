@@ -1,0 +1,42 @@
+{
+ "body": "🤖 자동으로 만든 회차예요 (3시간). 위 장면 사진을 보고 어색한 장면이 있으면 ❌를 눌러 주세요.\n\n🖼 이 사진 = 유튜브 썸네일 · 위 영상 = 미리보기\nChristmas Jazz by the Fireplace 🔥 Cozy Winter Night | 3 Hours of Relaxing Jazz Piano for Sleep\n\n0:00 Crackling Logs\n3:27 Stockings on the Mantel\n6:54 Tree Lights Glow\n11:56 Blanket and a Book\n16:58 Embers at Midnight\n20:25 Pine and Woodsmoke\n23:52 Mistletoe Doorway\n27:19 Warm Socks, Cold Night\n30:46 The Last Ornament\n35:48 Fire Burning Low\n40:50 Snow Against the Glass\n44:17 Cocoa by the Hearth\n47:44 Quiet Living Room\n51:11 Ribbons and Paper\n54:38 Soft Glow of the Star\n59:40 Family Asleep Upstairs\n63:07 Holding Your Hands Near the Fire\n66:34 Silent Snowfall Outside\n71:36 One More Log\n75:03 Holly on the Windowsill\n78:30 Wreath on the Door\n83:32 Bells Far Away\n86:59 Peppermint Swing\n90:26 Candy Cane Waltz\n95:28 Snow Globe\n98:55 Mittens and Scarves\n102:22 Pine Needles\n105:49 Sled Down the Hill\n110:51 Twi",
+ "attach": [
+  {
+   "chat": -1005908909533,
+   "mid": 191
+  },
+  {
+   "chat": -1005908909533,
+   "mid": 192
+  }
+ ],
+ "photo_id": "AgACAgUAAyEGAAMBYDLN3QADwWsU3KN4AqomU2dwM2Mml13Q-caLAAKFFGsbViGoVF_3YNncaom-AQADAgADeQADPQQ",
+ "key": "pl-ep03-780963",
+ "agent": "playlist",
+ "title": "새 플레이리스트 영상 어때요?",
+ "asked": 1796529315.9768312,
+ "message_id": 193,
+ "reminded": false,
+ "buttons": [
+  [
+   "✅ 올리기",
+   "approve"
+  ],
+  [
+   "🔁 다시 만들기",
+   "redo"
+  ],
+  [
+   "❌ 버리기",
+   "drop"
+  ]
+ ],
+ "on_choice": {
+  "workflow": "upload.yml",
+  "inputs": {
+   "run_id": "47591780963",
+   "episode": "ep03"
+  }
+ },
+ "repo": "jacobhong082-cmd/playlist-agent"
+}
