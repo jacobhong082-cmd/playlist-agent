@@ -254,6 +254,10 @@ def handle_callback(cb: dict) -> None:
             result = f"{label} · {kst(time.time())}"
             if choice in DONE_CHOICES:
                 close_siblings(key, group_of(key, item))
+            hrs = ((item or {}).get("snooze") or {}).get(choice)
+            if hrs:
+                snooze(item, choice, hrs)
+                result += f" · {kst(time.time() + hrs * 3600)}에 다시 여쭐게요"
             oc = (item or {}).get("on_choice")
             if oc and oc.get("workflow"):
                 ok, why = dispatch(oc.get("repo") or item.get("repo") or s.HUB_REPO, oc["workflow"],
@@ -510,6 +514,18 @@ def sunday_close(now: datetime | None = None) -> None:
 
 
 # ---------------------------------------------------------------- 24시간 리마인드
+def snooze(item: dict, choice: str, hrs: float) -> None:
+    """'나중에'·'초안만' 같은 버튼 → N시간 뒤 같은 카드를 시안과 함께 한 번만 다시 보냄 (reminders.json)."""
+    it = {k: v for k, v in item.items() if not k.startswith("_")}
+    for _ in range(3):
+        items, sha = s.state_get("reminders", [])
+        items = [r for r in (items or []) if (r.get("reask") or {}).get("key") != it["key"]]  # 같은 카드는 하나만
+        items.append({"at": time.time() + hrs * 3600, "agent": it.get("agent", "hub"),
+                      "title": it.get("title", ""), "reask": it, "after": choice})
+        if s.state_put("reminders", items, sha, f"다시 여쭐 예약: {it['key']} ({hrs}h)"):
+            return
+
+
 def send_due_reminders() -> None:
     """hub/state/reminders.json 에 적어 둔 '나중에 알려 줘'를 그 시각이 지나면 보냄 (토큰 0, 비서실이 깨어 있을 때마다 확인)."""
     items, sha = s.state_get("reminders", [])
@@ -519,6 +535,19 @@ def send_due_reminders() -> None:
     for it in items:
         if it.get("at", 0) <= now:
             try:
+                if it.get("reask"):  # 미뤄 둔 확인 카드 다시 보내기 (그 사이 이미 눌렀으면 건너뜀)
+                    item = it["reask"]
+                    d = s.decision(item["key"])
+                    if d and d != it.get("after"):
+                        sent += 1  # 이미 다른 답을 눌렀음 → 예약만 지움
+                        continue
+                    head = ("📝 초안으로 두셨던 건이에요. 이제 올리셨나요?" if it.get("after") == "draft"
+                            else "⏰ 말씀하신 대로 다시 여쭤요.")
+                    msg = s.resend_ask(item, head)
+                    s.register_pending({**item, "asked": time.time(), "reminded": True,
+                                        "message_id": (msg or {}).get("message_id", item.get("message_id"))})
+                    sent += 1
+                    continue
                 s.notify(it.get("agent", "hub"), it["title"], it.get("body", ""), level="urgent")
                 sent += 1
                 continue

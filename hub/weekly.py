@@ -236,8 +236,13 @@ def project_rows(start: datetime, now: datetime, d: dict, kdp_entry, pend: list)
         "next": (f"승인 대기 {len(w)}건 · " if w else "") + "다음 책은 일요일 오전 10시 자동 제작"})
     # 플레이리스트
     dec, _ = s.state_get("decisions", {})
-    eps = sorted({bot.group_of(k) for k, v in (dec or {}).items()
-                  if k.startswith("pl-ep") and v.get("choice") == "approve" and t0 <= v.get("time", 0) <= t1})
+    # 폰으로 직접 올리는 동안은 '✅ 올렸어'(pl-epXX-upl) 를 센다. 그 카드가 없던 회차는 승인 = 업로드(API 방식)
+    log, _ = s.state_get("asked_log", {})
+    manual = {k.split("-upl")[0] for k in list(log or {}) + list(dec or {}) if "-upl" in k}
+    eps = sorted({bot.group_of(k).split("-upl")[0] for k, v in (dec or {}).items()
+                  if k.startswith("pl-ep") and t0 <= v.get("time", 0) <= t1
+                  and ((v.get("choice") == "posted" and "-upl" in k)
+                       or (v.get("choice") == "approve" and "-upl" not in k and bot.group_of(k) not in manual))})
     views = d.get("views_gain")
     w = wait("playlist")
     rows.append({"id": "playlist", "goals": [
