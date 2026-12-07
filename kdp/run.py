@@ -189,11 +189,17 @@ def deliver(book_id: str, redo: int):
     else:
         s.send_text(AGENT, desc)
     s.ask(AGENT, f"kdp-{book_id}-posted", f"'{lst['title']}' KDP에 올리셨나요?",
-          "올리고 'Publish' 까지 누르셨으면 ✅ 를 눌러 주세요. 심사는 보통 72시간이에요.",
-          buttons=[("✅ KDP에 올렸음", "posted"), ("⏰ 나중에", "later")], confirm=True,
+          "'Publish' 까지 눌렀으면 ✅, 'Save as Draft' 로 저장만 했으면 📝 를 눌러 주세요. 심사는 보통 72시간이에요.",
+          buttons=KDP_BUTTONS, confirm=True,
           on_choice={"workflow": WORKFLOW, "inputs": {"book": book_id, "redo": str(redo)}})
     mark(book_id, status="delivered", redo=redo, delivered=time.strftime("%Y-%m-%d"),
          pages=info["pages"], price=lst["price_usd"], royalty=lst["royalty_estimate_usd"])
+
+
+# Publish 까지 = posted · 초안 저장만 = draft (알림 멈춤, 파일 고칠 때까지) · 나중에 = 다음 일요일 다시
+KDP_BUTTONS = [("✅ Publish 눌렀어", "posted"), ("📝 초안만 저장", "draft"), ("⏰ 나중에", "later")]
+WAITING = ("delivered", "delivered_waiting")       # 일요일마다 '아직 안 올리셨나요?' 다시 물음
+PARKED = ("posted", "dropped", "draft_saved") + WAITING  # 새로 만들지 않음
 
 
 def handle_choice(book_id: str, redo: int, choice: str):
@@ -209,6 +215,10 @@ def handle_choice(book_id: str, redo: int, choice: str):
     elif choice == "posted":
         mark(book_id, status="posted", posted=time.strftime("%Y-%m-%d"))
         s.notify(AGENT, "✅ 출간 기록했어요", "아마존에 보이기까지 보통 72시간이에요. 3일 뒤 일요일 점검 때 확인 알림을 드릴게요.")
+    elif choice == "draft":
+        mark(book_id, status="draft_saved", draft_saved=time.strftime("%Y-%m-%d"))
+        s.notify(AGENT, "📝 초안 저장으로 기록했어요", "이 책 '아직 안 올리셨나요?' 알림은 멈출게요. "
+                 "파일을 고쳐서 다시 보내 드릴 때 그때 Publish 하시면 돼요.")
     elif choice == "later":
         mark(book_id, status="delivered_waiting")
         s.notify(AGENT, "⏰ 알겠어요", "다음 일요일에 다시 여쭤볼게요. 파일과 문구는 위 메시지에 그대로 있어요.")
@@ -225,14 +235,14 @@ def weekly():
             mark(bid, live_checked=today)
     # 받아 두고 아직 안 올린 책이 있으면 새 책 대신 그 책을 다시 물어봄
     for bid, rec in data.items():
-        if rec.get("status") in ("delivered", "delivered_waiting"):
+        if rec.get("status") in WAITING:
             s.ask(AGENT, f"kdp-{bid}-posted-{today}", f"'{spec_of(bid)['title']}' 아직 안 올리셨나요?",
-                  "지난번 보낸 파일·문구로 올리면 돼요. 올렸으면 ✅",
-                  buttons=[("✅ KDP에 올렸음", "posted"), ("⏰ 나중에", "later")], confirm=True,
+                  "지난번 보낸 파일·문구로 올리면 돼요. Publish 까지 눌렀으면 ✅, 초안 저장만 했으면 📝",
+                  buttons=KDP_BUTTONS, confirm=True,
                   attach_from=f"kdp-{bid}-r{rec.get('redo', 0)}",
                   on_choice={"workflow": WORKFLOW, "inputs": {"book": bid, "redo": str(rec.get("redo", 0))}})
             return
-    todo = [b for b in plan() if data.get(b, {}).get("status") not in ("posted", "dropped", "delivered", "delivered_waiting")]
+    todo = [b for b in plan() if data.get(b, {}).get("status") not in PARKED]
     asked = [b for b in todo if data.get(b, {}).get("status") == "asked"]
     if asked:
         print("결재 대기 중인 책이 있어 새로 만들지 않음:", asked[0])

@@ -15,7 +15,7 @@ on:
 
 permissions:
   contents: write
-  actions: read
+  actions: write   # '올렸어' 카드 → 비서실 듣기 모드 깨우기
 
 jobs:
   upload:
@@ -66,12 +66,13 @@ jobs:
             gh release create "$TAG" -R "$GITHUB_REPOSITORY" --prerelease --target main -t "$EP 폰 업로드용" -n "유튜브 앱으로 직접 올리기 위한 파일"
           gh release upload "$TAG" "$FILE" -R "$GITHUB_REPOSITORY" --clobber
           echo "url=https://github.com/$GITHUB_REPOSITORY/releases/download/$TAG/$FILE" >> "$GITHUB_OUTPUT"
-      - name: 폰 업로드 안내 보내기
+      - name: 폰 업로드 안내 보내기 (+ '올렸어' 버튼)
         if: steps.phone.outcome == 'success'
         env:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
-        run: python music/manual_upload.py ep "${{ steps.phone.outputs.url }}"
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: python music/manual_upload.py ep "${{ steps.phone.outputs.url }}" "${{ steps.v.outputs.episode }}" "${{ steps.v.outputs.run_id }}"
       - name: 올리기
         if: steps.v.outputs.choice != 'approve' || (vars.UPLOAD_MODE || 'manual') != 'manual'
         env:

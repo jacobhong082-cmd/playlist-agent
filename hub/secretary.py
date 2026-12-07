@@ -57,7 +57,11 @@ TOPICS = {
 # 승인 버튼 기본 세트
 APPROVE_BUTTONS = [("✅ 올리기", "approve"), ("🔁 다시 만들기", "redo"), ("❌ 버리기", "drop")]
 CHOICE_LABEL = {"approve": "✅ 승인", "redo": "🔁 다시 만들기", "drop": "❌ 버림",
-                "retry": "🔁 다시 실행", "skip": "🔕 오늘은 쉬기"}
+                "retry": "🔁 다시 실행", "skip": "🔕 오늘은 쉬기",
+                "posted": "✅ 올렸어요", "draft": "📝 초안만 저장", "later": "⏰ 나중에"}
+
+# Jacob 이 직접 올리는 일(KDP 책·유튜브 폰 업로드) 확인 버튼. 한 번 누르면 기록되고 알림이 멈춰요.
+UPLOAD_BUTTONS = [("✅ 올렸어", "posted"), ("📝 초안만 저장", "draft"), ("⏰ 나중에", "later")]
 
 
 # ---------------------------------------------------------------- 텔레그램 기본
@@ -268,7 +272,8 @@ NO_CONTENT_WARN = "⚠️ 이 요청엔 확인할 시안이 안 붙었어요. �
 def ask(agent: str, key: str, title: str, body: str = "", *, photo: str | None = None,
         buttons: list[tuple[str, str]] | None = None, checks: list[tuple[bool, str]] | None = None,
         on_choice: dict | None = None, repo: str | None = None, files: list | None = None,
-        attach_from: str | None = None, confirm: bool = False) -> str:
+        attach_from: str | None = None, confirm: bool = False,
+        snooze: dict | None = None) -> str:
     """승인 요청 (소리 남). key 는 이 요청의 고유 이름 (예: 'pl-2026-11-25').
     on_choice = {"workflow": "upload.yml", "inputs": {...}} 을 주면, 버튼을 누를 때
     비서실이 그 워크플로를 바로 실행합니다 (inputs 에 choice 가 함께 들어감).
@@ -278,6 +283,8 @@ def ask(agent: str, key: str, title: str, body: str = "", *, photo: str | None =
       · files=[경로 또는 (경로, 설명)] → PDF·사진 등을 카드 바로 위에 보내고 시안으로 묶어요.
       · attach_from='예전 key' → 그 요청의 시안을 다시 붙여요 (예: '올리셨나요?' 확인).
       · confirm=True → Jacob 이 직접 한 일을 확인만 하는 질문 (그래도 시안이 있으면 붙여요).
+      · snooze={"later": 24} → 그 버튼을 누르면 N시간 뒤 같은 카드(시안 포함)를 한 번 다시 보냄.
+        자기 워크플로가 '나중에'를 따로 처리하는 곳(KDP)은 넣지 마세요 (중복 알림).
       시안이 하나도 없으면 카드에 ⚠️ 경고가 붙고 비서실 방에 기록돼요.
     돌려주는 값: 실제로 쓴 key."""
     key = _short_key(key)
@@ -335,7 +342,7 @@ def ask(agent: str, key: str, title: str, body: str = "", *, photo: str | None =
         "body": body[:900], "attach": attach, "photo_id": photo_id,
         "key": key, "agent": agent, "title": title, "asked": time.time(),
         "message_id": (msg or {}).get("message_id"), "reminded": False,
-        "buttons": buttons, "on_choice": on_choice,
+        "buttons": buttons, "on_choice": on_choice, "snooze": snooze or {},
         "repo": repo or os.environ.get("GITHUB_REPOSITORY", ""),
     }
     register_pending(item)
