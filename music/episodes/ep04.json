@@ -1,0 +1,222 @@
+{
+ "id": "ep04",
+ "title": "Christmas in Seoul 🎄 Snowy Night Jazz | Cozy Christmas Jazz for Relax, Study & Sleep",
+ "thumb_line1": "christmas in seoul",
+ "thumb_line2": "",
+ "seconds": 210,
+ "crossfade": 3,
+ "songs": [
+  {
+   "slug": "ep04_01_first_snow_in_seoul",
+   "title": "First Snow in Seoul",
+   "caption": "christmas jazz piano trio, soft sleigh bells, brushed snare, warm upright bass, cozy and festive, instrumental, no vocals, steady volume, no sudden drops, christmas night in Seoul, snow over city lights, festive streets, warm cafes, magical and calm",
+   "lyrics": "[Instrumental]",
+   "bpm": 76,
+   "keyscale": "F major",
+   "instrumental": true,
+   "clip": "6984384"
+  },
+  {
+   "slug": "ep04_02_lights_over_the_city",
+   "title": "Lights Over the City",
+   "caption": "celesta and piano lullaby, gentle music box feel, soft strings, wintry, instrumental, no vocals, steady volume, no sudden drops, christmas night in Seoul, snow over city lights, festive streets, warm cafes, magical and calm",
+   "lyrics": "[Instrumental]",
+   "bpm": 66,
+   "keyscale": "C major",
+   "instrumental": true,
+   "clip": "40718717"
+  },
+  {
+   "slug": "ep04_03_christmas_eve_on_the_street",
+   "title": "Christmas Eve on the Street",
+   "caption": "upbeat christmas big band swing, bright brass, sleigh bells, walking bass, joyful and festive, instrumental, no vocals, steady volume, no sudden drops, christmas night in Seoul, snow over city lights, festive streets, warm cafes, magical and calm",
+   "lyrics": "[Instrumental]",
+   "bpm": 132,
+   "keyscale": "Bb major",
+   "instrumental": true,
+   "clip": "19309492"
+  },
+  {
+   "slug": "ep04_04_warm_hands_in_a_seoul_caf",
+   "title": "Warm Hands in a Seoul Café",
+   "caption": "vibraphone and rhodes, soft jingle bells, snowy evening, mellow, instrumental, no vocals, steady volume, no sudden drops, christmas night in Seoul, snow over city lights, festive streets, warm cafes, magical and calm",
+   "lyrics": "[Instrumental]",
+   "bpm": 72,
+   "keyscale": "G major",
+   "instrumental": true,
+   "clip": "38734542"
+  },
+  {
+   "slug": "ep04_05_bells_down_the_alley",
+   "title": "Bells Down the Alley",
+   "caption": "warm acoustic guitar and glockenspiel, fireside folk jazz, gentle, instrumental, no vocals, steady volume, no sudden drops, christmas night in Seoul, snow over city lights, festive streets, warm cafes, magical and calm",
+   "lyrics": "[Instrumental]",
+   "bpm": 70,
+   "keyscale": "D major",
+   "instrumental": true,
+   "clip": "30152712"
+  },
+  {
+   "slug": "ep04_06_snow_on_the_han_river",
+   "title": "Snow on the Han River",
+   "caption": "cheerful christmas jazz piano trio, bouncy swing, jingle bells, playful, instrumental, no vocals, steady volume, no sudden drops, christmas night in Seoul, snow over city lights, festive streets, warm cafes, magical and calm",
+   "lyrics": "[Instrumental]",
+   "bpm": 120,
+   "keyscale": "F major",
+   "instrumental": true,
+   "clip": "6135316"
+  },
+  {
+   "slug": "ep04_07_cathedral_lights",
+   "title": "Cathedral Lights",
+   "caption": "tenor saxophone christmas ballad, piano comping, soft bass, candlelight, instrumental, no vocals, steady volume, no sudden drops, christmas night in Seoul, snow over city lights, festive streets, warm cafes, magical and calm",
+   "lyrics": "[Instrumental]",
+   "bpm": 64,
+   "keyscale": "Eb major",
+   "instrumental": true,
+   "clip": "35265480"
+  },
+  {
+   "slug": "ep04_08_night_market_glow",
+   "title": "Night Market Glow",
+   "caption": "christmas bossa nova, nylon guitar, light shaker, soft flute, sleigh bells, instrumental, no vocals, steady volume, no sudden drops, christmas night in Seoul, snow over city lights, festive streets, warm cafes, magical and calm",
+   "lyrics": "[Instrumental]",
+   "bpm": 80,
+   "keyscale": "A major",
+   "instrumental": true,
+   "clip": "31251625"
+  },
+  {
+   "slug": "ep04_09_last_subway_on_christmas_eve",
+   "title": "Last Subway on Christmas Eve",
+   "caption": "festive gypsy jazz, fast acoustic guitar, violin, sleigh bells, merry, instrumental, no vocals, steady volume, no sudden drops, christmas night in Seoul, snow over city lights, festive streets, warm cafes, magical and calm",
+   "lyrics": "[Instrumental]",
+   "bpm": 140,
+   "keyscale": "G major",
+   "instrumental": true,
+   "clip": "34818986"
+  },
+  {
+   "slug": "ep04_10_rooftop_snowfall",
+   "title": "Rooftop Snowfall",
+   "caption": "solo felt piano, slow and tender, winter night, soft sustain, instrumental, no vocals, steady volume, no sudden drops, christmas night in Seoul, snow over city lights, festive streets, warm cafes, magical and calm",
+   "lyrics": "[Instrumental]",
+   "bpm": 60,
+   "keyscale": "Ab major",
+   "instrumental": true,
+   "clip": "38734536"
+  },
+  {
+   "slug": "ep04_11_neon_and_snowflakes",
+   "title": "Neon and Snowflakes",
+   "caption": "lofi christmas jazz hop, dusty piano, vinyl crackle, soft bells, gentle drums, instrumental, no vocals, steady volume, no sudden drops, christmas night in Seoul, snow over city lights, festive streets, warm cafes, magical and calm",
+   "lyrics": "[Instrumental]",
+   "bpm": 78,
+   "keyscale": "E minor",
+   "instrumental": true,
+   "clip": "31251629"
+  },
+  {
+   "slug": "ep04_12_gift_wrapped_in_red",
+   "title": "Gift Wrapped in Red",
+   "caption": "happy christmas boogie woogie piano, upright bass, snappy drums, instrumental, no vocals, steady volume, no sudden drops, christmas night in Seoul, snow over city lights, festive streets, warm cafes, magical and calm",
+   "lyrics": "[Instrumental]",
+   "bpm": 126,
+   "keyscale": "C major",
+   "instrumental": true,
+   "clip": "20620463"
+  },
+  {
+   "slug": "ep04_13_waiting_at_the_crosswalk",
+   "title": "Waiting at the Crosswalk",
+   "caption": "clarinet and celesta waltz, light strings, snowfall, sweet and calm, instrumental, no vocals, steady volume, no sudden drops, christmas night in Seoul, snow over city lights, festive streets, warm cafes, magical and calm",
+   "lyrics": "[Instrumental]",
+   "bpm": 84,
+   "keyscale": "F major",
+   "instrumental": true,
+   "clip": "38734540"
+  },
+  {
+   "slug": "ep04_14_tree_lights_in_the_square",
+   "title": "Tree Lights in the Square",
+   "caption": "jazz guitar trio, chord melody, brushed snare, cozy cafe at christmas, instrumental, no vocals, steady volume, no sudden drops, christmas night in Seoul, snow over city lights, festive streets, warm cafes, magical and calm",
+   "lyrics": "[Instrumental]",
+   "bpm": 74,
+   "keyscale": "C major",
+   "instrumental": true,
+   "clip": "40834925"
+  },
+  {
+   "slug": "ep04_15_steam_from_the_street_stall",
+   "title": "Steam From the Street Stall",
+   "caption": "upbeat christmas bossa, bright flute, shaker, jingle bells, sunny winter, instrumental, no vocals, steady volume, no sudden drops, christmas night in Seoul, snow over city lights, festive streets, warm cafes, magical and calm",
+   "lyrics": "[Instrumental]",
+   "bpm": 112,
+   "keyscale": "D major",
+   "instrumental": true,
+   "clip": "35094116"
+  },
+  {
+   "slug": "ep04_16_walking_home_in_the_snow",
+   "title": "Walking Home in the Snow",
+   "caption": "flugelhorn and piano, warm holiday ballad, soft bass, instrumental, no vocals, steady volume, no sudden drops, christmas night in Seoul, snow over city lights, festive streets, warm cafes, magical and calm",
+   "lyrics": "[Instrumental]",
+   "bpm": 62,
+   "keyscale": "Db major",
+   "instrumental": true,
+   "clip": "31964942"
+  },
+  {
+   "slug": "ep04_17_seoul_under_white",
+   "title": "Seoul Under White",
+   "caption": "strings and harp, soft piano, silent snowy night, peaceful, instrumental, no vocals, steady volume, no sudden drops, christmas night in Seoul, snow over city lights, festive streets, warm cafes, magical and calm",
+   "lyrics": "[Instrumental]",
+   "bpm": 58,
+   "keyscale": "D major",
+   "instrumental": true,
+   "clip": "31251627"
+  },
+  {
+   "slug": "ep04_18_window_of_a_bakery",
+   "title": "Window of a Bakery",
+   "caption": "swinging hammond organ christmas groove, handclaps, sleigh bells, warm and fun, instrumental, no vocals, steady volume, no sudden drops, christmas night in Seoul, snow over city lights, festive streets, warm cafes, magical and calm",
+   "lyrics": "[Instrumental]",
+   "bpm": 116,
+   "keyscale": "Eb major",
+   "instrumental": true,
+   "clip": "6305999"
+  },
+  {
+   "slug": "ep04_19_merry_christmas_seoul",
+   "title": "Merry Christmas, Seoul",
+   "caption": "slowest christmas lullaby, solo piano and soft strings, peaceful ending, instrumental, no vocals, steady volume, no sudden drops, christmas night in Seoul, snow over city lights, festive streets, warm cafes, magical and calm",
+   "lyrics": "[Instrumental]",
+   "bpm": 52,
+   "keyscale": "F major",
+   "instrumental": true,
+   "clip": "39880271"
+  }
+ ],
+ "visual": "real",
+ "library": "music/auto/clips.json",
+ "theme": "xmas_seoul",
+ "genre": "xmas",
+ "tags": [
+  "christmas jazz",
+  "christmas coffee shop",
+  "cozy christmas",
+  "christmas music instrumental",
+  "christmas cafe ambience",
+  "winter jazz",
+  "fireplace jazz",
+  "relaxing christmas music",
+  "jazz playlist"
+ ],
+ "hashtags": [
+  "ChristmasJazz",
+  "CozyChristmas",
+  "CoffeeShopJazz"
+ ],
+ "length": "1h",
+ "check_note": "🤖 자동으로 만든 회차예요 (1시간). 위 장면 사진을 보고 어색한 장면이 있으면 ❌를 눌러 주세요."
+}
