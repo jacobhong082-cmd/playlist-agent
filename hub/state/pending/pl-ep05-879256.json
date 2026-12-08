@@ -1,0 +1,43 @@
+{
+ "body": "🤖 자동으로 만든 회차예요 (1시간). 위 장면 사진을 보고 어색한 장면이 있으면 ❌를 눌러 주세요.\n\n🖼 이 사진 = 유튜브 썸네일 · 위 영상 = 미리보기\nChristmas Morning Coffee ☕ Bossa Nova & Jazz | Warm Christmas Café Music for a Happy Morning\n\n0:00 Good Morning, Christmas\n3:27 Fresh Snow, Fresh Coffee\n6:54 Pancakes and Presents\n10:21 Sunlight on the Tree\n13:48 Slippers and Bossa\n17:15 Morning Bells\n20:42 Opening Gifts Slowly\n24:09 Cinnamon Rolls in the Oven\n27:36 Bright Window, Cold Air\n31:03 Little Snowman Outside\n34:30 Second Cup of Coffee\n37:57 Wrapping Paper Everywhere\n41:24 Sweater Weather\n44:51 Ribbon on the Door\n48:18 Holiday Breakfast\n51:45 Sleepy Cat by the Tree\n55:12 Music on the Record Player\n58:39 Snowy Rooftops\n62:06 Thank You for This Year\n\n전체 영상: https://github.com/jacobhong082-cmd/playlist-agent/actions/runs/48097879256",
+ "attach": [
+  {
+   "chat": -1005908909533,
+   "mid": 300
+  },
+  {
+   "chat": -1005908909533,
+   "mid": 301
+  }
+ ],
+ "photo_id": "AgACAgUAAyEGAAMBYDLN3QACAS5rGEEAAVK2zpp1xdgBYtkvxHVQOiYAAhkWaxvhYcBUji6KuGP5SjcBAAMCAAN5AAM9BA",
+ "key": "pl-ep05-879256",
+ "agent": "playlist",
+ "title": "새 플레이리스트 영상 어때요?",
+ "asked": 1796751616.3042204,
+ "message_id": 302,
+ "reminded": false,
+ "buttons": [
+  [
+   "✅ 올리기",
+   "approve"
+  ],
+  [
+   "🔁 다시 만들기",
+   "redo"
+  ],
+  [
+   "❌ 버리기",
+   "drop"
+  ]
+ ],
+ "on_choice": {
+  "workflow": "upload.yml",
+  "inputs": {
+   "run_id": "48097879256",
+   "episode": "ep05"
+  }
+ },
+ "snooze": {},
+ "repo": "jacobhong082-cmd/playlist-agent"
+}
