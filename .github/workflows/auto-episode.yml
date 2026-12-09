@@ -51,14 +51,14 @@ jobs:
         if: steps.guard.outputs.skip != '1'
         run: echo "id=$(python3 music/auto/next_episode.py)" >> "$GITHUB_OUTPUT"
       - name: 회차 파일 저장
-        if: steps.guard.outputs.skip != '1'
+        if: steps.guard.outputs.skip != '1' && steps.ep.outputs.id != ''
         run: |
           git config user.name "playlist-bot"; git config user.email "actions@users.noreply.github.com"
           git add music/episodes/${{ steps.ep.outputs.id }}.json
           git commit -qm "auto: ${{ steps.ep.outputs.id }}"
           for i in 1 2 3; do git pull -q --rebase origin main && git push -q origin HEAD:main && break; sleep 5; done
       - name: 작곡 → 영상 → 텔레그램 시작
-        if: steps.guard.outputs.skip != '1'
+        if: steps.guard.outputs.skip != '1' && steps.ep.outputs.id != ''
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: gh workflow run make-episode.yml --ref main -f episode=${{ steps.ep.outputs.id }}
