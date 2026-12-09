@@ -199,6 +199,10 @@ def main():
             "clip": pick(th["tags"][(i - 1) % len(th["tags"])]),
         })
     title = th["title"]
+    same = sum(1 for e in old if e.get("theme") == th["key"])
+    if same:  # 같은 주제가 다시 돌아오면 유튜브 제목이 겹치지 않게 Vol. 2, 3 … (12/9 ep06 = ep02 제목과 같았음)
+        vol = f" Vol. {same + 1}"
+        title = title.replace(" | ", vol + " | ", 1) if " | " in title else title + vol
     if long:
         title = title.replace(" | ", " | 3 Hours of ", 1) if " | " in title else title + " | 3 Hours"
     title = fit_title(title)
