@@ -13,7 +13,7 @@ meta = json.load(open(f"{folder}/meta.json"))
 e = html.escape
 tags = ", ".join(meta.get("tags") or [])
 
-s.send_text("playlist", "📲 <b>폰으로 직접 공개 업로드하기</b> (API 심사 전이라 이렇게 해요)\n\n"
+s.send_text("playlist", f"📲 <b>[{ep}] 폰으로 직접 공개 업로드하기</b> (API 심사 전이라 이렇게 해요)\n\n"
             f"1️⃣ 아래 링크를 눌러 영상을 받아요 (와이파이 추천, 큰 파일)\n{e(link)}\n"
             "   → 영상이 열리면 공유 버튼 → <b>비디오 저장</b> (사진 앱에 저장)\n"
             "   → 파일로 받아졌으면 '파일' 앱 → 다운로드 → 길게 눌러 공유 → <b>비디오 저장</b>\n"
@@ -32,7 +32,7 @@ for i in range(0, len(desc), 3500):  # 텔레그램 한 메시지 4096자 제한
 if tags:
     s.send_text("playlist", f"🏷 <b>태그</b> (스튜디오 앱 → 태그칸)\n<code>{e(tags)}</code>")
 # 확인 카드: 썸네일이 시안으로 붙음. 같은 회차를 다시 보내도 pl-epXX-upl 하나로 묶임 (중복 방지)
-s.ask("playlist", f"pl-{ep}-upl" + (f"-{run}" if run else ""), f"'{meta['title'][:60]}' 유튜브에 올리셨나요?",
+s.ask("playlist", f"pl-{ep}-upl" + (f"-{run}" if run else ""), f"[{ep}] '{meta['title'][:55]}' 유튜브에 올리셨나요?",
       "공개로 올렸으면 ✅, 비공개·초안으로만 올려 뒀으면 📝 (이틀 뒤 다시 여쭤요), 아직이면 ⏰ (내일 다시 여쭤요)",
       buttons=s.UPLOAD_BUTTONS, confirm=True, snooze={"later": 24, "draft": 48})
 print("manual upload kit sent")

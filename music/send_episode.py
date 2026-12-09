@@ -10,14 +10,14 @@ rel = sys.argv[2] if len(sys.argv) > 2 else ""
 run_id = sys.argv[3] if len(sys.argv) > 3 else ""
 _, chat = s._auth()
 mins = meta["duration"] // 60
-r = s.send("playlist", "sendVideo", {"caption": f"🎬 미리보기 (곡이 바뀌는 장면 위주) · 전체 {mins}분 · {len(meta['tracks'])}곡",
+r = s.send("playlist", "sendVideo", {"caption": f"🎬 [{meta['id']}] 미리보기 (곡이 바뀌는 장면 위주) · 전체 {mins}분 · {len(meta['tracks'])}곡",
                        "supports_streaming": "true", "disable_notification": "true"},
          file=("video", f"{out}/preview.mp4"), timeout=180)
 assert r.get("ok"), r
 print("sent preview message_id", r["result"]["message_id"])
 import os
 if os.path.exists(f"{out}/scenes.jpg"):  # 곡별 장면 한 장 (번호 = 곡 순서)
-    s.send("playlist", "sendPhoto", {"caption": "🖼 곡별 장면 (번호 = 곡 순서)", "disable_notification": "true"},
+    s.send("playlist", "sendPhoto", {"caption": f"🖼 [{meta['id']}] 곡별 장면 (번호 = 곡 순서)", "disable_notification": "true"},
            file=("photo", f"{out}/scenes.jpg"), timeout=120)
 tracks = "\n".join(f"{t['start'] // 60}:{t['start'] % 60:02d} {t['title']}" for t in meta["tracks"])
 body = f"🖼 이 사진 = 유튜브 썸네일 · 위 영상 = 미리보기\n{meta['title']}\n\n{tracks}"
@@ -32,7 +32,17 @@ checks = [(meta.get("ai") is True, "AI 표시"), (meta.get("made_for_kids") is F
 key = f"pl-{meta['id']}" + (f"-{run_id[-6:]}" if run_id else "")
 if s.decision(key):  # 같은 회차를 다시 보낼 때: 이전 카드의 응답에 막히지 않도록 새 이름
     key += time.strftime("-%H%M")
-k = s.ask("playlist", key, "새 플레이리스트 영상 어때요?", body[:900],
+# 몇 번째 회차·몇 번째 카드인지 맨 위에 (Jacob 12/9: "몇 번째인지 안 보여서 헷갈려")
+try:
+    log = s.state_get("asked_log", {})[0] or {}
+except Exception:  # noqa: BLE001
+    log = {}
+prev = sum(1 for k0 in log if k0.startswith(f"pl-{meta['id']}-") and "-upl" not in k0)
+ep_no = int(meta["id"][2:]) if meta["id"][2:].isdigit() else meta["id"]
+nth = "처음 보내는 카드" if not prev else f"⚠️ 같은 회차 {prev + 1}번째 카드 (영상을 새로 만든 것)"
+label = f"{ep_no}번째 영상 ({meta['id']}) · {mins}분 · {nth}"
+body = label + "\n" + body
+k = s.ask("playlist", key, f"[{meta['id']}] 새 플레이리스트 영상 어때요?", body[:900],
           photo=f"{out}/thumb.jpg", checks=checks,
           on_choice={"workflow": "upload.yml", "inputs": {"run_id": run_id, "episode": meta["id"]}} if run_id else None)
 print("asked key", k)
