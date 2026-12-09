@@ -15,8 +15,8 @@
  "agent": "playlist",
  "title": "새 플레이리스트 영상 어때요?",
  "asked": 1796751616.3042204,
- "message_id": 302,
- "reminded": false,
+ "message_id": 324,
+ "reminded": true,
  "buttons": [
   [
    "✅ 올리기",
