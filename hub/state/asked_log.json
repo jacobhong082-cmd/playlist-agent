@@ -186,5 +186,21 @@
   "title": "'Christmas Morning Coffee ☕ Bossa Nova & Jazz | Warm Christma' 유튜브에 올리셨나요?",
   "agent": "playlist",
   "asked": 1796844634.3771038
+ },
+ "pl-ep06-013187": {
+  "attach": [
+   {
+    "chat": -1005908909533,
+    "mid": 339
+   },
+   {
+    "chat": -1005908909533,
+    "mid": 340
+   }
+  ],
+  "photo_id": "AgACAgUAAyEGAAMBYDLN3QACAVVrGd86mjk0MFazMdnIAj_qRoLyZQACQhJrG-Fh0FQHUVaw9Z8zXQEAAwIAA3kAAz0E",
+  "title": "새 플레이리스트 영상 어때요?",
+  "agent": "playlist",
+  "asked": 1796857658.963522
  }
 }
