@@ -1,0 +1,36 @@
+{
+ "body": "공개로 올렸으면 ✅, 비공개·초안으로만 올려 뒀으면 📝 (이틀 뒤 다시 여쭤요), 아직이면 ⏰ (내일 다시 여쭤요)",
+ "attach": [
+  {
+   "chat": -1005908909533,
+   "mid": 328
+  }
+ ],
+ "photo_id": null,
+ "key": "pl-ep05-upl-48097879256",
+ "agent": "playlist",
+ "title": "'Christmas Morning Coffee ☕ Bossa Nova & Jazz | Warm Christma' 유튜브에 올리셨나요?",
+ "asked": 1796844634.3771038,
+ "message_id": 332,
+ "reminded": false,
+ "buttons": [
+  [
+   "✅ 올렸어",
+   "posted"
+  ],
+  [
+   "📝 초안만 저장",
+   "draft"
+  ],
+  [
+   "⏰ 나중에",
+   "later"
+  ]
+ ],
+ "on_choice": null,
+ "snooze": {
+  "later": 24,
+  "draft": 48
+ },
+ "repo": "jacobhong082-cmd/playlist-agent"
+}
