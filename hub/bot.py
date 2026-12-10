@@ -563,7 +563,10 @@ def remind_pending() -> None:
     for it in pending_items():
         if it.get("reminded") or time.time() - it.get("asked", 0) < 24 * 3600:
             continue
-        msg = s.resend_ask(it, "⏰ 하루 동안 답이 없어서 한 번만 다시 여쭤요. 시안 보고 눌러 주세요.")
+        m = re.search(r"\b(ep\d+)\b", it.get("key", ""))
+        sent_at = time.strftime("%m/%d %H:%M", time.gmtime(it.get("asked", time.time()) + 9 * 3600))
+        msg = s.resend_ask(it, (f"[{m.group(1)}] " if m else "") +
+                           f"⏰ 새 요청이 아니라 {sent_at}에 보낸 카드를 다시 보여 드려요 (하루 동안 답이 없어서 한 번만). 시안 보고 눌러 주세요.")
         it["message_id"] = (msg or {}).get("message_id", it.get("message_id"))
         sha = it.pop("_sha")
         it["reminded"] = True
