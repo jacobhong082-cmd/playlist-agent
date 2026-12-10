@@ -41,21 +41,24 @@ jobs:
               echo "화·금 9시 전이 아님 → 건너뜀"; echo "skip=1" >> "$GITHUB_OUTPUT"; exit 0
             fi
           fi
-          if git log --since="${today}T00:00:00+09:00" --format=%s HEAD | grep -q "^auto: ep"; then
+          # 오늘(한국) 시작했거나, 지난 20시간 안에 시작했으면 건너뜀
+          # (12/8: 화요일 예약이 밤 12시 넘어 늦게 돌아서 '다음 날'로 보고 하루에 두 편이 만들어졌음)
+          if git log --since="${today}T00:00:00+09:00" --format=%s HEAD | grep -q "^auto: ep" || \
+             git log --since="20 hours ago" --format=%s HEAD | grep -q "^auto: ep"; then
             echo "오늘 회차는 이미 시작됨 → 건너뜀"; echo "skip=1" >> "$GITHUB_OUTPUT"
           fi
       - id: ep
         if: steps.guard.outputs.skip != '1'
         run: echo "id=$(python3 music/auto/next_episode.py)" >> "$GITHUB_OUTPUT"
       - name: 회차 파일 저장
-        if: steps.guard.outputs.skip != '1'
+        if: steps.guard.outputs.skip != '1' && steps.ep.outputs.id != ''
         run: |
           git config user.name "playlist-bot"; git config user.email "actions@users.noreply.github.com"
           git add music/episodes/${{ steps.ep.outputs.id }}.json
           git commit -qm "auto: ${{ steps.ep.outputs.id }}"
           for i in 1 2 3; do git pull -q --rebase origin main && git push -q origin HEAD:main && break; sleep 5; done
       - name: 작곡 → 영상 → 텔레그램 시작
-        if: steps.guard.outputs.skip != '1'
+        if: steps.guard.outputs.skip != '1' && steps.ep.outputs.id != ''
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: gh workflow run make-episode.yml --ref main -f episode=${{ steps.ep.outputs.id }}

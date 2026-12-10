@@ -117,6 +117,9 @@ def fit_title(t, limit=100):
     return t[:limit].rstrip()
 
 
+SEASONAL = {"xmas"}  # 주제가 몇 개 안 되는 시즌 장르: 한 바퀴 돌면 더 만들지 않음
+
+
 def kst_today():
     return (dt.datetime.utcnow() + dt.timedelta(hours=9)).date()
 
@@ -141,9 +144,15 @@ def main():
     sched = json.load(open(AUTO / "schedule.json"))
     day = kst_today()
     genre = genre_for(day, sched)
+    if genre == "off":  # 쉬는 기간 → 회차를 만들지 않음 (빈 줄 출력 → 워크플로가 건너뜀)
+        print("")
+        return
     themes = [t for t in data["themes"] if t.get("genre", "night") == genre] or data["themes"]
     done = sum(1 for e in old if any(e.get("theme") == t["key"] for t in themes))
     th = themes[done % len(themes)]
+    if done >= len(themes) and genre in SEASONAL:  # 시즌 주제를 다 썼으면 같은 영상 반복 대신 쉼 (12/9 ep06 = ep02 반복)
+        print("")
+        return
     long = day.weekday() in sched.get("long_weekdays", [4])
     n_songs, sec = (53, 210) if long else (19, 210)  # 305초 곡은 CPU에서 10분 제한에 걸려 실패(12/4) → 3시간도 210초 곡 53개
 
@@ -199,6 +208,10 @@ def main():
             "clip": pick(th["tags"][(i - 1) % len(th["tags"])]),
         })
     title = th["title"]
+    same = sum(1 for e in old if e.get("theme") == th["key"])
+    if same:  # 같은 주제가 다시 돌아오면 유튜브 제목이 겹치지 않게 Vol. 2, 3 … (12/9 ep06 = ep02 제목과 같았음)
+        vol = f" Vol. {same + 1}"
+        title = title.replace(" | ", vol + " | ", 1) if " | " in title else title + vol
     if long:
         title = title.replace(" | ", " | 3 Hours of ", 1) if " | " in title else title + " | 3 Hours"
     title = fit_title(title)
