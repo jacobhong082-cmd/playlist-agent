@@ -6,7 +6,8 @@
 - 장면: music/auto/clips.json 의 점검된 장면 중 덜 쓴 것부터 (한 회차 안에서 겹치지 않게)
 사용: python music/auto/next_episode.py   → 만든 회차 이름(ep02 등)을 출력"""
 import datetime as dt
-import json, re
+import json
+import sys, re
 from collections import Counter
 from pathlib import Path
 
@@ -207,6 +208,19 @@ def main():
             "lyrics": "[Instrumental]", "bpm": bpm, "keyscale": key, "instrumental": True,
             "clip": pick(th["tags"][(i - 1) % len(th["tags"])]),
         })
+    # 예전 회차와 너무 비슷하면 만들지 않음 (Jacob 12/10 "중복 같아 보여서 승인하기 힘드네")
+    #  · 장면: 예전 회차 '하나'와 장면이 절반 넘게 같으면 (3시간짜리는 장면을 여러 회차와 나눠 쓸 수밖에 없어서 회차별로 비교)
+    #  · 곡 이름: 예전 회차 전체와 비교해 절반 넘게 같으면
+    mine = [x["clip"] for x in songs if x["clip"]]
+    same_scene = max((sum(1 for c in mine if c in {y.get("clip") for y in e["songs"]}) for e in old), default=0)
+    new_names = sum(1 for x in songs if x["title"] not in used_titles)
+    if same_scene > len(mine) / 2 or new_names < len(songs) / 2:
+        print(f"too similar: same scenes as one old episode {same_scene}/{len(mine)}, new names {new_names}/{len(songs)}", file=sys.stderr)
+        Path("skip_reason.txt").write_text(
+            f"{th['key']} 주제로 만들면 예전 회차와 너무 비슷해서 이번 회차는 건너뛰었어요 "
+            f"(한 회차와 같은 장면 {same_scene}/{len(mine)}, 새 곡 이름 {new_names}/{len(songs)}). 새 장면을 추가해야 해요.")
+        print("")
+        return
     title = th["title"]
     same = sum(1 for e in old if e.get("theme") == th["key"])
     if same:  # 같은 주제가 다시 돌아오면 유튜브 제목이 겹치지 않게 Vol. 2, 3 … (12/9 ep06 = ep02 제목과 같았음)

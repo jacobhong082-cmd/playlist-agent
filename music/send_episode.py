@@ -41,6 +41,20 @@ prev = sum(1 for k0 in log if k0.startswith(f"pl-{meta['id']}-") and "-upl" not 
 ep_no = int(meta["id"][2:]) if meta["id"][2:].isdigit() else meta["id"]
 nth = "처음 보내는 카드" if not prev else f"⚠️ 같은 회차 {prev + 1}번째 카드 (영상을 새로 만든 것)"
 label = f"{ep_no}번째 영상 ({meta['id']}) · {mins}분 · {nth}"
+# 예전 회차와 다른 점 (Jacob 12/10: 비슷해 보여서 승인하기 힘듦 → 새로운 정도를 숫자로)
+try:
+    from pathlib import Path
+    me = json.load(open(f"music/episodes/{meta['id']}.json"))
+    olds = [json.load(open(p)) for p in Path("music/episodes").glob("ep*.json") if p.stem != meta["id"]
+            and p.stem[2:].isdigit() and meta["id"][2:].isdigit() and int(p.stem[2:]) < int(meta["id"][2:])]
+    oc = {x.get("clip") for e in olds for x in e["songs"]}
+    on = {x["title"] for e in olds for x in e["songs"]}
+    n = len(me["songs"])
+    nc = len({x.get("clip") for x in me["songs"] if x.get("clip") and x.get("clip") not in oc})
+    nn = sum(1 for x in me["songs"] if x["title"] not in on)
+    label += f"\n🆕 예전 회차에 없던 장면 {nc}개 · 새 곡 이름 {nn}/{n}"
+except Exception as ex:  # noqa: BLE001
+    print("(새로운 정도 계산 실패:", ex, ")")
 body = label + "\n" + body
 k = s.ask("playlist", key, f"[{meta['id']}] 새 플레이리스트 영상 어때요?", body[:900],
           photo=f"{out}/thumb.jpg", checks=checks,
