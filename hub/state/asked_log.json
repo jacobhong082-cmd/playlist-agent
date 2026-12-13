@@ -202,5 +202,69 @@
   "title": "새 플레이리스트 영상 어때요?",
   "agent": "playlist",
   "asked": 1796857658.963522
+ },
+ "kdp-taste-of-korea-1-posted-2026-12-13": {
+  "attach": [
+   {
+    "chat": -1005908909533,
+    "mid": 196
+   },
+   {
+    "chat": -1005908909533,
+    "mid": 197
+   },
+   {
+    "chat": -1005908909533,
+    "mid": 198
+   },
+   {
+    "chat": -1005908909533,
+    "mid": 199
+   },
+   {
+    "chat": -1005908909533,
+    "mid": 200
+   },
+   {
+    "chat": -1005908909533,
+    "mid": 201
+   },
+   {
+    "chat": -1005908909533,
+    "mid": 202
+   },
+   {
+    "chat": -1005908909533,
+    "mid": 203
+   },
+   {
+    "chat": -1005908909533,
+    "mid": 204
+   },
+   {
+    "chat": -1005908909533,
+    "mid": 205
+   },
+   {
+    "chat": -1005908909533,
+    "mid": 206
+   },
+   {
+    "chat": -1005908909533,
+    "mid": 207
+   },
+   {
+    "chat": -1005908909533,
+    "mid": 208
+   },
+   {
+    "chat": -1005908909533,
+    "mid": 209
+   }
+  ],
+  "photo_id": "AgACAgUAAyEGAAMBYDLN3QACAYtrHf9ve_KoG9KwWPWMsaR5JMislwAChxRrG1YhqFRk57CevEG76AEAAwIAA3cAAz0E",
+  "title": "'Korea Word Search' 아직 안 올리셨나요?",
+  "agent": "kdp",
+  "asked": 1797128047.5968034
  }
 }
