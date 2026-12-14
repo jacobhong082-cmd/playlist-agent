@@ -63,8 +63,8 @@
  "agent": "kdp",
  "title": "'Korea Word Search' 아직 안 올리셨나요?",
  "asked": 1797170343.752085,
- "message_id": 412,
- "reminded": false,
+ "message_id": 432,
+ "reminded": true,
  "buttons": [
   [
    "✅ Publish 눌렀어",
