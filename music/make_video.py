@@ -23,6 +23,20 @@ def run(cmd):
     subprocess.run(cmd, check=True)
 
 
+def measure_loudness(path):
+    """곡 음량 재기 (loudnorm 1단계). 실패하면 None."""
+    r = subprocess.run(["ffmpeg", "-hide_banner", "-nostats", "-i", str(path), "-af",
+                        "highpass=f=28,treble=g=-3:f=7000:w=0.6,lowpass=f=17000,loudnorm=I=-17:TP=-2:LRA=9:print_format=json",
+                        "-f", "null", "-"], capture_output=True, text=True)
+    try:
+        txt = r.stderr[r.stderr.rindex("{"):r.stderr.rindex("}") + 1]
+        j = json.loads(txt)
+        float(j["input_i"])  # -inf 등 이상값이면 실패 처리
+        return j
+    except Exception:  # noqa: BLE001
+        return None
+
+
 def duration(path) -> float:
     out = subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", str(path)],
                          capture_output=True, text=True, check=True).stdout
@@ -39,7 +53,7 @@ def main(ep_path, songs_dir, out_dir, clips_dir="clips"):
     ep = json.loads(Path(ep_path).read_text())
     songs_dir, out = Path(songs_dir), Path(out_dir)
     out.mkdir(parents=True, exist_ok=True)
-    cf = float(ep.get("crossfade", 3))
+    cf = max(float(ep.get("crossfade", 3)), 5.0)  # 듣기 편하게 (Jacob 12/15): 곡 사이를 5초 이상 부드럽게
 
     tracks, missing = [], []
     for s in ep["songs"]:
@@ -59,12 +73,24 @@ def main(ep_path, songs_dir, out_dir, clips_dir="clips"):
     cmd = ["ffmpeg", "-y", "-v", "error"]
     for tr in tracks:
         cmd += ["-i", str(tr["path"])]
-    chain, last = [], "[0:a]"
+    # 듣기 편하게 (Jacob 12/15 "노래 소리가 깨져", "듣기 편하게"):
+    #  · 곡마다 음량을 똑같이 (2단계 loudnorm, 선형 → 펌핑 없음) → 곡이 바뀔 때 갑자기 커지거나 작아지지 않음
+    #  · 귀에 거슬리는 고음(AI 작곡의 지글거림)을 살짝 낮추고, 아주 낮은 웅웅거림 제거
+    #  · 곡 사이는 부드러운 곡선(qsin)으로 5초 이상 겹치기, 마지막에 넘침 방지 리미터
+    chain = []
+    for i, tr in enumerate(tracks):
+        m = measure_loudness(tr["path"])
+        norm = (f"loudnorm=I=-17:TP=-2:LRA=9:linear=true:measured_I={m['input_i']}:measured_TP={m['input_tp']}"
+                f":measured_LRA={m['input_lra']}:measured_thresh={m['input_thresh']}:offset={m['target_offset']}"
+                if m else "loudnorm=I=-17:TP=-2:LRA=9")
+        chain.append(f"[{i}:a]aresample=48000,highpass=f=28,treble=g=-3:f=7000:w=0.6,lowpass=f=17000,{norm},"
+                     f"aresample=48000[s{i}]")
+    last = "[s0]"
     for i in range(1, len(tracks)):
         lab = f"[x{i}]"
-        chain.append(f"{last}[{i}:a]acrossfade=d={cf}:c1=tri:c2=tri{lab}")
+        chain.append(f"{last}[s{i}]acrossfade=d={cf}:c1=qsin:c2=qsin{lab}")
         last = lab
-    chain.append(f"{last}loudnorm=I=-16:TP=-1.5:LRA=11,afade=t=in:d=2,afade=t=out:st={total - 4:.2f}:d=4[aout]")
+    chain.append(f"{last}alimiter=limit=0.9:level=false,afade=t=in:d=3,afade=t=out:st={total - 6:.2f}:d=6[aout]")
     run(cmd + ["-filter_complex", ";".join(chain), "-map", "[aout]", "-c:a", "aac", "-b:a", "256k",
                "-ar", "48000", str(out / "audio.m4a")])
 
