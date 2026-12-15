@@ -1,0 +1,17 @@
+{
+  "device": "cpu",
+  "duration_s": 90.0,
+  "songs": [
+    {
+      "slug": "ep05_04_sunlight_on_the_tree",
+      "success": true,
+      "error": null,
+      "files": [
+        "/home/runner/work/playlist-agent/playlist-agent/out/ep05_04_sunlight_on_the_tree/8c5ce580-78e4-8a4b-777d-c7ba0a726ee0.mp3"
+      ],
+      "seconds": 586.6
+    }
+  ],
+  "init_result": "('[OK] Model initialized successfully on cpu\\nMain model: /home/runner/work/playlist-agent/playlist-agent/ace/checkpoints/acestep-v15-turbo\\nVAE: /home/runner/work/playlist-agent/playlist-agent/ace/checkpoints/vae\\nText encoder: /home/runner/work/playlist-agent/playlist-agent/ace/checkpoints/Qwen3-Embedding-0.6B\\nDtype: torch.float32\\nAttention: sdpa\\nCompiled: False\\nQuantization: Disabled\\nOffload to CPU: False\\nOffload DiT to CPU: False\\nMLX DiT: Unavailable (PyTorch fallback)\\nMLX VAE: Unava",
+  "load_seconds": 26.3
+}
