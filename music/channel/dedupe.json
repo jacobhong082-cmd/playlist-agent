@@ -1,1 +1,1 @@
-{"_note": "채널 영상 정리. mode=list 면 목록만, mode=delete 면 ids 를 지움(같은 제목의 다른 영상이 남아 있을 때만). check = 목록에 없어도 직접 확인할 영상", "mode": "list", "ids": [], "check": [], "_run": "2026-12-15 verify 4 public uploads", "force": false}
+{"_note": "채널 영상 정리. mode=list 면 목록만, mode=delete 면 ids 를 지움(같은 제목의 다른 영상이 남아 있을 때만). check = 목록에 없어도 직접 확인할 영상", "mode": "delete", "ids": ["UOfaJtZjqD4", "lUTDZRT-8fo", "QR4ucFhAMME", "avo24tj_OuQ"], "check": ["UOfaJtZjqD4", "lUTDZRT-8fo", "QR4ucFhAMME", "avo24tj_OuQ"], "_run": "2026-12-15 Jacob: 소리 깨진 4편 지금 지워줘", "force": true}
