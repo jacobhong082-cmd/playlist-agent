@@ -6,6 +6,9 @@ on:
       episode:
         description: "회차 파일 (music/episodes/ 안)"
         default: "ep01"
+      ask:
+        description: "텔레그램 승인 카드 보내기 (no = Jacob이 이미 올리라고 한 재제작)"
+        default: "yes"
   # (브랜치 push 트리거 제거: main을 브랜치에 합칠 때마다 옛 승인 요청·업로드가 다시 실행돼 중복 알림이 갔음)
 
 permissions:
@@ -147,6 +150,7 @@ jobs:
       - id: rel
         run: echo "url=https://github.com/${{ github.repository }}/actions/runs/${{ github.run_id }}" >> "$GITHUB_OUTPUT"
       - name: 텔레그램 미리보기 + 승인 버튼
+        if: github.event.inputs.ask != 'no'
         env:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
