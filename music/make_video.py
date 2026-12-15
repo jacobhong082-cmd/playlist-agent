@@ -65,7 +65,7 @@ def main(ep_path, songs_dir, out_dir, clips_dir="clips"):
         chain.append(f"{last}[{i}:a]acrossfade=d={cf}:c1=tri:c2=tri{lab}")
         last = lab
     chain.append(f"{last}loudnorm=I=-16:TP=-1.5:LRA=11,afade=t=in:d=2,afade=t=out:st={total - 4:.2f}:d=4[aout]")
-    run(cmd + ["-filter_complex", ";".join(chain), "-map", "[aout]", "-c:a", "aac", "-b:a", "192k",
+    run(cmd + ["-filter_complex", ";".join(chain), "-map", "[aout]", "-c:a", "aac", "-b:a", "256k",
                "-ar", "48000", str(out / "audio.m4a")])
 
     if ep.get("visual") == "real":  # 곡마다 실사 장면

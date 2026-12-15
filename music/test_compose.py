@@ -1,7 +1,7 @@
 """시험 작곡: 감성 곡 2개 (보컬 1, 연주 1) 를 만들고 걸린 시간을 기록.
 사용: python music/test_compose.py <ACE-Step 폴더> <출력 폴더> <곡 길이(초)>
 """
-import json, os, sys, time, traceback
+import json, os, subprocess, sys, time, traceback
 from pathlib import Path
 
 ace, out, dur = Path(sys.argv[1]).resolve(), Path(sys.argv[2]).resolve(), float(sys.argv[3])
@@ -61,12 +61,24 @@ for s in SONGS:
                                   bpm=s["bpm"], keyscale=s["keyscale"], duration=dur, vocal_language="en",
                                   inference_steps=8, shift=3.0, thinking=False,
                                   use_cot_metas=False, use_cot_caption=False, use_cot_language=False)
-        cfg = GenerationConfig(batch_size=1, audio_format="mp3")
+        # 소리 깨짐(12/15): ACE-Step 기본 mp3(128k, 16kHz 위 잘림·뭉개짐)를 거쳐 AAC로 두 번 압축돼서
+        # → 무손실 wav로 받고 우리가 320k mp3로 한 번만 압축 (파일 이름·이후 단계는 그대로)
+        cfg = GenerationConfig(batch_size=1, audio_format="wav")
         res = generate_music(dit, llm, params, cfg, save_dir=str(out / s["slug"]))
         entry["success"] = bool(res.success)
         entry["error"] = None if res.success else str(res.error)
         if res.success:
-            entry["files"] = [a["path"] for a in res.audios]
+            files = []
+            for a in res.audios:
+                src = Path(a["path"])
+                if src.suffix.lower() != ".mp3":
+                    dst = src.with_suffix(".mp3")
+                    subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(src), "-c:a", "libmp3lame", "-b:a", "320k",
+                                    "-ar", "48000", str(dst)], check=True)
+                    src.unlink()
+                    src = dst
+                files.append(str(src))
+            entry["files"] = files
     except Exception:
         entry["success"] = False
         entry["error"] = traceback.format_exc()[-2000:]
