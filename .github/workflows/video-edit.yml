@@ -25,7 +25,19 @@ jobs:
           sys.path.insert(0, "hub")
           import youtube
           H = {"Authorization": f"Bearer {youtube.token()}"}
-          for e in json.load(open("music/channel/video_edits.json"))["edits"]:
+          cfg = json.load(open("music/channel/video_edits.json"))
+          for e in cfg.get("privacy", []):  # 공개 범위 바꾸기 {"id":..., "privacy": "private"|"public"|"unlisted"}
+              st = requests.get(youtube.YT + "/videos", headers=H, timeout=30,
+                                params={"part": "status", "id": e["id"]}).json()["items"][0]["status"]
+              body = {"id": e["id"], "status": {"privacyStatus": e["privacy"],
+                                                "selfDeclaredMadeForKids": st.get("selfDeclaredMadeForKids", False),
+                                                "containsSyntheticMedia": st.get("containsSyntheticMedia", True),
+                                                "embeddable": st.get("embeddable", True),
+                                                "license": st.get("license", "youtube"),
+                                                "publicStatsViewable": st.get("publicStatsViewable", True)}}
+              r = requests.put(youtube.YT + "/videos", headers=H, timeout=30, params={"part": "status"}, json=body)
+              print("PRIVACY", e["id"], e["privacy"], r.status_code, r.text[:200]); r.raise_for_status()
+          for e in cfg.get("edits", []):
               v = requests.get(youtube.YT + "/videos", headers=H, timeout=30,
                                params={"part": "snippet", "id": e["id"]}).json()["items"][0]
               sn = v["snippet"]
