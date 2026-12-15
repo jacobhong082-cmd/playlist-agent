@@ -7,11 +7,11 @@
       "success": true,
       "error": null,
       "files": [
-        "/home/runner/work/playlist-agent/playlist-agent/out/ep05_03_pancakes_and_presents/d6b14204-7163-6320-bbb7-eb94daa47f5e.mp3"
+        "/home/runner/work/playlist-agent/playlist-agent/out/ep05_03_pancakes_and_presents/5512065e-c7aa-c314-b9dd-786559f4a6ca.mp3"
       ],
-      "seconds": 647.1
+      "seconds": 425.1
     }
   ],
   "init_result": "('[OK] Model initialized successfully on cpu\\nMain model: /home/runner/work/playlist-agent/playlist-agent/ace/checkpoints/acestep-v15-turbo\\nVAE: /home/runner/work/playlist-agent/playlist-agent/ace/checkpoints/vae\\nText encoder: /home/runner/work/playlist-agent/playlist-agent/ace/checkpoints/Qwen3-Embedding-0.6B\\nDtype: torch.float32\\nAttention: sdpa\\nCompiled: False\\nQuantization: Disabled\\nOffload to CPU: False\\nOffload DiT to CPU: False\\nMLX DiT: Unavailable (PyTorch fallback)\\nMLX VAE: Unava",
-  "load_seconds": 27.2
+  "load_seconds": 37.2
 }
