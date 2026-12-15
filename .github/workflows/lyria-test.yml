@@ -14,7 +14,7 @@ jobs:
       - run: sudo apt-get -qq update && sudo apt-get -qq install -y ffmpeg
       - name: 작곡
         env: {GEMINI_API_KEY: "${{ secrets.GEMINI_API_KEY }}"}
-        run: python3 music/lyria_test.py ${{ inputs.models || 'lyria-3.5' }}
+        run: python3 music/lyria_test.py ${{ inputs.models || 'lyria-3-clip-preview' }}
       - name: 정보
         if: always()
         run: for f in out_lyria/*.mp3 out_lyria/*.wav; do [ -f "$f" ] && ffprobe -v error -show_entries format=duration,bit_rate:stream=sample_rate,channels -of compact "$f"; done; true

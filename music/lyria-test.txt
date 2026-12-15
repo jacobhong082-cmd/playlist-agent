@@ -1,1 +1,1 @@
-lyria-3.5 test 2026-12-15
+lyria-3-clip-preview test 2026-12-15
