@@ -1,0 +1,29 @@
+name: Lyria 음질 시험 (수동)
+on:
+  push:
+    branches: [claude/project-thread-04sqtb]
+    paths: [music/lyria-test.txt]   # 이 파일을 바꿀 때만 실행 (텔레그램·업로드 없음)
+  workflow_dispatch:
+    inputs:
+      models: {description: "모델들", default: "lyria-3.5"}
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get -qq update && sudo apt-get -qq install -y ffmpeg
+      - name: 작곡
+        env: {GEMINI_API_KEY: "${{ secrets.GEMINI_API_KEY }}"}
+        run: python3 music/lyria_test.py ${{ inputs.models || 'lyria-3.5' }}
+      - name: 정보
+        if: always()
+        run: for f in out_lyria/*.mp3 out_lyria/*.wav; do [ -f "$f" ] && ffprobe -v error -show_entries format=duration,bit_rate:stream=sample_rate,channels -of compact "$f"; done; true
+      - name: samples 브랜치에 저장
+        if: always()
+        run: |
+          git config user.name "playlist-bot"; git config user.email "actions@users.noreply.github.com"
+          mkdir -p /tmp/s && cp out_lyria/* /tmp/s/ 2>/dev/null || true
+          for i in 1 2 3; do
+            git fetch origin samples && git checkout -B samples origin/samples
+            mkdir -p samples/lyria && cp /tmp/s/* samples/lyria/ 2>/dev/null; git add samples && git commit -qm "lyria test" && git push origin samples && break; sleep 5
+          done
