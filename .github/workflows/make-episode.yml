@@ -6,6 +6,9 @@ on:
       episode:
         description: "회차 파일 (music/episodes/ 안)"
         default: "ep01"
+      audio_tag:
+        description: "곡 브랜치 꼬리표 (-hq = 예전 곡 무시하고 고음질로 새로 작곡)"
+        default: ""
       ask:
         description: "텔레그램 승인 카드 보내기 (no = Jacob이 이미 올리라고 한 재제작)"
         default: "yes"
@@ -17,6 +20,7 @@ permissions:
 
 env:
   EP: ${{ github.event.inputs.episode || 'ep01' }}
+  AB: audio-${{ github.event.inputs.episode || 'ep01' }}${{ github.event.inputs.audio_tag || '' }}  # 곡 저장 브랜치
 
 jobs:
   prep:
@@ -26,7 +30,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: actions/checkout@v4
-        with: { ref: "audio-${{ env.EP }}", path: a }
+        with: { ref: "${{ env.AB }}", path: a }
         continue-on-error: true
       - id: plan
         run: echo "songs=$(python3 music/plan_matrix.py music/episodes/$EP.json a/audio)" >> "$GITHUB_OUTPUT"
@@ -84,9 +88,9 @@ jobs:
           mkdir -p /tmp/s && cp out/${{ matrix.song }}/*.mp3 /tmp/s/${{ matrix.song }}.mp3
           git config user.name "playlist-bot"; git config user.email "actions@users.noreply.github.com"
           for i in 1 2 3 4 5 6 7 8; do
-            if git fetch -q origin "audio-$EP"; then git checkout -q -B "audio-$EP" "origin/audio-$EP"; else git checkout -q --orphan "audio-$EP"; git rm -rqf --cached . ; fi
+            if git fetch -q origin "$AB"; then git checkout -q -B "$AB" "origin/$AB"; else git checkout -q --orphan "$AB"; git rm -rqf --cached . ; fi
             mkdir -p audio && cp /tmp/s/* audio/
-            git add audio && git commit -qm "audio: ${{ matrix.song }}" && git push -q origin "audio-$EP" && break
+            git add audio && git commit -qm "audio: ${{ matrix.song }}" && git push -q origin "$AB" && break
             sleep $((RANDOM % 15 + 3))
           done
 
@@ -100,7 +104,7 @@ jobs:
       - uses: actions/checkout@v4
         with: { ref: main, path: hub_main }
       - uses: actions/checkout@v4
-        with: { ref: "audio-${{ env.EP }}", path: a }
+        with: { ref: "${{ env.AB }}", path: a }
         continue-on-error: true
       - uses: actions/checkout@v4
         with: { ref: samples, path: s }
