@@ -19,7 +19,7 @@ STYLES = [  # (악기 구성, bpm, 조성) — 마지막 곡은 항상 가장 �
     ("slow jazz piano ballad, solo felt piano with soft upright bass", 68, "F major"),
     ("mellow jazz guitar trio, clean hollow-body guitar, brushed snare, walking bass", 76, "G major"),
     ("muted trumpet ballad, harmon mute trumpet, rhodes chords, soft bass", 64, "C minor"),
-    ("vibraphone and piano duet, gentle cymbal swells, intimate lounge", 70, "Ab major"),
+    ("warm piano and upright bass duet, intimate lounge, soft and close", 70, "Ab major"),
     ("neo soul rhodes groove, warm bass, laid back lazy drums, soft guitar licks", 80, "E minor"),
     ("lofi jazz hop, dusty piano chords, vinyl crackle, soft boom bap drums", 78, "D minor"),
     ("solo nylon guitar jazz ballad, soft room ambience", 62, "A major"),
@@ -28,7 +28,7 @@ STYLES = [  # (악기 구성, bpm, 조성) — 마지막 곡은 항상 가장 �
     ("warm rhodes and cello duet, slow and tender", 60, "Bb major"),
     ("clarinet ballad with soft piano and upright bass, warm and woody", 65, "G minor"),
     ("ambient jazz, soft piano motifs, bowed bass, gentle brushes, lots of space", 58, "Gb major"),
-    ("jazz piano trio, medium slow swing, gentle ride cymbal", 72, "C major"),
+    ("jazz piano trio, medium slow swing, soft brushes on snare", 72, "C major"),
     ("upright bass and brushed drums duo with soft piano, walking bass melody", 70, "B minor"),
     ("flugelhorn ballad, piano comping, soft bass", 63, "F minor"),
     ("chill jazz guitar and rhodes, steady soft groove, nostalgic", 76, "A minor"),
@@ -37,31 +37,31 @@ STYLES = [  # (악기 구성, bpm, 조성) — 마지막 곡은 항상 가장 �
     ("slowest lullaby jazz ballad, piano and soft bass, fading calm ending", 54, "Db major"),
 ]
 XMAS_STYLES = [  # 크리스마스: 실제 캐럴 멜로디는 쓰지 않고 '분위기'만 (저작권 신고 방지)
-    ("christmas jazz piano trio, soft sleigh bells, brushed snare, warm upright bass, cozy and festive", 76, "F major"),
-    ("celesta and piano lullaby, gentle music box feel, soft strings, wintry", 66, "C major"),
+    ("christmas jazz piano trio, brushed snare, warm upright bass, cozy and festive", 76, "F major"),
+    ("felt piano lullaby, soft warm strings, wintry and tender", 66, "C major"),
     ("christmas swing, muted trumpet, walking bass, brushed drums, warm and cheerful", 92, "Bb major"),
-    ("vibraphone and rhodes, soft jingle bells, snowy evening, mellow", 72, "G major"),
-    ("warm acoustic guitar and glockenspiel, fireside folk jazz, gentle", 70, "D major"),
+    ("mellow rhodes and upright bass, snowy evening, soft brushes", 72, "G major"),
+    ("warm acoustic guitar and soft piano, fireside folk jazz, gentle", 70, "D major"),
     ("tenor saxophone christmas ballad, piano comping, soft bass, candlelight", 64, "Eb major"),
-    ("christmas bossa nova, nylon guitar, light shaker, soft flute, sleigh bells", 80, "A major"),
+    ("christmas bossa nova, nylon guitar, soft flute, upright bass", 80, "A major"),
     ("solo felt piano, slow and tender, winter night, soft sustain", 60, "Ab major"),
-    ("lofi christmas jazz hop, dusty piano, vinyl crackle, soft bells, gentle drums", 78, "E minor"),
-    ("clarinet and celesta waltz, light strings, snowfall, sweet and calm", 84, "F major"),
+    ("lofi christmas jazz hop, dusty piano, warm bass, gentle soft drums", 78, "E minor"),
+    ("clarinet and piano waltz, light strings, snowfall, sweet and calm", 84, "F major"),
     ("jazz guitar trio, chord melody, brushed snare, cozy cafe at christmas", 74, "C major"),
     ("flugelhorn and piano, warm holiday ballad, soft bass", 62, "Db major"),
-    ("hammond organ and bells, gentle swing, warm winter cheer", 88, "G major"),
+    ("soft hammond organ trio, gentle swing, warm winter cheer", 88, "G major"),
     ("strings and harp, soft piano, silent snowy night, peaceful", 58, "D major"),
-    ("vibraphone bossa, soft rhodes, gentle percussion, festive morning", 82, "Bb major"),
+    ("rhodes bossa, nylon guitar, soft brushes, festive morning", 82, "Bb major"),
     ("upright bass and piano duo, sparse and warm, fireplace crackle feel", 66, "E major"),
     ("cello and piano, tender winter melody, soft and slow", 56, "A minor"),
-    ("soft music box and piano, sleepy christmas lullaby", 60, "C major"),
+    ("soft solo piano, sleepy christmas lullaby", 60, "C major"),
     ("slowest christmas lullaby, solo piano and soft strings, peaceful ending", 52, "F major"),
 ]
 CAFE_STYLES = [  # 카페: 보사노바·어쿠스틱·아침 재즈 (인기곡 커버 금지, 전부 새 곡)
     ("bossa nova, nylon guitar, soft brushed drums, upright bass, light flute, sunny cafe morning", 84, "D major"),
     ("smooth jazz piano trio, bright and warm, gentle swing, coffee shop", 92, "F major"),
     ("acoustic guitar duo, fingerstyle, warm and calm, cafe background", 78, "G major"),
-    ("bossa nova with soft rhodes and vibraphone, light shaker, relaxed", 80, "A major"),
+    ("bossa nova with soft rhodes and nylon guitar, relaxed", 80, "A major"),
     ("happy jazz piano, walking bass, brushed snare, cheerful morning", 100, "C major"),
     ("slow bossa ballad, nylon guitar and soft piano, gentle and cozy", 70, "E minor"),
     ("acoustic cafe pop instrumental, soft guitar, light piano, cajon", 88, "D major"),
@@ -70,7 +70,7 @@ CAFE_STYLES = [  # 카페: 보사노바·어쿠스틱·아침 재즈 (인기곡 
     ("solo piano, light and airy, morning sunlight", 72, "Eb major"),
     ("bossa nova, muted trumpet melody, soft guitar, light drums", 82, "F major"),
     ("acoustic guitar and cello, calm and woody, quiet bookstore", 66, "A minor"),
-    ("vibraphone jazz quartet, gentle groove, bright and relaxed", 90, "C major"),
+    ("jazz guitar quartet, gentle groove, warm and relaxed", 90, "C major"),
     ("soft jazz waltz, piano and upright bass, light brushes", 76, "Ab major"),
     ("bossa nova with soft saxophone, nylon guitar, easy groove", 86, "Bb major"),
     ("acoustic folk jazz, guitar and soft piano, warm and gentle", 74, "E major"),
@@ -79,12 +79,12 @@ CAFE_STYLES = [  # 카페: 보사노바·어쿠스틱·아침 재즈 (인기곡 
     ("slowest bossa nova lullaby, soft guitar and piano, calm ending", 60, "F major"),
 ]
 XMAS_UPBEAT = [  # 밝고 신나는 크리스마스 스윙 (진짜 캐럴 멜로디 없이)
-    ("upbeat christmas big band swing, bright brass, sleigh bells, walking bass, joyful and festive", 132, "Bb major"),
-    ("cheerful christmas jazz piano trio, bouncy swing, jingle bells, playful", 120, "F major"),
-    ("festive gypsy jazz, fast acoustic guitar, violin, sleigh bells, merry", 140, "G major"),
-    ("happy christmas boogie woogie piano, upright bass, snappy drums", 126, "C major"),
-    ("upbeat christmas bossa, bright flute, shaker, jingle bells, sunny winter", 112, "D major"),
-    ("swinging hammond organ christmas groove, handclaps, sleigh bells, warm and fun", 116, "Eb major"),
+    ("upbeat christmas swing, warm muted trumpet, walking bass, brushed drums, joyful", 132, "Bb major"),
+    ("cheerful christmas jazz piano trio, bouncy swing, brushed drums, playful", 120, "F major"),
+    ("festive gypsy jazz, acoustic guitar, warm violin, upright bass, merry", 140, "G major"),
+    ("happy christmas boogie woogie piano, upright bass, soft brushed drums", 126, "C major"),
+    ("upbeat christmas bossa, warm flute, nylon guitar, sunny winter", 112, "D major"),
+    ("swinging hammond organ christmas groove, walking bass, warm and fun", 116, "Eb major"),
 ]
 GENRE_UPBEAT = {"xmas": XMAS_UPBEAT}
 GENRE_STYLES = {"night": STYLES, "xmas": XMAS_STYLES, "cafe": CAFE_STYLES}
@@ -99,7 +99,8 @@ GENRE_TAGS = {  # 검색 보조용 태그 (유튜브: 비중 작음, 철자 실�
               "work music", "relaxing jazz", "jazz playlist", "seoul cafe"],
              ["CafeMusic", "BossaNova", "CoffeeShopJazz"]),
 }
-SAFE = "instrumental, no vocals, steady volume, no sudden drops"
+SAFE = ("instrumental, no vocals, steady volume, no sudden drops, warm mellow mix, soft high end, "
+        "no bells, no chimes, no cymbal crashes, no glockenspiel")  # 금속성 악기는 AI가 깨지는 소리로 만듦 (Jacob 12/15)
 
 
 def slug(n, i, title):
