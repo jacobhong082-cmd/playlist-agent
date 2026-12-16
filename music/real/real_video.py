@@ -20,11 +20,15 @@ GRADES = {
              ":rh=0.04:bh=-0.05,colortemperature=temperature=4600:mix=0.6"),
 }
 GRADE = _BASE + GRADES["normal"] + ",format=yuv420p"
+# 'cinema' (Jacob 12/16 '세련되고 깔끔하게'): 영화 같은 2.39:1 화면 비율, 은은한 비네트·필름 질감, 작은 산세리프 글씨
+STYLE = os.environ.get("PLAYLIST_STYLE", "classic")
+CINEMA_FX = ",curves=preset=medium_contrast,vignette=angle=PI/5,noise=alls=3:allf=t"
+BAR = 138  # (1080 - 1920/2.39) / 2
 
 
 def set_grade(name: str) -> None:
     global GRADE
-    GRADE = _BASE + GRADES.get(name, GRADES["normal"]) + ",format=yuv420p"
+    GRADE = _BASE + GRADES.get(name, GRADES["normal"]) + (CINEMA_FX if STYLE == "cinema" else "") + ",format=yuv420p"
 
 
 def run(cmd):
@@ -65,6 +69,21 @@ def ui_layer(path: Path, channel: str):
     img.save(path)
 
 
+def ui_layer_cinema(path: Path):
+    """위아래 검은 띠(2.39:1) + 아래 띠 왼쪽에 작은 'NOW PLAYING'."""
+    img = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+    d = ImageDraw.Draw(img)
+    d.rectangle([0, 0, W, BAR], fill=(0, 0, 0, 255))
+    d.rectangle([0, H - BAR, W, H], fill=(0, 0, 0, 255))
+    f = ImageFont.truetype(str(FONTS / "Montserrat-Medium.ttf"), 15)
+    x = 96
+    for ch in "NOW PLAYING":  # 글자 사이를 넓게
+        d.text((x, H - BAR + 34), ch, font=f, fill=(255, 255, 255, 120))
+        x += f.getlength(ch) + 4.5
+    d.line([(96, H - BAR + 60), (136, H - BAR + 60)], fill=(255, 255, 255, 90), width=1)
+    img.save(path)
+
+
 def thumbnail(frame_png: Path, line1: str, line2: str, out: Path):
     img = Image.open(frame_png).convert("RGBA").resize((1280, 720))
     ov = Image.new("RGBA", img.size, (0, 0, 0, 0))
@@ -74,6 +93,14 @@ def thumbnail(frame_png: Path, line1: str, line2: str, out: Path):
     d.text((70, 70), line1, font=ImageFont.truetype(str(FONTS / "DMSerifDisplay-italic.ttf"), 66), fill=(255, 238, 214, 255))
     d.text((74, 164), line2, font=ImageFont.truetype(str(FONTS / "DMSerifDisplay-normal.ttf"), 36), fill=(240, 200, 150, 235))
     Image.alpha_composite(img, ov).convert("RGB").save(out, quality=92)
+
+
+def _quality(total: float) -> list:
+    """화질: 예전 3.5Mbps는 비·눈 장면이 뭉개졌음 → 1시간 8Mbps, 3시간은 디스크 때문에 6Mbps."""
+    if STYLE != "cinema":
+        return ["-crf", "23", "-maxrate", "3500k", "-bufsize", "7M"]
+    rate = "6M" if total > 2 * 3600 else "8M"
+    return ["-crf", "19", "-maxrate", rate, "-bufsize", "16M"]
 
 
 def build(ep: dict, tracks: list, starts: list, total: float, out: Path, clips_dir: Path, cf: float,
@@ -89,7 +116,10 @@ def build(ep: dict, tracks: list, starts: list, total: float, out: Path, clips_d
             make_loop(clips_dir / f"{cid}.mp4", dst)
     print(f"made loops in {time.time() - t0:.0f}s", flush=True)
     ui = out / "ui.png"
-    ui_layer(ui, channel)
+    if STYLE == "cinema":
+        ui_layer_cinema(ui)
+    else:
+        ui_layer(ui, channel)
 
     # 곡마다 장면 하나: 곡 길이만큼 반복 → 곡 바뀌는 지점에서 3초 크로스페이드
     ins, parts = [], []
@@ -112,6 +142,17 @@ def build(ep: dict, tracks: list, starts: list, total: float, out: Path, clips_d
         g = txt / f"{i:02d}n.txt"
         g.write_text(f"{i + 1} / {n}")
         en = f"between(t\\,{st:.2f}\\,{end:.2f})"
+        if STYLE == "cinema":
+            f.write_text(tr["title"])
+            g.write_text(f"{i + 1:02d} / {n:02d}")
+            light = str(FONTS / "Montserrat-Light.ttf")
+            # 곡 제목은 1초 동안 서서히 나타남
+            alpha = f"if(lt(t\\,{st + 1.5:.2f})\\,max(0\\,(t-{st + 0.5:.2f}))\\,1)"
+            draws.append(f"drawtext=fontfile={light}:textfile={f}:fontsize=30:fontcolor=white@0.92:alpha='{alpha}':"
+                         f"x=96:y=H-{BAR}+76:enable='{en}'")
+            draws.append(f"drawtext=fontfile={light}:textfile={g}:fontsize=20:fontcolor=white@0.5:"
+                         f"x=w-96-text_w:y=H-{BAR}+84:enable='{en}'")
+            continue
         draws.append(f"drawtext=fontfile={font_i}:textfile={f}:fontsize=50:fontcolor=white@0.93:"
                      f"shadowcolor=black@0.55:shadowx=2:shadowy=2:x=(w-text_w)/2:y=930:enable='{en}'")
         draws.append(f"drawtext=fontfile={font_i}:textfile={g}:fontsize=26:fontcolor=white@0.62:"
@@ -120,7 +161,7 @@ def build(ep: dict, tracks: list, starts: list, total: float, out: Path, clips_d
     t0 = time.time()
     run(["ffmpeg", "-y", "-v", "error", *ins, "-loop", "1", "-framerate", str(FPS), "-i", str(ui),
          "-i", str(out / "audio.m4a"), "-filter_complex", fc, "-map", "[v]", "-map", f"{n + 1}:a",
-         "-c:v", "libx264", "-preset", "veryfast", "-crf", "23", "-maxrate", "3500k", "-bufsize", "7M",
+         "-c:v", "libx264", "-preset", "veryfast", *_quality(total),
          "-r", str(FPS), "-pix_fmt", "yuv420p", "-c:a", "copy", "-t", f"{total:.2f}",
          "-movflags", "+faststart", str(out / "video.mp4")])
     print(f"encoded video in {time.time() - t0:.0f}s", flush=True)

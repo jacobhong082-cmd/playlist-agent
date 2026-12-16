@@ -1,0 +1,40 @@
+name: 화면 스타일 시안 (수동)
+on:
+  push:
+    branches: [claude/project-thread-04sqtb]
+    paths: [music/style-sample.txt]   # 이 파일을 바꿀 때만 실행 (텔레그램·업로드 없음)
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  sample:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        ep: [ep01, ep02]
+        style: [cinema]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with: { ref: "audio-${{ matrix.ep }}-lyria", path: a }
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: sudo apt-get update -q && sudo apt-get install -y -q ffmpeg && pip install -q pillow
+      - uses: actions/cache@v4
+        with:
+          path: clips
+          key: pexels-${{ hashFiles('music/real/library.json') }}
+      - run: python music/real/fetch_clips.py music/episodes/${{ matrix.ep }}.json clips
+      - name: 시안 만들기
+        env: { PLAYLIST_STYLE: "${{ matrix.style }}" }
+        run: python music/real/style_sample.py music/episodes/${{ matrix.ep }}.json a/audio clips out
+      - name: samples 브랜치에 저장
+        run: |
+          git config user.name "playlist-bot"; git config user.email "actions@users.noreply.github.com"
+          mkdir -p /tmp/s && cp out/video.mp4 /tmp/s/${{ matrix.ep }}_${{ matrix.style }}.mp4
+          for i in 1 2 3 4 5; do
+            git fetch origin samples && git checkout -B samples origin/samples
+            mkdir -p samples/style && cp /tmp/s/* samples/style/
+            git add samples && git commit -qm "style sample ${{ matrix.ep }} ${{ matrix.style }}" && git push origin samples && break
+            sleep $((RANDOM % 10 + 3))
+          done
