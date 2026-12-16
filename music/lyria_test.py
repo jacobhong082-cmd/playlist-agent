@@ -4,12 +4,15 @@ import base64, json, os, sys, urllib.request, urllib.error
 KEY = os.environ["GEMINI_API_KEY"]
 URL = "https://generativelanguage.googleapis.com/v1beta/interactions"
 SONGS = {
-    "lyria_calm_xmas": "A 2-minute instrumental smooth jazz piece for a cozy Christmas evening in a cafe. "
-        "Warm felt piano, soft upright bass, gentle brushed snare, mellow tenor saxophone. 72 BPM, relaxed, "
-        "high-fidelity studio recording, warm and soft high end. Instrumental only, no vocals.",
-    "lyria_upbeat_xmas": "A 2-minute instrumental upbeat Christmas jazz swing piece. Jazz piano trio with warm muted "
-        "trumpet, walking upright bass, brushed drums. 118 BPM, joyful but smooth, high-fidelity studio recording. "
-        "Instrumental only, no vocals.",
+    "xmas2_cozy_bells": "A 2-minute instrumental Christmas jazz piece that instantly feels like Christmas Eve in a warm cafe. "
+        "Classic holiday jazz piano trio in the style of 1960s Christmas jazz records: warm piano with festive holiday chord voicings, "
+        "upright bass, brushed snare, and soft, clean sleigh bells and a gentle celesta sparkle. 96 BPM swing, cozy, nostalgic, "
+        "heartwarming, snowy night by the fireplace. Original melody, not an existing carol. High-fidelity studio recording, "
+        "warm and smooth. Instrumental only, no vocals.",
+    "xmas2_festive_swing": "A 2-minute instrumental festive Christmas jazz swing piece, like a classic holiday big band record. "
+        "Warm brass section with muted trumpets and saxophones, swinging piano, walking upright bass, brushed drums, "
+        "light jingle bells on the backbeat. Joyful, merry, Christmas morning with presents and hot cocoa. 126 BPM. "
+        "Original melody, not an existing carol. High-fidelity studio recording, warm and smooth. Instrumental only, no vocals.",
 }
 os.makedirs("out_lyria", exist_ok=True)
 log = {}
