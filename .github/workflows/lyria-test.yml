@@ -6,6 +6,8 @@ on:
   workflow_dispatch:
     inputs:
       models: {description: "모델들", default: "lyria-3.5"}
+permissions:
+  contents: write
 jobs:
   test:
     runs-on: ubuntu-latest
