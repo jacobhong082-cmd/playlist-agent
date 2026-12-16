@@ -33,7 +33,7 @@ def download(uri, dst):
 
 def make(scene, out):
     body = {"model": MODEL, "input": f"{scene['prompt']} {FRAME}", "background": False, "store": False,
-            "stream": False, "response_format": {"type": "video", "aspect_ratio": "16:9", "resolution": "1080p",
+            "stream": False, "response_format": {"type": "video", "aspect_ratio": "16:9", "resolution": "720p",  # 1080p도 720p를 늘린 것이라 720p로 받고 우리가 키움 (비용 절반)
                                                  "delivery": "uri"}}
     r = call(body)
     dst = os.path.join(out, scene["id"] + ".mp4")
