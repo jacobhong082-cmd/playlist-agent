@@ -12,6 +12,9 @@ on:
       ask:
         description: "텔레그램 승인 카드 보내기 (no = Jacob이 이미 올리라고 한 재제작)"
         default: "yes"
+      engine:
+        description: "작곡 AI: lyria (구글 Lyria 3.5, 유료 곡당 약 $0.08 · 12/16부터 기본) / ace (무료 ACE-Step, 음질 낮음)"
+        default: "lyria"
   # (브랜치 push 트리거 제거: main을 브랜치에 합칠 때마다 옛 승인 요청·업로드가 다시 실행돼 중복 알림이 갔음)
 
 permissions:
@@ -20,7 +23,9 @@ permissions:
 
 env:
   EP: ${{ github.event.inputs.episode || 'ep01' }}
-  AB: audio-${{ github.event.inputs.episode || 'ep01' }}${{ github.event.inputs.audio_tag || '' }}  # 곡 저장 브랜치
+  ENGINE: ${{ github.event.inputs.engine || 'lyria' }}
+  # 곡 저장 브랜치 (Lyria 곡은 -lyria 꼬리표가 붙은 별도 브랜치)
+  AB: audio-${{ github.event.inputs.episode || 'ep01' }}${{ github.event.inputs.audio_tag || '' }}${{ (github.event.inputs.engine || 'lyria') == 'lyria' && '-lyria' || '' }}
 
 jobs:
   prep:
@@ -35,19 +40,48 @@ jobs:
       - id: plan
         run: echo "songs=$(python3 music/plan_matrix.py music/episodes/$EP.json a/audio)" >> "$GITHUB_OUTPUT"
       - id: cache
+        if: env.ENGINE == 'ace'
         uses: actions/cache@v4
         with:
           path: models
           key: ace15-turbo-nolm-v1
       - name: 모델 한 번만 받아서 저장 (곡 작업들이 같이 씀)
-        if: steps.cache.outputs.cache-hit != 'true'
+        if: env.ENGINE == 'ace' && steps.cache.outputs.cache-hit != 'true'
         run: |
           pip install -q huggingface_hub
           python music/download_models.py models
 
+  compose_lyria:
+    needs: prep
+    if: github.event.inputs.engine != 'ace'
+    runs-on: ubuntu-latest
+    timeout-minutes: 240
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with: { ref: "${{ env.AB }}", path: a }
+        continue-on-error: true
+      - run: sudo apt-get update -q && sudo apt-get install -y -q ffmpeg
+      - name: 작곡 (Google Lyria 3.5)
+        env:
+          LYRIA_API_KEY: ${{ secrets.LYRIA_API_KEY }}
+        run: python3 music/lyria_compose.py "music/episodes/$EP.json" out a/audio
+      - name: 곡 저장 (episode 브랜치)
+        if: always()
+        run: |
+          ls out/*.mp3 >/dev/null 2>&1 || exit 0
+          mkdir -p /tmp/s && cp out/*.mp3 /tmp/s/
+          git config user.name "playlist-bot"; git config user.email "actions@users.noreply.github.com"
+          for i in 1 2 3 4 5; do
+            if git fetch -q origin "$AB"; then git checkout -q -B "$AB" "origin/$AB"; else git checkout -q --orphan "$AB"; git rm -rqf --cached . ; fi
+            mkdir -p audio && cp /tmp/s/* audio/
+            git add audio && git commit -qm "audio (lyria): $EP" && git push -q origin "$AB" && break
+            sleep $((RANDOM % 15 + 3))
+          done
+
   compose:
     needs: prep
-    if: needs.prep.outputs.songs != '[]'
+    if: github.event.inputs.engine == 'ace' && needs.prep.outputs.songs != '[]'
     runs-on: ubuntu-latest
     timeout-minutes: 150
     strategy:
@@ -95,8 +129,8 @@ jobs:
           done
 
   video:
-    needs: [prep, compose]
-    if: always() && needs.prep.result == 'success'
+    needs: [prep, compose, compose_lyria]
+    if: always() && needs.prep.result == 'success' && needs.compose_lyria.result != 'failure'
     runs-on: ubuntu-latest
     timeout-minutes: 330  # 3시간짜리 회차는 인코딩이 2시간 가까이 걸려요
     steps:
@@ -120,7 +154,7 @@ jobs:
           import json, os, shutil
           ep = json.load(open(f"music/episodes/{os.environ['EP']}.json"))
           for s in ep["songs"]:
-              if "reuse" in s:
+              if "reuse" in s and not os.path.exists(f"songs/{s['slug']}.mp3"):
                   shutil.copy(os.path.join("s", s["reuse"]), f"songs/{s['slug']}.mp3")
           PY
           ls songs
