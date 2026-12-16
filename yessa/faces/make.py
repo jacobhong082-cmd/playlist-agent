@@ -35,11 +35,33 @@ AGENT = "yessa"
 
 
 # ---------------------------------------------------------------- 그림 만들기
-def draw(prompt: str, seed: int, steps: int = 4) -> bytes:
-    url, key = os.environ["IMG_URL"].rstrip("/"), os.environ["IMG_KEY"]
-    body = json.dumps({"prompt": prompt, "seed": seed, "steps": steps}).encode()
+# 좋은 모델부터 시도하고, 무료 하루 사용량이 다 되면 다음 모델로 (돈은 안 나가요)
+MODELS = [m for m in os.environ.get("IMG_MODELS", "flux2,klein,schnell").split(",") if m]
+USED: dict = {}
+
+
+def draw(prompt: str, seed: int, steps: int = 0) -> bytes:
     last = ""
-    for i in range(4):
+    for model in list(MODELS):
+        try:
+            img = _draw(model, prompt, seed, steps)
+            USED[model] = USED.get(model, 0) + 1
+            return img
+        except RuntimeError as e:
+            last = str(e)
+            if "NSFW" in last:
+                raise
+            print(f"  ({model} 실패 → 다음 모델: {last[:120]})")
+            MODELS.remove(model)  # 이번 실행에선 그 모델은 그만
+    raise RuntimeError(f"그림을 못 만들었어요: {last}")
+
+
+def _draw(model: str, prompt: str, seed: int, steps: int) -> bytes:
+    url, key = os.environ["IMG_URL"].rstrip("/"), os.environ["IMG_KEY"]
+    body = json.dumps({"prompt": prompt, "seed": seed, "model": model,
+                       **({"steps": steps} if steps else {})}).encode()
+    last = ""
+    for i in range(3):
         req = urllib.request.Request(url, body, {"Content-Type": "application/json", "x-key": key,
                                                  "User-Agent": "yessa-faces"})
         try:
@@ -55,7 +77,7 @@ def draw(prompt: str, seed: int, steps: int = 4) -> bytes:
         except Exception as e:  # 막 올린 워커는 몇 초 걸릴 수 있어요
             last = str(e)
         time.sleep(5 * (i + 1))
-    raise RuntimeError(f"그림을 못 만들었어요: {last}")
+    raise RuntimeError(f"{model}: {last}")
 
 
 def seed_for(mid: str, rnd: int, n: int) -> int:
@@ -149,12 +171,14 @@ def main() -> None:
     a = ap.parse_args()
 
     if a.mode in ("preview", "all"):
-        for mid in MEMBERS:
+        only = [x for x in os.environ.get("ONLY", "").split(",") if x]
+        for mid in (only or MEMBERS):
             rnd = a.round
             paths = candidates(mid, rnd)
             sp = sheet(mid, paths, OUT / f"sheet_{mid}_r{rnd}.jpg")
             if a.mode == "all":
                 ask_pick(mid, rnd, sp, len(paths))
+        print("사용한 모델:", USED)
         return
 
     if a.mode == "finish":
