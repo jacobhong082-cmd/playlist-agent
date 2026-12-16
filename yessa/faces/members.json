@@ -1,41 +1,41 @@
 {
  "_설명": "YESSA 멤버 얼굴 후보용 그림 설명. 실제 연예인 얼굴을 닮지 않은 '새 인물'만 만들어요. 멤버를 고르면 yessa-assets 브랜치 faces/ 에 저장돼요.",
- "style": "K-pop idol trainee profile photo of an original fictional young woman (not a real person, not a celebrity), strikingly pretty idol visual with a memorable unique face, flawless but natural skin, soft glam K-beauty makeup, glossy lips, styled hair, looking at the camera, upper body, clean bright studio lighting with soft beauty light, plain light grey backdrop, sharp focus on the eyes, 85mm portrait, high-end magazine quality photo",
+ "style": "realistic candid photo of an original fictional young woman, a K-pop girl group trainee (not a real person, not a celebrity), natural real skin texture with visible pores, light natural makeup, a distinctive face with its own character, not doll-like, not airbrushed, looking at the camera, upper body, in a small basement dance practice room with mirrors, soft natural light, shot on a 50mm lens, realistic color, Netflix drama still quality",
  "members": [
   {
    "id": "hajin",
    "name": "HAJIN",
    "ko": "하진",
    "role": "리더 · 메인보컬 · 한국 21세",
-   "look": "Korean woman in her early twenties, elegant cool-toned beauty, calm deep almond eyes with a hint of quiet worry, very long straight glossy jet-black hair past her waist with a center part and no bangs, oval face, small silver earrings, black fitted turtleneck, graceful leader aura"
+   "look": "Korean woman in her early twenties, the serious perfectionist leader, sharp intelligent monolid eyes, straight dark brows, slightly furrowed brow, very long straight jet-black hair past her waist with a center part and no bangs, slim long face, small silver stud earrings, plain black t-shirt, holding a clipboard, composed tired-but-determined look"
   },
   {
    "id": "serin",
    "name": "SERIN",
    "ko": "세린",
    "role": "메인댄서 · 부산 20세",
-   "look": "Korean woman in her early twenties from Busan, fierce charismatic cat-like eyes, chestnut-brown layered wolf-cut hair, a small mole under one eye, defined jawline, grey cropped track jacket over a white tee, confident smirk, cool girl-crush dancer vibe"
+   "look": "Korean woman in her early twenties from Busan, the hot-headed street dancer, strong tanned skin, bold thick brows, fierce intense eyes, chestnut-brown messy wolf-cut hair, a small scar on her eyebrow, sweat on her forehead, grey track jacket half-zipped over a sweaty white tank top, mid-shout or smirking, wild energy"
   },
   {
    "id": "danbi",
    "name": "DANBI",
    "ko": "단비",
    "role": "비주얼 · 서브보컬 · 한국 19세",
-   "look": "Korean young woman, soft doll-like visual, big gentle round eyes with aegyo-sal, long light honey-brown wavy hair, rosy cheeks, cream knit cardigan with a white blouse, shy sweet smile, pure innocent first-love vibe"
+   "look": "Korean young woman, angelic sweet face with a sly twist, big soft round eyes and a knowing side-smile, long light honey-brown wavy hair with a small ribbon clip, pale skin, cream knit cardigan with flour dust on the sleeve, innocent-looking but clearly scheming"
   },
   {
    "id": "mio",
    "name": "MIO",
    "ko": "미오",
    "role": "보컬 · 오사카 19세",
-   "look": "Japanese young woman from Osaka, bright sparkling eyes, glossy black chin-length bob with straight blunt bangs, round cute face, small dimple, pastel yellow hoodie, playful cheerful grin, bubbly energy"
+   "look": "Japanese young woman from Osaka, the class clown, round face with full cheeks, a gap-toothed huge laugh, sparkling crescent eyes, glossy black chin-length bob with straight blunt bangs, pastel yellow hoodie, holding a snack, goofy expressive face"
   },
   {
    "id": "skye",
    "name": "SKYE",
    "ko": "스카이",
    "role": "막내 · 래퍼 · LA 17세",
-   "look": "Korean-American young woman from Los Angeles, bold sharp eyes with winged eyeliner, ash-blonde hair in a sleek high ponytail, small hoop earrings, oversized navy varsity jacket over a black top, playful confident grin, hip-hop rapper swag"
+   "look": "Korean-American young woman from Los Angeles, curious outsider, light freckles across her nose, sun-kissed skin, ash-blonde hair in a messy high ponytail with dark roots, small hoop earrings, oversized navy varsity jacket, one eyebrow raised in a skeptical 'wait, why?' look, chewing gum"
   }
  ],
  "per_member": 4,
