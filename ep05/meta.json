@@ -1,8 +1,8 @@
 {
  "id": "ep05",
  "title": "Christmas Morning Coffee ☕ Bossa Nova & Jazz | Warm Christmas Café Music for a Happy Morning",
- "description": "Pour something warm, dim the lights, and let the night play on.\n\nTracklist\n0:00 Good Morning, Christmas\n3:27 Fresh Snow, Fresh Coffee\n6:54 Pancakes and Presents\n10:21 Sunlight on the Tree\n13:48 Slippers and Bossa\n17:15 Morning Bells\n20:42 Opening Gifts Slowly\n24:09 Cinnamon Rolls in the Oven\n27:36 Bright Window, Cold Air\n31:03 Little Snowman Outside\n34:30 Second Cup of Coffee\n37:57 Wrapping Paper Everywhere\n41:24 Sweater Weather\n44:51 Ribbon on the Door\n48:18 Holiday Breakfast\n51:45 Sleepy Cat by the Tree\n55:12 Music on the Record Player\n58:39 Snowy Rooftops\n1:02:06 Thank You for This Year\n\nAll music in this video is original and was created with AI (ACE-Step), then selected and arranged by Yunseul Coffee. Footage: Pexels (free license), edited and color graded for this mix.\n\n#ChristmasJazz #CozyChristmas #CoffeeShopJazz",
- "duration": 3936,
+ "description": "Pour something warm, dim the lights, and let the night play on.\n\nTracklist\n0:00 Good Morning, Christmas\n2:47 Fresh Snow, Fresh Coffee\n5:33 Pancakes and Presents\n8:28 Sunlight on the Tree\n11:19 Slippers and Bossa\n14:09 Morning Bells\n17:03 Opening Gifts Slowly\n19:58 Cinnamon Rolls in the Oven\n22:53 Bright Window, Cold Air\n25:49 Little Snowman Outside\n28:44 Second Cup of Coffee\n31:33 Wrapping Paper Everywhere\n34:27 Sweater Weather\n37:21 Ribbon on the Door\n40:16 Holiday Breakfast\n43:09 Sleepy Cat by the Tree\n46:05 Music on the Record Player\n48:59 Snowy Rooftops\n51:45 Thank You for This Year\n\nAll music in this video is original and was created with AI (ACE-Step), then selected and arranged by Yunseul Coffee. Footage: Pexels (free license), edited and color graded for this mix.\n\n#ChristmasJazz #CozyChristmas #CoffeeShopJazz",
+ "duration": 3279,
  "tracks": [
   {
    "title": "Good Morning, Christmas",
@@ -11,92 +11,92 @@
   },
   {
    "title": "Fresh Snow, Fresh Coffee",
-   "start": 207,
+   "start": 167,
    "slug": "ep05_02_fresh_snow_fresh_coffee"
   },
   {
    "title": "Pancakes and Presents",
-   "start": 414,
+   "start": 333,
    "slug": "ep05_03_pancakes_and_presents"
   },
   {
    "title": "Sunlight on the Tree",
-   "start": 621,
+   "start": 508,
    "slug": "ep05_04_sunlight_on_the_tree"
   },
   {
    "title": "Slippers and Bossa",
-   "start": 828,
+   "start": 679,
    "slug": "ep05_05_slippers_and_bossa"
   },
   {
    "title": "Morning Bells",
-   "start": 1035,
+   "start": 849,
    "slug": "ep05_06_morning_bells"
   },
   {
    "title": "Opening Gifts Slowly",
-   "start": 1242,
+   "start": 1023,
    "slug": "ep05_07_opening_gifts_slowly"
   },
   {
    "title": "Cinnamon Rolls in the Oven",
-   "start": 1449,
+   "start": 1198,
    "slug": "ep05_08_cinnamon_rolls_in_the_oven"
   },
   {
    "title": "Bright Window, Cold Air",
-   "start": 1656,
+   "start": 1373,
    "slug": "ep05_09_bright_window_cold_air"
   },
   {
    "title": "Little Snowman Outside",
-   "start": 1863,
+   "start": 1549,
    "slug": "ep05_10_little_snowman_outside"
   },
   {
    "title": "Second Cup of Coffee",
-   "start": 2070,
+   "start": 1724,
    "slug": "ep05_11_second_cup_of_coffee"
   },
   {
    "title": "Wrapping Paper Everywhere",
-   "start": 2277,
+   "start": 1893,
    "slug": "ep05_12_wrapping_paper_everywhere"
   },
   {
    "title": "Sweater Weather",
-   "start": 2484,
+   "start": 2067,
    "slug": "ep05_13_sweater_weather"
   },
   {
    "title": "Ribbon on the Door",
-   "start": 2691,
+   "start": 2241,
    "slug": "ep05_14_ribbon_on_the_door"
   },
   {
    "title": "Holiday Breakfast",
-   "start": 2898,
+   "start": 2416,
    "slug": "ep05_15_holiday_breakfast"
   },
   {
    "title": "Sleepy Cat by the Tree",
-   "start": 3105,
+   "start": 2589,
    "slug": "ep05_16_sleepy_cat_by_the_tree"
   },
   {
    "title": "Music on the Record Player",
-   "start": 3312,
+   "start": 2765,
    "slug": "ep05_17_music_on_the_record_player"
   },
   {
    "title": "Snowy Rooftops",
-   "start": 3519,
+   "start": 2939,
    "slug": "ep05_18_snowy_rooftops"
   },
   {
    "title": "Thank You for This Year",
-   "start": 3726,
+   "start": 3105,
    "slug": "ep05_19_thank_you_for_this_year"
   }
  ],
