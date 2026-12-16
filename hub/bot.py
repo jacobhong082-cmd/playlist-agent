@@ -107,7 +107,43 @@ def status_text() -> str:
     return "\n".join(lines)
 
 
-def pending_items() -> list[dict]:
+DONE_CHOICES = {"approve", "posted"}
+
+
+def group_of(key: str, item: dict | None = None) -> str:
+    """같은 일(예: 같은 회차 ep01)의 승인 요청 묶음 이름. pl-ep01-071264 → pl-ep01"""
+    return (item or {}).get("group") or re.sub(r"(-\d{4,})+$", "", key or "")
+
+
+def group_done(decided: dict, group: str, except_key: str = "") -> str | None:
+    """이 묶음에서 이미 승인(업로드)된 요청이 있으면 그 key."""
+    for k, v in decided.items():
+        if k != except_key and v.get("choice") in DONE_CHOICES and group_of(k) == group:
+            return k
+    return None
+
+
+def close_siblings(key: str, group: str) -> int:
+    """같은 묶음의 다른 승인 요청: 목록에서 지우고 텔레그램 카드의 버튼도 없앰 → 다시 안 옴."""
+    n = 0
+    for it in pending_items(clean=False):
+        if it["key"] == key or group_of(it["key"], it) != group:
+            continue
+        s.state_delete(f"pending/{it['key']}", it["_sha"])
+        n += 1
+        if it.get("message_id"):
+            dest = s.route(it.get("agent", "hub"))
+            try:
+                s.tg("editMessageReplyMarkup", {"chat_id": dest["chat_id"], "message_id": it["message_id"],
+                                                "reply_markup": {"inline_keyboard": []}})
+            except RuntimeError:
+                pass
+    if n:
+        print(f"같은 묶음 {group} 의 다른 승인 요청 {n}건 정리")
+    return n
+
+
+def pending_items(clean: bool = True) -> list[dict]:
     code, j = s._gh("GET", f"/repos/{s.HUB_REPO}/contents/hub/state/pending?ref={s.HUB_BRANCH}")
     if code != 200 or not isinstance(j, list):
         return []
@@ -119,7 +155,8 @@ def pending_items() -> list[dict]:
             data, sha = s.state_get(f"pending/{f['name'][:-5]}")
             if data:
                 d = decided.get(data.get("key"))
-                if d and d.get("time", 0) >= data.get("asked", 0):  # 이미 누른 요청 → 목록에서 정리
+                if clean and ((d and d.get("time", 0) >= data.get("asked", 0))  # 이미 누른 요청
+                              or group_done(decided, group_of(data.get("key"), data), data.get("key"))):  # 같은 회차가 이미 승인됨
                     s.state_delete(f"pending/{f['name'][:-5]}", sha)
                     continue
                 data["_sha"] = sha
@@ -200,13 +237,27 @@ def handle_callback(cb: dict) -> None:
     if parts[0] == "a" and len(parts) == 3:
         key, choice = parts[1], parts[2]
         label = s.CHOICE_LABEL.get(choice, choice)
+        decided, _ = s.state_get("decisions", {})
+        done_by = group_done(decided or {}, group_of(key), key) if choice in DONE_CHOICES else None
         if s.decision(key):
             toast = "이미 처리된 요청이에요"
+        elif done_by:  # 같은 회차가 이미 승인·업로드됨 → 중복 업로드 막기
+            toast = "같은 건이 이미 승인돼서 건너뛰어요"
+            result = f"⏭ 이미 다른 카드에서 승인된 건이라 건너뜀 · {kst(time.time())}"
+            item, psha = s.state_get(f"pending/{key}")
+            if item and psha:
+                s.state_delete(f"pending/{key}", psha)
         else:
             answer(cb, f"{label} 접수됐어요")
             toast = None
             item = record_decision(key, choice)
             result = f"{label} · {kst(time.time())}"
+            if choice in DONE_CHOICES:
+                close_siblings(key, group_of(key, item))
+            hrs = ((item or {}).get("snooze") or {}).get(choice)
+            if hrs:
+                snooze(item, choice, hrs)
+                result += f" · {kst(time.time() + hrs * 3600)}에 다시 여쭐게요"
             oc = (item or {}).get("on_choice")
             if oc and oc.get("workflow"):
                 ok, why = dispatch(oc.get("repo") or item.get("repo") or s.HUB_REPO, oc["workflow"],
@@ -230,6 +281,8 @@ def handle_callback(cb: dict) -> None:
             toast = None
             save_kdp(week, int(val))
             result = f"📚 {week[5:].replace('-', '/')}~ 주 KDP {val}권 기록 완료"
+            if send_weekly_once(week, "판매 입력 직후"):
+                result += " · 📊 주간 성적표 만드는 중 (2~3분)"
     elif parts[0] == "x":
         result = "🔕 알겠어요. 오늘은 그대로 둘게요."
         toast = "오늘은 쉬어요"
@@ -258,8 +311,10 @@ def kdp_keyboard(week: str, big: bool = False) -> list:
 
 def ask_kdp(week: str | None = None) -> None:
     week = week or week_key()
+    CTX.pop("route", None)
     reply(f"📚 <b>이번 주({week[5:].replace('-', '/')}~) KDP 몇 권 팔렸나요?</b>\n"
-          "KDP 앱이나 사이트의 '보고서'에서 확인하고 숫자를 눌러 주세요.", buttons=kdp_keyboard(week))
+          "아래 링크(KDP 보고서)를 열어 '이번 주' 판매 권수를 보고 숫자를 눌러 주세요.\n"
+          "👉 https://kdpreports.amazon.com/dashboard", buttons=kdp_keyboard(week))
 
 
 def save_kdp(week: str, books: int) -> None:
@@ -421,7 +476,56 @@ def handle_member(m: dict) -> None:
         maybe_setup(m.get("chat", {}), (m.get("from") or {}).get("id"))
 
 
+# ---------------------------------------------------------------- 일요일 = 그 주 마감
+# GitHub 예약 실행은 몇 시간씩 늦어서, 항상 깨어 있는 비서실이 직접 시각을 봐요.
+ASK_AT = (20, 0)      # 일요일 20:00 KST: KDP 판매 몇 권?
+SEND_BY = (21, 30)    # 21:30 까지 답이 없으면 '입력 전' 으로 성적표 발송
+
+
+def send_weekly_once(week: str, why: str) -> bool:
+    w, sha = s.state_get("weekly", {})
+    w = w or {}
+    if w.get(week, {}).get("sent"):
+        return False
+    ok, msg = dispatch(s.HUB_REPO, "weekly-report.yml", {"mode": "now"})
+    if ok:
+        w.setdefault(week, {})["sent"] = time.time()
+        s.state_put("weekly", w, sha, f"주간 성적표 발송 ({why})")
+    print(f"주간 성적표 발송 ({why}): {msg}")
+    return ok
+
+
+def sunday_close(now: datetime | None = None) -> None:
+    now = now or datetime.now(KST)
+    if now.weekday() != 6 or (now.hour, now.minute) < ASK_AT:
+        return
+    week = week_key(now)
+    w, sha = s.state_get("weekly", {})
+    w = w or {}
+    st = w.get(week, {})
+    if not st.get("asked"):
+        ask_kdp(week)
+        st["asked"] = time.time()
+        w[week] = st
+        s.state_put("weekly", w, sha, "일요일 마감: KDP 판매 질문")
+        return
+    if not st.get("sent") and (now.hour, now.minute) >= SEND_BY:
+        send_weekly_once(week, "21:30 자동")
+
+
 # ---------------------------------------------------------------- 24시간 리마인드
+def snooze(item: dict, choice: str, hrs: float) -> None:
+    """'나중에'·'초안만' 같은 버튼 → N시간 뒤 같은 카드를 시안과 함께 한 번만 다시 보냄 (reminders.json)."""
+    it = {k: v for k, v in item.items() if not k.startswith("_")}
+    for _ in range(3):
+        items, sha = s.state_get("reminders", [])
+        items = [r for r in (items or []) if (r.get("reask") or {}).get("key") != it["key"]]  # 같은 카드는 하나만
+        items.append({"at": time.time() + hrs * 3600, "agent": it.get("agent", "hub"),
+                      "title": it.get("title", ""), "reask": it, "after": choice})
+        if s.state_put("reminders", items, sha, f"다시 여쭐 예약: {it['key']} ({hrs}h)"):
+            return
+
+
 def send_due_reminders() -> None:
     """hub/state/reminders.json 에 적어 둔 '나중에 알려 줘'를 그 시각이 지나면 보냄 (토큰 0, 비서실이 깨어 있을 때마다 확인)."""
     items, sha = s.state_get("reminders", [])
@@ -431,6 +535,19 @@ def send_due_reminders() -> None:
     for it in items:
         if it.get("at", 0) <= now:
             try:
+                if it.get("reask"):  # 미뤄 둔 확인 카드 다시 보내기 (그 사이 이미 눌렀으면 건너뜀)
+                    item = it["reask"]
+                    d = s.decision(item["key"])
+                    if d and d != it.get("after"):
+                        sent += 1  # 이미 다른 답을 눌렀음 → 예약만 지움
+                        continue
+                    head = ("📝 초안으로 두셨던 건이에요. 이제 올리셨나요?" if it.get("after") == "draft"
+                            else "⏰ 말씀하신 대로 다시 여쭤요.")
+                    msg = s.resend_ask(item, head)
+                    s.register_pending({**item, "asked": time.time(), "reminded": True,
+                                        "message_id": (msg or {}).get("message_id", item.get("message_id"))})
+                    sent += 1
+                    continue
                 s.notify(it.get("agent", "hub"), it["title"], it.get("body", ""), level="urgent")
                 sent += 1
                 continue
@@ -446,7 +563,10 @@ def remind_pending() -> None:
     for it in pending_items():
         if it.get("reminded") or time.time() - it.get("asked", 0) < 24 * 3600:
             continue
-        msg = s.resend_ask(it, "⏰ 하루 동안 답이 없어서 한 번만 다시 여쭤요. 시안 보고 눌러 주세요.")
+        m = re.search(r"\b(ep\d+)\b", it.get("key", ""))
+        sent_at = time.strftime("%m/%d %H:%M", time.gmtime(it.get("asked", time.time()) + 9 * 3600))
+        msg = s.resend_ask(it, (f"[{m.group(1)}] " if m else "") +
+                           f"⏰ 새 요청이 아니라 {sent_at}에 보낸 카드를 다시 보여 드려요 (하루 동안 답이 없어서 한 번만). 시안 보고 눌러 주세요.")
         it["message_id"] = (msg or {}).get("message_id", it.get("message_id"))
         sha = it.pop("_sha")
         it["reminded"] = True
@@ -458,7 +578,7 @@ def main() -> None:
     if "--hello" in sys.argv:  # 설치 확인용: 메뉴 버튼 + 시험 승인 요청
         reply("🗂 <b>비서실</b> 연결 완료!\n이제 모든 에이전트의 보고와 결재가 여기로 와요. 아래 버튼만 누르면 돼요.", menu=True)
         s.ask("hub", f"hello-{int(time.time())}", "시험 승인 요청이에요", "아무 버튼이나 눌러 보세요. 바로 '접수됐어요'가 뜨고 결과가 이 메시지에 붙어요.",
-              buttons=[("👍 잘 보여요", "approve"), ("👎 이상해요", "drop")])
+              buttons=[("👍 잘 보여요", "approve"), ("👎 이상해요", "drop")], confirm=True)
         return
     if "--voice-test" in sys.argv:  # 자비스 시험: 시세 + 목소리 (AI 없이)
         import voice
@@ -513,7 +633,14 @@ def main() -> None:
     off, sha = s.state_get("offset", {"offset": 0})
     offset = (off or {}).get("offset", 0)
     total = 0
+    last_check = 0.0
     while True:
+        if time.time() - last_check > 240:  # 4분마다 일요일 마감 확인
+            last_check = time.time()
+            try:
+                sunday_close()
+            except Exception as e:
+                print(f"(일요일 마감 확인 실패: {e})")
         wait = int(max(0, min(50, deadline - time.time())))
         try:
             res = s.tg("getUpdates", {"offset": offset, "timeout": wait,

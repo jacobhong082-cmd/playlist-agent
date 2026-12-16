@@ -7,6 +7,8 @@ import secretary as s
 songs = json.load(open(sys.argv[1]))
 folder, key = sys.argv[2], sys.argv[3]
 _, chat = s._auth()
+if s.decision(key):  # 이미 답한 라운드는 다시 보내지 않음
+    print("already answered", key, "→ skip"); sys.exit(0)
 for i, song in enumerate(songs, 1):
     r = s.send("playlist", "sendAudio", {"title": song["title"], "performer": "AI 시험곡",
                            "caption": f"🎵 시험곡 {i} · {song['desc']}", "disable_notification": "true"},

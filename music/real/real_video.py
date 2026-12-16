@@ -12,8 +12,19 @@ from PIL import Image, ImageDraw, ImageFont
 
 FONTS = Path(__file__).parent.parent / "fonts"
 W, H, FPS = 1920, 1080, 24
-GRADE = (f"scale={W}:{H}:force_original_aspect_ratio=increase,crop={W}:{H},fps={FPS},setsar=1,"
-         "eq=saturation=0.9:gamma=0.96,colorbalance=rs=0.05:bs=-0.04:rm=0.03:bm=-0.03,format=yuv420p")
+_BASE = f"scale={W}:{H}:force_original_aspect_ratio=increase,crop={W}:{H},fps={FPS},setsar=1,"
+GRADES = {
+    "normal": "eq=saturation=0.9:gamma=0.96,colorbalance=rs=0.05:bs=-0.04:rm=0.03:bm=-0.03",
+    # 크리스마스: 더 따뜻한 호박색 (Jacob 12/6 '좀 더 따뜻한 감성')
+    "warm": ("eq=saturation=1.05:gamma=1.02:brightness=0.02,colorbalance=rs=0.10:gs=0.03:bs=-0.12:rm=0.08:gm=0.02:bm=-0.08"
+             ":rh=0.04:bh=-0.05,colortemperature=temperature=4600:mix=0.6"),
+}
+GRADE = _BASE + GRADES["normal"] + ",format=yuv420p"
+
+
+def set_grade(name: str) -> None:
+    global GRADE
+    GRADE = _BASE + GRADES.get(name, GRADES["normal"]) + ",format=yuv420p"
 
 
 def run(cmd):
@@ -67,6 +78,7 @@ def thumbnail(frame_png: Path, line1: str, line2: str, out: Path):
 
 def build(ep: dict, tracks: list, starts: list, total: float, out: Path, clips_dir: Path, cf: float,
           channel: str = os.environ.get("ON_SCREEN_NAME", "")):
+    set_grade(ep.get("grade") or ("warm" if ep.get("genre") == "xmas" else "normal"))
     loops = out / "loops"
     loops.mkdir(exist_ok=True)
     t0 = time.time()

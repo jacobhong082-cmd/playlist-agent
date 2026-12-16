@@ -305,7 +305,7 @@
     "xmas_cafe",
     "xmas_table",
     "xmas_tree",
-    "snow",
+    "snow_warm",
     "candle"
    ],
    "titles": [
@@ -343,7 +343,7 @@
     "xmas_tree",
     "fire",
     "candle",
-    "snow"
+    "snow_warm"
    ],
    "titles": [
     "Crackling Logs",
@@ -380,7 +380,7 @@
     "seoul_street",
     "xmas_cafe",
     "seoul_aerial",
-    "snow",
+    "snow_warm",
     "xmas_tree"
    ],
    "titles": [
@@ -418,7 +418,7 @@
     "xmas_cafe",
     "xmas_tree",
     "vinyl",
-    "snow"
+    "snow_warm"
    ],
    "titles": [
     "Good Morning, Christmas",

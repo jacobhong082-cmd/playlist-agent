@@ -6,10 +6,7 @@ on:
       episode:
         description: "회차 파일 (music/episodes/ 안)"
         default: "ep01"
-  push:
-    branches: ["claude/**"]
-    paths:
-      - "music/episodes/ep01.json"
+  # (브랜치 push 트리거 제거: main을 브랜치에 합칠 때마다 옛 승인 요청·업로드가 다시 실행돼 중복 알림이 갔음)
 
 permissions:
   contents: write
@@ -74,6 +71,8 @@ jobs:
         run: |
           if [ -d models ]; then mv models ace/checkpoints; else python music/download_models.py ace/checkpoints; fi
       - name: 작곡
+        env:
+          ACESTEP_GENERATION_TIMEOUT: "3000"  # ACE-Step 기본 10분 제한 → 무료 CPU에서 곡이 자주 멈춤(12/4). 50분으로
         run: |
           SEC=$(python3 -c "import json;print(json.load(open('music/episodes/$EP.json'))['seconds'])")
           python music/test_compose.py ace out "$SEC" "${{ matrix.song }}" "music/episodes/$EP.json"
@@ -141,6 +140,10 @@ jobs:
             out/preview.mp4
           compression-level: 0
           retention-days: 90
+      - name: 승인 카드 재료를 cards 브랜치에 (Claude 앱에도 보여 주기용)
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: bash music/push_card.sh out "$EP" || true
       - id: rel
         run: echo "url=https://github.com/${{ github.repository }}/actions/runs/${{ github.run_id }}" >> "$GITHUB_OUTPUT"
       - name: 텔레그램 미리보기 + 승인 버튼

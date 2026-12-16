@@ -6,7 +6,8 @@
 - 장면: music/auto/clips.json 의 점검된 장면 중 덜 쓴 것부터 (한 회차 안에서 겹치지 않게)
 사용: python music/auto/next_episode.py   → 만든 회차 이름(ep02 등)을 출력"""
 import datetime as dt
-import json, re
+import json
+import sys, re
 from collections import Counter
 from pathlib import Path
 
@@ -77,6 +78,15 @@ CAFE_STYLES = [  # 카페: 보사노바·어쿠스틱·아침 재즈 (인기곡 
     ("light jazz piano and acoustic guitar duet, calm afternoon", 70, "G major"),
     ("slowest bossa nova lullaby, soft guitar and piano, calm ending", 60, "F major"),
 ]
+XMAS_UPBEAT = [  # 밝고 신나는 크리스마스 스윙 (진짜 캐럴 멜로디 없이)
+    ("upbeat christmas big band swing, bright brass, sleigh bells, walking bass, joyful and festive", 132, "Bb major"),
+    ("cheerful christmas jazz piano trio, bouncy swing, jingle bells, playful", 120, "F major"),
+    ("festive gypsy jazz, fast acoustic guitar, violin, sleigh bells, merry", 140, "G major"),
+    ("happy christmas boogie woogie piano, upright bass, snappy drums", 126, "C major"),
+    ("upbeat christmas bossa, bright flute, shaker, jingle bells, sunny winter", 112, "D major"),
+    ("swinging hammond organ christmas groove, handclaps, sleigh bells, warm and fun", 116, "Eb major"),
+]
+GENRE_UPBEAT = {"xmas": XMAS_UPBEAT}
 GENRE_STYLES = {"night": STYLES, "xmas": XMAS_STYLES, "cafe": CAFE_STYLES}
 GENRE_TAGS = {  # 검색 보조용 태그 (유튜브: 비중 작음, 철자 실수 검색에 도움) + 설명 끝 해시태그 3개
     "night": (["seoul night jazz", "late night jazz", "jazz for sleep", "relaxing jazz", "jazz piano", "night city jazz",
@@ -108,6 +118,9 @@ def fit_title(t, limit=100):
     return t[:limit].rstrip()
 
 
+SEASONAL = {"xmas"}  # 주제가 몇 개 안 되는 시즌 장르: 한 바퀴 돌면 더 만들지 않음
+
+
 def kst_today():
     return (dt.datetime.utcnow() + dt.timedelta(hours=9)).date()
 
@@ -132,15 +145,32 @@ def main():
     sched = json.load(open(AUTO / "schedule.json"))
     day = kst_today()
     genre = genre_for(day, sched)
+    if genre == "off":  # 쉬는 기간 → 회차를 만들지 않음 (빈 줄 출력 → 워크플로가 건너뜀)
+        print("")
+        return
     themes = [t for t in data["themes"] if t.get("genre", "night") == genre] or data["themes"]
     done = sum(1 for e in old if any(e.get("theme") == t["key"] for t in themes))
     th = themes[done % len(themes)]
+    if done >= len(themes) and genre in SEASONAL:  # 시즌 주제를 다 썼으면 같은 영상 반복 대신 쉼 (12/9 ep06 = ep02 반복)
+        print("")
+        return
     long = day.weekday() in sched.get("long_weekdays", [4])
-    n_songs, sec = (36, 305) if long else (19, 210)
+    n_songs, sec = (53, 210) if long else (19, 210)  # 305초 곡은 CPU에서 10분 제한에 걸려 실패(12/4) → 3시간도 210초 곡 53개
 
     styles = GENRE_STYLES.get(genre, STYLES)
     body = styles[:-1]
-    seq = [body[i % len(body)] for i in range(n_songs - 1)] + [styles[-1]]  # 마지막은 가장 느린 곡
+    up = GENRE_UPBEAT.get(genre)
+    if up:  # 잔잔한 곡 2 : 밝은 스윙 1 (Jacob 12/4), 첫 곡과 마지막 곡은 잔잔하게
+        calm = [x for x in body if x[1] < 86]
+        seq, ci, ui = [], 0, 0
+        for i in range(n_songs - 1):
+            if i % 3 == 2:
+                seq.append(up[ui % len(up)]); ui += 1
+            else:
+                seq.append(calm[ci % len(calm)]); ci += 1
+        seq.append(styles[-1])
+    else:
+        seq = [body[i % len(body)] for i in range(n_songs - 1)] + [styles[-1]]  # 마지막은 가장 느린 곡
 
     used_titles = {s["title"] for e in old for s in e["songs"]}
     cand = list(dict.fromkeys(th["titles"] + data.get("extra_titles", {}).get(genre, [])))
@@ -178,7 +208,24 @@ def main():
             "lyrics": "[Instrumental]", "bpm": bpm, "keyscale": key, "instrumental": True,
             "clip": pick(th["tags"][(i - 1) % len(th["tags"])]),
         })
+    # 예전 회차와 너무 비슷하면 만들지 않음 (Jacob 12/10 "중복 같아 보여서 승인하기 힘드네")
+    #  · 장면: 예전 회차 '하나'와 장면이 절반 넘게 같으면 (3시간짜리는 장면을 여러 회차와 나눠 쓸 수밖에 없어서 회차별로 비교)
+    #  · 곡 이름: 예전 회차 전체와 비교해 절반 넘게 같으면
+    mine = [x["clip"] for x in songs if x["clip"]]
+    same_scene = max((sum(1 for c in mine if c in {y.get("clip") for y in e["songs"]}) for e in old), default=0)
+    new_names = sum(1 for x in songs if x["title"] not in used_titles)
+    if same_scene > len(mine) / 2 or new_names < len(songs) / 2:
+        print(f"too similar: same scenes as one old episode {same_scene}/{len(mine)}, new names {new_names}/{len(songs)}", file=sys.stderr)
+        Path("skip_reason.txt").write_text(
+            f"{th['key']} 주제로 만들면 예전 회차와 너무 비슷해서 이번 회차는 건너뛰었어요 "
+            f"(한 회차와 같은 장면 {same_scene}/{len(mine)}, 새 곡 이름 {new_names}/{len(songs)}). 새 장면을 추가해야 해요.")
+        print("")
+        return
     title = th["title"]
+    same = sum(1 for e in old if e.get("theme") == th["key"])
+    if same:  # 같은 주제가 다시 돌아오면 유튜브 제목이 겹치지 않게 Vol. 2, 3 … (12/9 ep06 = ep02 제목과 같았음)
+        vol = f" Vol. {same + 1}"
+        title = title.replace(" | ", vol + " | ", 1) if " | " in title else title + vol
     if long:
         title = title.replace(" | ", " | 3 Hours of ", 1) if " | " in title else title + " | 3 Hours"
     title = fit_title(title)

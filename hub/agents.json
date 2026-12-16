@@ -74,5 +74,13 @@
    "workflow": "",
    "paused": true
   }
- ]
+ ],
+ "weekly_goals": {
+  "kdp_books": 1,
+  "kdp_sales": 5,
+  "playlist_uploads": 2,
+  "playlist_views": 1000,
+  "stock_briefings": 5
+ },
+ "_weekly_goals_설명": "일요일 주간 보고의 목표치. 바꾸고 싶으면 숫자만 고치면 돼요."
 }

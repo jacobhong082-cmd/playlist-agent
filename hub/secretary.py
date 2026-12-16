@@ -58,7 +58,11 @@ TOPICS = {
 # 승인 버튼 기본 세트
 APPROVE_BUTTONS = [("✅ 올리기", "approve"), ("🔁 다시 만들기", "redo"), ("❌ 버리기", "drop")]
 CHOICE_LABEL = {"approve": "✅ 승인", "redo": "🔁 다시 만들기", "drop": "❌ 버림",
-                "retry": "🔁 다시 실행", "skip": "🔕 오늘은 쉬기"}
+                "retry": "🔁 다시 실행", "skip": "🔕 오늘은 쉬기",
+                "posted": "✅ 올렸어요", "draft": "📝 초안만 저장", "later": "⏰ 나중에"}
+
+# Jacob 이 직접 올리는 일(KDP 책·유튜브 폰 업로드) 확인 버튼. 한 번 누르면 기록되고 알림이 멈춰요.
+UPLOAD_BUTTONS = [("✅ 올렸어", "posted"), ("📝 초안만 저장", "draft"), ("⏰ 나중에", "later")]
 
 
 # ---------------------------------------------------------------- 텔레그램 기본
@@ -70,16 +74,19 @@ def _auth():
     return token, chat
 
 
-def _multipart(fields: dict, file_field: str, path: str):
+def _multipart(fields: dict, file_field, path=None):
+    """file_field 가 {이름: 경로} 사전이면 파일 여러 개 (사진 앨범 sendMediaGroup 용)."""
     boundary = uuid.uuid4().hex
     out = []
     for k, v in fields.items():
         out.append(f'--{boundary}\r\nContent-Disposition: form-data; name="{k}"\r\n\r\n{v}\r\n'.encode())
-    with open(path, "rb") as f:
-        data = f.read()
-    name = os.path.basename(path)
-    out.append(f'--{boundary}\r\nContent-Disposition: form-data; name="{file_field}"; filename="{name}"\r\n'
-               f"Content-Type: application/octet-stream\r\n\r\n".encode() + data + b"\r\n")
+    files = file_field if isinstance(file_field, dict) else {file_field: path}
+    for field, fpath in files.items():
+        with open(fpath, "rb") as f:
+            data = f.read()
+        name = os.path.basename(str(fpath))
+        out.append(f'--{boundary}\r\nContent-Disposition: form-data; name="{field}"; filename="{name}"\r\n'
+                   f"Content-Type: application/octet-stream\r\n\r\n".encode() + data + b"\r\n")
     out.append(f"--{boundary}--\r\n".encode())
     return b"".join(out), f"multipart/form-data; boundary={boundary}"
 
@@ -96,7 +103,9 @@ def tg(method: str, params: dict | None = None, file: tuple[str, str] | None = N
     last = None
     for wait in (10, 30, 60, None):
         try:
-            if file:
+            if isinstance(file, dict):
+                body, ctype = _multipart(params, file)
+            elif file:
                 body, ctype = _multipart(params, file[0], file[1])
             else:
                 body, ctype = urllib.parse.urlencode(params).encode(), "application/x-www-form-urlencoded"
@@ -258,36 +267,101 @@ def _short_key(key: str) -> str:
     return key if len(key) <= 40 else key[:28] + "-" + hashlib.sha1(key.encode()).hexdigest()[:8]
 
 
+NO_CONTENT_WARN = "⚠️ 이 요청엔 확인할 시안이 안 붙었어요. 내용을 못 보셨으면 누르지 말고 Claude에게 알려 주세요."
+
+
 def ask(agent: str, key: str, title: str, body: str = "", *, photo: str | None = None,
         buttons: list[tuple[str, str]] | None = None, checks: list[tuple[bool, str]] | None = None,
-        on_choice: dict | None = None, repo: str | None = None) -> str:
+        on_choice: dict | None = None, repo: str | None = None, files: list | None = None,
+        attach_from: str | None = None, confirm: bool = False,
+        snooze: dict | None = None) -> str:
     """승인 요청 (소리 남). key 는 이 요청의 고유 이름 (예: 'pl-2026-11-25').
     on_choice = {"workflow": "upload.yml", "inputs": {...}} 을 주면, 버튼을 누를 때
     비서실이 그 워크플로를 바로 실행합니다 (inputs 에 choice 가 함께 들어감).
+
+    ★ 규칙 (Jacob): 승인 요청엔 판단할 '실제 내용(시안)'이 꼭 같이 가야 해요.
+      · 직전에 send(...)로 보낸 사진·영상·음악·파일은 자동으로 이 요청의 시안이 돼요.
+      · files=[경로 또는 (경로, 설명)] → PDF·사진 등을 카드 바로 위에 보내고 시안으로 묶어요.
+      · attach_from='예전 key' → 그 요청의 시안을 다시 붙여요 (예: '올리셨나요?' 확인).
+      · confirm=True → Jacob 이 직접 한 일을 확인만 하는 질문 (그래도 시안이 있으면 붙여요).
+      · snooze={"later": 24} → 그 버튼을 누르면 N시간 뒤 같은 카드(시안 포함)를 한 번 다시 보냄.
+        자기 워크플로가 '나중에'를 따로 처리하는 곳(KDP)은 넣지 마세요 (중복 알림).
+      시안이 하나도 없으면 카드에 ⚠️ 경고가 붙고 비서실 방에 기록돼요.
     돌려주는 값: 실제로 쓴 key."""
     key = _short_key(key)
     buttons = buttons or APPROVE_BUTTONS
-    text = f"{_tag(agent)} · ✋ <b>승인 필요</b>\n<b>{esc(title)}</b>"
+    for f in files or []:
+        path, cap = (f, "") if isinstance(f, str) else (f[0], f[1])
+        ext = os.path.splitext(path)[1].lower()
+        method, field = (("sendPhoto", "photo") if ext in (".png", ".jpg", ".jpeg") else
+                         ("sendVideo", "video") if ext in (".mp4", ".mov") else
+                         ("sendAudio", "audio") if ext in (".mp3", ".m4a", ".wav") else ("sendDocument", "document"))
+        try:
+            send(agent, method, {"caption": cap[:1000], "disable_notification": "true"}, file=(field, path), timeout=300)
+        except Exception as e:  # noqa: BLE001
+            print(f"(시안 보내기 실패 {path}: {e})")
+    attach = _MEDIA[-20:]  # KDP: 사진 앨범 10 + 내용 목록 + PDF 2
+    _MEDIA.clear()
+    prev_photo = None
+    if attach_from:
+        prev, _ = state_get(f"pending/{_short_key(attach_from)}")
+        if not prev:
+            prev = (state_get("asked_log", {})[0] or {}).get(_short_key(attach_from))
+        if prev:
+            attach = (prev.get("attach") or []) + attach
+            prev_photo = prev.get("photo_id")
+            for a in prev.get("attach") or []:
+                try:
+                    tg("copyMessage", {**route(agent), "from_chat_id": a["chat"], "message_id": a["mid"],
+                                       "disable_notification": "true"})
+                except RuntimeError as e:
+                    print(f"(예전 시안 다시 보내기 실패: {e})")
+    has_content = bool(attach or photo or prev_photo)
+    text = f"{_tag(agent)} · ✋ <b>{'확인' if confirm else '승인 필요'}</b>\n<b>{esc(title)}</b>"
     if body:
         text += f"\n{esc(body)}"
     if checks:
         text += "\n" + "  ".join(("✓ " if ok else "✗ ") + esc(label) for ok, label in checks)
         if not all(ok for ok, _ in checks):
             text += "\n⚠️ 확인 안 된 항목이 있어요"
+    if has_content and not confirm:
+        text += "\n👆 위 시안을 보고 눌러 주세요"
+    if not has_content and not confirm:
+        text += "\n\n" + NO_CONTENT_WARN
+        print(f"[경고] 시안 없는 승인 요청: {agent} {key}")
     kb = [[{"text": label, "callback_data": f"a|{key}|{choice}"} for label, choice in buttons]]
-    attach = _MEDIA[-10:]
-    _MEDIA.clear()
-    msg = _send(text, silent=False, buttons=kb, photo=photo, agent=agent)
-    photo_id = ((msg or {}).get("photo") or [{}])[-1].get("file_id")
-    register_pending({
+    if prev_photo and not photo:
+        try:
+            msg = send(agent, "sendPhoto", {"photo": prev_photo, "caption": text[:1000], "parse_mode": "HTML",
+                                            "reply_markup": {"inline_keyboard": kb}})["result"]
+        except RuntimeError:
+            msg = _send(text, silent=False, buttons=kb, agent=agent)
+    else:
+        msg = _send(text, silent=False, buttons=kb, photo=photo, agent=agent)
+    photo_id = ((msg or {}).get("photo") or [{}])[-1].get("file_id") or prev_photo
+    item = {
         "body": body[:900], "attach": attach, "photo_id": photo_id,
         "key": key, "agent": agent, "title": title, "asked": time.time(),
         "message_id": (msg or {}).get("message_id"), "reminded": False,
-        "buttons": buttons, "on_choice": on_choice,
+        "buttons": buttons, "on_choice": on_choice, "snooze": snooze or {},
         "repo": repo or os.environ.get("GITHUB_REPOSITORY", ""),
-    })
+    }
+    register_pending(item)
+    _remember_ask(item)
     listen_now(15)
     return key
+
+
+def _remember_ask(item: dict) -> None:
+    """승인 후에도 시안을 다시 쓸 수 있게 (attach_from) 최근 60일 기록."""
+    if not (os.environ.get("HUB_TOKEN") or os.environ.get("GITHUB_TOKEN")):
+        return
+    for _ in range(3):
+        log, sha = state_get("asked_log", {})
+        log = {k: v for k, v in (log or {}).items() if time.time() - v.get("asked", 0) < 60 * 86400}
+        log[item["key"]] = {k: item[k] for k in ("attach", "photo_id", "title", "agent", "asked")}
+        if state_put("asked_log", log, sha, f"시안 기록: {item['key']}"):
+            return
 
 
 def listen_now(minutes: int = 15) -> None:

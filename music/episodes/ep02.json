@@ -1,0 +1,222 @@
+{
+ "id": "ep02",
+ "title": "Christmas Coffee Shop Jazz 🎄 Snowy Night Café | Smooth Christmas Jazz to Relax & Study",
+ "thumb_line1": "christmas coffee shop jazz",
+ "thumb_line2": "",
+ "seconds": 210,
+ "crossfade": 3,
+ "songs": [
+  {
+   "slug": "ep02_01_snow_on_the_caf_window",
+   "title": "Snow on the Café Window",
+   "caption": "christmas jazz piano trio, soft sleigh bells, brushed snare, warm upright bass, cozy and festive, instrumental, no vocals, steady volume, no sudden drops, cozy christmas coffee shop at night, snow outside the window, warm string lights, hot cocoa, gentle and festive",
+   "lyrics": "[Instrumental]",
+   "bpm": 76,
+   "keyscale": "F major",
+   "instrumental": true,
+   "clip": "34818986"
+  },
+  {
+   "slug": "ep02_02_hot_cocoa_extra_cream",
+   "title": "Hot Cocoa, Extra Cream",
+   "caption": "celesta and piano lullaby, gentle music box feel, soft strings, wintry, instrumental, no vocals, steady volume, no sudden drops, cozy christmas coffee shop at night, snow outside the window, warm string lights, hot cocoa, gentle and festive",
+   "lyrics": "[Instrumental]",
+   "bpm": 66,
+   "keyscale": "C major",
+   "instrumental": true,
+   "clip": "19271368"
+  },
+  {
+   "slug": "ep02_03_gingerbread_and_espresso",
+   "title": "Gingerbread and Espresso",
+   "caption": "christmas swing, muted trumpet, walking bass, brushed drums, warm and cheerful, instrumental, no vocals, steady volume, no sudden drops, cozy christmas coffee shop at night, snow outside the window, warm string lights, hot cocoa, gentle and festive",
+   "lyrics": "[Instrumental]",
+   "bpm": 92,
+   "keyscale": "Bb major",
+   "instrumental": true,
+   "clip": "855167"
+  },
+  {
+   "slug": "ep02_04_string_lights_above_the_counter",
+   "title": "String Lights Above the Counter",
+   "caption": "vibraphone and rhodes, soft jingle bells, snowy evening, mellow, instrumental, no vocals, steady volume, no sudden drops, cozy christmas coffee shop at night, snow outside the window, warm string lights, hot cocoa, gentle and festive",
+   "lyrics": "[Instrumental]",
+   "bpm": 72,
+   "keyscale": "G major",
+   "instrumental": true,
+   "clip": "10225517"
+  },
+  {
+   "slug": "ep02_05_corner_table_by_the_tree",
+   "title": "Corner Table by the Tree",
+   "caption": "warm acoustic guitar and glockenspiel, fireside folk jazz, gentle, instrumental, no vocals, steady volume, no sudden drops, cozy christmas coffee shop at night, snow outside the window, warm string lights, hot cocoa, gentle and festive",
+   "lyrics": "[Instrumental]",
+   "bpm": 70,
+   "keyscale": "D major",
+   "instrumental": true,
+   "clip": "5767251"
+  },
+  {
+   "slug": "ep02_06_peppermint_latte",
+   "title": "Peppermint Latte",
+   "caption": "tenor saxophone christmas ballad, piano comping, soft bass, candlelight, instrumental, no vocals, steady volume, no sudden drops, cozy christmas coffee shop at night, snow outside the window, warm string lights, hot cocoa, gentle and festive",
+   "lyrics": "[Instrumental]",
+   "bpm": 64,
+   "keyscale": "Eb major",
+   "instrumental": true,
+   "clip": "35094116"
+  },
+  {
+   "slug": "ep02_07_last_order_before_christmas",
+   "title": "Last Order Before Christmas",
+   "caption": "christmas bossa nova, nylon guitar, light shaker, soft flute, sleigh bells, instrumental, no vocals, steady volume, no sudden drops, cozy christmas coffee shop at night, snow outside the window, warm string lights, hot cocoa, gentle and festive",
+   "lyrics": "[Instrumental]",
+   "bpm": 80,
+   "keyscale": "A major",
+   "instrumental": true,
+   "clip": "16126979"
+  },
+  {
+   "slug": "ep02_08_frosted_glass",
+   "title": "Frosted Glass",
+   "caption": "solo felt piano, slow and tender, winter night, soft sustain, instrumental, no vocals, steady volume, no sudden drops, cozy christmas coffee shop at night, snow outside the window, warm string lights, hot cocoa, gentle and festive",
+   "lyrics": "[Instrumental]",
+   "bpm": 60,
+   "keyscale": "Ab major",
+   "instrumental": true,
+   "clip": "20620463"
+  },
+  {
+   "slug": "ep02_09_warm_mittens_on_the_chair",
+   "title": "Warm Mittens on the Chair",
+   "caption": "lofi christmas jazz hop, dusty piano, vinyl crackle, soft bells, gentle drums, instrumental, no vocals, steady volume, no sudden drops, cozy christmas coffee shop at night, snow outside the window, warm string lights, hot cocoa, gentle and festive",
+   "lyrics": "[Instrumental]",
+   "bpm": 78,
+   "keyscale": "E minor",
+   "instrumental": true,
+   "clip": "30819865"
+  },
+  {
+   "slug": "ep02_10_cinnamon_in_the_air",
+   "title": "Cinnamon in the Air",
+   "caption": "clarinet and celesta waltz, light strings, snowfall, sweet and calm, instrumental, no vocals, steady volume, no sudden drops, cozy christmas coffee shop at night, snow outside the window, warm string lights, hot cocoa, gentle and festive",
+   "lyrics": "[Instrumental]",
+   "bpm": 84,
+   "keyscale": "F major",
+   "instrumental": true,
+   "clip": "35342049"
+  },
+  {
+   "slug": "ep02_11_quiet_carol_hour",
+   "title": "Quiet Carol Hour",
+   "caption": "jazz guitar trio, chord melody, brushed snare, cozy cafe at christmas, instrumental, no vocals, steady volume, no sudden drops, cozy christmas coffee shop at night, snow outside the window, warm string lights, hot cocoa, gentle and festive",
+   "lyrics": "[Instrumental]",
+   "bpm": 74,
+   "keyscale": "C major",
+   "instrumental": true,
+   "clip": "39880271"
+  },
+  {
+   "slug": "ep02_12_the_barista_hums_along",
+   "title": "The Barista Hums Along",
+   "caption": "flugelhorn and piano, warm holiday ballad, soft bass, instrumental, no vocals, steady volume, no sudden drops, cozy christmas coffee shop at night, snow outside the window, warm string lights, hot cocoa, gentle and festive",
+   "lyrics": "[Instrumental]",
+   "bpm": 62,
+   "keyscale": "Db major",
+   "instrumental": true,
+   "clip": "35462492"
+  },
+  {
+   "slug": "ep02_13_snowflakes_and_steam",
+   "title": "Snowflakes and Steam",
+   "caption": "hammond organ and bells, gentle swing, warm winter cheer, instrumental, no vocals, steady volume, no sudden drops, cozy christmas coffee shop at night, snow outside the window, warm string lights, hot cocoa, gentle and festive",
+   "lyrics": "[Instrumental]",
+   "bpm": 88,
+   "keyscale": "G major",
+   "instrumental": true,
+   "clip": "6135316"
+  },
+  {
+   "slug": "ep02_14_wrapped_gifts_at_the_door",
+   "title": "Wrapped Gifts at the Door",
+   "caption": "strings and harp, soft piano, silent snowy night, peaceful, instrumental, no vocals, steady volume, no sudden drops, cozy christmas coffee shop at night, snow outside the window, warm string lights, hot cocoa, gentle and festive",
+   "lyrics": "[Instrumental]",
+   "bpm": 58,
+   "keyscale": "D major",
+   "instrumental": true,
+   "clip": "14744268"
+  },
+  {
+   "slug": "ep02_15_candle_on_every_table",
+   "title": "Candle on Every Table",
+   "caption": "vibraphone bossa, soft rhodes, gentle percussion, festive morning, instrumental, no vocals, steady volume, no sudden drops, cozy christmas coffee shop at night, snow outside the window, warm string lights, hot cocoa, gentle and festive",
+   "lyrics": "[Instrumental]",
+   "bpm": 82,
+   "keyscale": "Bb major",
+   "instrumental": true,
+   "clip": "6547523"
+  },
+  {
+   "slug": "ep02_16_little_bell_over_the_door",
+   "title": "Little Bell Over the Door",
+   "caption": "upright bass and piano duo, sparse and warm, fireplace crackle feel, instrumental, no vocals, steady volume, no sudden drops, cozy christmas coffee shop at night, snow outside the window, warm string lights, hot cocoa, gentle and festive",
+   "lyrics": "[Instrumental]",
+   "bpm": 66,
+   "keyscale": "E major",
+   "instrumental": true,
+   "clip": "29817236"
+  },
+  {
+   "slug": "ep02_17_marshmallows_melting",
+   "title": "Marshmallows Melting",
+   "caption": "cello and piano, tender winter melody, soft and slow, instrumental, no vocals, steady volume, no sudden drops, cozy christmas coffee shop at night, snow outside the window, warm string lights, hot cocoa, gentle and festive",
+   "lyrics": "[Instrumental]",
+   "bpm": 56,
+   "keyscale": "A minor",
+   "instrumental": true,
+   "clip": "29538916"
+  },
+  {
+   "slug": "ep02_18_window_seat_in_december",
+   "title": "Window Seat in December",
+   "caption": "soft music box and piano, sleepy christmas lullaby, instrumental, no vocals, steady volume, no sudden drops, cozy christmas coffee shop at night, snow outside the window, warm string lights, hot cocoa, gentle and festive",
+   "lyrics": "[Instrumental]",
+   "bpm": 60,
+   "keyscale": "C major",
+   "instrumental": true,
+   "clip": "6305999"
+  },
+  {
+   "slug": "ep02_19_goodnight_little_caf",
+   "title": "Goodnight, Little Café",
+   "caption": "slowest christmas lullaby, solo piano and soft strings, peaceful ending, instrumental, no vocals, steady volume, no sudden drops, cozy christmas coffee shop at night, snow outside the window, warm string lights, hot cocoa, gentle and festive",
+   "lyrics": "[Instrumental]",
+   "bpm": 52,
+   "keyscale": "F major",
+   "instrumental": true,
+   "clip": "35419800"
+  }
+ ],
+ "visual": "real",
+ "library": "music/auto/clips.json",
+ "theme": "xmas_coffee_shop",
+ "genre": "xmas",
+ "tags": [
+  "christmas jazz",
+  "christmas coffee shop",
+  "cozy christmas",
+  "christmas music instrumental",
+  "christmas cafe ambience",
+  "winter jazz",
+  "fireplace jazz",
+  "relaxing christmas music",
+  "jazz playlist"
+ ],
+ "hashtags": [
+  "ChristmasJazz",
+  "CozyChristmas",
+  "CoffeeShopJazz"
+ ],
+ "length": "1h",
+ "check_note": "🤖 자동으로 만든 회차예요 (1시간). 위 장면 사진을 보고 어색한 장면이 있으면 ❌를 눌러 주세요."
+}

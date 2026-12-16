@@ -7,10 +7,6 @@
   "choice": "approve",
   "time": 1795635608.1861138
  },
- "pl-sample-feel-2": {
-  "choice": "good",
-  "time": 1795635672.349296
- },
  "pl-ep01-127336": {
   "choice": "approve",
   "time": 1795646326.119544
@@ -39,8 +35,44 @@
   "choice": "approve",
   "time": 1796041120.2175112
  },
+ "pl-ep01-071264": {
+  "choice": "approve",
+  "time": 1796131421.3743885
+ },
+ "pl-ep02-154035": {
+  "choice": "approve",
+  "time": 1796215208.2149847
+ },
  "pl-sample-feel-1": {
   "choice": "good",
-  "time": 1796041128.394315
+  "time": 1796394788.0104158
+ },
+ "pl-sample-feel-2": {
+  "choice": "good",
+  "time": 1796394788.010417
+ },
+ "kdp-taste-of-korea-1-r0": {
+  "choice": "approve",
+  "time": 1796531541.0295804
+ },
+ "pl-ep03-013061": {
+  "choice": "drop",
+  "time": 1796533103.7980685
+ },
+ "pl-ep03-780963": {
+  "choice": "drop",
+  "time": 1796533111.829518
+ },
+ "kdp-taste-of-korea-1-posted": {
+  "choice": "later",
+  "time": 1796533118.047927
+ },
+ "pl-ep03-276927": {
+  "choice": "approve",
+  "time": 1796536105.8810651
+ },
+ "pl-ep05-879256": {
+  "choice": "approve",
+  "time": 1796844454.843231
  }
 }

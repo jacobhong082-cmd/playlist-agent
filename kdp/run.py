@@ -69,6 +69,62 @@ def build(book_id: str, redo: int, out: Path | None = None) -> tuple[dict, Path]
     return info, out
 
 
+def contents_text(spec: dict, info: dict, lst: dict) -> str:
+    """이 책에 무엇이 들어가는지 한눈에 (Jacob 이 내용이 적절한지 판단할 수 있게)."""
+    lines = [f"📖 {lst['title']}", lst.get("subtitle", ""), f"시리즈: {lst.get('series', '')} #{lst.get('series_no', 1)}", ""]
+    if spec.get("themes"):
+        lines.append(f"🔤 단어찾기 {len(spec['themes'])}개 주제 (주제 · 들어가는 단어)")
+        for n, t in enumerate(spec["themes"], 1):
+            words = ", ".join(f"{en.title()}({ko})" for en, ko in t["words"])
+            lines.append(f"{n}. {t['title']} {t.get('ko', '')}: {words}")
+        lines.append("")
+    if spec.get("coloring"):
+        lines.append(f"🎨 색칠 {len(spec['coloring'])}장")
+        lines.append(", ".join((c.get("ko") or c.get("kind", "")) + (f"({c['en']})" if c.get("en") else "") for c in spec["coloring"]))
+        lines.append("")
+    if spec.get("designs"):
+        d = spec["designs"]
+        lines.append(f"🎨 색칠 무늬 {len(d) if isinstance(d, list) else d}장 (한 면 인쇄)")
+        lines.append("")
+    lines.append("📝 아마존 설명")
+    lines.append(re.sub(r"<[^>]+>", " ", lst["description"]).replace("  ", " ").strip())
+    lines.append("")
+    lines.append("🔎 키워드: " + " · ".join(lst["keywords"]))
+    return "\n".join(lines)
+
+
+def show_contents(book_id: str, spec: dict, info: dict, lst: dict, out: Path):
+    """승인 버튼 전에 '시안 자체'를 보냄: 표지+속지 사진 앨범, 책 내용 목록 (PDF 2개는 ask(files=)가 보냄).
+    모두 승인 요청에 묶여서, 다시 알림이 올 때도 같이 와요."""
+    _, chat = s._auth()
+    pics = sorted((out / "pages").glob("*.jpg"))
+    if not chat:
+        print("(텔레그램 설정 없음) 사진", len(pics), "장")
+        print(contents_text(spec, info, lst))
+        return
+    if pics:
+        media, files = [], {}
+        for i, p in enumerate(pics[:10]):
+            name = f"f{i}"
+            files[name] = p
+            cap = "표지 (앞·책등·뒤)" if p.name.startswith("00") else f"{int(p.stem[1:])}쪽"
+            media.append({"type": "photo", "media": f"attach://{name}", "caption": cap})
+        try:
+            r = s._send_routed(AGENT, "sendMediaGroup", {"media": json.dumps(media), "disable_notification": "true"},
+                               file=files, timeout=300)
+            for m in r.get("result", []):
+                s._MEDIA.append({"chat": m.get("chat", {}).get("id"), "mid": m.get("message_id")})
+        except Exception as e:  # 앨범이 안 되면 한 장씩
+            print("(앨범 전송 실패, 한 장씩:", e, ")")
+            for p in pics[:6]:
+                s.send(AGENT, "sendPhoto", {"caption": p.stem, "disable_notification": "true"}, file=("photo", str(p)))
+    text = contents_text(spec, info, lst)
+    for i in range(0, len(text), 3800):
+        r = s.send(AGENT, "sendMessage", {"text": text[i:i + 3800], "disable_notification": "true"})
+        res = r.get("result", {})
+        s._MEDIA.append({"chat": res.get("chat", {}).get("id"), "mid": res.get("message_id")})
+
+
 def ask_approval(book_id: str, redo: int):
     info, out = build(book_id, redo)
     spec = spec_of(book_id)
@@ -80,7 +136,10 @@ def ask_approval(book_id: str, redo: int):
             f"정가 ${lst['price_usd']} → 1권당 약 ${lst['royalty_estimate_usd']} (추정)")
     if redo:
         body += f"\n🔁 {redo}번째 다시 만든 판"
+    show_contents(book_id, spec, info, lst, out)
     key = s.ask(AGENT, f"kdp-{book_id}-r{redo}", "이번 주 책, 올릴까요?", body,
+                files=[(str(out / "interior.pdf"), f"📖 속지 전체 ({info['pages']}쪽) · 눌러서 넘겨 보세요"),
+                       (str(out / "cover.pdf"), "📕 표지 (뒤 · 책등 · 앞)")],
                 photo=str(out / "preview.png"), checks=[tuple(c) for c in info["checks"]],
                 on_choice={"workflow": WORKFLOW, "inputs": {"book": book_id, "redo": str(redo)}})
     mark(book_id, status="asked", redo=redo, asked=time.strftime("%Y-%m-%d"), fingerprint=info["fingerprint"])
@@ -130,16 +189,24 @@ def deliver(book_id: str, redo: int):
     else:
         s.send_text(AGENT, desc)
     s.ask(AGENT, f"kdp-{book_id}-posted", f"'{lst['title']}' KDP에 올리셨나요?",
-          "올리고 'Publish' 까지 누르셨으면 ✅ 를 눌러 주세요. 심사는 보통 72시간이에요.",
-          buttons=[("✅ KDP에 올렸음", "posted"), ("⏰ 나중에", "later")],
+          "'Publish' 까지 눌렀으면 ✅, 'Save as Draft' 로 저장만 했으면 📝 를 눌러 주세요. 심사는 보통 72시간이에요.",
+          buttons=KDP_BUTTONS, confirm=True,
           on_choice={"workflow": WORKFLOW, "inputs": {"book": book_id, "redo": str(redo)}})
     mark(book_id, status="delivered", redo=redo, delivered=time.strftime("%Y-%m-%d"),
          pages=info["pages"], price=lst["price_usd"], royalty=lst["royalty_estimate_usd"])
 
 
+# Publish 까지 = posted · 초안 저장만 = draft (알림 멈춤, 파일 고칠 때까지) · 나중에 = 다음 일요일 다시
+KDP_BUTTONS = [("✅ Publish 눌렀어", "posted"), ("📝 초안만 저장", "draft"), ("⏰ 나중에", "later")]
+WAITING = ("delivered", "delivered_waiting")       # 일요일마다 '아직 안 올리셨나요?' 다시 물음
+PARKED = ("posted", "dropped", "draft_saved") + WAITING  # 새로 만들지 않음
+
+
 def handle_choice(book_id: str, redo: int, choice: str):
     if choice == "approve":
         deliver(book_id, redo)
+    elif choice == "resend":   # 같은 판을 시안과 함께 다시 물어봄 (승인 카드 형식이 바뀌었을 때 등)
+        ask_approval(book_id, redo)
     elif choice == "redo":
         ask_approval(book_id, redo + 1)
     elif choice == "drop":
@@ -148,6 +215,10 @@ def handle_choice(book_id: str, redo: int, choice: str):
     elif choice == "posted":
         mark(book_id, status="posted", posted=time.strftime("%Y-%m-%d"))
         s.notify(AGENT, "✅ 출간 기록했어요", "아마존에 보이기까지 보통 72시간이에요. 3일 뒤 일요일 점검 때 확인 알림을 드릴게요.")
+    elif choice == "draft":
+        mark(book_id, status="draft_saved", draft_saved=time.strftime("%Y-%m-%d"))
+        s.notify(AGENT, "📝 초안 저장으로 기록했어요", "이 책 '아직 안 올리셨나요?' 알림은 멈출게요. "
+                 "파일을 고쳐서 다시 보내 드릴 때 그때 Publish 하시면 돼요.")
     elif choice == "later":
         mark(book_id, status="delivered_waiting")
         s.notify(AGENT, "⏰ 알겠어요", "다음 일요일에 다시 여쭤볼게요. 파일과 문구는 위 메시지에 그대로 있어요.")
@@ -164,13 +235,14 @@ def weekly():
             mark(bid, live_checked=today)
     # 받아 두고 아직 안 올린 책이 있으면 새 책 대신 그 책을 다시 물어봄
     for bid, rec in data.items():
-        if rec.get("status") in ("delivered", "delivered_waiting"):
+        if rec.get("status") in WAITING:
             s.ask(AGENT, f"kdp-{bid}-posted-{today}", f"'{spec_of(bid)['title']}' 아직 안 올리셨나요?",
-                  "지난번 보낸 파일·문구로 올리면 돼요. 올렸으면 ✅",
-                  buttons=[("✅ KDP에 올렸음", "posted"), ("⏰ 나중에", "later")],
+                  "지난번 보낸 파일·문구로 올리면 돼요. Publish 까지 눌렀으면 ✅, 초안 저장만 했으면 📝",
+                  buttons=KDP_BUTTONS, confirm=True,
+                  attach_from=f"kdp-{bid}-r{rec.get('redo', 0)}",
                   on_choice={"workflow": WORKFLOW, "inputs": {"book": bid, "redo": str(rec.get("redo", 0))}})
             return
-    todo = [b for b in plan() if data.get(b, {}).get("status") not in ("posted", "dropped", "delivered", "delivered_waiting")]
+    todo = [b for b in plan() if data.get(b, {}).get("status") not in PARKED]
     asked = [b for b in todo if data.get(b, {}).get("status") == "asked"]
     if asked:
         print("결재 대기 중인 책이 있어 새로 만들지 않음:", asked[0])
