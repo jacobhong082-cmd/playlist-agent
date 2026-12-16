@@ -35,8 +35,10 @@ jobs:
                                                 "embeddable": st.get("embeddable", True),
                                                 "license": st.get("license", "youtube"),
                                                 "publicStatsViewable": st.get("publicStatsViewable", True)}}
+              if e.get("publishAt"):  # 예약 공개 시각 바꾸기 (비공개 + publishAt)
+                  body["status"]["publishAt"] = e["publishAt"]
               r = requests.put(youtube.YT + "/videos", headers=H, timeout=30, params={"part": "status"}, json=body)
-              print("PRIVACY", e["id"], e["privacy"], r.status_code, r.text[:200]); r.raise_for_status()
+              print("PRIVACY", e["id"], e["privacy"], e.get("publishAt"), r.status_code, r.text[:200]); r.raise_for_status()
           for e in cfg.get("edits", []):
               v = requests.get(youtube.YT + "/videos", headers=H, timeout=30,
                                params={"part": "snippet", "id": e["id"]}).json()["items"][0]
