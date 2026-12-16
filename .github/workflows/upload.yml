@@ -83,6 +83,7 @@ jobs:
           GOOGLE_REFRESH_TOKEN: ${{ secrets.GOOGLE_REFRESH_TOKEN }}
           # 유튜브 API 심사 통과 (2026-12-15) → 승인하면 바로 공개로 올림. 비공개로 올리려면 저장소 변수 YT_PRIVACY=private, 다시 폰 업로드 방식은 UPLOAD_MODE=manual
           YT_PRIVACY: ${{ vars.YT_PRIVACY || 'public' }}
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: python music/upload_episode.py ep "${{ steps.v.outputs.choice }}"
       - name: 실패 알림
         if: failure()
