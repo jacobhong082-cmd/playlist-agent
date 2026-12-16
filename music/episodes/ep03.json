@@ -527,6 +527,116 @@
    "clip": "855167"
   },
   {
+   "slug": "ep03_53_candlelight_on_the_mantel",
+   "title": "Candlelight on the Mantel",
+   "caption": "christmas jazz piano trio, brushed snare, warm upright bass, cozy and festive, instrumental, no vocals, steady volume, no sudden drops, warm mellow mix, soft high end, no bells, no chimes, no cymbal crashes, no glockenspiel, crackling fireplace on a winter night, christmas tree glowing, warm blankets, calm and tender",
+   "lyrics": "[Instrumental]",
+   "bpm": 74,
+   "keyscale": "F major",
+   "instrumental": true,
+   "clip": "39336652"
+  },
+  {
+   "slug": "ep03_54_woolen_scarf_waltz",
+   "title": "Woolen Scarf Waltz",
+   "caption": "clarinet and piano waltz, light strings, snowfall, sweet and calm, instrumental, no vocals, steady volume, no sudden drops, warm mellow mix, soft high end, no bells, no chimes, no cymbal crashes, no glockenspiel, crackling fireplace on a winter night, christmas tree glowing, warm blankets, calm and tender",
+   "lyrics": "[Instrumental]",
+   "bpm": 84,
+   "keyscale": "Bb major",
+   "instrumental": true,
+   "clip": "855167"
+  },
+  {
+   "slug": "ep03_55_firelight_swing",
+   "title": "Firelight Swing",
+   "caption": "upbeat christmas swing, warm muted trumpet, walking bass, brushed drums, joyful, instrumental, no vocals, steady volume, no sudden drops, warm mellow mix, soft high end, no bells, no chimes, no cymbal crashes, no glockenspiel, crackling fireplace on a winter night, christmas tree glowing, warm blankets, calm and tender",
+   "lyrics": "[Instrumental]",
+   "bpm": 118,
+   "keyscale": "C major",
+   "instrumental": true,
+   "clip": "6611724"
+  },
+  {
+   "slug": "ep03_56_hearthside_lullaby",
+   "title": "Hearthside Lullaby",
+   "caption": "felt piano lullaby, soft warm strings, wintry and tender, instrumental, no vocals, steady volume, no sudden drops, warm mellow mix, soft high end, no bells, no chimes, no cymbal crashes, no glockenspiel, crackling fireplace on a winter night, christmas tree glowing, warm blankets, calm and tender",
+   "lyrics": "[Instrumental]",
+   "bpm": 62,
+   "keyscale": "Eb major",
+   "instrumental": true,
+   "clip": "7034332"
+  },
+  {
+   "slug": "ep03_57_snowfall_on_the_porch",
+   "title": "Snowfall on the Porch",
+   "caption": "mellow rhodes and upright bass, snowy evening, soft brushes, instrumental, no vocals, steady volume, no sudden drops, warm mellow mix, soft high end, no bells, no chimes, no cymbal crashes, no glockenspiel, crackling fireplace on a winter night, christmas tree glowing, warm blankets, calm and tender",
+   "lyrics": "[Instrumental]",
+   "bpm": 70,
+   "keyscale": "G major",
+   "instrumental": true,
+   "clip": "30152712"
+  },
+  {
+   "slug": "ep03_58_chestnuts_and_velvet",
+   "title": "Chestnuts and Velvet",
+   "caption": "warm acoustic guitar and soft piano, fireside folk jazz, gentle, instrumental, no vocals, steady volume, no sudden drops, warm mellow mix, soft high end, no bells, no chimes, no cymbal crashes, no glockenspiel, crackling fireplace on a winter night, christmas tree glowing, warm blankets, calm and tender",
+   "lyrics": "[Instrumental]",
+   "bpm": 76,
+   "keyscale": "D major",
+   "instrumental": true,
+   "clip": "6305789"
+  },
+  {
+   "slug": "ep03_59_midnight_mulled_wine",
+   "title": "Midnight Mulled Wine",
+   "caption": "soft hammond organ trio, gentle swing, warm winter cheer, instrumental, no vocals, steady volume, no sudden drops, warm mellow mix, soft high end, no bells, no chimes, no cymbal crashes, no glockenspiel, crackling fireplace on a winter night, christmas tree glowing, warm blankets, calm and tender",
+   "lyrics": "[Instrumental]",
+   "bpm": 88,
+   "keyscale": "A major",
+   "instrumental": true,
+   "clip": "20620463"
+  },
+  {
+   "slug": "ep03_60_paper_snowflakes",
+   "title": "Paper Snowflakes",
+   "caption": "christmas bossa nova, nylon guitar, soft flute, upright bass, instrumental, no vocals, steady volume, no sudden drops, warm mellow mix, soft high end, no bells, no chimes, no cymbal crashes, no glockenspiel, crackling fireplace on a winter night, christmas tree glowing, warm blankets, calm and tender",
+   "lyrics": "[Instrumental]",
+   "bpm": 90,
+   "keyscale": "F major",
+   "instrumental": true,
+   "clip": "32271714"
+  },
+  {
+   "slug": "ep03_61_holly_by_the_window",
+   "title": "Holly by the Window",
+   "caption": "cheerful christmas jazz piano trio, bouncy swing, brushed drums, playful, instrumental, no vocals, steady volume, no sudden drops, warm mellow mix, soft high end, no bells, no chimes, no cymbal crashes, no glockenspiel, crackling fireplace on a winter night, christmas tree glowing, warm blankets, calm and tender",
+   "lyrics": "[Instrumental]",
+   "bpm": 112,
+   "keyscale": "Bb major",
+   "instrumental": true,
+   "clip": "3562198"
+  },
+  {
+   "slug": "ep03_62_ember_glow_ballad",
+   "title": "Ember Glow Ballad",
+   "caption": "slow jazz piano ballad, solo felt piano with soft upright bass, instrumental, no vocals, steady volume, no sudden drops, warm mellow mix, soft high end, no bells, no chimes, no cymbal crashes, no glockenspiel, crackling fireplace on a winter night, christmas tree glowing, warm blankets, calm and tender",
+   "lyrics": "[Instrumental]",
+   "bpm": 60,
+   "keyscale": "Ab major",
+   "instrumental": true,
+   "clip": "14716750"
+  },
+  {
+   "slug": "ep03_63_one_more_log_on_the_fire",
+   "title": "One More Log on the Fire",
+   "caption": "soft solo piano, sleepy christmas lullaby, instrumental, no vocals, steady volume, no sudden drops, warm mellow mix, soft high end, no bells, no chimes, no cymbal crashes, no glockenspiel, crackling fireplace on a winter night, christmas tree glowing, warm blankets, calm and tender",
+   "lyrics": "[Instrumental]",
+   "bpm": 56,
+   "keyscale": "C major",
+   "instrumental": true,
+   "clip": "6135316"
+  },
+  {
    "slug": "ep03_53_dreaming_of_christmas_morning",
    "title": "Dreaming of Christmas Morning",
    "caption": "slowest christmas lullaby, solo piano and soft strings, peaceful ending, instrumental, no vocals, steady volume, no sudden drops, warm mellow mix, soft high end, no bells, no chimes, no cymbal crashes, no glockenspiel, crackling fireplace on a winter night, christmas tree glowing, warm blankets, calm and tender",
