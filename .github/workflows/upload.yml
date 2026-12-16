@@ -11,6 +11,9 @@ on:
       choice:
         description: "approve / redo / drop"
         default: "approve"
+      publish_at:
+        description: "예약 공개 시각 (UTC, 예 2026-12-18T18:00:00Z). 비우면 바로 공개. 여러 편을 한꺼번에 공개하지 않도록 (Jacob 12/16)"
+        default: ""
   # (브랜치 push 트리거 제거: main을 브랜치에 합칠 때마다 옛 승인 요청·업로드가 다시 실행돼 중복 알림이 갔음)
 
 permissions:
@@ -83,6 +86,7 @@ jobs:
           GOOGLE_REFRESH_TOKEN: ${{ secrets.GOOGLE_REFRESH_TOKEN }}
           # 유튜브 API 심사 통과 (2026-12-15) → 승인하면 바로 공개로 올림. 비공개로 올리려면 저장소 변수 YT_PRIVACY=private, 다시 폰 업로드 방식은 UPLOAD_MODE=manual
           YT_PRIVACY: ${{ vars.YT_PRIVACY || 'public' }}
+          PUBLISH_AT: ${{ inputs.publish_at }}
         run: python music/upload_episode.py ep "${{ steps.v.outputs.choice }}"
       - name: 실패 알림
         if: failure()

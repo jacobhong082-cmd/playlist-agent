@@ -43,7 +43,8 @@ vid = youtube.upload(f"{folder}/video.mp4", title=meta["title"], description=met
                      tags=meta.get("tags") or ["late night jazz", "jazz playlist", "whiskey jazz", "city night", "Seoul night",
                            "relaxing jazz", "work music"],
                      thumbnail=f"{folder}/thumb.jpg", category="10", language="en",
-                     privacy=os.environ.get("YT_PRIVACY") or None)
+                     privacy=None if os.environ.get("PUBLISH_AT") else (os.environ.get("YT_PRIVACY") or None),
+                     publish_at=os.environ.get("PUBLISH_AT") or None)  # 예약 공개: 비공개로 올린 뒤 그 시각에 자동 공개
 print("uploaded", vid)
 extra = ""
 if getattr(youtube.upload, "thumbnail_error", None):
