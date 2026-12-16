@@ -80,6 +80,22 @@ def _draw(model: str, prompt: str, seed: int, steps: int) -> bytes:
     raise RuntimeError(f"{model}: {last}")
 
 
+def snapshot(raw: bytes) -> bytes:
+    """AI 그림 특유의 매끈함을 줄이기: 폰 사진처럼 약한 노이즈 + 살짝 낮은 화질로 다시 저장."""
+    import io
+    import random
+    im = Image.open(io.BytesIO(raw)).convert("RGB")
+    noise = Image.effect_noise(im.size, 10).convert("RGB")
+    im = Image.blend(im, noise, 0.04)
+    r, g, b = im.split()
+    shift = random.Random(len(raw)).choice([-3, 0, 3])
+    g = g.point(lambda v: max(0, min(255, v + shift)))
+    im = Image.merge("RGB", (r, g, b))
+    out = io.BytesIO()
+    im.save(out, "JPEG", quality=82)
+    return out.getvalue()
+
+
 def seed_for(mid: str, rnd: int, n: int) -> int:
     return zlib.crc32(mid.encode()) % 90000 + rnd * 1000 + n
 
