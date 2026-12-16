@@ -3,7 +3,7 @@
 사용: python music/lyria_compose.py <episode.json> <out_dir> [이미 있는 곡 폴더]
 - 각 곡: <out_dir>/<slug>.mp3 (wav로 받아서 320k mp3로 변환)
 - reuse 곡(예전 ACE-Step 곡)도 새로 작곡: round2.json의 설명을 씀
-- 곡 하나 약 $0.08. 실패한 곡은 3번까지 다시 시도.
+- 곡 하나 약 $0.08. 실패한 곡은 6번까지 다시 시도 (사용량 제한이면 더 오래 기다림).
 """
 import base64, json, os, subprocess, sys, time, urllib.error, urllib.request
 from concurrent.futures import ThreadPoolExecutor
@@ -37,7 +37,7 @@ def prompt_for(song: dict, genre: str = "") -> str:
 def compose(song: dict, out_dir: str, genre: str = "") -> str:
     dst = os.path.join(out_dir, song["slug"] + ".mp3")
     body = {"model": MODEL, "input": prompt_for(song, genre), "response_format": {"type": "audio", "mime_type": "audio/wav"}}
-    for attempt in range(1, 4):
+    for attempt in range(1, 7):
         try:
             req = urllib.request.Request(URL, json.dumps(body).encode(),
                                          {"Content-Type": "application/json", "x-goog-api-key": KEY})
@@ -55,6 +55,8 @@ def compose(song: dict, out_dir: str, genre: str = "") -> str:
             print(f"  {song['slug']} 시도 {attempt}: HTTP {e.code} {msg}", flush=True)
             if e.code in (400, 401, 403):
                 break
+            if e.code == 429:
+                time.sleep(60 * attempt)
         except Exception as e:  # noqa: BLE001
             print(f"  {song['slug']} 시도 {attempt}: {e}", flush=True)
         time.sleep(20 * attempt)
