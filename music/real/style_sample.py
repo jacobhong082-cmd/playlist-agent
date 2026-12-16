@@ -10,6 +10,10 @@ ep = json.load(open(sys.argv[1]))
 songs, clips, out = Path(sys.argv[2]), Path(sys.argv[3]), Path(sys.argv[4])
 out.mkdir(parents=True, exist_ok=True)
 picks = [s for s in ep["songs"] if (songs / f"{s['slug']}.mp3").exists()][1:4]
+# 장면 바꿔 끼우기 (AI 장면 시안용): CLIP_OVERRIDE='["ai_whiskey","ai_namsan"]' → 앞 곡들부터 차례로
+import os
+for s, cid in zip(picks, json.loads(os.environ.get("CLIP_OVERRIDE", "[]"))):
+    s["clip"] = cid
 SEG, CF = 17.0, 3.0
 ins, fc = [], []
 for i, s in enumerate(picks):
