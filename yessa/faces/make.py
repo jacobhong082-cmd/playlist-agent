@@ -118,7 +118,7 @@ def candidates(mid: str, rnd: int) -> list[Path]:
             print(f"  {mid} #{n} 다시 시도: {e}")
             continue
         p = d / f"r{rnd}_{n}.jpg"
-        p.write_bytes(img)
+        p.write_bytes(snapshot(img))
         print(f"  {mid} r{rnd} #{n} ✓ ({len(img) // 1024}KB)")
         paths.append(p)
     if len(paths) < 2:
