@@ -35,7 +35,7 @@ jobs:
           vids = requests.get(youtube.YT + "/videos", headers=H, timeout=30,
                               params={"part": "snippet,contentDetails,status,processingDetails", "id": ",".join(ids)}).json().get("items", [])
           for v in vids:
-              print("VIDEO", v["id"], v["snippet"]["publishedAt"], v["contentDetails"]["duration"], v["status"]["privacyStatus"],
+              print("VIDEO", v["id"], v["snippet"]["publishedAt"], v["contentDetails"]["duration"], v["status"]["privacyStatus"], v["status"].get("publishAt"),
                     v["status"].get("uploadStatus"), "|", v["snippet"]["title"])
           if cfg.get("mode") == "delete":
               by = {v["id"]: v for v in vids}
