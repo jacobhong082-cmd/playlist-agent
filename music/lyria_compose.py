@@ -36,8 +36,12 @@ def prompt_for(song: dict, genre: str = "") -> str:
 
 def compose(song: dict, out_dir: str, genre: str = "") -> str:
     dst = os.path.join(out_dir, song["slug"] + ".mp3")
+    recitation = False
     body = {"model": MODEL, "input": prompt_for(song, genre), "response_format": {"type": "audio", "mime_type": "audio/wav"}}
     for attempt in range(1, 7):
+        if attempt > 1 and recitation:  # 저작권 비슷하다고 막히면: 제목 빼고 '완전히 새 곡'으로 다시 (12/16 ep01_09)
+            body["input"] = ("A completely original composition with a fresh, unfamiliar melody. "
+                             + prompt_for({**song, "title": ""}, genre).replace(' titled ""', ""))
         try:
             req = urllib.request.Request(URL, json.dumps(body).encode(),
                                          {"Content-Type": "application/json", "x-goog-api-key": KEY})
@@ -53,6 +57,9 @@ def compose(song: dict, out_dir: str, genre: str = "") -> str:
         except urllib.error.HTTPError as e:
             msg = e.read().decode()[:300]
             print(f"  {song['slug']} 시도 {attempt}: HTTP {e.code} {msg}", flush=True)
+            if e.code == 400 and "recitation" in msg:
+                recitation = True
+                continue
             if e.code in (400, 401, 403):
                 break
             if e.code == 429:
