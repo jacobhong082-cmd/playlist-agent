@@ -17,7 +17,19 @@ def run(cmd):
 
 
 def download(cid, out):
-    for url in [f"https://www.pexels.com/download/video/{cid}/?h=720", f"https://www.pexels.com/download/video/{cid}/"]:
+    if str(cid).startswith("ai_"):  # 우리가 만든 AI 장면 (samples 브랜치에 보관)
+        url = f"https://raw.githubusercontent.com/jacobhong082-cmd/playlist-agent/samples/samples/style/{cid}.mp4"
+        try:
+            data = urllib.request.urlopen(url, timeout=120).read()
+            if len(data) > 100000:
+                out.write_bytes(data)
+                return True
+        except Exception as e:
+            print("download fail", cid, url, e, flush=True)
+        return False
+    # 1080p 먼저 (예전엔 720p를 받아 늘려서 흐릿했음, 12/16)
+    for url in [f"https://www.pexels.com/download/video/{cid}/?h=1080", f"https://www.pexels.com/download/video/{cid}/",
+                f"https://www.pexels.com/download/video/{cid}/?h=720"]:
         try:
             req = urllib.request.Request(url, headers={"User-Agent": UA, "Referer": "https://www.pexels.com/"})
             with urllib.request.urlopen(req, timeout=120) as r:

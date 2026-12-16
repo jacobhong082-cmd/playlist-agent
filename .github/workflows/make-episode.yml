@@ -145,6 +145,8 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
+      - name: 디스크 공간 확보 (고화질 3시간 영상은 10GB 가까이 됨)
+        run: sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /opt/hostedtoolcache/CodeQL
       - name: 준비
         run: |
           sudo apt-get update -q && sudo apt-get install -y -q ffmpeg
@@ -165,6 +167,8 @@ jobs:
       - name: 실사 영상 받기 (무료 Pexels)
         run: python music/real/fetch_clips.py music/episodes/$EP.json clips
       - name: 영상 만들기
+        env:
+          PLAYLIST_STYLE: ${{ vars.PLAYLIST_STYLE || 'cinema' }}  # Jacob 12/16: 영화 비율·작은 글씨·고화질 (예전 = classic)
         run: python music/make_video.py music/episodes/$EP.json songs out clips
       - name: 장면 한눈에 보기 사진 (승인 카드용)
         run: python music/real/scene_grid.py music/episodes/$EP.json clips out/scenes.jpg || true

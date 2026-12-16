@@ -16,13 +16,13 @@
    "slug": "r2_02_amber_glass",
    "title": "Amber Glass",
    "reuse": "samples/r2_02_amber_glass.mp3",
-   "clip": "6270171"
+   "clip": "ai_whiskey"
   },
   {
    "slug": "r2_03_after_midnight_bridge",
    "title": "After Midnight Bridge",
    "reuse": "samples/r2_03_after_midnight_bridge.mp3",
-   "clip": "7855643"
+   "clip": "ai_namsan"
   },
   {
    "slug": "ep01_04_second_pour",
@@ -189,5 +189,5 @@
  "library": "music/real/library.json",
  "check_note": "🔎 서울로 다시 만든 회차: 한강·남산타워·강남·청계천·서울역 등 진짜 서울 밤 장면 10개 + 위스키·촛불 같은 실내 장면 9개.",
  "story": "Winter in Seoul, 2 a.m. Pour something warm and drift through the city's night: the Han River at dusk, Namsan Tower glowing on its hill, rain on the streets of Gangnam, and the quiet Cheonggyecheon stream running through the heart of the city.",
- "thumb_clip": "7855643"
+ "thumb_clip": "ai_namsan"
 }
