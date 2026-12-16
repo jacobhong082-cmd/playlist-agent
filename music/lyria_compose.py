@@ -15,7 +15,12 @@ DROP = ("instrumental", "no vocals", "steady volume", "no sudden drops", "warm m
         "no bells", "no chimes", "no cymbal crashes", "no glockenspiel")
 
 
-def prompt_for(song: dict) -> str:
+XMAS_STYLE = ("Classic Christmas jazz in the style of 1960s holiday jazz records, festive holiday chord voicings, "
+              "soft clean sleigh bells and a gentle celesta sparkle, cozy and heartwarming. "
+              "Original melody, not an existing carol.")  # Jacob 12/16: '크리스마스 느낌으로'
+
+
+def prompt_for(song: dict, genre: str = "") -> str:
     parts = [p.strip() for p in song.get("caption", "").split(",")]
     desc = ", ".join(p for p in parts if p and p not in DROP)
     extra = []
@@ -23,14 +28,15 @@ def prompt_for(song: dict) -> str:
         extra.append(f"{song['bpm']} BPM")
     if song.get("keyscale"):
         extra.append(f"in {song['keyscale']}")
+    style = XMAS_STYLE if genre == "xmas" else "Avoid bells, chimes and harsh cymbals."
     return (f"A 3-minute instrumental piece titled \"{song['title']}\": {desc}. "
-            f"{' '.join(extra)}. Warm, smooth, high-fidelity studio recording with a soft, mellow high end and "
-            "steady volume, no sudden drops. Avoid bells, chimes and harsh cymbals. Instrumental only, no vocals.")
+            f"{' '.join(extra)}. {style} Warm, smooth, high-fidelity studio recording with a soft, mellow high end "
+            "and steady volume, no sudden drops. Instrumental only, no vocals.")
 
 
-def compose(song: dict, out_dir: str) -> str:
+def compose(song: dict, out_dir: str, genre: str = "") -> str:
     dst = os.path.join(out_dir, song["slug"] + ".mp3")
-    body = {"model": MODEL, "input": prompt_for(song), "response_format": {"type": "audio", "mime_type": "audio/wav"}}
+    body = {"model": MODEL, "input": prompt_for(song, genre), "response_format": {"type": "audio", "mime_type": "audio/wav"}}
     for attempt in range(1, 4):
         try:
             req = urllib.request.Request(URL, json.dumps(body).encode(),
@@ -70,7 +76,7 @@ def main():
         todo.append(s)
     print(f"{len(todo)}곡 작곡 (약 ${len(todo) * 0.08:.2f})", flush=True)
     with ThreadPoolExecutor(4) as ex:
-        res = list(ex.map(lambda s: compose(s, out_dir), todo))
+        res = list(ex.map(lambda s: compose(s, out_dir, ep.get("genre", "")), todo))
     for r in res:
         print(r)
     fails = [r for r in res if r.startswith("FAIL")]
