@@ -130,16 +130,28 @@ def _tag(agent: str) -> str:
 
 
 _TOPICS_CACHE: dict = {}
+TOPICS_RAW = "https://raw.githubusercontent.com/jacobhong082-cmd/playlist-agent/main/hub/state/topics.json"
+TOPICS_LOCAL = os.path.join(os.path.dirname(os.path.abspath(__file__)), "state", "topics.json")
 
 
 def topics() -> dict:
     """그룹 설정 {"chat": 그룹 id, "threads": {"kdp": 주제 id, ...}} — 아직 그룹이 없으면 {}."""
     if "v" not in _TOPICS_CACHE:
+        t = {}
         try:
             t, _ = state_get("topics", {})
-        except Exception as e:  # 못 읽으면 1:1 대화방으로
+        except Exception as e:
             print(f"(주제 설정 읽기 실패: {e})")
-            t = {}
+        # GitHub API 가 막혀도(열쇠 없는 실행의 사용 한도 등) 1:1 로 새지 않게: 공개 주소 → 내려받은 파일 순으로 다시 읽음
+        if not (t or {}).get("chat"):
+            try:
+                with urllib.request.urlopen(TOPICS_RAW, timeout=15) as r:
+                    t = json.loads(r.read())
+            except Exception as e:
+                print(f"(주제 설정 공개 주소 읽기 실패: {e})")
+        if not (t or {}).get("chat") and os.path.exists(TOPICS_LOCAL):
+            with open(TOPICS_LOCAL, encoding="utf-8") as f:
+                t = json.load(f)
         _TOPICS_CACHE["v"] = t or {}
     return _TOPICS_CACHE["v"]
 
@@ -175,7 +187,14 @@ def _send_routed(agent: str, method: str, params: dict, file=None, timeout: int 
         _, chat = _auth()
         if str(r["chat_id"]) == chat:
             raise
-        print(f"(그룹 주제로 못 보내 1:1로 보냄: {e})")
+        hub = (topics().get("threads") or {}).get("hub")
+        if r.get("message_thread_id") and hub and hub != r["message_thread_id"]:
+            try:  # 주제 방만 문제면 같은 그룹의 🟢 비서실 방으로
+                print(f"(주제 방으로 못 보내 비서실 방으로 보냄: {e})")
+                return tg(method, {**params, "chat_id": r["chat_id"], "message_thread_id": hub}, file=file, timeout=timeout)
+            except RuntimeError as e2:
+                e = e2
+        print(f"(비서실 그룹 자체로 못 보내 1:1로 보냄: {e})")
         return tg(method, {**params, "chat_id": chat}, file=file, timeout=timeout)
 
 
