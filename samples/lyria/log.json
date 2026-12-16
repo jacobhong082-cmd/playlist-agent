@@ -1,0 +1,10 @@
+{
+ "lyria-3.5/lyria_calm_xmas": {
+  "file": "out_lyria/lyria_calm_xmas_lyria-35.wav",
+  "mime": "audio/wav"
+ },
+ "lyria-3.5/lyria_upbeat_xmas": {
+  "file": "out_lyria/lyria_upbeat_xmas_lyria-35.wav",
+  "mime": "audio/wav"
+ }
+}
