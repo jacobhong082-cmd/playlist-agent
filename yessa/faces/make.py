@@ -50,7 +50,7 @@ def draw(prompt: str, seed: int, steps: int = 0) -> bytes:
             return img
         except RuntimeError as e:
             last = str(e)
-            if "NSFW" in last:
+            if "NSFW" in last or "flagged" in last:  # 설명 문제: 모델은 그대로 두고 다른 표현으로 다시
                 raise
             print(f"  ({model} 실패 → 다음 모델: {last[:120]})")
             MODELS.remove(model)  # 이번 실행에선 그 모델은 그만
@@ -100,7 +100,7 @@ def _draw(model: str, prompt: str, seed: int, steps: int) -> bytes:
             last = str(j)[:200]
         except urllib.error.HTTPError as e:
             last = f"{e.code} {e.read().decode(errors='ignore')[:200]}"
-            if "NSFW" in last:  # 안전 필터가 막으면 같은 설명으로 다시 해도 소용없음
+            if "NSFW" in last or "flagged" in last:  # 안전 필터가 막으면 같은 설명으로 다시 해도 소용없음
                 raise RuntimeError(last)
         except Exception as e:  # 막 올린 워커는 몇 초 걸릴 수 있어요
             last = str(e)
