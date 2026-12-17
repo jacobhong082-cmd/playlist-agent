@@ -28,7 +28,9 @@ BAR = 138  # (1080 - 1920/2.39) / 2
 
 # cinema: 장면을 위아래 띠 사이에 '통째로' 넣어요 (Jacob 12/17: 띠에 가려 장면 위아래가 잘림).
 # 16:9 원본을 띠 사이 높이(804)에 맞춰 줄이고 좌우는 검은 여백 → 잘리는 부분 없음.
-_FIT = (f"scale={W}:{H - 2 * BAR}:force_original_aspect_ratio=decrease,fps={FPS},setsar=1,")
+# 세로·정사각 영상은 가운데를 16:9로 잘라서 넣어요 (그대로 넣으면 가는 기둥처럼 작아짐).
+_FIT = (r"crop='min(iw\,ih*16/9)':'min(ih\,iw*9/16)',"
+        f"scale={W}:{H - 2 * BAR}:force_original_aspect_ratio=decrease,fps={FPS},setsar=1,")
 _PAD = f",pad={W}:{H}:(ow-iw)/2:(oh-ih)/2:black"
 
 
