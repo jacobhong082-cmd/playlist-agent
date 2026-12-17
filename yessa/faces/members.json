@@ -48,5 +48,10 @@
   "over-the-shoulder glance",
   "close-up beauty shot",
   "bright friendly expression"
- ]
+ ],
+ "models": [
+  "klein"
+ ],
+ "max_new_per_run": 7,
+ "_models_설명": "klein = FLUX.2 klein 9B (무료 하루 1만 뉴런 중 장당 약 1,364 → 하루 7장). flux2 는 장당 약 3,750이라 하루 2장뿐."
 }

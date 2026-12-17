@@ -36,8 +36,9 @@ AGENT = "yessa"
 
 # ---------------------------------------------------------------- 그림 만들기
 # 좋은 모델부터 시도하고, 무료 하루 사용량이 다 되면 다음 모델로 (돈은 안 나가요)
-MODELS = [m for m in os.environ.get("IMG_MODELS", "flux2,klein,schnell").split(",") if m]
+MODELS = [m for m in (os.environ.get("IMG_MODELS") or ",".join(CFG.get("models") or ["flux2", "klein", "schnell"])).split(",") if m]
 USED: dict = {}
+BUDGET = [int(os.environ.get("MAX_NEW") or CFG.get("max_new_per_run") or 999)]  # 무료 하루 사용량 안에서만
 
 
 def draw(prompt: str, seed: int, steps: int = 0) -> bytes:
@@ -56,7 +57,34 @@ def draw(prompt: str, seed: int, steps: int = 0) -> bytes:
     raise RuntimeError(f"그림을 못 만들었어요: {last}")
 
 
+def _gemini(prompt: str) -> bytes:
+    """유료 Gemini 그림 (한 장 약 $0.039). GEMINI_IMG_KEY 가 있을 때만."""
+    key = os.environ["GEMINI_IMG_KEY"]
+    model = os.environ.get("GEMINI_IMG_MODEL", "gemini-2.5-flash-image")
+    url = f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent"
+    body = json.dumps({"contents": [{"parts": [{"text": prompt + " Square 1:1 photo."}]}],
+                       "generationConfig": {"responseModalities": ["IMAGE"]}}).encode()
+    last = ""
+    for i in range(3):
+        req = urllib.request.Request(url, body, {"Content-Type": "application/json", "x-goog-api-key": key})
+        try:
+            with urllib.request.urlopen(req, timeout=180) as r:
+                j = json.loads(r.read())
+            for part in j["candidates"][0]["content"]["parts"]:
+                if part.get("inlineData"):
+                    return base64.b64decode(part["inlineData"]["data"])
+            last = str(j)[:200]
+        except urllib.error.HTTPError as e:
+            last = f"{e.code} {e.read().decode(errors='ignore')[:200]}"
+        except Exception as e:
+            last = str(e)
+        time.sleep(5 * (i + 1))
+    raise RuntimeError(f"gemini: {last}")
+
+
 def _draw(model: str, prompt: str, seed: int, steps: int) -> bytes:
+    if model == "gemini":
+        return _gemini(prompt)
     url, key = os.environ["IMG_URL"].rstrip("/"), os.environ["IMG_KEY"]
     body = json.dumps({"prompt": prompt, "seed": seed, "model": model,
                        **({"steps": steps} if steps else {})}).encode()
@@ -108,7 +136,7 @@ def candidates(mid: str, rnd: int) -> list[Path]:
     want = CFG.get("per_member", 4)
     paths = sorted(d.glob(f"r{rnd}_*.jpg"))
     tries = 0
-    while len(paths) < want and tries < want * 3:  # 안전 필터에 걸리면 다른 표정·조명으로 다시
+    while len(paths) < want and tries < want * 3 and BUDGET[0] > 0:  # 안전 필터에 걸리면 다른 표정·조명으로 다시
         v = vary[(rnd * want + tries) % len(vary)] + ("" if tries < want else ", fully clothed, wholesome")
         tries += 1
         n = len(paths) + 1
@@ -118,10 +146,11 @@ def candidates(mid: str, rnd: int) -> list[Path]:
             print(f"  {mid} #{n} 다시 시도: {e}")
             continue
         p = d / f"r{rnd}_{n}.jpg"
+        BUDGET[0] -= 1
         p.write_bytes(snapshot(img))
         print(f"  {mid} r{rnd} #{n} ✓ ({len(img) // 1024}KB)")
         paths.append(p)
-    if len(paths) < 2:
+    if len(paths) < 2 and BUDGET[0] > 0:
         raise RuntimeError(f"{mid} 후보를 2장도 못 만들었어요")
     return paths
 
@@ -191,6 +220,9 @@ def main() -> None:
         for mid in (only or MEMBERS):
             rnd = a.round
             paths = candidates(mid, rnd)
+            if len(paths) < CFG.get("per_member", 4):
+                print(f"  {mid}: {len(paths)}장 (나머지는 다음 실행에)")
+                continue
             sp = sheet(mid, paths, OUT / f"sheet_{mid}_r{rnd}.jpg")
             if a.mode == "all":
                 ask_pick(mid, rnd, sp, len(paths))
