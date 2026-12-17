@@ -26,9 +26,18 @@ CINEMA_FX = ",curves=preset=medium_contrast,vignette=angle=PI/5,noise=alls=3:all
 BAR = 138  # (1080 - 1920/2.39) / 2
 
 
+# cinema: 장면을 위아래 띠 사이에 '통째로' 넣어요 (Jacob 12/17: 띠에 가려 장면 위아래가 잘림).
+# 16:9 원본을 띠 사이 높이(804)에 맞춰 줄이고 좌우는 검은 여백 → 잘리는 부분 없음.
+_FIT = (f"scale={W}:{H - 2 * BAR}:force_original_aspect_ratio=decrease,fps={FPS},setsar=1,")
+_PAD = f",pad={W}:{H}:(ow-iw)/2:(oh-ih)/2:black"
+
+
 def set_grade(name: str) -> None:
     global GRADE
-    GRADE = _BASE + GRADES.get(name, GRADES["normal"]) + (CINEMA_FX if STYLE == "cinema" else "") + ",format=yuv420p"
+    if STYLE == "cinema":
+        GRADE = _FIT + GRADES.get(name, GRADES["normal"]) + CINEMA_FX + _PAD + ",format=yuv420p"
+    else:
+        GRADE = _BASE + GRADES.get(name, GRADES["normal"]) + ",format=yuv420p"
 
 
 def run(cmd):
