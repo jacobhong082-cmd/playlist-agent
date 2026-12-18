@@ -114,7 +114,7 @@ def snapshot(raw: bytes) -> bytes:
     import random
     im = Image.open(io.BytesIO(raw)).convert("RGB")
     noise = Image.effect_noise(im.size, 10).convert("RGB")
-    im = Image.blend(im, noise, 0.04)
+    im = Image.blend(im, noise, 0.02)
     r, g, b = im.split()
     shift = random.Random(len(raw)).choice([-3, 0, 3])
     g = g.point(lambda v: max(0, min(255, v + shift)))

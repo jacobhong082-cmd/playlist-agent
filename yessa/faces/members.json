@@ -1,20 +1,20 @@
 {
  "_설명": "YESSA 멤버 얼굴 후보용 그림 설명. 실제 연예인 얼굴을 닮지 않은 '새 인물'만 만들어요. 멤버를 고르면 yessa-assets 브랜치 faces/ 에 저장돼요.",
- "style": "unposed candid smartphone photo of an original fictional young woman, a K-pop girl group trainee (not a real person, not a celebrity), taken by a friend on an iPhone in a cramped basement practice room, slightly off-center framing, mixed fluorescent light with a faint green cast, real skin with pores, small blemishes, slight under-eye shadows and uneven tone, flyaway baby hairs, little or no makeup, natural asymmetric face, everyday clothes with real wrinkles, cluttered background with water bottles, bags and a scuffed mirror, slight motion blur, mild noise, ordinary snapshot, not a photoshoot, no retouching, no beauty filter",
+ "style": "candid smartphone photo of an original fictional young woman, a K-pop girl group trainee (not a real person, not a celebrity), taken by a friend on an iPhone in a basement dance practice room, natural framing, soft daylight-balanced light, clear smooth healthy glowing skin with subtle natural texture, no blemishes, no acne, fresh light K-beauty makeup, pretty idol visual, natural slightly asymmetric face, a few loose baby hairs, everyday clothes, practice room background with mirrors and a couple of water bottles, real photo, not a photoshoot, not airbrushed, not plastic",
  "members": [
   {
    "id": "hajin",
    "name": "HAJIN",
    "ko": "하진",
    "role": "리더 · 메인보컬 · 한국 21세",
-   "look": "Korean woman in her early twenties, the serious perfectionist leader, sharp intelligent monolid eyes, straight dark brows, slightly furrowed brow, very long straight jet-black hair past her waist with a center part and no bangs, slim long face, small silver stud earrings, plain black t-shirt, holding a clipboard, composed tired-but-determined look"
+   "look": "Korean woman in her early twenties, the serious perfectionist leader, sharp intelligent monolid eyes, straight dark brows, slightly furrowed brow, very long straight jet-black hair past her waist with a center part and no bangs, slim long face, small silver stud earrings, plain black t-shirt, holding a clipboard, composed calm determined look"
   },
   {
    "id": "serin",
    "name": "SERIN",
    "ko": "세린",
    "role": "메인댄서 · 부산 20세",
-   "look": "Korean woman in her early twenties from Busan, the hot-headed street dancer, strong tanned skin, bold thick brows, fierce intense eyes, chestnut-brown messy wolf-cut hair, a small scar on her eyebrow, a little sweat on her forehead, grey track jacket zipped over a loose white t-shirt, mid-shout or smirking, wild energy"
+   "look": "Korean woman in her early twenties from Busan, the hot-headed street dancer, healthy sun-kissed skin, bold thick brows, fierce intense eyes, chestnut-brown messy wolf-cut hair, a small scar on her eyebrow, grey track jacket zipped over a loose white t-shirt, mid-shout or smirking, wild energy"
   },
   {
    "id": "danbi",
@@ -35,7 +35,7 @@
    "name": "SKYE",
    "ko": "스카이",
    "role": "막내 · 래퍼 · LA 17세",
-   "look": "Korean-American young woman from Los Angeles, curious outsider, light freckles across her nose, sun-kissed skin, ash-blonde hair in a messy high ponytail with dark roots, small hoop earrings, oversized navy varsity jacket, one eyebrow raised in a skeptical 'wait, why?' look, chewing gum"
+   "look": "Korean-American young woman from Los Angeles, curious outsider, a few faint freckles across her nose, sun-kissed skin, ash-blonde hair in a messy high ponytail with dark roots, small hoop earrings, oversized navy varsity jacket, one eyebrow raised in a skeptical 'wait, why?' look, chewing gum"
   }
  ],
  "per_member": 4,
