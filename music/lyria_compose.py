@@ -28,7 +28,7 @@ def prompt_for(song: dict, genre: str = "") -> str:
         extra.append(f"{song['bpm']} BPM")
     if song.get("keyscale"):
         extra.append(f"in {song['keyscale']}")
-    style = XMAS_STYLE if genre == "xmas" else "Avoid bells, chimes and harsh cymbals."
+    style = XMAS_STYLE if genre == "xmas" else ""  # 유료 Lyria는 벨·비브라폰도 깨끗해서 다시 허용 (Jacob 12/19)
     return (f"A 3-minute instrumental piece titled \"{song['title']}\": {desc}. "
             f"{' '.join(extra)}. {style} Warm, smooth, high-fidelity studio recording with a soft, mellow high end "
             "and steady volume, no sudden drops. Instrumental only, no vocals.")
