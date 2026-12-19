@@ -18,7 +18,10 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          sparse-checkout: jarvis
+          sparse-checkout: |
+            jarvis
+            hub/state/topics.json
+          sparse-checkout-cone-mode: false
       - name: 단축어 암호 만들기 (봇 열쇠에서 계산, 다시 설치해도 같은 값)
         id: key
         env:
@@ -93,7 +96,12 @@ jobs:
                   f"시험 질문 '지금 현황 짧게 알려줘'에 대한 대답:\n<i>{html.escape(ans)}</i>\n\n"
                   "아래 주소를 꾹 눌러 복사해서, 단축어의 'URL 콘텐츠 가져오기' 주소 칸에 붙여 넣으세요.\n\n"
                   f"<code>{url}/ask?k={k}</code>")
-          body = json.dumps({"chat_id": os.environ["TELEGRAM_CHAT_ID"], "text": text, "parse_mode": "HTML"}).encode()
+          to = {"chat_id": os.environ["TELEGRAM_CHAT_ID"]}
+          try:  # 비서실 그룹 🟢 비서실 방으로 (1:1 대화방 말고)
+              t = json.load(open("hub/state/topics.json")); to = {"chat_id": t["chat"], "message_thread_id": t["threads"]["hub"]}
+          except Exception as e:
+              print("(비서실 그룹 설정 못 읽음)", e)
+          body = json.dumps({**to, "text": text, "parse_mode": "HTML"}).encode()
           req = urllib.request.Request(f"https://api.telegram.org/bot{os.environ['TELEGRAM_BOT_TOKEN']}/sendMessage",
                                        body, {"Content-Type": "application/json"})
           urllib.request.urlopen(req, timeout=30)
