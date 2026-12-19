@@ -75,5 +75,13 @@
  "3138263": {
   "label": "candle in a dark room",
   "src": "https://www.pexels.com/video/a-candle-burning-flame-giving-light-to-a-room-of-darkness-3138263/"
+ },
+ "ai_whiskey": {
+  "label": "AI: whiskey glass by rainy Han River window (Gemini Omni, 12/16)",
+  "src": "samples/style/ai_whiskey.mp4"
+ },
+ "ai_namsan": {
+  "label": "AI: N Seoul Tower in light snow (Gemini Omni, 12/16)",
+  "src": "samples/style/ai_namsan.mp4"
  }
 }

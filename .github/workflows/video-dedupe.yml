@@ -35,7 +35,7 @@ jobs:
           vids = requests.get(youtube.YT + "/videos", headers=H, timeout=30,
                               params={"part": "snippet,contentDetails,status,processingDetails", "id": ",".join(ids)}).json().get("items", [])
           for v in vids:
-              print("VIDEO", v["id"], v["snippet"]["publishedAt"], v["contentDetails"]["duration"], v["status"]["privacyStatus"],
+              print("VIDEO", v["id"], v["snippet"]["publishedAt"], v["contentDetails"]["duration"], v["status"]["privacyStatus"], v["status"].get("publishAt"),
                     v["status"].get("uploadStatus"), "|", v["snippet"]["title"])
           if cfg.get("mode") == "delete":
               by = {v["id"]: v for v in vids}
@@ -44,7 +44,7 @@ jobs:
                   if not v:
                       print("SKIP not found", vid); continue
                   twins = [w["id"] for w in vids if w["id"] != vid and w["snippet"]["title"] == v["snippet"]["title"]]
-                  if not twins:
+                  if not twins and not cfg.get("force"):  # force: Jacob이 직접 '지워 줘'라고 한 영상만
                       print("SKIP no other copy remains", vid); continue
                   r = requests.delete(youtube.YT + "/videos", headers=H, timeout=30, params={"id": vid})
                   print("DELETE", vid, r.status_code, r.text[:200], "kept", twins)

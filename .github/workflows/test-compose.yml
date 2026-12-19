@@ -6,6 +6,12 @@ on:
       seconds:
         description: "곡 길이(초)"
         default: "150"
+      episode:
+        description: "회차 파일의 곡으로 시험 (비우면 기본 시험곡 2개)"
+        default: ""
+      songs:
+        description: "회차 곡 slug 들 (JSON 배열)"
+        default: '["01_rain_on_the_window", "02_last_bus_home"]'
 
 permissions:
   contents: write
@@ -17,7 +23,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        song: [01_rain_on_the_window, 02_last_bus_home]
+        song: ${{ fromJSON(github.event.inputs.songs || '["01_rain_on_the_window", "02_last_bus_home"]') }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -36,7 +42,9 @@ jobs:
       - name: 모델 받기
         run: python music/download_models.py ace/checkpoints
       - name: 작곡
-        run: python music/test_compose.py ace out "${{ github.event.inputs.seconds || '150' }}" "${{ matrix.song }}"
+        run: |
+          EPF=""; [ -n "${{ github.event.inputs.episode }}" ] && EPF="music/episodes/${{ github.event.inputs.episode }}.json"
+          python music/test_compose.py ace out "${{ github.event.inputs.seconds || '150' }}" "${{ matrix.song }}" $EPF
       - name: 결과를 samples 브랜치에 저장
         run: |
           mkdir -p /tmp/s && cp out/${{ matrix.song }}/*.mp3 /tmp/s/${{ matrix.song }}.mp3 && cp out/result.json /tmp/s/${{ matrix.song }}.json
