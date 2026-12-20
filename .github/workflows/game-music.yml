@@ -1,0 +1,27 @@
+name: 게임 배경음악 만들기 (Lyria, 수동)
+on:
+  push:
+    branches: [claude/project-thread-cdie3o]
+    paths: [music/game-music.txt]   # 이 파일을 바꿀 때만 실행 (텔레그램·업로드 없음)
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  make:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get -qq update && sudo apt-get -qq install -y ffmpeg
+      - name: 작곡
+        env: {GEMINI_API_KEY: "${{ secrets.LYRIA_API_KEY || secrets.GEMINI_API_KEY }}"}
+        run: python3 music/game_music.py
+      - name: samples 브랜치에 저장
+        if: always()
+        run: |
+          git config user.name "playlist-bot"; git config user.email "actions@users.noreply.github.com"
+          mkdir -p /tmp/s && cp out_game/*.mp3 out_game/log.json /tmp/s/ 2>/dev/null || true
+          for i in 1 2 3; do
+            git fetch origin samples && git checkout -B samples origin/samples
+            mkdir -p samples/game && cp /tmp/s/* samples/game/ 2>/dev/null; git add samples && git commit -qm "game music" && git push origin samples && break; sleep 5
+          done
