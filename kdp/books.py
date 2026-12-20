@@ -373,13 +373,196 @@ def draw_lattice(rnd, w, h, lw=12):
     return im
 
 
+def draw_bojagi(rnd, w, h, lw=14):
+    """삼각 조각보: 네모 조각을 대각선으로 나눠 삼각형 조각이 섞인 보자기."""
+    im = Image.new("L", (w, h), 255)
+    d = ImageDraw.Draw(im)
+    rects = []
+    _split(rnd, 0, 0, w, h, rnd.choice([4, 5]), rects, rnd.choice([520, 640]))
+    for (x0, y0, x1, y1) in rects:
+        d.rectangle([x0, y0, x1, y1], outline=INK, width=lw)
+        r = rnd.random()
+        if r < 0.35:
+            d.line([(x0, y0), (x1, y1)], fill=INK, width=lw)
+        elif r < 0.6:
+            d.line([(x1, y0), (x0, y1)], fill=INK, width=lw)
+        elif r < 0.85 and min(x1 - x0, y1 - y0) > 360:
+            cx, cy = (x0 + x1) / 2, (y0 + y1) / 2
+            d.polygon([(cx, y0), (x1, cy), (cx, y1), (x0, cy)], outline=INK, width=lw)
+            if min(x1 - x0, y1 - y0) > 700:
+                _flower(d, cx, cy, min(x1 - x0, y1 - y0) * 0.16, lw - 4, petals=rnd.choice([4, 5, 6]))
+        else:
+            n = 2 if (x1 - x0) < 600 else 3
+            for i in range(1, n):
+                xx = x0 + (x1 - x0) * i / n
+                d.line([(xx, y0), (xx, y1)], fill=INK, width=lw - 4)
+    d.rectangle([0, 0, w - 1, h - 1], outline=INK, width=lw + 6)
+    return im
+
+
+def _lotus_tile(d, cx, cy, R, lw, petals, rnd):
+    """수막새(기와 끝 둥근 막새): 바깥 구슬 고리 + 연꽃잎."""
+    d.ellipse([cx - R, cy - R, cx + R, cy + R], outline=INK, width=lw + 2, fill=255)
+    rin = R * 0.80
+    d.ellipse([cx - rin, cy - rin, cx + rin, cy + rin], outline=INK, width=lw - 2)
+    nb = 16 if R > 380 else 12
+    br = (R - rin) * 0.34
+    for j in range(nb):
+        a = math.radians(j * 360 / nb)
+        bx, by = cx + math.cos(a) * (R + rin) / 2, cy + math.sin(a) * (R + rin) / 2
+        d.ellipse([bx - br, by - br, bx + br, by + br], outline=INK, width=lw - 4)
+    pr = rin * 0.92
+    for j in range(petals):
+        a = math.radians(-90 + j * 360 / petals)
+        b1, b2 = a - math.pi / petals * 0.9, a + math.pi / petals * 0.9
+        base = rin * 0.30
+        pts = [(cx + math.cos(b1) * base, cy + math.sin(b1) * base)]
+        for t in range(1, 10):
+            tt = t / 10
+            ang = b1 + (b2 - b1) * tt
+            rad = base + (pr - base) * math.sin(math.pi * tt) ** 0.6
+            pts.append((cx + math.cos(ang) * rad, cy + math.sin(ang) * rad))
+        pts.append((cx + math.cos(b2) * base, cy + math.sin(b2) * base))
+        d.polygon(pts, outline=INK, width=lw - 2, fill=255)
+    c = rin * 0.30
+    d.ellipse([cx - c, cy - c, cx + c, cy + c], outline=INK, width=lw - 2, fill=255)
+    for j in range(rnd.choice([5, 6, 7])):
+        a = math.radians(j * 360 / 6)
+        sx, sy = cx + math.cos(a) * c * 0.55, cy + math.sin(a) * c * 0.55
+        d.ellipse([sx - c * 0.16, sy - c * 0.16, sx + c * 0.16, sy + c * 0.16], outline=INK, width=lw - 6)
+
+
+def draw_sumaksae(rnd, w, h, lw=12):
+    """수막새 기와 무늬: 큰 막새 하나 또는 2x2 / 2x3 배치."""
+    im = Image.new("L", (w, h), 255)
+    d = ImageDraw.Draw(im)
+    layout = rnd.choice(["one", "grid", "grid"])
+    if layout == "one":
+        R = min(w, h) / 2 - 40
+        _lotus_tile(d, w / 2, h / 2, R, lw + 2, rnd.choice([8, 10, 12]), rnd)
+    else:
+        cols, rows = 2, (3 if h / w > 1.25 else 2)
+        cw, ch = w / cols, h / rows
+        R = min(cw, ch) / 2 - 40
+        for r in range(rows):
+            for c in range(cols):
+                _lotus_tile(d, cw * (c + 0.5), ch * (r + 0.5), R, lw, rnd.choice([6, 8, 10]), rnd)
+    return im
+
+
+def _stamp(d, cx, cy, R, lw, kind):
+    """떡살(떡에 무늬 찍는 도장) 한 개."""
+    d.ellipse([cx - R, cy - R, cx + R, cy + R], outline=INK, width=lw + 2, fill=255)
+    r2 = R * 0.86
+    d.ellipse([cx - r2, cy - r2, cx + r2, cy + r2], outline=INK, width=lw - 4)
+    if kind == "wheel":
+        n = 8
+        for j in range(n):
+            a = math.radians(j * 360 / n)
+            d.line([(cx, cy), (cx + math.cos(a) * r2, cy + math.sin(a) * r2)], fill=INK, width=lw - 2)
+        _flower(d, cx, cy, r2 * 0.36, lw - 4, petals=8)
+    elif kind == "petal":
+        _flower(d, cx, cy, r2 * 1.05, lw - 2, petals=6)
+    elif kind == "square":
+        s = r2 * 0.70
+        d.rectangle([cx - s, cy - s, cx + s, cy + s], outline=INK, width=lw - 2)
+        d.polygon([(cx, cy - s), (cx + s, cy), (cx, cy + s), (cx - s, cy)], outline=INK, width=lw - 2)
+        d.ellipse([cx - s * 0.32, cy - s * 0.32, cx + s * 0.32, cy + s * 0.32], outline=INK, width=lw - 4)
+    else:  # rings
+        for k in (0.68, 0.40):
+            d.ellipse([cx - r2 * k, cy - r2 * k, cx + r2 * k, cy + r2 * k], outline=INK, width=lw - 2)
+        for j in range(12):
+            a = math.radians(j * 30)
+            px, py = cx + math.cos(a) * r2 * 0.84, cy + math.sin(a) * r2 * 0.84
+            d.ellipse([px - r2 * 0.12, py - r2 * 0.12, px + r2 * 0.12, py + r2 * 0.12], outline=INK, width=lw - 6)
+
+
+def draw_tteoksal(rnd, w, h, lw=12):
+    """떡살 도장 무늬가 가득한 판 (크고 작은 원이 엇갈려 배치)."""
+    im = Image.new("L", (w, h), 255)
+    d = ImageDraw.Draw(im)
+    cols = rnd.choice([2, 3])
+    R = w / cols / 2 - 30
+    rows = int((h - 2 * R) // (R * 1.75)) + 1
+    used = 2 * R + (rows - 1) * R * 1.75
+    oy = (h - used) / 2 + R
+    kinds = ["wheel", "petal", "square", "rings"]
+    for r in range(rows):
+        off = (w / cols / 2) if r % 2 else 0
+        n = cols - (1 if r % 2 else 0)
+        for c in range(n):
+            cx = w / cols * (c + 0.5) + off
+            _stamp(d, cx, oy + r * R * 1.75, R, lw, rnd.choice(kinds))
+    d.rectangle([0, 0, w - 1, h - 1], outline=INK, width=lw + 4)
+    return im
+
+
+def _cloud(d, cx, cy, s, lw, flip):
+    """뭉게구름 한 덩이: 뒤 줄 큰 봉우리 + 앞 줄 작은 봉우리, 위쪽에만 말린 선."""
+    f = -1 if flip else 1
+    back = [(-0.20, -0.06, 0.20), (0.12, -0.10, 0.24)]
+    front = [(-0.36, 0.10, 0.15), (-0.12, 0.13, 0.17), (0.14, 0.13, 0.17), (0.38, 0.10, 0.14)]
+    for (dx, dy, r) in back:
+        px, py, rr = cx + f * dx * s, cy + dy * s, r * s
+        d.ellipse([px - rr, py - rr, px + rr, py + rr], outline=INK, width=lw, fill=255)
+        q = rr * 0.55
+        d.arc([px - q, py - q - rr * 0.2, px + q, py + q - rr * 0.2], 200, 340, fill=INK, width=lw - 4)
+    for (dx, dy, r) in front:
+        px, py, rr = cx + f * dx * s, cy + dy * s, r * s
+        d.ellipse([px - rr, py - rr, px + rr, py + rr], outline=INK, width=lw, fill=255)
+        q = rr * 0.5
+        d.arc([px - q, py - q, px + q, py + q], 190, 350, fill=INK, width=lw - 5)
+
+
+def draw_cloud(rnd, w, h, lw=12):
+    """구름무늬(운문): 칸마다 큰 구름 + 작은 구름, 좌우를 번갈아 뒤집기."""
+    im = Image.new("L", (w, h), 255)
+    d = ImageDraw.Draw(im)
+    n = 2
+    s = w / n
+    rows = max(1, int(h // s))
+    th = h / rows
+    for r in range(rows):
+        for c in range(n):
+            x0, y0 = c * s, r * th
+            flip = (r + c) % 2 == 1
+            fx = -1 if flip else 1
+            d.rectangle([x0, y0, x0 + s, y0 + th], outline=INK, width=lw + 2)
+            _cloud(d, x0 + s / 2, y0 + th * 0.36, s * 0.82, lw, flip)
+            _cloud(d, x0 + s / 2 + fx * s * 0.16, y0 + th * 0.76, s * 0.48, lw - 2, not flip)
+    d.rectangle([0, 0, w - 1, h - 1], outline=INK, width=lw + 4)
+    return im
+
+
 PATTERNS = {
-    "jogakbo": ("Jogakbo · patchwork wrapping cloth", "조각보",
-                "Korean families stitched leftover fabric into bright wrapping cloths."),
-    "rosette": ("Dancheong Flower", "단청 꽃무늬",
-                "Palaces and temples are painted with these colorful flower rings."),
-    "lattice": ("Kkotsal Door · flower lattice", "꽃살문",
-                "Temple doors are carved with flowers so light falls through in patterns."),
+    "jogakbo": ("Jogakbo", "조각보", [
+        "Korean families stitched leftover fabric into bright wrapping cloths.",
+        "Nothing was wasted: every scrap found a place in a jogakbo.",
+        "Jogakbo were sewn for weddings as a wish for a long, happy life.",
+        "Each piece of a jogakbo was chosen by hand, so no two are alike."]),
+    "bojagi": ("Bojagi", "보자기", [
+        "A bojagi wraps gifts, food and books, then folds away flat.",
+        "Triangles in a bojagi were cut from the smallest scraps of silk.",
+        "In Korea a gift wrapped in cloth shows extra care for the receiver."]),
+    "rosette": ("Dancheong Flower", "단청 꽃무늬", [
+        "Palaces and temples are painted with these colorful flower rings.",
+        "Dancheong paint protects old wooden beams from rain and insects.",
+        "Dancheong uses five colors: blue, red, yellow, white and black."]),
+    "lattice": ("Kkotsal Door", "꽃살문", [
+        "Temple doors are carved with flowers so light falls through in patterns.",
+        "Paper on the back of kkotsal doors glows softly in the evening.",
+        "Carvers made each flower lattice from a single piece of wood."]),
+    "sumaksae": ("Sumaksae Roof Tile", "수막새", [
+        "Round tiles at the edge of old Korean roofs often carry a lotus flower.",
+        "Some sumaksae tiles from the Silla kingdom are over 1,300 years old.",
+        "The lotus on a roof tile was a wish for a peaceful home."]),
+    "tteoksal": ("Tteoksal Stamps", "떡살", [
+        "Wooden tteoksal stamps press patterns into Korean rice cakes.",
+        "Each family once had its own tteoksal pattern for holidays.",
+        "Wheels, flowers and squares on rice cakes wish for good fortune."]),
+    "cloud": ("Cloud Pattern", "구름무늬", [
+        "Swirling clouds appear on palace walls, clothes and fans in Korea.",
+        "Clouds in Korean art stand for long life and good luck."]),
 }
 
 
@@ -409,9 +592,8 @@ def coloring_art(kind, rnd):
     w, h = PW - 2 * MARGIN, PH - 2 * MARGIN - 330
     if kind == "jogakbo":
         return draw_jogakbo(rnd, w, h)
-    if kind == "rosette":
-        return draw_rosette(rnd, w, h)
-    return draw_lattice(rnd, w, h)
+    return {"rosette": draw_rosette, "lattice": draw_lattice, "bojagi": draw_bojagi,
+            "sumaksae": draw_sumaksae, "tteoksal": draw_tteoksal, "cloud": draw_cloud}[kind](rnd, w, h)
 
 
 def coloring_page(no, kind, rnd, word=None):
@@ -421,7 +603,8 @@ def coloring_page(no, kind, rnd, word=None):
         en, ko, note = word["en"], word["ko"], word["note"]
     else:
         art = coloring_art(kind, rnd)
-        en, ko, note = PATTERNS[kind]
+        en, ko, notes = PATTERNS[kind]
+        note = notes[(no - 1) // 7 % len(notes)]
     im.paste(art, (MARGIN, MARGIN))
     d = ImageDraw.Draw(im)
     y = PH - MARGIN - 250
