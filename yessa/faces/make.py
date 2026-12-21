@@ -216,7 +216,7 @@ def main() -> None:
     a = ap.parse_args()
 
     if a.mode in ("preview", "all"):
-        only = [x for x in os.environ.get("ONLY", "").split(",") if x]
+        only = [x for x in os.environ.get("ONLY", "").split(",") if x] or CFG.get("only") or []
         for mid in (only or MEMBERS):
             rnd = a.round
             paths = candidates(mid, rnd)

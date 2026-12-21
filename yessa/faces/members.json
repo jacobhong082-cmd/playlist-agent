@@ -28,17 +28,17 @@
    "name": "MIO",
    "ko": "미오",
    "role": "보컬 · 오사카 19세",
-   "look": "Japanese young woman from Osaka, the class clown, round face with full cheeks, a gap-toothed huge laugh, sparkling crescent eyes, glossy black chin-length bob with straight blunt bangs, pastel yellow hoodie, holding a snack, goofy expressive face"
+   "look": "Japanese young woman from Osaka, cute bright idol visual, round soft face, big sparkling eyes, sweet dimpled smile, glossy black chin-length bob with straight blunt bangs, pastel yellow hoodie, holding a small snack, playful warm expression"
   },
   {
    "id": "skye",
    "name": "SKYE",
    "ko": "스카이",
    "role": "막내 · 래퍼 · LA 17세",
-   "look": "Korean-American young woman from Los Angeles, curious outsider, a few faint freckles across her nose, sun-kissed skin, ash-blonde hair in a messy high ponytail with dark roots, small hoop earrings, oversized navy varsity jacket, one eyebrow raised in a skeptical 'wait, why?' look, chewing gum"
+   "look": "Korean-American girl from Los Angeles, the youngest member, youthful fresh face, bright curious eyes, a few faint freckles, ash-blonde hair in a neat high ponytail, small hoop earrings, oversized navy varsity jacket over a white tee, cheerful confident grin, one eyebrow slightly raised, cute and cool"
   }
  ],
- "per_member": 4,
+ "per_member": 3,
  "variations": [
   "facing the camera, soft smile",
   "three-quarter view, chin slightly down",
@@ -53,5 +53,9 @@
   "klein"
  ],
  "max_new_per_run": 7,
- "_models_설명": "klein = FLUX.2 klein 9B (무료 하루 1만 뉴런 중 장당 약 1,364 → 하루 7장). flux2 는 장당 약 3,750이라 하루 2장뿐."
+ "_models_설명": "klein = FLUX.2 klein 9B (무료 하루 1만 뉴런 중 장당 약 1,364 → 하루 7장). flux2 는 장당 약 3,750이라 하루 2장뿐.",
+ "only": [
+  "mio",
+  "skye"
+ ]
 }
