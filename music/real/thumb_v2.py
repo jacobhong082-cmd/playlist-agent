@@ -52,12 +52,12 @@ def render(src: Path, title: str, sub: str, out: Path):
         size -= 4
         f = ImageFont.truetype(str(FONTS / "DMSerifDisplay-normal.ttf"), size)
     sh = Image.new("RGBA", img.size, (0, 0, 0, 0))
-    ImageDraw.Draw(sh).text((72, H - 190), title, font=f, fill=(0, 0, 0, 200))
+    ImageDraw.Draw(sh).text((72, H - 214), title, font=f, fill=(0, 0, 0, 200))
     img = Image.alpha_composite(img, sh.filter(ImageFilter.GaussianBlur(8)))
     d = ImageDraw.Draw(img)
-    d.text((70, H - 194), title, font=f, fill=(255, 244, 228, 255))
-    d.line([(72, H - 78), (112, H - 78)], fill=(255, 214, 160, 230), width=2)
-    spaced(d, (128, H - 90), sub, ImageFont.truetype(str(FONTS / "Montserrat-Medium.ttf"), 22), (255, 226, 190, 240), 2)
+    d.text((70, H - 218), title, font=f, fill=(255, 244, 228, 255))
+    d.line([(72, H - 60), (112, H - 60)], fill=(255, 214, 160, 230), width=2)
+    spaced(d, (128, H - 72), sub, ImageFont.truetype(str(FONTS / "Montserrat-Medium.ttf"), 22), (255, 226, 190, 240), 2)
     img.convert("RGB").save(out, quality=92)
 
 
