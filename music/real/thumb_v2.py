@@ -61,6 +61,29 @@ def render(src: Path, title: str, sub: str, out: Path):
     img.convert("RGB").save(out, quality=92)
 
 
+SUB = {"xmas": "CHRISTMAS JAZZ", "cafe": "CAFE JAZZ & BOSSA", "night": "NIGHT JAZZ"}
+
+
+def texts(ep: dict, total: float | None = None) -> tuple:
+    """썸네일 큰 제목·작은 줄: ep의 thumb_title/thumb_sub가 있으면 그것, 없으면 자동."""
+    if ep.get("id") in TEXT and not ep.get("thumb_title"):
+        return TEXT[ep["id"]]
+    title = ep.get("thumb_title") or " ".join(w.capitalize() for w in ep.get("thumb_line1", "").split())
+    sub = ep.get("thumb_sub")
+    if not sub:
+        h = max(1, round((total or 3600) / 3600))
+        sub = f"{h} HOUR{'S' if h > 1 else ''}  ·  " + SUB.get(ep.get("genre", ""), "SMOOTH JAZZ")
+    return title, sub
+
+
+def make(ep: dict, clip: Path, out: Path, total: float | None = None, t: float = 3) -> Path:
+    """영상 만들 때 쓰는 기본 썸네일 (Jacob 12/22 '앞으로도 이런 식으로')."""
+    look = LOOK["xmas" if ep.get("genre") == "xmas" else "normal"]
+    src = frame(clip, t, look, out.with_name("thumb_src_v2.png"))
+    render(src, *texts(ep, total), out)
+    return out
+
+
 def brightest(clips: list, clips_dir: Path, look: str, tmp: Path):
     best = None
     for cid in clips:
@@ -83,7 +106,7 @@ if __name__ == "__main__":
     out.mkdir(parents=True, exist_ok=True)
     eid = ep["id"]
     look = LOOK["xmas" if ep.get("genre") == "xmas" else "normal"]
-    title, sub = TEXT.get(eid, (ep.get("thumb_line1", "").title(), ""))
+    title, sub = texts(ep)
     songs = ep.get("songs") or ep.get("tracks")
     main = ep.get("thumb_clip") or songs[0]["clip"]
     render(frame(clips_dir / f"{main}.mp4", 3, look, out / "a.png"), title, sub, out / f"{eid}_A.jpg")
