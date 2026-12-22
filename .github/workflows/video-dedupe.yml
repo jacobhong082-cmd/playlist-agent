@@ -33,10 +33,10 @@ jobs:
           ids = list(dict.fromkeys([i["snippet"]["resourceId"]["videoId"] for i in items] + cfg.get("check", [])))
           print("in uploads list:", len(items))
           vids = requests.get(youtube.YT + "/videos", headers=H, timeout=30,
-                              params={"part": "snippet,contentDetails,status,processingDetails", "id": ",".join(ids)}).json().get("items", [])
+                              params={"part": "snippet,contentDetails,status,processingDetails,statistics", "id": ",".join(ids)}).json().get("items", [])
           for v in vids:
               print("VIDEO", v["id"], v["snippet"]["publishedAt"], v["contentDetails"]["duration"], v["status"]["privacyStatus"], v["status"].get("publishAt"),
-                    v["status"].get("uploadStatus"), "|", v["snippet"]["title"])
+                    v["status"].get("uploadStatus"), "views", v.get("statistics", {}).get("viewCount"), "likes", v.get("statistics", {}).get("likeCount"), "|", v["snippet"]["title"])
           if cfg.get("mode") == "delete":
               by = {v["id"]: v for v in vids}
               for vid in cfg["ids"]:

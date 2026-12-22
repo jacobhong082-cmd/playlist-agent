@@ -194,7 +194,12 @@ def build(ep: dict, tracks: list, starts: list, total: float, out: Path, clips_d
     tclip = ep.get("thumb_clip") if (loops / f"{ep.get('thumb_clip')}.mp4").exists() else tracks[0]["clip"]
     run(["ffmpeg", "-y", "-v", "error", "-ss", "3", "-i", str(loops / f"{tclip}.mp4"),
          "-frames:v", "1", str(fr)])
-    thumbnail(fr, ep["thumb_line1"], ep["thumb_line2"], out / "thumb.jpg")
+    raw = clips_dir / f"{tclip}.mp4"
+    if raw.exists():  # 새 썸네일: 원본 장면을 꽉 채우고 밝게 + 큰 제목 (Jacob 12/22)
+        import thumb_v2
+        thumb_v2.make(ep, raw, out / "thumb.jpg", total)
+    else:
+        thumbnail(fr, ep["thumb_line1"], ep["thumb_line2"], out / "thumb.jpg")
     # 확인용: 장면 모음 한 장
     sheet = Image.new("RGB", (5 * 384, ((n + 4) // 5) * 216))
     for i, tr in enumerate(tracks):
