@@ -155,7 +155,7 @@ def main():
         print("")
         return
     long = day.weekday() in sched.get("long_weekdays", [4])
-    n_songs, sec = (53, 210) if long else (19, 210)  # 305초 곡은 CPU에서 10분 제한에 걸려 실패(12/4) → 3시간도 210초 곡 53개
+    n_songs, sec = (64, 170) if long else (21, 170)  # Lyria 곡은 평균 약 2분 50초 → 3시간 = 64곡, 1시간 = 21곡 (12/23)
 
     styles = GENRE_STYLES.get(genre, STYLES)
     body = styles[:-1]
