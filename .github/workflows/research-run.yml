@@ -21,6 +21,7 @@ jobs:
           GOOGLE_REFRESH_TOKEN: ${{ secrets.GOOGLE_REFRESH_TOKEN }}
         run: python music/stats/channel_stats.py || true
       - name: 장면 후보 검색
+        env: { PEXELS_API_KEY: "${{ secrets.PEXELS_API_KEY }}" }
         run: |
           mapfile -t Q < <(grep -v '^#' music/clip-search.txt | sed '/^$/d')
           python music/real/pexels_search.py "${Q[@]}" > found.json || true
