@@ -1,0 +1,10 @@
+{
+ "_설명": "확정된 얼굴(yessa-assets faces/)을 참고 사진으로 넣어 장면을 그려요. 무료 klein 모델. 참고 사진은 최대 4장.",
+ "episode": "day100",
+ "scenes": [
+  {"id": "s1_group", "refs": ["lineup"], "width": 768, "height": 1344,
+   "prompt": "Vertical candid smartphone photo. The same five young women from the reference image, keep each face, hair and outfit exactly: long straight black hair black tee (HAJIN), brown wolf-cut grey track jacket (SERIN), light-brown wavy hair cream cardigan (DANBI), black bob with bangs yellow hoodie (MIO), ash-blonde high ponytail navy varsity jacket (SKYE). They sit together on the wooden floor of a small basement dance practice room with mirrors, looking up in shock at a paper notice taped to the mirror that reads 'D-100'. Fluorescent light, clean healthy skin, natural real photo, not a photoshoot."},
+  {"id": "s2_hajin", "refs": ["hajin"], "width": 768, "height": 1344,
+   "prompt": "Vertical candid smartphone photo of the same young woman as the reference image, keep her face and long straight black hair exactly. Late at night she sits alone against the mirror in an empty basement practice room, hugging her knees, eyes glistening but holding back tears, clipboard on the floor beside her. Dim warm light from one lamp, clean healthy skin, natural real photo, emotional."}
+ ]
+}
