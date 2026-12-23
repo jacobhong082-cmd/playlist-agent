@@ -28,7 +28,7 @@
    "name": "MIO",
    "ko": "미오",
    "role": "보컬 · 오사카 19세",
-   "look": "Japanese young woman from Osaka, cute bright idol visual, round soft face, big sparkling eyes, sweet dimpled smile, glossy black chin-length bob with straight blunt bangs, pastel yellow hoodie, holding a small snack, playful warm expression"
+   "look": "Japanese young woman from Osaka, pretty bright idol visual with a lovely cheerful charm, soft oval face, big clear eyes, natural sweet smile, glossy black chin-length bob with see-through wispy bangs, light pink lips, pastel yellow hoodie, hands relaxed, warm friendly expression"
   },
   {
    "id": "skye",
@@ -38,7 +38,7 @@
    "look": "Korean-American girl from Los Angeles, the youngest member, youthful fresh face, bright curious eyes, a few faint freckles, ash-blonde hair in a neat high ponytail, small hoop earrings, oversized navy varsity jacket over a white tee, cheerful confident grin, one eyebrow slightly raised, cute and cool"
   }
  ],
- "per_member": 3,
+ "per_member": 4,
  "variations": [
   "facing the camera, soft smile",
   "three-quarter view, chin slightly down",
@@ -55,7 +55,6 @@
  "max_new_per_run": 7,
  "_models_설명": "klein = FLUX.2 klein 9B (무료 하루 1만 뉴런 중 장당 약 1,364 → 하루 7장). flux2 는 장당 약 3,750이라 하루 2장뿐.",
  "only": [
-  "mio",
-  "skye"
+  "mio"
  ]
 }
