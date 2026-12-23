@@ -1,0 +1,33 @@
+name: 채널 수치·장면 후보 보기 (수동, 읽기만)
+on:
+  push:
+    branches: [claude/project-thread-04sqtb]
+    paths: [music/research-run.txt]   # 이 파일을 바꿀 때만 실행 (텔레그램·업로드 없음)
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install -q requests
+      - name: 채널 수치·비교
+        env:
+          GOOGLE_CLIENT_ID: ${{ secrets.GOOGLE_CLIENT_ID }}
+          GOOGLE_CLIENT_SECRET: ${{ secrets.GOOGLE_CLIENT_SECRET }}
+          GOOGLE_REFRESH_TOKEN: ${{ secrets.GOOGLE_REFRESH_TOKEN }}
+        run: python music/stats/channel_stats.py || true
+      - name: 장면 후보 검색
+        run: |
+          mapfile -t Q < <(grep -v '^#' music/clip-search.txt | sed '/^$/d')
+          python music/real/pexels_search.py "${Q[@]}" > found.json || true
+      - name: samples 브랜치에 저장
+        run: |
+          git config user.name "playlist-bot"; git config user.email "actions@users.noreply.github.com"
+          mkdir -p /tmp/r && cp stats.json found.json /tmp/r/ 2>/dev/null || true
+          git fetch origin samples && git checkout -B samples origin/samples
+          mkdir -p samples/research && cp /tmp/r/* samples/research/
+          git add samples && git commit -qm "research run" && git push origin samples
