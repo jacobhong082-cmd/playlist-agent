@@ -80,7 +80,7 @@ jobs:
           CHOICE: ${{ inputs.choice }}
         run: |
           if [ "${{ github.event_name }}" = "push" ]; then
-            python yessa/faces/make.py preview --round 7
+            python yessa/faces/make.py preview --round 8
           elif [ -n "$CHOICE" ]; then
             python yessa/faces/make.py choice --member "$MEMBER" --round "${ROUND:-1}" --choice "$CHOICE"
           else

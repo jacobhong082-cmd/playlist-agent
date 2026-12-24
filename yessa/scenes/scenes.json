@@ -1,10 +1,13 @@
 {
  "_설명": "확정된 얼굴(yessa-assets faces/)을 참고 사진으로 넣어 장면을 그려요. 무료 klein 모델. 참고 사진은 최대 4장.",
- "episode": "day100",
+ "episode": "heights",
  "scenes": [
-  {"id": "s1_group", "refs": ["lineup"], "width": 768, "height": 1344,
-   "prompt": "Vertical candid smartphone photo. The same five young women from the reference image, keep each face, hair and outfit exactly: long straight black hair black tee (HAJIN), brown wolf-cut grey track jacket (SERIN), light-brown wavy hair cream cardigan (DANBI), black bob with bangs yellow hoodie (MIO), ash-blonde high ponytail navy varsity jacket (SKYE). They sit together on the wooden floor of a small basement dance practice room with mirrors, looking up in shock at a paper notice taped to the mirror that reads 'D-100'. Fluorescent light, clean healthy skin, natural real photo, not a photoshoot."},
-  {"id": "s2_hajin", "refs": ["hajin"], "width": 768, "height": 1344,
-   "prompt": "Vertical candid smartphone photo of the same young woman as the reference image, keep her face and long straight black hair exactly. Late at night she sits alone against the mirror in an empty basement practice room, hugging her knees, eyes glistening but holding back tears, clipboard on the floor beside her. Dim warm light from one lamp, clean healthy skin, natural real photo, emotional."}
+  {
+   "id": "group_fullbody",
+   "refs": [],
+   "width": 1344,
+   "height": 768,
+   "prompt": "Candid smartphone photo, full-body shot head to toe, five young women K-pop trainees standing in a row against the mirror wall of a bright basement dance practice room, wooden floor, all wearing sneakers, clearly different heights. From left: tall Korean-American girl about 171cm, high sleek ash-blonde ponytail, navy varsity jacket, black joggers, cheeky smirk; elegant Korean girl about 167cm, very long straight black hair, black t-shirt and black wide pants, calm smile; Korean girl about 163cm, chestnut chin-length bob, cropped grey track jacket, white tee, grey track pants, big grin; Korean girl about 160cm, long honey-brown soft waves with see-through bangs, cream knit cardigan, light jeans, sweet smile; petite Japanese girl about 154cm, glossy black short bob with blunt bangs, pastel yellow hoodie, denim shorts over black leggings, laughing. The height difference between the tallest and the shortest is obvious. Clean healthy skin, natural light makeup, pretty idol visuals, real photo, not a photoshoot."
+  }
  ]
 }
