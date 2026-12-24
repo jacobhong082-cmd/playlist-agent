@@ -5,7 +5,7 @@
  "thumb_line2": "",
  "thumb_title": "New Year's Eve in Seoul",
  "thumb_sub": "2 HOURS  ·  LATE NIGHT JAZZ",
- "thumb_clip": "38734542",
+ "thumb_clip": "7855643",
  "seconds": 170,
  "crossfade": 3,
  "songs": [
@@ -17,7 +17,7 @@
    "bpm": 68,
    "keyscale": "F major",
    "instrumental": true,
-   "clip": "38734542"
+   "clip": "7855643"
   },
   {
    "slug": "ep06_02_han_river_11_p_m",
@@ -27,7 +27,7 @@
    "bpm": 76,
    "keyscale": "G major",
    "instrumental": true,
-   "clip": "29918215"
+   "clip": "31042229"
   },
   {
    "slug": "ep06_03_lights_over_yeouido",
@@ -37,7 +37,7 @@
    "bpm": 64,
    "keyscale": "C minor",
    "instrumental": true,
-   "clip": "34473102"
+   "clip": "29918215"
   },
   {
    "slug": "ep06_04_snow_on_the_bridge_railing",
@@ -47,7 +47,7 @@
    "bpm": 70,
    "keyscale": "Ab major",
    "instrumental": true,
-   "clip": "31251625"
+   "clip": "6270171"
   },
   {
    "slug": "ep06_05_countdown_above_the_city",
@@ -57,7 +57,7 @@
    "bpm": 80,
    "keyscale": "E minor",
    "instrumental": true,
-   "clip": "7265901"
+   "clip": "34473102"
   },
   {
    "slug": "ep06_06_a_quiet_toast_at_the_window",
@@ -67,7 +67,7 @@
    "bpm": 78,
    "keyscale": "D minor",
    "instrumental": true,
-   "clip": "38734536"
+   "clip": "37050676"
   },
   {
    "slug": "ep06_07_namsan_in_the_distance",
@@ -77,7 +77,7 @@
    "bpm": 62,
    "keyscale": "A major",
    "instrumental": true,
-   "clip": "16046512"
+   "clip": "7265901"
   },
   {
    "slug": "ep06_08_old_year_warm_glass",
@@ -87,7 +87,7 @@
    "bpm": 66,
    "keyscale": "Eb major",
    "instrumental": true,
-   "clip": "40718717"
+   "clip": "29900067"
   },
   {
    "slug": "ep06_09_midnight_bus_along_the_river",
@@ -97,7 +97,7 @@
    "bpm": 74,
    "keyscale": "D major",
    "instrumental": true,
-   "clip": "31251629"
+   "clip": "2984380"
   },
   {
    "slug": "ep06_10_neon_on_wet_pavement",
@@ -107,7 +107,7 @@
    "bpm": 60,
    "keyscale": "Bb major",
    "instrumental": true,
-   "clip": "29900067"
+   "clip": "7255133"
   },
   {
    "slug": "ep06_11_rooftop_before_the_bells",
@@ -117,7 +117,7 @@
    "bpm": 65,
    "keyscale": "G minor",
    "instrumental": true,
-   "clip": "38734540"
+   "clip": "35099181"
   },
   {
    "slug": "ep06_12_slow_dance_in_an_empty_lounge",
@@ -127,7 +127,7 @@
    "bpm": 58,
    "keyscale": "Gb major",
    "instrumental": true,
-   "clip": "6270171"
+   "clip": "4774686"
   },
   {
    "slug": "ep06_13_the_city_holds_its_breath",
@@ -137,7 +137,7 @@
    "bpm": 72,
    "keyscale": "C major",
    "instrumental": true,
-   "clip": "40834925"
+   "clip": "3562198"
   },
   {
    "slug": "ep06_14_steam_from_a_paper_cup",
@@ -147,7 +147,7 @@
    "bpm": 70,
    "keyscale": "B minor",
    "instrumental": true,
-   "clip": "31042229"
+   "clip": "30211454"
   },
   {
    "slug": "ep06_15_window_seat_ten_to_twelve",
@@ -157,7 +157,7 @@
    "bpm": 63,
    "keyscale": "F minor",
    "instrumental": true,
-   "clip": "31964942"
+   "clip": "4565572"
   },
   {
    "slug": "ep06_16_letters_i_never_sent",
@@ -167,7 +167,7 @@
    "bpm": 76,
    "keyscale": "A minor",
    "instrumental": true,
-   "clip": "37050676"
+   "clip": "3116506"
   },
   {
    "slug": "ep06_17_seoul_from_the_thirtieth_floor",
@@ -177,7 +177,7 @@
    "bpm": 68,
    "keyscale": "Bb minor",
    "instrumental": true,
-   "clip": "31251627"
+   "clip": "7034332"
   },
   {
    "slug": "ep06_18_rain_that_turns_to_snow",
@@ -187,7 +187,7 @@
    "bpm": 56,
    "keyscale": "E major",
    "instrumental": true,
-   "clip": "7855643"
+   "clip": "7255224"
   },
   {
    "slug": "ep06_19_amber_lamps_on_euljiro",
@@ -197,7 +197,7 @@
    "bpm": 68,
    "keyscale": "F major",
    "instrumental": true,
-   "clip": "38734542"
+   "clip": "7855643"
   },
   {
    "slug": "ep06_20_one_more_song_before_midnight",
@@ -207,7 +207,7 @@
    "bpm": 76,
    "keyscale": "G major",
    "instrumental": true,
-   "clip": "29918215"
+   "clip": "31042229"
   },
   {
    "slug": "ep06_21_mapo_bridge_at_dusk",
@@ -217,7 +217,7 @@
    "bpm": 64,
    "keyscale": "C minor",
    "instrumental": true,
-   "clip": "34473102"
+   "clip": "29918215"
   },
   {
    "slug": "ep06_22_silver_lights_on_the_water",
@@ -227,7 +227,7 @@
    "bpm": 70,
    "keyscale": "Ab major",
    "instrumental": true,
-   "clip": "31251625"
+   "clip": "6270171"
   },
   {
    "slug": "ep06_23_quiet_resolutions",
@@ -237,7 +237,7 @@
    "bpm": 80,
    "keyscale": "E minor",
    "instrumental": true,
-   "clip": "7265901"
+   "clip": "34473102"
   },
   {
    "slug": "ep06_24_last_train_home",
@@ -247,7 +247,7 @@
    "bpm": 78,
    "keyscale": "D minor",
    "instrumental": true,
-   "clip": "38734536"
+   "clip": "37050676"
   },
   {
    "slug": "ep06_25_whiskey_and_fireworks",
@@ -257,7 +257,7 @@
    "bpm": 62,
    "keyscale": "A major",
    "instrumental": true,
-   "clip": "16046512"
+   "clip": "7265901"
   },
   {
    "slug": "ep06_26_footsteps_on_the_stone_wall_road",
@@ -267,7 +267,7 @@
    "bpm": 66,
    "keyscale": "Eb major",
    "instrumental": true,
-   "clip": "40718717"
+   "clip": "29900067"
   },
   {
    "slug": "ep06_27_a_year_in_small_moments",
@@ -277,7 +277,7 @@
    "bpm": 74,
    "keyscale": "D major",
    "instrumental": true,
-   "clip": "31251629"
+   "clip": "2984380"
   },
   {
    "slug": "ep06_28_soft_glow_over_jongno",
@@ -287,7 +287,7 @@
    "bpm": 60,
    "keyscale": "Bb major",
    "instrumental": true,
-   "clip": "29900067"
+   "clip": "7255133"
   },
   {
    "slug": "ep06_29_waiting_for_the_first_light",
@@ -297,7 +297,7 @@
    "bpm": 65,
    "keyscale": "G minor",
    "instrumental": true,
-   "clip": "38734540"
+   "clip": "35099181"
   },
   {
    "slug": "ep06_30_champagne_in_a_coffee_mug",
@@ -307,7 +307,7 @@
    "bpm": 58,
    "keyscale": "Gb major",
    "instrumental": true,
-   "clip": "6270171"
+   "clip": "4774686"
   },
   {
    "slug": "ep06_31_the_river_remembers",
@@ -317,7 +317,7 @@
    "bpm": 72,
    "keyscale": "C major",
    "instrumental": true,
-   "clip": "40834925"
+   "clip": "3562198"
   },
   {
    "slug": "ep06_32_collar_up_hands_warm",
@@ -327,7 +327,7 @@
    "bpm": 70,
    "keyscale": "B minor",
    "instrumental": true,
-   "clip": "31042229"
+   "clip": "30211454"
   },
   {
    "slug": "ep06_33_distant_fireworks_over_jamsil",
@@ -337,7 +337,7 @@
    "bpm": 63,
    "keyscale": "F minor",
    "instrumental": true,
-   "clip": "31964942"
+   "clip": "4565572"
   },
   {
    "slug": "ep06_34_taxi_lights_in_the_rain",
@@ -347,7 +347,7 @@
    "bpm": 76,
    "keyscale": "A minor",
    "instrumental": true,
-   "clip": "37050676"
+   "clip": "3116506"
   },
   {
    "slug": "ep06_35_saxophone_on_the_fifteenth_floor",
@@ -357,7 +357,7 @@
    "bpm": 68,
    "keyscale": "Bb minor",
    "instrumental": true,
-   "clip": "31251627"
+   "clip": "7034332"
   },
   {
    "slug": "ep06_36_new_calendar_old_friends",
@@ -367,7 +367,7 @@
    "bpm": 56,
    "keyscale": "E major",
    "instrumental": true,
-   "clip": "7855643"
+   "clip": "7255224"
   },
   {
    "slug": "ep06_37_after_the_countdown",
@@ -377,7 +377,7 @@
    "bpm": 68,
    "keyscale": "F major",
    "instrumental": true,
-   "clip": "38734542"
+   "clip": "7855643"
   },
   {
    "slug": "ep06_38_streets_still_glowing",
@@ -387,7 +387,7 @@
    "bpm": 76,
    "keyscale": "G major",
    "instrumental": true,
-   "clip": "29918215"
+   "clip": "31042229"
   },
   {
    "slug": "ep06_39_one_a_m_on_the_han",
@@ -397,7 +397,7 @@
    "bpm": 64,
    "keyscale": "C minor",
    "instrumental": true,
-   "clip": "34473102"
+   "clip": "29918215"
   },
   {
    "slug": "ep06_40_morning_is_a_promise",
@@ -407,7 +407,7 @@
    "bpm": 70,
    "keyscale": "Ab major",
    "instrumental": true,
-   "clip": "31251625"
+   "clip": "6270171"
   },
   {
    "slug": "ep06_41_slow_walk_home",
@@ -417,7 +417,7 @@
    "bpm": 80,
    "keyscale": "E minor",
    "instrumental": true,
-   "clip": "7265901"
+   "clip": "34473102"
   },
   {
    "slug": "ep06_42_goodnight_old_year",
@@ -427,7 +427,7 @@
    "bpm": 54,
    "keyscale": "Db major",
    "instrumental": true,
-   "clip": "38734536"
+   "clip": "37050676"
   }
  ],
  "visual": "real",
