@@ -150,7 +150,7 @@ def candidates(mid: str, rnd: int) -> list[Path]:
         p.write_bytes(snapshot(img))
         print(f"  {mid} r{rnd} #{n} ✓ ({len(img) // 1024}KB)")
         paths.append(p)
-    if len(paths) < 2 and BUDGET[0] > 0:
+    if len(paths) < min(2, want) and BUDGET[0] > 0:
         raise RuntimeError(f"{mid} 후보를 2장도 못 만들었어요")
     return paths
 
