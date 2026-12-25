@@ -1,222 +1,459 @@
 {
  "id": "ep06",
- "title": "Christmas Coffee Shop Jazz 🎄 Snowy Night Café | Smooth Christmas Jazz to Relax & Study",
- "thumb_line1": "christmas coffee shop jazz",
+ "title": "New Year's Eve in Seoul 🎆 Late Night Jazz by the River | 2 Hours of Smooth Jazz Piano & Sax",
+ "thumb_line1": "new year's eve in seoul",
  "thumb_line2": "",
- "seconds": 210,
+ "thumb_title": "New Year's Eve in Seoul",
+ "thumb_sub": "2 HOURS  ·  LATE NIGHT JAZZ",
+ "thumb_clip": "px344181",
+ "seconds": 170,
  "crossfade": 3,
  "songs": [
   {
-   "slug": "ep06_01_closing_time_on_christmas_eve",
-   "title": "Closing Time on Christmas Eve",
-   "caption": "christmas jazz piano trio, soft sleigh bells, brushed snare, warm upright bass, cozy and festive, instrumental, no vocals, steady volume, no sudden drops, cozy christmas coffee shop at night, snow outside the window, warm string lights, hot cocoa, gentle and festive",
+   "slug": "ep06_01_last_night_of_the_year",
+   "title": "Last Night of the Year",
+   "caption": "slow jazz piano ballad, solo felt piano with soft upright bass, instrumental, no vocals, steady volume, no sudden drops, new year's eve in seoul, late night city lights, warm and hopeful",
+   "lyrics": "[Instrumental]",
+   "bpm": 68,
+   "keyscale": "F major",
+   "instrumental": true,
+   "clip": "px344181"
+  },
+  {
+   "slug": "ep06_02_han_river_11_p_m",
+   "title": "Han River, 11 P.M.",
+   "caption": "mellow jazz guitar trio, clean hollow-body guitar, brushed snare, walking bass, instrumental, no vocals, steady volume, no sudden drops, new year's eve in seoul, late night city lights, warm and hopeful",
    "lyrics": "[Instrumental]",
    "bpm": 76,
-   "keyscale": "F major",
-   "instrumental": true,
-   "clip": "39880271"
-  },
-  {
-   "slug": "ep06_02_snow_on_the_caf_window",
-   "title": "Snow on the Café Window",
-   "caption": "celesta and piano lullaby, gentle music box feel, soft strings, wintry, instrumental, no vocals, steady volume, no sudden drops, cozy christmas coffee shop at night, snow outside the window, warm string lights, hot cocoa, gentle and festive",
-   "lyrics": "[Instrumental]",
-   "bpm": 66,
-   "keyscale": "C major",
-   "instrumental": true,
-   "clip": "19271367"
-  },
-  {
-   "slug": "ep06_03_hot_cocoa_extra_cream",
-   "title": "Hot Cocoa, Extra Cream",
-   "caption": "upbeat christmas big band swing, bright brass, sleigh bells, walking bass, joyful and festive, instrumental, no vocals, steady volume, no sudden drops, cozy christmas coffee shop at night, snow outside the window, warm string lights, hot cocoa, gentle and festive",
-   "lyrics": "[Instrumental]",
-   "bpm": 132,
-   "keyscale": "Bb major",
-   "instrumental": true,
-   "clip": "6135316"
-  },
-  {
-   "slug": "ep06_04_gingerbread_and_espresso",
-   "title": "Gingerbread and Espresso",
-   "caption": "vibraphone and rhodes, soft jingle bells, snowy evening, mellow, instrumental, no vocals, steady volume, no sudden drops, cozy christmas coffee shop at night, snow outside the window, warm string lights, hot cocoa, gentle and festive",
-   "lyrics": "[Instrumental]",
-   "bpm": 72,
    "keyscale": "G major",
    "instrumental": true,
-   "clip": "30152712"
+   "clip": "px337459"
   },
   {
-   "slug": "ep06_05_string_lights_above_the_counter",
-   "title": "String Lights Above the Counter",
-   "caption": "warm acoustic guitar and glockenspiel, fireside folk jazz, gentle, instrumental, no vocals, steady volume, no sudden drops, cozy christmas coffee shop at night, snow outside the window, warm string lights, hot cocoa, gentle and festive",
-   "lyrics": "[Instrumental]",
-   "bpm": 70,
-   "keyscale": "D major",
-   "instrumental": true,
-   "clip": "3562198"
-  },
-  {
-   "slug": "ep06_06_corner_table_by_the_tree",
-   "title": "Corner Table by the Tree",
-   "caption": "cheerful christmas jazz piano trio, bouncy swing, jingle bells, playful, instrumental, no vocals, steady volume, no sudden drops, cozy christmas coffee shop at night, snow outside the window, warm string lights, hot cocoa, gentle and festive",
-   "lyrics": "[Instrumental]",
-   "bpm": 120,
-   "keyscale": "F major",
-   "instrumental": true,
-   "clip": "19309492"
-  },
-  {
-   "slug": "ep06_07_peppermint_latte",
-   "title": "Peppermint Latte",
-   "caption": "tenor saxophone christmas ballad, piano comping, soft bass, candlelight, instrumental, no vocals, steady volume, no sudden drops, cozy christmas coffee shop at night, snow outside the window, warm string lights, hot cocoa, gentle and festive",
+   "slug": "ep06_03_lights_over_yeouido",
+   "title": "Lights Over Yeouido",
+   "caption": "muted trumpet ballad, harmon mute trumpet, rhodes chords, soft bass, instrumental, no vocals, steady volume, no sudden drops, new year's eve in seoul, late night city lights, warm and hopeful",
    "lyrics": "[Instrumental]",
    "bpm": 64,
-   "keyscale": "Eb major",
+   "keyscale": "C minor",
    "instrumental": true,
-   "clip": "19576362"
+   "clip": "7855643"
   },
   {
-   "slug": "ep06_08_last_order_before_christmas",
-   "title": "Last Order Before Christmas",
-   "caption": "christmas bossa nova, nylon guitar, light shaker, soft flute, sleigh bells, instrumental, no vocals, steady volume, no sudden drops, cozy christmas coffee shop at night, snow outside the window, warm string lights, hot cocoa, gentle and festive",
+   "slug": "ep06_04_snow_on_the_bridge_railing",
+   "title": "Snow on the Bridge Railing",
+   "caption": "vibraphone and piano duet, gentle cymbal swells, intimate lounge, instrumental, no vocals, steady volume, no sudden drops, new year's eve in seoul, late night city lights, warm and hopeful",
    "lyrics": "[Instrumental]",
-   "bpm": 80,
-   "keyscale": "A major",
-   "instrumental": true,
-   "clip": "855167"
-  },
-  {
-   "slug": "ep06_09_frosted_glass",
-   "title": "Frosted Glass",
-   "caption": "festive gypsy jazz, fast acoustic guitar, violin, sleigh bells, merry, instrumental, no vocals, steady volume, no sudden drops, cozy christmas coffee shop at night, snow outside the window, warm string lights, hot cocoa, gentle and festive",
-   "lyrics": "[Instrumental]",
-   "bpm": 140,
-   "keyscale": "G major",
-   "instrumental": true,
-   "clip": "35265480"
-  },
-  {
-   "slug": "ep06_10_warm_mittens_on_the_chair",
-   "title": "Warm Mittens on the Chair",
-   "caption": "solo felt piano, slow and tender, winter night, soft sustain, instrumental, no vocals, steady volume, no sudden drops, cozy christmas coffee shop at night, snow outside the window, warm string lights, hot cocoa, gentle and festive",
-   "lyrics": "[Instrumental]",
-   "bpm": 60,
+   "bpm": 70,
    "keyscale": "Ab major",
    "instrumental": true,
-   "clip": "5767251"
+   "clip": "px344768"
   },
   {
-   "slug": "ep06_11_cinnamon_in_the_air",
-   "title": "Cinnamon in the Air",
-   "caption": "lofi christmas jazz hop, dusty piano, vinyl crackle, soft bells, gentle drums, instrumental, no vocals, steady volume, no sudden drops, cozy christmas coffee shop at night, snow outside the window, warm string lights, hot cocoa, gentle and festive",
+   "slug": "ep06_05_countdown_above_the_city",
+   "title": "Countdown Above the City",
+   "caption": "neo soul rhodes groove, warm bass, laid back lazy drums, soft guitar licks, instrumental, no vocals, steady volume, no sudden drops, new year's eve in seoul, late night city lights, warm and hopeful",
    "lyrics": "[Instrumental]",
-   "bpm": 78,
+   "bpm": 80,
    "keyscale": "E minor",
    "instrumental": true,
-   "clip": "34818986"
+   "clip": "px11722"
   },
   {
-   "slug": "ep06_12_quiet_carol_hour",
-   "title": "Quiet Carol Hour",
-   "caption": "happy christmas boogie woogie piano, upright bass, snappy drums, instrumental, no vocals, steady volume, no sudden drops, cozy christmas coffee shop at night, snow outside the window, warm string lights, hot cocoa, gentle and festive",
+   "slug": "ep06_06_a_quiet_toast_at_the_window",
+   "title": "A Quiet Toast at the Window",
+   "caption": "lofi jazz hop, dusty piano chords, vinyl crackle, soft boom bap drums, instrumental, no vocals, steady volume, no sudden drops, new year's eve in seoul, late night city lights, warm and hopeful",
    "lyrics": "[Instrumental]",
-   "bpm": 126,
-   "keyscale": "C major",
+   "bpm": 78,
+   "keyscale": "D minor",
    "instrumental": true,
-   "clip": "19271368"
+   "clip": "px336755"
   },
   {
-   "slug": "ep06_13_the_barista_hums_along",
-   "title": "The Barista Hums Along",
-   "caption": "clarinet and celesta waltz, light strings, snowfall, sweet and calm, instrumental, no vocals, steady volume, no sudden drops, cozy christmas coffee shop at night, snow outside the window, warm string lights, hot cocoa, gentle and festive",
-   "lyrics": "[Instrumental]",
-   "bpm": 84,
-   "keyscale": "F major",
-   "instrumental": true,
-   "clip": "20620463"
-  },
-  {
-   "slug": "ep06_14_snowflakes_and_steam",
-   "title": "Snowflakes and Steam",
-   "caption": "jazz guitar trio, chord melody, brushed snare, cozy cafe at christmas, instrumental, no vocals, steady volume, no sudden drops, cozy christmas coffee shop at night, snow outside the window, warm string lights, hot cocoa, gentle and festive",
-   "lyrics": "[Instrumental]",
-   "bpm": 74,
-   "keyscale": "C major",
-   "instrumental": true,
-   "clip": "16126979"
-  },
-  {
-   "slug": "ep06_15_wrapped_gifts_at_the_door",
-   "title": "Wrapped Gifts at the Door",
-   "caption": "upbeat christmas bossa, bright flute, shaker, jingle bells, sunny winter, instrumental, no vocals, steady volume, no sudden drops, cozy christmas coffee shop at night, snow outside the window, warm string lights, hot cocoa, gentle and festive",
-   "lyrics": "[Instrumental]",
-   "bpm": 112,
-   "keyscale": "D major",
-   "instrumental": true,
-   "clip": "35342049"
-  },
-  {
-   "slug": "ep06_16_candle_on_every_table",
-   "title": "Candle on Every Table",
-   "caption": "flugelhorn and piano, warm holiday ballad, soft bass, instrumental, no vocals, steady volume, no sudden drops, cozy christmas coffee shop at night, snow outside the window, warm string lights, hot cocoa, gentle and festive",
+   "slug": "ep06_07_namsan_in_the_distance",
+   "title": "Namsan in the Distance",
+   "caption": "solo nylon guitar jazz ballad, soft room ambience, instrumental, no vocals, steady volume, no sudden drops, new year's eve in seoul, late night city lights, warm and hopeful",
    "lyrics": "[Instrumental]",
    "bpm": 62,
-   "keyscale": "Db major",
+   "keyscale": "A major",
    "instrumental": true,
-   "clip": "35094116"
+   "clip": "29918215"
   },
   {
-   "slug": "ep06_17_little_bell_over_the_door",
-   "title": "Little Bell Over the Door",
-   "caption": "strings and harp, soft piano, silent snowy night, peaceful, instrumental, no vocals, steady volume, no sudden drops, cozy christmas coffee shop at night, snow outside the window, warm string lights, hot cocoa, gentle and festive",
+   "slug": "ep06_08_old_year_warm_glass",
+   "title": "Old Year, Warm Glass",
+   "caption": "tenor saxophone with piano trio, slow swing ballad, smoky bar, instrumental, no vocals, steady volume, no sudden drops, new year's eve in seoul, late night city lights, warm and hopeful",
    "lyrics": "[Instrumental]",
-   "bpm": 58,
-   "keyscale": "D major",
-   "instrumental": true,
-   "clip": "35462492"
-  },
-  {
-   "slug": "ep06_18_marshmallows_melting",
-   "title": "Marshmallows Melting",
-   "caption": "swinging hammond organ christmas groove, handclaps, sleigh bells, warm and fun, instrumental, no vocals, steady volume, no sudden drops, cozy christmas coffee shop at night, snow outside the window, warm string lights, hot cocoa, gentle and festive",
-   "lyrics": "[Instrumental]",
-   "bpm": 116,
+   "bpm": 66,
    "keyscale": "Eb major",
    "instrumental": true,
-   "clip": "6305999"
+   "clip": "px341300"
   },
   {
-   "slug": "ep06_19_goodnight_little_caf",
-   "title": "Goodnight, Little Café",
-   "caption": "slowest christmas lullaby, solo piano and soft strings, peaceful ending, instrumental, no vocals, steady volume, no sudden drops, cozy christmas coffee shop at night, snow outside the window, warm string lights, hot cocoa, gentle and festive",
+   "slug": "ep06_09_midnight_bus_along_the_river",
+   "title": "Midnight Bus Along the River",
+   "caption": "slow bossa nova jazz, nylon guitar, light shaker, upright bass, soft flute, instrumental, no vocals, steady volume, no sudden drops, new year's eve in seoul, late night city lights, warm and hopeful",
    "lyrics": "[Instrumental]",
-   "bpm": 52,
+   "bpm": 74,
+   "keyscale": "D major",
+   "instrumental": true,
+   "clip": "px344205"
+  },
+  {
+   "slug": "ep06_10_neon_on_wet_pavement",
+   "title": "Neon on Wet Pavement",
+   "caption": "warm rhodes and cello duet, slow and tender, instrumental, no vocals, steady volume, no sudden drops, new year's eve in seoul, late night city lights, warm and hopeful",
+   "lyrics": "[Instrumental]",
+   "bpm": 60,
+   "keyscale": "Bb major",
+   "instrumental": true,
+   "clip": "31042229"
+  },
+  {
+   "slug": "ep06_11_rooftop_before_the_bells",
+   "title": "Rooftop Before the Bells",
+   "caption": "clarinet ballad with soft piano and upright bass, warm and woody, instrumental, no vocals, steady volume, no sudden drops, new year's eve in seoul, late night city lights, warm and hopeful",
+   "lyrics": "[Instrumental]",
+   "bpm": 65,
+   "keyscale": "G minor",
+   "instrumental": true,
+   "clip": "px275717"
+  },
+  {
+   "slug": "ep06_12_slow_dance_in_an_empty_lounge",
+   "title": "Slow Dance in an Empty Lounge",
+   "caption": "ambient jazz, soft piano motifs, bowed bass, gentle brushes, lots of space, instrumental, no vocals, steady volume, no sudden drops, new year's eve in seoul, late night city lights, warm and hopeful",
+   "lyrics": "[Instrumental]",
+   "bpm": 58,
+   "keyscale": "Gb major",
+   "instrumental": true,
+   "clip": "6270171"
+  },
+  {
+   "slug": "ep06_13_the_city_holds_its_breath",
+   "title": "The City Holds Its Breath",
+   "caption": "jazz piano trio, medium slow swing, gentle ride cymbal, instrumental, no vocals, steady volume, no sudden drops, new year's eve in seoul, late night city lights, warm and hopeful",
+   "lyrics": "[Instrumental]",
+   "bpm": 72,
+   "keyscale": "C major",
+   "instrumental": true,
+   "clip": "px335408"
+  },
+  {
+   "slug": "ep06_14_steam_from_a_paper_cup",
+   "title": "Steam from a Paper Cup",
+   "caption": "upright bass and brushed drums duo with soft piano, walking bass melody, instrumental, no vocals, steady volume, no sudden drops, new year's eve in seoul, late night city lights, warm and hopeful",
+   "lyrics": "[Instrumental]",
+   "bpm": 70,
+   "keyscale": "B minor",
+   "instrumental": true,
+   "clip": "37050676"
+  },
+  {
+   "slug": "ep06_15_window_seat_ten_to_twelve",
+   "title": "Window Seat, Ten to Twelve",
+   "caption": "flugelhorn ballad, piano comping, soft bass, instrumental, no vocals, steady volume, no sudden drops, new year's eve in seoul, late night city lights, warm and hopeful",
+   "lyrics": "[Instrumental]",
+   "bpm": 63,
+   "keyscale": "F minor",
+   "instrumental": true,
+   "clip": "5683159"
+  },
+  {
+   "slug": "ep06_16_letters_i_never_sent",
+   "title": "Letters I Never Sent",
+   "caption": "chill jazz guitar and rhodes, steady soft groove, nostalgic, instrumental, no vocals, steady volume, no sudden drops, new year's eve in seoul, late night city lights, warm and hopeful",
+   "lyrics": "[Instrumental]",
+   "bpm": 76,
+   "keyscale": "A minor",
+   "instrumental": true,
+   "clip": "px33799"
+  },
+  {
+   "slug": "ep06_17_seoul_from_the_thirtieth_floor",
+   "title": "Seoul from the Thirtieth Floor",
+   "caption": "soft hammond organ trio, gentle swing, warm and mellow, instrumental, no vocals, steady volume, no sudden drops, new year's eve in seoul, late night city lights, warm and hopeful",
+   "lyrics": "[Instrumental]",
+   "bpm": 68,
+   "keyscale": "Bb minor",
+   "instrumental": true,
+   "clip": "px21985"
+  },
+  {
+   "slug": "ep06_18_rain_that_turns_to_snow",
+   "title": "Rain That Turns to Snow",
+   "caption": "soft solo piano, sparse and calm, gentle sustain pedal, instrumental, no vocals, steady volume, no sudden drops, new year's eve in seoul, late night city lights, warm and hopeful",
+   "lyrics": "[Instrumental]",
+   "bpm": 56,
+   "keyscale": "E major",
+   "instrumental": true,
+   "clip": "34473102"
+  },
+  {
+   "slug": "ep06_19_amber_lamps_on_euljiro",
+   "title": "Amber Lamps on Euljiro",
+   "caption": "slow jazz piano ballad, solo felt piano with soft upright bass, instrumental, no vocals, steady volume, no sudden drops, new year's eve in seoul, late night city lights, warm and hopeful",
+   "lyrics": "[Instrumental]",
+   "bpm": 68,
    "keyscale": "F major",
    "instrumental": true,
-   "clip": "29538916"
+   "clip": "px344181"
+  },
+  {
+   "slug": "ep06_20_one_more_song_before_midnight",
+   "title": "One More Song Before Midnight",
+   "caption": "mellow jazz guitar trio, clean hollow-body guitar, brushed snare, walking bass, instrumental, no vocals, steady volume, no sudden drops, new year's eve in seoul, late night city lights, warm and hopeful",
+   "lyrics": "[Instrumental]",
+   "bpm": 76,
+   "keyscale": "G major",
+   "instrumental": true,
+   "clip": "px337459"
+  },
+  {
+   "slug": "ep06_21_mapo_bridge_at_dusk",
+   "title": "Mapo Bridge at Dusk",
+   "caption": "muted trumpet ballad, harmon mute trumpet, rhodes chords, soft bass, instrumental, no vocals, steady volume, no sudden drops, new year's eve in seoul, late night city lights, warm and hopeful",
+   "lyrics": "[Instrumental]",
+   "bpm": 64,
+   "keyscale": "C minor",
+   "instrumental": true,
+   "clip": "7855643"
+  },
+  {
+   "slug": "ep06_22_silver_lights_on_the_water",
+   "title": "Silver Lights on the Water",
+   "caption": "vibraphone and piano duet, gentle cymbal swells, intimate lounge, instrumental, no vocals, steady volume, no sudden drops, new year's eve in seoul, late night city lights, warm and hopeful",
+   "lyrics": "[Instrumental]",
+   "bpm": 70,
+   "keyscale": "Ab major",
+   "instrumental": true,
+   "clip": "px344768"
+  },
+  {
+   "slug": "ep06_23_quiet_resolutions",
+   "title": "Quiet Resolutions",
+   "caption": "neo soul rhodes groove, warm bass, laid back lazy drums, soft guitar licks, instrumental, no vocals, steady volume, no sudden drops, new year's eve in seoul, late night city lights, warm and hopeful",
+   "lyrics": "[Instrumental]",
+   "bpm": 80,
+   "keyscale": "E minor",
+   "instrumental": true,
+   "clip": "px11722"
+  },
+  {
+   "slug": "ep06_24_last_train_home",
+   "title": "Last Train Home",
+   "caption": "lofi jazz hop, dusty piano chords, vinyl crackle, soft boom bap drums, instrumental, no vocals, steady volume, no sudden drops, new year's eve in seoul, late night city lights, warm and hopeful",
+   "lyrics": "[Instrumental]",
+   "bpm": 78,
+   "keyscale": "D minor",
+   "instrumental": true,
+   "clip": "px336755"
+  },
+  {
+   "slug": "ep06_25_whiskey_and_fireworks",
+   "title": "Whiskey and Fireworks",
+   "caption": "solo nylon guitar jazz ballad, soft room ambience, instrumental, no vocals, steady volume, no sudden drops, new year's eve in seoul, late night city lights, warm and hopeful",
+   "lyrics": "[Instrumental]",
+   "bpm": 62,
+   "keyscale": "A major",
+   "instrumental": true,
+   "clip": "29918215"
+  },
+  {
+   "slug": "ep06_26_footsteps_on_the_stone_wall_road",
+   "title": "Footsteps on the Stone Wall Road",
+   "caption": "tenor saxophone with piano trio, slow swing ballad, smoky bar, instrumental, no vocals, steady volume, no sudden drops, new year's eve in seoul, late night city lights, warm and hopeful",
+   "lyrics": "[Instrumental]",
+   "bpm": 66,
+   "keyscale": "Eb major",
+   "instrumental": true,
+   "clip": "px341300"
+  },
+  {
+   "slug": "ep06_27_a_year_in_small_moments",
+   "title": "A Year in Small Moments",
+   "caption": "slow bossa nova jazz, nylon guitar, light shaker, upright bass, soft flute, instrumental, no vocals, steady volume, no sudden drops, new year's eve in seoul, late night city lights, warm and hopeful",
+   "lyrics": "[Instrumental]",
+   "bpm": 74,
+   "keyscale": "D major",
+   "instrumental": true,
+   "clip": "px344205"
+  },
+  {
+   "slug": "ep06_28_soft_glow_over_jongno",
+   "title": "Soft Glow over Jongno",
+   "caption": "warm rhodes and cello duet, slow and tender, instrumental, no vocals, steady volume, no sudden drops, new year's eve in seoul, late night city lights, warm and hopeful",
+   "lyrics": "[Instrumental]",
+   "bpm": 60,
+   "keyscale": "Bb major",
+   "instrumental": true,
+   "clip": "31042229"
+  },
+  {
+   "slug": "ep06_29_waiting_for_the_first_light",
+   "title": "Waiting for the First Light",
+   "caption": "clarinet ballad with soft piano and upright bass, warm and woody, instrumental, no vocals, steady volume, no sudden drops, new year's eve in seoul, late night city lights, warm and hopeful",
+   "lyrics": "[Instrumental]",
+   "bpm": 65,
+   "keyscale": "G minor",
+   "instrumental": true,
+   "clip": "px275717"
+  },
+  {
+   "slug": "ep06_30_champagne_in_a_coffee_mug",
+   "title": "Champagne in a Coffee Mug",
+   "caption": "ambient jazz, soft piano motifs, bowed bass, gentle brushes, lots of space, instrumental, no vocals, steady volume, no sudden drops, new year's eve in seoul, late night city lights, warm and hopeful",
+   "lyrics": "[Instrumental]",
+   "bpm": 58,
+   "keyscale": "Gb major",
+   "instrumental": true,
+   "clip": "6270171"
+  },
+  {
+   "slug": "ep06_31_the_river_remembers",
+   "title": "The River Remembers",
+   "caption": "jazz piano trio, medium slow swing, gentle ride cymbal, instrumental, no vocals, steady volume, no sudden drops, new year's eve in seoul, late night city lights, warm and hopeful",
+   "lyrics": "[Instrumental]",
+   "bpm": 72,
+   "keyscale": "C major",
+   "instrumental": true,
+   "clip": "px335408"
+  },
+  {
+   "slug": "ep06_32_collar_up_hands_warm",
+   "title": "Collar Up, Hands Warm",
+   "caption": "upright bass and brushed drums duo with soft piano, walking bass melody, instrumental, no vocals, steady volume, no sudden drops, new year's eve in seoul, late night city lights, warm and hopeful",
+   "lyrics": "[Instrumental]",
+   "bpm": 70,
+   "keyscale": "B minor",
+   "instrumental": true,
+   "clip": "37050676"
+  },
+  {
+   "slug": "ep06_33_distant_fireworks_over_jamsil",
+   "title": "Distant Fireworks over Jamsil",
+   "caption": "flugelhorn ballad, piano comping, soft bass, instrumental, no vocals, steady volume, no sudden drops, new year's eve in seoul, late night city lights, warm and hopeful",
+   "lyrics": "[Instrumental]",
+   "bpm": 63,
+   "keyscale": "F minor",
+   "instrumental": true,
+   "clip": "5683159"
+  },
+  {
+   "slug": "ep06_34_taxi_lights_in_the_rain",
+   "title": "Taxi Lights in the Rain",
+   "caption": "chill jazz guitar and rhodes, steady soft groove, nostalgic, instrumental, no vocals, steady volume, no sudden drops, new year's eve in seoul, late night city lights, warm and hopeful",
+   "lyrics": "[Instrumental]",
+   "bpm": 76,
+   "keyscale": "A minor",
+   "instrumental": true,
+   "clip": "px33799"
+  },
+  {
+   "slug": "ep06_35_saxophone_on_the_fifteenth_floor",
+   "title": "Saxophone on the Fifteenth Floor",
+   "caption": "soft hammond organ trio, gentle swing, warm and mellow, instrumental, no vocals, steady volume, no sudden drops, new year's eve in seoul, late night city lights, warm and hopeful",
+   "lyrics": "[Instrumental]",
+   "bpm": 68,
+   "keyscale": "Bb minor",
+   "instrumental": true,
+   "clip": "px21985"
+  },
+  {
+   "slug": "ep06_36_new_calendar_old_friends",
+   "title": "New Calendar, Old Friends",
+   "caption": "soft solo piano, sparse and calm, gentle sustain pedal, instrumental, no vocals, steady volume, no sudden drops, new year's eve in seoul, late night city lights, warm and hopeful",
+   "lyrics": "[Instrumental]",
+   "bpm": 56,
+   "keyscale": "E major",
+   "instrumental": true,
+   "clip": "34473102"
+  },
+  {
+   "slug": "ep06_37_after_the_countdown",
+   "title": "After the Countdown",
+   "caption": "slow jazz piano ballad, solo felt piano with soft upright bass, instrumental, no vocals, steady volume, no sudden drops, new year's eve in seoul, late night city lights, warm and hopeful",
+   "lyrics": "[Instrumental]",
+   "bpm": 68,
+   "keyscale": "F major",
+   "instrumental": true,
+   "clip": "px344181"
+  },
+  {
+   "slug": "ep06_38_streets_still_glowing",
+   "title": "Streets Still Glowing",
+   "caption": "mellow jazz guitar trio, clean hollow-body guitar, brushed snare, walking bass, instrumental, no vocals, steady volume, no sudden drops, new year's eve in seoul, late night city lights, warm and hopeful",
+   "lyrics": "[Instrumental]",
+   "bpm": 76,
+   "keyscale": "G major",
+   "instrumental": true,
+   "clip": "px337459"
+  },
+  {
+   "slug": "ep06_39_one_a_m_on_the_han",
+   "title": "One A.M. on the Han",
+   "caption": "muted trumpet ballad, harmon mute trumpet, rhodes chords, soft bass, instrumental, no vocals, steady volume, no sudden drops, new year's eve in seoul, late night city lights, warm and hopeful",
+   "lyrics": "[Instrumental]",
+   "bpm": 64,
+   "keyscale": "C minor",
+   "instrumental": true,
+   "clip": "7855643"
+  },
+  {
+   "slug": "ep06_40_morning_is_a_promise",
+   "title": "Morning Is a Promise",
+   "caption": "vibraphone and piano duet, gentle cymbal swells, intimate lounge, instrumental, no vocals, steady volume, no sudden drops, new year's eve in seoul, late night city lights, warm and hopeful",
+   "lyrics": "[Instrumental]",
+   "bpm": 70,
+   "keyscale": "Ab major",
+   "instrumental": true,
+   "clip": "px344768"
+  },
+  {
+   "slug": "ep06_41_slow_walk_home",
+   "title": "Slow Walk Home",
+   "caption": "neo soul rhodes groove, warm bass, laid back lazy drums, soft guitar licks, instrumental, no vocals, steady volume, no sudden drops, new year's eve in seoul, late night city lights, warm and hopeful",
+   "lyrics": "[Instrumental]",
+   "bpm": 80,
+   "keyscale": "E minor",
+   "instrumental": true,
+   "clip": "px11722"
+  },
+  {
+   "slug": "ep06_42_goodnight_old_year",
+   "title": "Goodnight, Old Year",
+   "caption": "slowest lullaby jazz ballad, piano and soft bass, fading calm ending, instrumental, no vocals, steady volume, no sudden drops, new year's eve in seoul, late night city lights, warm and hopeful",
+   "lyrics": "[Instrumental]",
+   "bpm": 54,
+   "keyscale": "Db major",
+   "instrumental": true,
+   "clip": "px336755"
   }
  ],
  "visual": "real",
  "library": "music/auto/clips.json",
- "theme": "xmas_coffee_shop",
- "genre": "xmas",
+ "theme": "seoul_nye",
+ "genre": "night",
  "tags": [
-  "christmas jazz",
-  "christmas coffee shop",
-  "cozy christmas",
-  "christmas music instrumental",
-  "christmas cafe ambience",
-  "winter jazz",
-  "fireplace jazz",
-  "relaxing christmas music",
+  "seoul night jazz",
+  "late night jazz",
+  "jazz for sleep",
+  "relaxing jazz",
+  "jazz piano",
+  "night city jazz",
+  "han river",
+  "seoul",
+  "korea night",
+  "study music",
+  "smooth jazz",
   "jazz playlist"
  ],
  "hashtags": [
-  "ChristmasJazz",
-  "CozyChristmas",
-  "CoffeeShopJazz"
+  "SeoulJazz",
+  "NightJazz",
+  "RelaxingJazz"
  ],
- "length": "1h",
- "check_note": "🤖 자동으로 만든 회차예요 (1시간). 위 장면 사진을 보고 어색한 장면이 있으면 ❌를 눌러 주세요."
+ "length": "2h",
+ "story": "The last night of the year in Seoul. The Han River glitters under the bridges, the city towers glow, and somewhere far away the countdown begins. Pour something warm and let two hours of slow jazz carry you into the new year.",
+ "check_note": "🎆 연말 특별편 (2시간, 새 곡 42개). 장면은 1~4편에 쓰지 않은 서울 밤·비·바 장면 18개."
 }
