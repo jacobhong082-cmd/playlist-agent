@@ -1,10 +1,16 @@
-seoul night city
-han river night
+# 장면 후보 검색어 (한 줄에 하나). 바꾸면 research-run이 다시 돌아요.
+seoul night
 seoul skyline night
+han river night
+namsan tower night
+seoul bridge night
+seoul rain night
 rain window night
-whiskey glass bar
-city lights night window
-coffee cup steam
-cafe interior empty
-bookstore cafe
-rainy cafe window
+city lights bokeh
+jazz bar
+whiskey glass
+vinyl record
+coffee cup
+coffee shop interior
+cafe window rain
+latte art

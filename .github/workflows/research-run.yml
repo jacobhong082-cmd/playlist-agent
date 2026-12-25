@@ -25,10 +25,15 @@ jobs:
         run: |
           mapfile -t Q < <(grep -v '^#' music/clip-search.txt | sed '/^$/d')
           python music/real/pexels_search.py "${Q[@]}" > found.json || true
+      - name: Pixabay 장면 후보 검색
+        env: { PIXABAY_API_KEY: "${{ secrets.PIXABAY_API_KEY }}" }
+        run: |
+          mapfile -t Q < <(grep -v '^#' music/clip-search.txt | sed '/^$/d')
+          python music/real/pixabay_search.py pixabay "${Q[@]}" || true
       - name: samples 브랜치에 저장
         run: |
           git config user.name "playlist-bot"; git config user.email "actions@users.noreply.github.com"
           mkdir -p /tmp/r && cp stats.json found.json /tmp/r/ 2>/dev/null || true
           git fetch origin samples && git checkout -B samples origin/samples
-          mkdir -p samples/research && cp /tmp/r/* samples/research/
+          mkdir -p samples/research && cp /tmp/r/* samples/research/ && rm -rf samples/research/pixabay && cp -r pixabay samples/research/ 2>/dev/null || true
           git add samples && git commit -qm "research run" && git push origin samples
