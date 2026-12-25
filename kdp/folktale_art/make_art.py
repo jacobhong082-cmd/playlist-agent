@@ -27,9 +27,10 @@ def draw(s):
     refs = [ref_path(r) for r in s["refs"]]
     if None in refs:
         return None   # 참고할 그림이 아직 없음 → 다음에
-    body = json.dumps({"model": "klein", "prompt": s["prompt"] + " " + CFG["style"],
+    prompt = s["prompt"].format(**CFG.get("hair", {}))
+    body = json.dumps({"model": "klein", "prompt": prompt + " " + CFG["style"],
                        "width": 1024, "height": 1024,
-                       "images": [ref_b64(p) for p in refs][:4]}).encode()
+                       **({"images": [ref_b64(p) for p in refs][:4]} if refs else {})}).encode()
     last = ""
     for i in range(3):
         req = urllib.request.Request(os.environ["IMG_URL"].rstrip("/"), body,

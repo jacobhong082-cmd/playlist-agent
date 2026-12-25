@@ -1,117 +1,31 @@
 {
- "style": "Children's picture book illustration, soft watercolor and gouache, warm pastel palette, gentle golden light, cute rounded characters, Joseon-era Korean village, same art style as the reference images. No text, no letters, no watermark.",
+ "style": "Children's picture book illustration, soft watercolor and gouache, warm pastel palette, gentle golden light, cute rounded characters. Strictly authentic late-Joseon KOREAN setting, historically accurate: Korean hanbok only (short jeogori jacket tied with a goreum ribbon bow, women wear a long full chima skirt, men wear baji trousers with ankle ties), straw sandals (jipsin). Korean architecture only: choga thatched houses with rounded straw roofs, mud-and-stone walls and low stone fences, or giwa hanok with gently curved tiled roofs, wooden maru porch, hanji paper doors with Korean wooden lattice, onggi earthenware jars, small round soban tables. Absolutely NO Chinese or Japanese elements: no kimono, no obi belt, no robes crossed with a wide sash, no hair buns on top of the head, no paper lanterns, no shoji/tatami/zabuton cushions, no geta, no conical rice hats, no ninja, no pagodas, no red Chinese pillars. No text, no letters, no watermark.",
+ "hair": {
+  "bachelor": "an unmarried young man (chonggak): his long black hair in ONE long braid hanging down his back tied with a small red daenggi ribbon, NO topknot, NO bun",
+  "maiden": "an unmarried young woman: her long black hair in ONE long braid hanging down her back tied with a red daenggi ribbon, NO bun",
+  "wife": "a married Korean woman: hair parted in the middle and tied in a low chignon at the nape of the neck held by a long binyeo hairpin (jjokjin-meori), NOT on top of the head",
+  "elder": "an old Korean man with a small sangtu topknot under a black horsehair gat hat with a wide brim, white beard"
+ },
  "scenes": [
-  {
-   "id": "tiger1",
-   "refs": [
-    "snail1"
-   ],
-   "prompt": "A small Korean village of thatched-roof houses on a snowy winter night, soft snow falling, warm yellow light glowing through paper windows, strings of orange dried persimmons hanging under the eaves, a big round moon, snowy pine trees and mountains behind."
-  },
-  {
-   "id": "cow1",
-   "refs": [
-    "snail1",
-    "shade1"
-   ],
-   "prompt": "A lazy young man with a messy topknot in a rumpled light-green hanbok lies yawning on the wooden porch (maru) of a thatched-roof house on a sunny afternoon, while his hardworking mother in a beige hanbok sweeps the yard behind him. Chickens peck nearby, a persimmon tree, gentle green hills. Funny, warm mood."
-  },
-  {
-   "id": "shade2",
-   "refs": [
-    "shade1",
-    "snail1"
-   ],
-   "prompt": "Same two characters as the first reference: the greedy rich old man (gray topknot, black gat hat, white hanbok, folding fan) laughs as he takes five brass coins from the clever young man in a light-blue hanbok, under the big zelkova tree by the gate of a tiled-roof house, hot summer day."
-  },
-  {
-   "id": "shade3",
-   "refs": [
-    "shade1",
-    "snail1"
-   ],
-   "prompt": "Same two characters as the first reference: in the evening the long shadow of the big zelkova tree stretches across the yard and into the open door of the rich man's tiled-roof house; the clever young man in a light-blue hanbok sits happily inside the shadow on the wooden floor while the rich old man in white hanbok and black gat stares in shock. Orange sunset light."
-  },
-  {
-   "id": "shade4",
-   "refs": [
-    "shade2",
-    "snail1"
-   ],
-   "prompt": "The clever young man in a light-blue hanbok with a topknot (same as the reference) relaxes and laughs with happy villagers, children and grandparents in the cool shade of the big zelkova tree on a summer day; children play, a dog naps, a cut watermelon on a straw mat. The rich old man is NOT in this picture: no old man in a black gat hat.",
-   "v": 2
-  },
-  {
-   "id": "weaver2",
-   "refs": [
-    "weaver1",
-    "snail1"
-   ],
-   "prompt": "Same princess as the first reference: the weaver princess Jingnyeo in a flowing pale pink and lavender hanbok weaves shimmering rainbow-colored silk on a wooden loom in a palace among soft clouds in the sky kingdom, stars twinkling."
-  },
-  {
-   "id": "weaver3",
-   "refs": [
-    "weaver1",
-    "snail1"
-   ],
-   "prompt": "Same two characters as the first reference: the princess in pink and lavender hanbok stands on the left bank and the young herdsman in light-blue hanbok with his brown ox stands on the right bank of a wide, sparkling Milky Way river of stars in a deep blue night sky, reaching toward each other sadly, tears like little raindrops."
-  },
-  {
-   "id": "weaver4",
-   "refs": [
-    "weaver1",
-    "snail1"
-   ],
-   "prompt": "Same two characters as the first reference: hundreds of black-and-white magpies and crows join their wings to make a bridge across the starry Milky Way; the princess in pink and lavender hanbok and the herdsman in light-blue hanbok meet in the middle of the bird bridge and hold hands, happy, glowing night sky."
-  },
-  {
-   "id": "tiger2",
-   "refs": [
-    "tiger1",
-    "snail1"
-   ],
-   "prompt": "In the same snowy village as the first reference, a big orange tiger with round friendly cartoon eyes (cute, not scary) crouches outside the glowing paper window of a thatched-roof house, ears perked up, listening curiously. Dried persimmons hang under the eaves."
-  },
-  {
-   "id": "tiger3",
-   "refs": [
-    "tiger2",
-    "tiger1"
-   ],
-   "prompt": "Inside a cozy warm Korean room with paper windows and a floor cushion, a mother in a soft yellow hanbok smiles and gives a sweet orange dried persimmon to her baby, who stops crying and smiles. The shadow of a tiger's ears can be seen on the paper window. Warm lamp light."
-  },
-  {
-   "id": "tiger4",
-   "refs": [
-    "tiger2",
-    "tiger1"
-   ],
-   "prompt": "The same cute orange tiger runs away in panic through the snowy night toward the mountains, eyes wide and funny, while a startled thief in dark clothes clings to its back. Snow flying, moonlight, pine trees. Funny, not scary."
-  },
-  {
-   "id": "cow2",
-   "refs": [
-    "cow1",
-    "snail1"
-   ],
-   "prompt": "The same lazy young man in a light-green hanbok meets a mysterious smiling old man with a long white beard who is carving a funny wooden cow mask on a forest path; the old man holds the mask out to him. Dappled sunlight."
-  },
-  {
-   "id": "cow3",
-   "refs": [
-    "cow1",
-    "snail1"
-   ],
-   "prompt": "A brown cow with a sad funny face and a tiny topknot tuft of hair on its head pulls a wooden plow through a rice field, a farmer in a straw hat behind it, sweat drops, mountains in the background. The cow is clearly the lazy man transformed. Humorous."
-  },
-  {
-   "id": "cow4",
-   "refs": [
-    "cow1",
-    "snail1"
-   ],
-   "prompt": "The same young man in a light-green hanbok, now a hard worker, happily carries a big bundle of firewood home while his mother smiles at the gate of the thatched-roof house; a field of white radishes nearby, sunset light. Warm happy ending."
-  }
+  {"id": "k_snail1", "refs": [], "prompt": "Uronggaksi (The Snail Bride) scene 1: {bachelor}, a poor farmer in plain white cotton jeogori and baji, kneels on a rice paddy ridge and holds up a small river snail in his palm, smiling. Behind him a small choga thatched house at the foot of soft mountains, late afternoon."},
+  {"id": "k_snail2", "refs": ["k_snail1"], "prompt": "Same farmer as the reference. Inside his humble choga kitchen (bueok) with a clay cooking stove holding a black iron cauldron (gamasot), he gently puts the snail into a big brown onggi water jar. Dim warm light."},
+  {"id": "k_snail3", "refs": ["k_snail1"], "prompt": "Same farmer as the reference comes home and is surprised to find a small round soban table set with rice, soup and banchan side dishes on the ondol floor of his room. Light from a small Korean oil lamp dish (deungjan) on a wooden stand, hanji paper door."},
+  {"id": "k_snail4", "refs": ["k_snail1"], "prompt": "In the same choga kitchen, a kind young woman, {maiden}, in a pale pink jeogori and green chima, steps out from behind the big onggi water jar, while the same farmer peeks from the doorway, astonished and happy."},
+  {"id": "k_shade1", "refs": [], "prompt": "The Boy Who Bought a Shade, scene 1: a huge old zelkova tree in front of the tiled gate of a rich giwa hanok on a hot summer day. {elder}, a greedy rich man in a white dopo coat, naps in the shade fanning himself with a Korean round fan. At the edge of the shade stands {bachelor} in a light-blue jeogori and white baji, holding a small cloth pouch."},
+  {"id": "k_shade2", "refs": ["k_shade1"], "prompt": "Same two characters as the reference: the greedy rich old man in white dopo and black gat laughs as he takes five round brass yeopjeon coins with square holes from the young man with the long braid, under the big zelkova tree."},
+  {"id": "k_shade3", "refs": ["k_shade1"], "prompt": "Same two characters as the reference: in the evening the long shadow of the zelkova tree stretches across the yard onto the wooden maru porch of the rich man's tiled hanok; the young man with the long braid sits happily on the porch inside the shadow while the rich old man in black gat stares in shock. Orange sunset."},
+  {"id": "k_shade4", "refs": ["k_shade1"], "prompt": "The same young man with the long braid and light-blue jeogori laughs with happy villagers (children in colorful saekdong-striped jeogori, grandmothers, farmers) in the cool shade of the big zelkova tree; a cut watermelon on a straw mat, a dog napping. The rich old man is NOT in the picture."},
+  {"id": "k_weaver1", "refs": [], "prompt": "Gyeonu and Jiknyeo, scene 1: by a river in green Korean countryside, a young herdsman, {bachelor}, in a light-blue jeogori leads a brown Korean ox (hanu) by a rope; above him on soft clouds the heavenly weaver princess Jiknyeo, {maiden}, in a pink jeogori with gold-patterned trim and a long lavender chima, smiles down at him."},
+  {"id": "k_weaver2", "refs": ["k_weaver1"], "prompt": "Same princess as the reference: Jiknyeo sits at a traditional Korean wooden floor loom (beteul) on the clouds of the sky kingdom, weaving shimmering silk; long braid with red daenggi, pink jeogori and lavender chima. Stars twinkle."},
+  {"id": "k_weaver3", "refs": ["k_weaver1"], "prompt": "Same two characters as the reference stand on opposite banks of a wide sparkling Milky Way river of stars in a deep blue night sky, reaching toward each other sadly; the herdsman with his brown ox on one side, the princess on the other; tears like small raindrops."},
+  {"id": "k_weaver4", "refs": ["k_weaver1"], "prompt": "Same two characters as the reference meet in the middle of a bridge made entirely of black-and-white Korean magpies (kkachi) and crows with joined wings across the starry Milky Way, holding hands, happy. No wooden railing, the bridge is only birds."},
+  {"id": "k_tiger1", "refs": [], "prompt": "The Tiger and the Dried Persimmon, scene 1: a small Korean mountain village of choga thatched houses with rounded straw roofs, mud walls and low stone fences on a snowy winter night; warm light through hanji paper doors; strings of small flattened dried persimmons (gotgam) tied in rows hang from a pole under the eaves; a big full moon, snowy pine trees."},
+  {"id": "k_tiger2", "refs": ["k_tiger1"], "prompt": "In the same snowy Korean village, a big Korean tiger with round friendly cartoon eyes (cute, not scary), orange with black stripes, crouches beside the low stone fence outside the glowing hanji paper door of a choga house, ears perked, listening."},
+  {"id": "k_tiger3", "refs": ["k_tiger1"], "prompt": "Inside a cozy Korean ondol room with yellow-brown oiled paper floor (jangpan) and a hanji paper door with Korean wooden lattice, a young mother, {wife}, in a pale yellow jeogori and indigo chima, sits on the floor and gives a dried persimmon to her baby in a small colorful jeogori, who stops crying and smiles. A small deungjan oil lamp on a wooden stand. The shadow of tiger ears on the paper door."},
+  {"id": "k_tiger4", "refs": ["k_tiger2"], "prompt": "The same cute Korean tiger runs in panic through the snowy night toward the mountains, eyes wide and funny, while a startled Joseon cow thief in shabby gray-white jeogori and baji with a cloth headband clings to its back. Snow flying, moonlight, pine trees. Funny, not scary."},
+  {"id": "k_cow1", "refs": [], "prompt": "The Lazy Man Who Became a Cow, scene 1: {bachelor}, a lazy young man in a rumpled pale green jeogori and white baji, lies yawning on the wooden maru porch of a choga thatched house on a sunny afternoon, while his hardworking mother, {wife}, in a beige jeogori and gray chima sweeps the yard with a Korean straw broom behind him. Chickens, a persimmon tree, low stone fence."},
+  {"id": "k_cow2", "refs": ["k_cow1"], "prompt": "The same lazy young man with the long braid meets a mysterious smiling old Korean man in a white durumagi coat and a black gat hat, white beard, sitting on a rock by a mountain path and carving a funny wooden cow mask (like a Korean talchum mask); the old man holds out the mask."},
+  {"id": "k_cow3", "refs": ["k_cow1"], "prompt": "A brown Korean ox (hanu) with a sad funny face and a tiny braid with a red daenggi ribbon on its head pulls a Korean wooden plow (jaenggi) through a dry field, guided by a Korean farmer in white jeogori and baji with a white cloth headband (sugeon) tied around his forehead, sweat drops, mountains behind. Humorous."},
+  {"id": "k_cow4", "refs": ["k_cow1"], "prompt": "The same young man with the long braid and pale green jeogori, now a hard worker, happily carries a big bundle of firewood on a Korean A-frame carrier (jige) on his back toward the brushwood gate of the choga house, where his mother smiles; a field of white Korean radishes (mu) nearby, sunset."}
  ]
 }
