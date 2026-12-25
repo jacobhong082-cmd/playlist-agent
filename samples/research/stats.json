@@ -1,7 +1,7 @@
 {
- "asof": "2026-12-23",
+ "asof": "2026-12-25",
  "channel": {
-  "viewCount": "1",
+  "viewCount": "2",
   "subscriberCount": "0",
   "hiddenSubscriberCount": false,
   "videoCount": "4"
@@ -27,11 +27,11 @@
       "reason": "SERVICE_DISABLED",
       "domain": "googleapis.com",
       "metadata": {
-       "consumer": "projects/719535511248",
-       "service": "youtubeanalytics.googleapis.com",
        "serviceTitle": "YouTube Analytics API",
+       "service": "youtubeanalytics.googleapis.com",
+       "containerInfo": "719535511248",
        "activationUrl": "https://console.developers.google.com/apis/api/youtubeanalytics.googleapis.com/overview?project=719535511248",
-       "containerInfo": "719535511248"
+       "consumer": "projects/719535511248"
       }
      },
      {
@@ -53,6 +53,52 @@
   }
  },
  "traffic": {
+  "status": 403,
+  "body": {
+   "error": {
+    "code": 403,
+    "message": "YouTube Analytics API has not been used in project 719535511248 before or it is disabled. Enable it by visiting https://console.developers.google.com/apis/api/youtubeanalytics.googleapis.com/overview?project=719535511248 then retry. If you enabled this API recently, wait a few minutes for the action to propagate to our systems and retry.",
+    "errors": [
+     {
+      "message": "YouTube Analytics API has not been used in project 719535511248 before or it is disabled. Enable it by visiting https://console.developers.google.com/apis/api/youtubeanalytics.googleapis.com/overview?project=719535511248 then retry. If you enabled this API recently, wait a few minutes for the action to propagate to our systems and retry.",
+      "domain": "usageLimits",
+      "reason": "accessNotConfigured",
+      "extendedHelp": "https://console.developers.google.com"
+     }
+    ],
+    "status": "PERMISSION_DENIED",
+    "details": [
+     {
+      "@type": "type.googleapis.com/google.rpc.ErrorInfo",
+      "reason": "SERVICE_DISABLED",
+      "domain": "googleapis.com",
+      "metadata": {
+       "serviceTitle": "YouTube Analytics API",
+       "containerInfo": "719535511248",
+       "consumer": "projects/719535511248",
+       "activationUrl": "https://console.developers.google.com/apis/api/youtubeanalytics.googleapis.com/overview?project=719535511248",
+       "service": "youtubeanalytics.googleapis.com"
+      }
+     },
+     {
+      "@type": "type.googleapis.com/google.rpc.LocalizedMessage",
+      "locale": "en-US",
+      "message": "YouTube Analytics API has not been used in project 719535511248 before or it is disabled. Enable it by visiting https://console.developers.google.com/apis/api/youtubeanalytics.googleapis.com/overview?project=719535511248 then retry. If you enabled this API recently, wait a few minutes for the action to propagate to our systems and retry."
+     },
+     {
+      "@type": "type.googleapis.com/google.rpc.Help",
+      "links": [
+       {
+        "description": "Google developers console API activation",
+        "url": "https://console.developers.google.com/apis/api/youtubeanalytics.googleapis.com/overview?project=719535511248"
+       }
+      ]
+     }
+    ]
+   }
+  }
+ },
+ "country": {
   "status": 403,
   "body": {
    "error": {
@@ -98,52 +144,6 @@
    }
   }
  },
- "country": {
-  "status": 403,
-  "body": {
-   "error": {
-    "code": 403,
-    "message": "YouTube Analytics API has not been used in project 719535511248 before or it is disabled. Enable it by visiting https://console.developers.google.com/apis/api/youtubeanalytics.googleapis.com/overview?project=719535511248 then retry. If you enabled this API recently, wait a few minutes for the action to propagate to our systems and retry.",
-    "errors": [
-     {
-      "message": "YouTube Analytics API has not been used in project 719535511248 before or it is disabled. Enable it by visiting https://console.developers.google.com/apis/api/youtubeanalytics.googleapis.com/overview?project=719535511248 then retry. If you enabled this API recently, wait a few minutes for the action to propagate to our systems and retry.",
-      "domain": "usageLimits",
-      "reason": "accessNotConfigured",
-      "extendedHelp": "https://console.developers.google.com"
-     }
-    ],
-    "status": "PERMISSION_DENIED",
-    "details": [
-     {
-      "@type": "type.googleapis.com/google.rpc.ErrorInfo",
-      "reason": "SERVICE_DISABLED",
-      "domain": "googleapis.com",
-      "metadata": {
-       "activationUrl": "https://console.developers.google.com/apis/api/youtubeanalytics.googleapis.com/overview?project=719535511248",
-       "containerInfo": "719535511248",
-       "consumer": "projects/719535511248",
-       "service": "youtubeanalytics.googleapis.com",
-       "serviceTitle": "YouTube Analytics API"
-      }
-     },
-     {
-      "@type": "type.googleapis.com/google.rpc.LocalizedMessage",
-      "locale": "en-US",
-      "message": "YouTube Analytics API has not been used in project 719535511248 before or it is disabled. Enable it by visiting https://console.developers.google.com/apis/api/youtubeanalytics.googleapis.com/overview?project=719535511248 then retry. If you enabled this API recently, wait a few minutes for the action to propagate to our systems and retry."
-     },
-     {
-      "@type": "type.googleapis.com/google.rpc.Help",
-      "links": [
-       {
-        "description": "Google developers console API activation",
-        "url": "https://console.developers.google.com/apis/api/youtubeanalytics.googleapis.com/overview?project=719535511248"
-       }
-      ]
-     }
-    ]
-   }
-  }
- },
  "impressions": {
   "status": 403,
   "body": {
@@ -165,11 +165,11 @@
       "reason": "SERVICE_DISABLED",
       "domain": "googleapis.com",
       "metadata": {
-       "serviceTitle": "YouTube Analytics API",
-       "service": "youtubeanalytics.googleapis.com",
        "consumer": "projects/719535511248",
+       "serviceTitle": "YouTube Analytics API",
+       "activationUrl": "https://console.developers.google.com/apis/api/youtubeanalytics.googleapis.com/overview?project=719535511248",
        "containerInfo": "719535511248",
-       "activationUrl": "https://console.developers.google.com/apis/api/youtubeanalytics.googleapis.com/overview?project=719535511248"
+       "service": "youtubeanalytics.googleapis.com"
       }
      },
      {
@@ -195,54 +195,54 @@
    "q": "christmas jazz cafe",
    "title": "Winter Fireplace ❄️🔥 Relaxing Christmas Jazz & Crackling Fire Sounds for a Cozy Snowy Night",
    "published": "2026-11-24",
-   "views": 2118154,
+   "views": 2419533,
    "duration": "PT3H11S",
    "channel": "Amber Fireplace Jazz",
-   "subs": 2250,
-   "channel_videos": 53,
+   "subs": 2360,
+   "channel_videos": 54,
    "channel_since": "2008-05-23"
   },
   {
    "q": "christmas jazz cafe",
    "title": "Framed TV Christmas Art | Christmas on Trolly Lane (The Original) | Vintage Jazz Ambience",
    "published": "2026-11-28",
-   "views": 2354634,
+   "views": 2497257,
    "duration": "PT3H58S",
    "channel": "Bramble & Melody",
-   "subs": 24300,
-   "channel_videos": 56,
+   "subs": 25200,
+   "channel_videos": 54,
    "channel_since": "2026-09-23"
   },
   {
    "q": "christmas jazz cafe",
    "title": "Wandering Under Christmas Lights Over a Snowy Bridge 🎄 Sweet Winter Jazz, Cozy Coffeehouse Ambience",
    "published": "2026-11-30",
-   "views": 2234612,
+   "views": 2425370,
    "duration": "PT3H26M58S",
    "channel": "Positive Jazz Music ",
-   "subs": 61300,
-   "channel_videos": 205,
+   "subs": 61700,
+   "channel_videos": 207,
    "channel_since": "2022-12-15"
   },
   {
    "q": "christmas jazz cafe",
    "title": "Framed TV Christmas Art | Christmas in the Village | Vintage Jazz",
    "published": "2026-11-22",
-   "views": 2127405,
+   "views": 2487506,
    "duration": "PT3H30M11S",
    "channel": "Bramble & Melody",
-   "subs": 24300,
-   "channel_videos": 56,
+   "subs": 25200,
+   "channel_videos": 54,
    "channel_since": "2026-09-23"
   },
   {
    "q": "christmas jazz cafe",
    "title": "【あつ森BGM】おうちで過ごすクリスマス🎄Cozy Christmas Jazz & 暖炉の焚き火の環境音｜作業・勉強・リラックス用【ACNH】",
    "published": "2026-11-20",
-   "views": 1983501,
+   "views": 2100528,
    "duration": "PT3H4M33S",
    "channel": "Chill Mori BGM",
-   "subs": 40300,
+   "subs": 40400,
    "channel_videos": 81,
    "channel_since": "2024-05-13"
   },
@@ -250,139 +250,128 @@
    "q": "christmas jazz cafe",
    "title": "Nostalgic 90s Christmas Night Ambience 🎄 Cozy Winter Jazz, Christmas House & Peaceful Holiday ✨",
    "published": "2026-12-07",
-   "views": 2010332,
+   "views": 2251342,
    "duration": "PT3H35M57S",
    "channel": "Positive Jazz Music ",
-   "subs": 61300,
-   "channel_videos": 205,
+   "subs": 61700,
+   "channel_videos": 207,
    "channel_since": "2022-12-15"
   },
   {
    "q": "christmas jazz cafe",
    "title": "Quiet Christmas Street Wrapped in Golden Lights 🎄 Cozy Winter Jazz & Peaceful Winter Nights ✨",
    "published": "2026-12-05",
-   "views": 1542070,
+   "views": 1645197,
    "duration": "PT3H20M55S",
    "channel": "Positive Jazz Music ",
-   "subs": 61300,
-   "channel_videos": 205,
+   "subs": 61700,
+   "channel_videos": 207,
    "channel_since": "2022-12-15"
   },
   {
    "q": "christmas jazz cafe",
    "title": "Cozy Winter Coffee Shop Jazz Music | Relaxing Piano Jazz & Warm Cafe Ambience For Studying",
    "published": "2026-11-25",
-   "views": 1114013,
+   "views": 1131781,
    "duration": "PT2H1M42S",
    "channel": "Warm Cup Jazz",
-   "subs": 3580,
-   "channel_videos": 33,
+   "subs": 3640,
+   "channel_videos": 34,
    "channel_since": "2026-11-05"
-  },
-  {
-   "q": "christmas jazz cafe",
-   "title": "Cozy Christmas Night in New York ❄️ Relaxing Vintage Vocal Jazz [4K]",
-   "published": "2026-11-30",
-   "views": 992839,
-   "duration": "PT1H1M32S",
-   "channel": "New York Visuals",
-   "subs": 2760,
-   "channel_videos": 6,
-   "channel_since": "2026-11-27"
   },
   {
    "q": "christmas jazz cafe",
    "title": "Playlist | Christmas in New York, Vintage Jazz to Set the Mood | Christmas Jazz · Vintage Jazz",
    "published": "2026-11-30",
-   "views": 701691,
+   "views": 755115,
    "duration": "PT2H26M7S",
    "channel": "VELNOVE",
-   "subs": 4940,
-   "channel_videos": 37,
+   "subs": 5040,
+   "channel_videos": 38,
    "channel_since": "2026-09-30"
   },
   {
    "q": "christmas jazz cafe",
    "title": "Magical Christmas Ambience in a Winter Town ❄️ Sweet Jazz & Cozy Library Cafe for Happy Holidays 🎄",
    "published": "2026-12-04",
-   "views": 865386,
+   "views": 961697,
    "duration": "PT3H23M57S",
    "channel": "Positive Jazz Music ",
-   "subs": 61300,
-   "channel_videos": 205,
+   "subs": 61700,
+   "channel_videos": 207,
    "channel_since": "2022-12-15"
   },
   {
    "q": "christmas jazz cafe",
    "title": "Cozy Winter Coffee Shop Jazz | Relaxing Winter Jazz Piano & Warm Coffee Ambience For Work And Focus",
    "published": "2026-12-02",
-   "views": 609652,
+   "views": 622062,
    "duration": "PT2H4M26S",
    "channel": "Warm Cup Jazz",
-   "subs": 3580,
-   "channel_videos": 33,
+   "subs": 3640,
+   "channel_videos": 34,
    "channel_since": "2026-11-05"
   },
   {
    "q": "christmas jazz cafe",
    "title": "When the Winter Town Falls Asleep 🎄 Cozy Winter Jazz, Glowing Lights & Peaceful Christmas Nights ✨",
    "published": "2026-12-03",
-   "views": 729838,
+   "views": 740559,
    "duration": "PT3H26M40S",
    "channel": "Positive Jazz Music ",
-   "subs": 61300,
-   "channel_videos": 205,
+   "subs": 61700,
+   "channel_videos": 207,
    "channel_since": "2022-12-15"
   },
   {
    "q": "christmas jazz cafe",
    "title": "Magical Christmas Eve in New York ❄️ Relaxing Vintage Vocal Jazz [4K]",
    "published": "2026-12-11",
-   "views": 716347,
+   "views": 741067,
    "duration": "PT1H2M49S",
    "channel": "New York Visuals",
-   "subs": 2760,
+   "subs": 2970,
    "channel_videos": 6,
    "channel_since": "2026-11-27"
   },
   {
    "q": "christmas jazz cafe",
+   "title": "A Charlie Brown Christmas Jazz | Vince Guaraldi, Linus and Lucy, Skating | 3 Hours",
+   "published": "2026-11-21",
+   "views": 618989,
+   "duration": "PT3H25S",
+   "channel": "Jazzeau",
+   "subs": 5490,
+   "channel_videos": 51,
+   "channel_since": "2014-04-23"
+  },
+  {
+   "q": "christmas jazz cafe",
    "title": "Christmas Coffee Shop Lo-Fi Ambience | Winter Holiday Fireplace for Reading & Relaxing | 4K No AI",
    "published": "2026-12-01",
-   "views": 586031,
+   "views": 610100,
    "duration": "PT4H1S",
    "channel": "Midnight Blue Hollow",
-   "subs": 73700,
-   "channel_videos": 40,
+   "subs": 74700,
+   "channel_videos": 41,
    "channel_since": "2026-07-31"
   },
   {
    "q": "christmas jazz cafe",
    "title": "Snoopy’s Peaceful Christmas Snow Ride ❄️Relaxing Christmas Jazz for Stress Relief & Peaceful Moments",
    "published": "2026-11-25",
-   "views": 520942,
+   "views": 546917,
    "duration": "PT3H26S",
    "channel": "Snoopy On Vinyl",
-   "subs": 1780,
-   "channel_videos": 48,
+   "subs": 1830,
+   "channel_videos": 50,
    "channel_since": "2026-11-11"
-  },
-  {
-   "q": "christmas jazz cafe",
-   "title": "Christmas Cafe Ambience☕🎄Smooth Jazz Piano & Christmas Bossa Nova Instrumental for Holiday Vibes",
-   "published": "2026-11-24",
-   "views": 485948,
-   "duration": "PT3H14M39S",
-   "channel": "Bossa Cozy Moments",
-   "subs": 3790,
-   "channel_videos": 57,
-   "channel_since": "2026-10-02"
   },
   {
    "q": "christmas jazz cafe",
    "title": "Christmas at the Train Station Cafe [NO AI] ~ Cozy Christmas Jazz Ambience with a Crackling Fire",
    "published": "2026-12-03",
-   "views": 556958,
+   "views": 600764,
    "duration": "PT8H20S",
    "channel": "Calmed By Nature",
    "subs": 788000,
@@ -391,146 +380,157 @@
   },
   {
    "q": "christmas jazz cafe",
+   "title": "Christmas Cafe Ambience☕🎄Smooth Jazz Piano & Christmas Bossa Nova Instrumental for Holiday Vibes",
+   "published": "2026-11-24",
+   "views": 502806,
+   "duration": "PT3H14M39S",
+   "channel": "Bossa Cozy Moments",
+   "subs": 3860,
+   "channel_videos": 58,
+   "channel_since": "2026-10-02"
+  },
+  {
+   "q": "christmas jazz cafe",
    "title": "첫눈이 내려앉은 파리의 창가, 고요히 번지는 크리스마스 재즈 | Christmas Vintage Jazz Playlist",
    "published": "2026-11-23",
-   "views": 514995,
+   "views": 527266,
    "duration": "PT3H2M3S",
    "channel": "Brewlyst",
-   "subs": 14400,
-   "channel_videos": 58,
+   "subs": 14600,
+   "channel_videos": 59,
    "channel_since": "2026-08-10"
   },
   {
    "q": "christmas jazz cafe",
    "title": "Strolling Through a Quiet Winter Night Street ❄️ Cozy Winter Jazz & Peaceful Christmas Ambience 🎄",
    "published": "2026-11-24",
-   "views": 533638,
+   "views": 541847,
    "duration": "PT3H24M4S",
    "channel": "Positive Jazz Music ",
-   "subs": 61300,
-   "channel_videos": 205,
+   "subs": 61700,
+   "channel_videos": 207,
    "channel_since": "2022-12-15"
-  },
-  {
-   "q": "christmas jazz cafe",
-   "title": "Winter Fireplace ❄️🔥 Relaxing Christmas Jazz & Crackling Fire Sounds for a Peaceful Snowy Night",
-   "published": "2026-12-03",
-   "views": 355285,
-   "duration": "PT3H6M57S",
-   "channel": "Amber Fireplace Jazz",
-   "subs": 2250,
-   "channel_videos": 53,
-   "channel_since": "2008-05-23"
   },
   {
    "q": "christmas jazz cafe",
    "title": "Relaxing Christmas Coffee Jazz 🎄Smooth Holiday Piano Jazz & Sweet Bossa Nova for a Cozy Winter Night",
    "published": "2026-11-21",
-   "views": 300569,
+   "views": 366193,
    "duration": "PT4H2M1S",
    "channel": "Coffee Glow Jazz",
-   "subs": 1510,
-   "channel_videos": 41,
+   "subs": 1610,
+   "channel_videos": 42,
    "channel_since": "2017-02-06"
+  },
+  {
+   "q": "christmas jazz cafe",
+   "title": "Winter Fireplace ❄️🔥 Relaxing Christmas Jazz & Crackling Fire Sounds for a Peaceful Snowy Night",
+   "published": "2026-12-03",
+   "views": 363899,
+   "duration": "PT3H6M57S",
+   "channel": "Amber Fireplace Jazz",
+   "subs": 2360,
+   "channel_videos": 54,
+   "channel_since": "2008-05-23"
+  },
+  {
+   "q": "christmas jazz cafe",
+   "title": "Christmas Fireplace Jazz Music ⛄ Relaxing Piano Jazz & Crackling Fire for Cozy Winter Nights",
+   "published": "2026-12-01",
+   "views": 415439,
+   "duration": "PT2H30M7S",
+   "channel": "Golden Hour Jazz ",
+   "subs": 31700,
+   "channel_videos": 271,
+   "channel_since": "2015-12-04"
   },
   {
    "q": "christmas jazz cafe",
    "title": "Snowy Ambience on a Winter Night Street ❄️ Exquisite Jazz, Christmas Lights & Cozy Coffee Shop ☃️",
    "published": "2026-11-30",
-   "views": 318131,
+   "views": 342058,
    "duration": "PT11H54M56S",
    "channel": "Positive Jazz Music ",
-   "subs": 61300,
-   "channel_videos": 205,
+   "subs": 61700,
+   "channel_videos": 207,
    "channel_since": "2022-12-15"
   },
   {
    "q": "christmas jazz cafe",
-   "title": "A Cozy December Christmas with Snoopy ☕ Soft Jazz Music for Stress Relief & Relaxation",
-   "published": "2026-12-01",
-   "views": 263431,
-   "duration": "PT3H3M23S",
-   "channel": "Chill Jazzz Corner",
-   "subs": 8980,
-   "channel_videos": 114,
-   "channel_since": "2026-06-13"
-  },
-  {
-   "q": "christmas jazz cafe",
-   "title": "Beautiful Christmas Jazz & Soulful R&B 🎷 Timeless Christmas Classics | Cozy Holiday Music",
-   "published": "2026-11-20",
-   "views": 234185,
-   "duration": "PT2H15M22S",
-   "channel": "Fireside Soul",
-   "subs": 3790,
-   "channel_videos": 21,
-   "channel_since": "2018-10-29"
+   "title": "Not Your Average Christmas Jazz ✨ Groovy Tunes & Warm Vibes  - One Hour Vinyl Session",
+   "published": "2026-11-28",
+   "views": 454469,
+   "duration": "PT1H6M50S",
+   "channel": "ELIJAZZ",
+   "subs": 13800,
+   "channel_videos": 41,
+   "channel_since": "2015-09-22"
   },
   {
    "q": "seoul night jazz",
    "title": "Seoul Drive 🎧 12 Hours - Calm Lo-fi Chill Beats | Relaxing Work, Study",
    "published": "2026-11-29",
-   "views": 13697,
+   "views": 13823,
    "duration": "PT11H59M32S",
    "channel": "Seoul Drive",
    "subs": 20700,
-   "channel_videos": 130,
+   "channel_videos": 131,
    "channel_since": "2025-07-29"
   },
   {
    "q": "seoul night jazz",
    "title": "Han River Night Drive in Seoul: Panoramic Riverside Skylines & City Lights | 4K Lofi Jazz",
    "published": "2026-11-22",
-   "views": 11987,
+   "views": 12030,
    "duration": "PT1H50M25S",
    "channel": "Seoul Drive",
    "subs": 20700,
-   "channel_videos": 130,
+   "channel_videos": 131,
    "channel_since": "2025-07-29"
   },
   {
    "q": "seoul night jazz",
    "title": "December Rain in Seoul: Night Drive Before the First Snow | 4K Lofi Jazz Beats",
    "published": "2026-12-03",
-   "views": 9752,
+   "views": 9873,
    "duration": "PT2H2M32S",
    "channel": "Seoul Drive",
    "subs": 20700,
-   "channel_videos": 130,
+   "channel_videos": 131,
    "channel_since": "2025-07-29"
   },
   {
    "q": "seoul night jazz",
    "title": "Seoul Christmas Lights Night Drive 🎄 Hongdae, Gwanghwamun & Itaewon | 4K | Calm Lofi Jazz for Sleep",
    "published": "2026-12-17",
-   "views": 8860,
+   "views": 9998,
    "duration": "PT4H5M37S",
    "channel": "Seoul Drive",
    "subs": 20700,
-   "channel_videos": 130,
+   "channel_videos": 131,
    "channel_since": "2025-07-29"
   },
   {
    "q": "seoul night jazz",
    "title": "Early Winter in Seoul: Everyday Street Scenes & Downtown Night Drive | 4K Lofi Jazz",
    "published": "2026-11-26",
-   "views": 7544,
+   "views": 7597,
    "duration": "PT2H19M3S",
    "channel": "Seoul Drive",
    "subs": 20700,
-   "channel_videos": 130,
+   "channel_videos": 131,
    "channel_since": "2025-07-29"
   },
   {
    "q": "seoul night jazz",
-   "title": "Seoul Night Drive – 90s Ambient R&B & Acid Jazz | Relax, Focus, Sleep | 서울 감성 드라이브",
-   "published": "2026-11-28",
-   "views": 2906,
-   "duration": "PT1H39M34S",
-   "channel": "NEON NOIRE",
-   "subs": 41700,
-   "channel_videos": 97,
-   "channel_since": "2022-10-25"
+   "title": "Christmas on the Han River | Snowy Seoul Nights, a Cozy Fireplace & Vocal Jazz | 90 Minutes",
+   "published": "2026-12-11",
+   "views": 879,
+   "duration": "PT1H30M1S",
+   "channel": "어디가",
+   "subs": 327,
+   "channel_videos": 19,
+   "channel_since": "2026-04-21"
   },
   {
    "q": "seoul night jazz",
@@ -545,20 +545,9 @@
   },
   {
    "q": "seoul night jazz",
-   "title": "Christmas on the Han River | Snowy Seoul Nights, a Cozy Fireplace & Vocal Jazz | 90 Minutes",
-   "published": "2026-12-11",
-   "views": 875,
-   "duration": "PT1H30M1S",
-   "channel": "어디가",
-   "subs": 325,
-   "channel_videos": 17,
-   "channel_since": "2026-04-21"
-  },
-  {
-   "q": "seoul night jazz",
    "title": "Playlist | Seongsu Rooftop Winter City Pop | Cozy Instrumental Groove for Relaxing & Coffee",
    "published": "2026-12-04",
-   "views": 648,
+   "views": 649,
    "duration": "PT2H4M38S",
    "channel": "hands.on.hardware",
    "subs": 3210,
@@ -584,7 +573,7 @@
    "duration": "PT8H1S",
    "channel": "justPlay - ElBenedetto",
    "subs": 2900,
-   "channel_videos": 60,
+   "channel_videos": 61,
    "channel_since": "2015-03-21"
   },
   {
@@ -600,25 +589,25 @@
   },
   {
    "q": "seoul night jazz",
+   "title": "Seoul Night Drive | Jazz in a Classic Mercedes (재즈, 올드 벤츠, 그리고 서울의 밤)",
+   "published": "2026-12-11",
+   "views": 902,
+   "duration": "PT1H15M45S",
+   "channel": "올드카 김변TV",
+   "subs": 294,
+   "channel_videos": 65,
+   "channel_since": "2026-04-01"
+  },
+  {
+   "q": "seoul night jazz",
    "title": "Seoul Late Night Jazz – Smooth Jazz Instrument with Beautiful Downtown Views to Deep Sleep",
    "published": "2026-12-13",
-   "views": 1764,
+   "views": 1775,
    "duration": "PT11H54M59S",
    "channel": "Smooth Piano Jazz",
    "subs": 49400,
    "channel_videos": 56,
    "channel_since": "2023-02-19"
-  },
-  {
-   "q": "seoul night jazz",
-   "title": "Seoul Night Drive | Jazz in a Classic Mercedes (재즈, 올드 벤츠, 그리고 서울의 밤)",
-   "published": "2026-12-11",
-   "views": 890,
-   "duration": "PT1H15M45S",
-   "channel": "올드카 김변TV",
-   "subs": 292,
-   "channel_videos": 65,
-   "channel_since": "2026-04-01"
   },
   {
    "q": "seoul night jazz",
@@ -628,14 +617,14 @@
    "duration": "PT2H24M1S",
    "channel": "SEOUL LOUNGE MUSIC 서울라운지",
    "subs": 27,
-   "channel_videos": 92,
+   "channel_videos": 93,
    "channel_since": "2026-02-01"
   },
   {
    "q": "seoul night jazz",
    "title": "Cozy Christmas Café Jazz in Snowy Seoul ☕ 2 Hours | 눈 오는 서울 카페 재즈",
    "published": "2026-12-15",
-   "views": 445,
+   "views": 446,
    "duration": "PT2H25M49S",
    "channel": "Seoul Café Window",
    "subs": 0,
@@ -646,7 +635,7 @@
    "q": "seoul night jazz",
    "title": "𝒑𝒍𝒂𝒚𝒍𝒊𝒔𝒕 | Just Let It Play.|Seoul Sunset Jazzhop 🌆 | Soulful Hip Hop Grooves by the Han River",
    "published": "2026-11-20",
-   "views": 431,
+   "views": 432,
    "duration": "PT43M16S",
    "channel": "MIND SEASON",
    "subs": 6,
@@ -657,23 +646,12 @@
    "q": "seoul night jazz",
    "title": "𝑃𝐿𝐴𝑌𝐿𝐼𝑆𝑇 | A Peaceful Snowy Christmas Evening in Seoul | Christmas Jazz",
    "published": "2026-12-05",
-   "views": 202,
+   "views": 205,
    "duration": "PT2H42M14S",
    "channel": "ChristMas Music",
    "subs": 5,
    "channel_videos": 22,
    "channel_since": "2026-09-14"
-  },
-  {
-   "q": "seoul night jazz",
-   "title": "[Playlist] With This Jazz, Christmas Begins in Seoul ❄️ New York-Style Jazz | 2 Hours",
-   "published": "2026-11-27",
-   "views": 273,
-   "duration": "PT2H1S",
-   "channel": "Traveler's Night",
-   "subs": 4,
-   "channel_videos": 18,
-   "channel_since": "2026-11-26"
   },
   {
    "q": "seoul night jazz",
@@ -690,7 +668,7 @@
    "q": "seoul night jazz",
    "title": "Romantic Winter Jazz in Seoul ❄️ Romantic Candlelight, Christmas Ambience & Cozy Snowy Night",
    "published": "2026-12-14",
-   "views": 189,
+   "views": 191,
    "duration": "PT1H49M42S",
    "channel": "chill sound box",
    "subs": 4,
@@ -699,14 +677,14 @@
   },
   {
    "q": "seoul night jazz",
-   "title": "𝒑𝒍𝒂𝒚𝒍𝒊𝒔𝒕 (광고.가사X) 베스트 모음 🎵 비 오는 밤, 서울 드라이브 🌧️ 2시간 JAZZ | 수면·공부·작업 BGM 🎧",
-   "published": "2026-11-29",
-   "views": 219,
-   "duration": "PT2H36S",
-   "channel": "Jazz in Seoul (재즈 인 서울)",
-   "subs": 12,
-   "channel_videos": 16,
-   "channel_since": "2026-11-03"
+   "title": "PLAYLIST | 멜랑콜리 크리스마스 캐롤 メランコリーなクリスマス・キャロル | Holiday Jazz",
+   "published": "2026-12-13",
+   "views": 279,
+   "duration": "PT2H21M40S",
+   "channel": "onjo",
+   "subs": 45,
+   "channel_videos": 61,
+   "channel_since": "2026-02-24"
   },
   {
    "q": "seoul night jazz",
@@ -732,163 +710,185 @@
   },
   {
    "q": "seoul night jazz",
-   "title": "Missing Seoul 🌃 Late Night Jazz for Those Who Left Their Heart in Korea | 1 Hour Playlist",
-   "published": "2026-11-21",
-   "views": 81,
-   "duration": "PT58M26S",
-   "channel": "Faraway Music",
+   "title": "Christmas Jazz in a Snowy Seoul Alley 🎄 The Moment You Hear It, Christmas Begins | Soft Vocal Jazz",
+   "published": "2026-11-29",
+   "views": 160,
+   "duration": "PT1H16M23S",
+   "channel": "Serene Drift",
+   "subs": 2,
+   "channel_videos": 5,
+   "channel_since": "2026-11-25"
+  },
+  {
+   "q": "seoul night jazz",
+   "title": "Rainy Cafe Jazz in Seongsu, Seoul Korea ☔ 24-Min Lofi Study Playlist | Seongsu Sound",
+   "published": "2026-11-24",
+   "views": 144,
+   "duration": "PT24M10S",
+   "channel": "Seongsu Sound",
+   "subs": 2,
+   "channel_videos": 1,
+   "channel_since": "2026-11-23"
+  },
+  {
+   "q": "seoul night jazz",
+   "title": "Relaxing Winter Jazz in Seoul ❄️ Cozy Fireplace & Snowy Night View | Smooth Jazz for Sleep & Study",
+   "published": "2026-12-13",
+   "views": 161,
+   "duration": "PT2H16M34S",
+   "channel": "chill sound box",
    "subs": 4,
-   "channel_videos": 13,
-   "channel_since": "2026-11-21"
+   "channel_videos": 6,
+   "channel_since": "2026-11-04"
   },
   {
    "q": "cozy coffee shop jazz",
    "title": "Winter Fireplace ❄️🔥 Relaxing Christmas Jazz & Crackling Fire Sounds for a Cozy Snowy Night",
    "published": "2026-11-24",
-   "views": 2118154,
+   "views": 2419533,
    "duration": "PT3H11S",
    "channel": "Amber Fireplace Jazz",
-   "subs": 2250,
-   "channel_videos": 53,
+   "subs": 2360,
+   "channel_videos": 54,
    "channel_since": "2008-05-23"
   },
   {
    "q": "cozy coffee shop jazz",
    "title": "Wandering Under Christmas Lights Over a Snowy Bridge 🎄 Sweet Winter Jazz, Cozy Coffeehouse Ambience",
    "published": "2026-11-30",
-   "views": 2234612,
+   "views": 2425370,
    "duration": "PT3H26M58S",
    "channel": "Positive Jazz Music ",
-   "subs": 61300,
-   "channel_videos": 205,
+   "subs": 61700,
+   "channel_videos": 207,
    "channel_since": "2022-12-15"
   },
   {
    "q": "cozy coffee shop jazz",
    "title": "【あつ森BGM】おうちで過ごすクリスマス🎄Cozy Christmas Jazz & 暖炉の焚き火の環境音｜作業・勉強・リラックス用【ACNH】",
    "published": "2026-11-20",
-   "views": 1983501,
+   "views": 2100528,
    "duration": "PT3H4M33S",
    "channel": "Chill Mori BGM",
-   "subs": 40300,
+   "subs": 40400,
    "channel_videos": 81,
    "channel_since": "2024-05-13"
   },
   {
    "q": "cozy coffee shop jazz",
+   "title": "Nostalgic 90s Christmas Night Ambience 🎄 Cozy Winter Jazz, Christmas House & Peaceful Holiday ✨",
+   "published": "2026-12-07",
+   "views": 2251342,
+   "duration": "PT3H35M57S",
+   "channel": "Positive Jazz Music ",
+   "subs": 61700,
+   "channel_videos": 207,
+   "channel_since": "2022-12-15"
+  },
+  {
+   "q": "cozy coffee shop jazz",
    "title": "(NO ADS) Let the Snow Fall, Let Your Worries Go ☕ Smooth Jazz & Warm Fireplace for a Peaceful Night",
    "published": "2026-11-21",
-   "views": 1863620,
+   "views": 1870993,
    "duration": "PT1H37M7S",
    "channel": "Afterglow Jazz",
-   "subs": 2970,
+   "subs": 2980,
    "channel_videos": 25,
    "channel_since": "2026-10-19"
   },
   {
    "q": "cozy coffee shop jazz",
-   "title": "Nostalgic 90s Christmas Night Ambience 🎄 Cozy Winter Jazz, Christmas House & Peaceful Holiday ✨",
-   "published": "2026-12-07",
-   "views": 2010332,
-   "duration": "PT3H35M57S",
-   "channel": "Positive Jazz Music ",
-   "subs": 61300,
-   "channel_videos": 205,
-   "channel_since": "2022-12-15"
-  },
-  {
-   "q": "cozy coffee shop jazz",
    "title": "Happy Morning Jazz 🎶 January Bossa Nova Instrumental and Relaxing Jazz Cafe Music for Studying",
    "published": "2026-12-04",
-   "views": 839778,
+   "views": 839860,
    "duration": "PT43M6S",
    "channel": "Lead Little Tunes",
-   "subs": 27200,
-   "channel_videos": 3697,
+   "subs": 27300,
+   "channel_videos": 3764,
    "channel_since": "2026-01-19"
   },
   {
    "q": "cozy coffee shop jazz",
    "title": "Quiet Christmas Street Wrapped in Golden Lights 🎄 Cozy Winter Jazz & Peaceful Winter Nights ✨",
    "published": "2026-12-05",
-   "views": 1542070,
+   "views": 1645197,
    "duration": "PT3H20M55S",
    "channel": "Positive Jazz Music ",
-   "subs": 61300,
-   "channel_videos": 205,
+   "subs": 61700,
+   "channel_videos": 207,
    "channel_since": "2022-12-15"
   },
   {
    "q": "cozy coffee shop jazz",
    "title": "Cozy Winter Coffee Shop Jazz Music | Relaxing Piano Jazz & Warm Cafe Ambience For Studying",
    "published": "2026-11-25",
-   "views": 1114013,
+   "views": 1131781,
    "duration": "PT2H1M42S",
    "channel": "Warm Cup Jazz",
-   "subs": 3580,
-   "channel_videos": 33,
+   "subs": 3640,
+   "channel_videos": 34,
    "channel_since": "2026-11-05"
   },
   {
    "q": "cozy coffee shop jazz",
    "title": "A Snowy Night at the Grinch's House | Oldies Playing in Another Room & Cozy Fireplace",
    "published": "2026-12-05",
-   "views": 884561,
+   "views": 961439,
    "duration": "PT3H1M23S",
    "channel": "Vintage Corner",
-   "subs": 1840,
-   "channel_videos": 19,
+   "subs": 1930,
+   "channel_videos": 21,
    "channel_since": "2026-10-20"
+  },
+  {
+   "q": "cozy coffee shop jazz",
+   "title": "Morning Jazz House | Soul Grooves for Bright Easy Days",
+   "published": "2026-12-09",
+   "views": 1306921,
+   "duration": "PT1H1M14S",
+   "channel": "pan haus",
+   "subs": 18500,
+   "channel_videos": 30,
+   "channel_since": "2026-11-11"
   },
   {
    "q": "cozy coffee shop jazz",
    "title": "Magical Christmas Ambience in a Winter Town ❄️ Sweet Jazz & Cozy Library Cafe for Happy Holidays 🎄",
    "published": "2026-12-04",
-   "views": 865386,
+   "views": 961697,
    "duration": "PT3H23M57S",
    "channel": "Positive Jazz Music ",
-   "subs": 61300,
-   "channel_videos": 205,
+   "subs": 61700,
+   "channel_videos": 207,
    "channel_since": "2022-12-15"
   },
   {
    "q": "cozy coffee shop jazz",
    "title": "Cozy Winter Coffee Shop Jazz | Relaxing Winter Jazz Piano & Warm Coffee Ambience For Work And Focus",
    "published": "2026-12-02",
-   "views": 609652,
+   "views": 622062,
    "duration": "PT2H4M26S",
    "channel": "Warm Cup Jazz",
-   "subs": 3580,
-   "channel_videos": 33,
+   "subs": 3640,
+   "channel_videos": 34,
    "channel_since": "2026-11-05"
   },
   {
    "q": "cozy coffee shop jazz",
    "title": "Christmas Coffee Shop Lo-Fi Ambience | Winter Holiday Fireplace for Reading & Relaxing | 4K No AI",
    "published": "2026-12-01",
-   "views": 586031,
+   "views": 610100,
    "duration": "PT4H1S",
    "channel": "Midnight Blue Hollow",
-   "subs": 73700,
-   "channel_videos": 40,
+   "subs": 74700,
+   "channel_videos": 41,
    "channel_since": "2026-07-31"
-  },
-  {
-   "q": "cozy coffee shop jazz",
-   "title": "Christmas Cafe Ambience☕🎄Smooth Jazz Piano & Christmas Bossa Nova Instrumental for Holiday Vibes",
-   "published": "2026-11-24",
-   "views": 485948,
-   "duration": "PT3H14M39S",
-   "channel": "Bossa Cozy Moments",
-   "subs": 3790,
-   "channel_videos": 57,
-   "channel_since": "2026-10-02"
   },
   {
    "q": "cozy coffee shop jazz",
    "title": "Christmas at the Train Station Cafe [NO AI] ~ Cozy Christmas Jazz Ambience with a Crackling Fire",
    "published": "2026-12-03",
-   "views": 556958,
+   "views": 600764,
    "duration": "PT8H20S",
    "channel": "Calmed By Nature",
    "subs": 788000,
@@ -897,122 +897,122 @@
   },
   {
    "q": "cozy coffee shop jazz",
+   "title": "Christmas Cafe Ambience☕🎄Smooth Jazz Piano & Christmas Bossa Nova Instrumental for Holiday Vibes",
+   "published": "2026-11-24",
+   "views": 502806,
+   "duration": "PT3H14M39S",
+   "channel": "Bossa Cozy Moments",
+   "subs": 3860,
+   "channel_videos": 58,
+   "channel_since": "2026-10-02"
+  },
+  {
+   "q": "cozy coffee shop jazz",
    "title": "Strolling Through a Quiet Winter Night Street ❄️ Cozy Winter Jazz & Peaceful Christmas Ambience 🎄",
    "published": "2026-11-24",
-   "views": 533638,
+   "views": 541847,
    "duration": "PT3H24M4S",
    "channel": "Positive Jazz Music ",
-   "subs": 61300,
-   "channel_videos": 205,
+   "subs": 61700,
+   "channel_videos": 207,
    "channel_since": "2022-12-15"
   },
   {
    "q": "cozy coffee shop jazz",
    "title": "Home Alone Christmas Ambience | 90s Nostalgic Christmas Music for Relaxing and Studying | 4K No AI",
    "published": "2026-11-22",
-   "views": 503777,
+   "views": 534113,
    "duration": "PT4H1M1S",
    "channel": "Midnight Blue Hollow",
-   "subs": 73700,
-   "channel_videos": 40,
+   "subs": 74700,
+   "channel_videos": 41,
    "channel_since": "2026-07-31"
+  },
+  {
+   "q": "cozy coffee shop jazz",
+   "title": "Relaxing Christmas Coffee Jazz 🎄Smooth Holiday Piano Jazz & Sweet Bossa Nova for a Cozy Winter Night",
+   "published": "2026-11-21",
+   "views": 366193,
+   "duration": "PT4H2M1S",
+   "channel": "Coffee Glow Jazz",
+   "subs": 1610,
+   "channel_videos": 42,
+   "channel_since": "2017-02-06"
   },
   {
    "q": "cozy coffee shop jazz",
    "title": "(NO MID - ROLL ADS) An Enchanting Christmas Eve at a Snowy Bakery🎄Soft Jazz & Cozy Holiday Ambience",
    "published": "2026-12-03",
-   "views": 403158,
+   "views": 415724,
    "duration": "PT4H20M52S",
    "channel": "Cozy Jazz Village",
-   "subs": 2070,
-   "channel_videos": 33,
+   "subs": 2080,
+   "channel_videos": 36,
    "channel_since": "2021-04-28"
   },
   {
    "q": "cozy coffee shop jazz",
    "title": "Winter Fireplace ❄️🔥 Relaxing Christmas Jazz & Crackling Fire Sounds for a Peaceful Snowy Night",
    "published": "2026-12-03",
-   "views": 355285,
+   "views": 363899,
    "duration": "PT3H6M57S",
    "channel": "Amber Fireplace Jazz",
-   "subs": 2250,
-   "channel_videos": 53,
+   "subs": 2360,
+   "channel_videos": 54,
    "channel_since": "2008-05-23"
-  },
-  {
-   "q": "cozy coffee shop jazz",
-   "title": "Relaxing Christmas Coffee Jazz 🎄Smooth Holiday Piano Jazz & Sweet Bossa Nova for a Cozy Winter Night",
-   "published": "2026-11-21",
-   "views": 300569,
-   "duration": "PT4H2M1S",
-   "channel": "Coffee Glow Jazz",
-   "subs": 1510,
-   "channel_videos": 41,
-   "channel_since": "2017-02-06"
   },
   {
    "q": "cozy coffee shop jazz",
    "title": "Jazz House Mix | The Perfect Vibe for Your Morning Coffee",
    "published": "2026-11-25",
-   "views": 311989,
+   "views": 321092,
    "duration": "PT1H3M15S",
    "channel": "pan haus",
-   "subs": 17600,
-   "channel_videos": 29,
+   "subs": 18500,
+   "channel_videos": 30,
    "channel_since": "2026-11-11"
   },
   {
    "q": "cozy coffee shop jazz",
    "title": "Snowy Ambience on a Winter Night Street ❄️ Exquisite Jazz, Christmas Lights & Cozy Coffee Shop ☃️",
    "published": "2026-11-30",
-   "views": 318131,
+   "views": 342058,
    "duration": "PT11H54M56S",
    "channel": "Positive Jazz Music ",
-   "subs": 61300,
-   "channel_videos": 205,
+   "subs": 61700,
+   "channel_videos": 207,
    "channel_since": "2022-12-15"
-  },
-  {
-   "q": "cozy coffee shop jazz",
-   "title": "Winter Coffee Shop Ambience with Warm Jazz ⛄ Smooth Jazz Instrumental Music for Relaxing & Working",
-   "published": "2026-12-01",
-   "views": 284712,
-   "duration": "PT3H51M55S",
-   "channel": "Relax Jazz Cafe",
-   "subs": 218000,
-   "channel_videos": 261,
-   "channel_since": "2023-05-05"
   },
   {
    "q": "cozy coffee shop jazz",
    "title": "A Cozy December Christmas with Snoopy ☕ Soft Jazz Music for Stress Relief & Relaxation",
    "published": "2026-12-01",
-   "views": 263431,
+   "views": 283070,
    "duration": "PT3H3M23S",
    "channel": "Chill Jazzz Corner",
-   "subs": 8980,
-   "channel_videos": 114,
+   "subs": 9110,
+   "channel_videos": 115,
    "channel_since": "2026-06-13"
   },
   {
    "q": "cozy coffee shop jazz",
-   "title": "Beautiful Christmas Jazz & Soulful R&B 🎷 Timeless Christmas Classics | Cozy Holiday Music",
-   "published": "2026-11-20",
-   "views": 234185,
-   "duration": "PT2H15M22S",
-   "channel": "Fireside Soul",
-   "subs": 3790,
-   "channel_videos": 21,
-   "channel_since": "2018-10-29"
+   "title": "Winter Coffee Shop Ambience with Warm Jazz ⛄ Smooth Jazz Instrumental Music for Relaxing & Working",
+   "published": "2026-12-01",
+   "views": 285690,
+   "duration": "PT3H51M55S",
+   "channel": "Relax Jazz Cafe",
+   "subs": 218000,
+   "channel_videos": 257,
+   "channel_since": "2023-05-05"
   },
   {
    "q": "cozy coffee shop jazz",
    "title": "Not Your Average Christmas Jazz ✨ Groovy Tunes & Warm Vibes  - One Hour Vinyl Session",
    "published": "2026-11-28",
-   "views": 424568,
+   "views": 454469,
    "duration": "PT1H6M50S",
    "channel": "ELIJAZZ",
-   "subs": 13600,
+   "subs": 13800,
    "channel_videos": 41,
    "channel_since": "2015-09-22"
   },
@@ -1020,55 +1020,55 @@
    "q": "night jazz whiskey",
    "title": "Late Night Whiskey Blues 🥃 Slow Blues for When You’re Alone & Need to Think",
    "published": "2026-11-28",
-   "views": 366722,
+   "views": 384611,
    "duration": "PT1H21M39S",
    "channel": "Dirty Hands",
-   "subs": 1550,
+   "subs": 1600,
    "channel_videos": 42,
    "channel_since": "2025-09-28"
   },
   {
    "q": "night jazz whiskey",
-   "title": "Noir Blues Society - Midnight Chicago Blues & Smooth Jazz for Whiskey & Blues Nights",
-   "published": "2026-12-22",
-   "views": 13303,
-   "duration": "PT2H20M5S",
+   "title": "Noir Blues Society - Smooth Jazz & Relaxing Chicago Blues for Late Night Whiskey Mood",
+   "published": "2026-12-24",
+   "views": 11302,
+   "duration": "PT2H15M7S",
    "channel": "Noir Blues Society",
-   "subs": 18400,
-   "channel_videos": 404,
+   "subs": 18500,
+   "channel_videos": 406,
    "channel_since": "2026-03-20"
-  },
-  {
-   "q": "night jazz whiskey",
-   "title": "Indigo Gentleman Blues – Relaxing Chicago Blues, Smooth Jazz for Late Night Whiskey Mood",
-   "published": "2026-12-05",
-   "views": 862,
-   "duration": "PT1H34M46S",
-   "channel": "Indigo Gentleman Blues",
-   "subs": 7,
-   "channel_videos": 22,
-   "channel_since": "2026-12-02"
   },
   {
    "q": "night jazz whiskey",
    "title": "Velvet Bourbon Nights – Relaxing Chicago Blues, Smooth Jazz for Late Night Whiskey Mood",
    "published": "2026-12-08",
-   "views": 814,
+   "views": 950,
    "duration": "PT45M53S",
    "channel": "Velvet Bourbon Nights",
-   "subs": 26,
-   "channel_videos": 21,
+   "subs": 29,
+   "channel_videos": 22,
    "channel_since": "2026-11-04"
+  },
+  {
+   "q": "night jazz whiskey",
+   "title": "Indigo Gentleman Blues – Relaxing Chicago Blues, Smooth Jazz for Late Night Whiskey Mood",
+   "published": "2026-12-05",
+   "views": 921,
+   "duration": "PT1H34M46S",
+   "channel": "Indigo Gentleman Blues",
+   "subs": 7,
+   "channel_videos": 23,
+   "channel_since": "2026-12-02"
   },
   {
    "q": "night jazz whiskey",
    "title": "Midnight Chicago Blues – Relaxing Chicago Blues, Smooth Jazz for Late Night Whiskey Mood#37",
    "published": "2026-12-18",
-   "views": 825,
+   "views": 838,
    "duration": "PT2H40M11S",
    "channel": "Midnight Chicago Blues",
-   "subs": 3980,
-   "channel_videos": 82,
+   "subs": 3990,
+   "channel_videos": 81,
    "channel_since": "2026-07-01"
   },
   {
@@ -1078,18 +1078,29 @@
    "views": 856,
    "duration": "PT57M20S",
    "channel": "Delta Blues Revival",
-   "subs": 2190,
-   "channel_videos": 105,
+   "subs": 2230,
+   "channel_videos": 106,
    "channel_since": "2026-09-10"
+  },
+  {
+   "q": "night jazz whiskey",
+   "title": "Evening Whiskey Blues",
+   "published": "2026-12-04",
+   "views": 599,
+   "duration": "PT1H51M12S",
+   "channel": "Blended Blues FM",
+   "subs": 10,
+   "channel_videos": 11,
+   "channel_since": "2026-11-26"
   },
   {
    "q": "night jazz whiskey",
    "title": "Just Whiskey and Rain | Dark Jazz • Noir Jazz • Trip-Hop • Downtempo",
    "published": "2026-12-10",
-   "views": 632,
+   "views": 646,
    "duration": "PT1H9M8S",
    "channel": "BeatHouse",
-   "subs": 2410,
+   "subs": 2420,
    "channel_videos": 42,
    "channel_since": "2026-10-04"
   },
@@ -1097,7 +1108,7 @@
    "q": "night jazz whiskey",
    "title": "Whiskey Chicago Blues - Smooth Jazz & Deep Blues for Late Night Calm and Relaxation",
    "published": "2026-11-25",
-   "views": 571,
+   "views": 575,
    "duration": "PT1H40M34S",
    "channel": "Star Heaven Rock",
    "subs": 206,
@@ -1106,46 +1117,46 @@
   },
   {
    "q": "night jazz whiskey",
-   "title": "Evening Whiskey Blues",
-   "published": "2026-12-04",
-   "views": 577,
-   "duration": "PT1H51M12S",
-   "channel": "Blended Blues FM",
-   "subs": 9,
-   "channel_videos": 10,
-   "channel_since": "2026-11-26"
+   "title": "4 HOURS of Late Night Whiskey Blues | Slow Deep Soul Blues for Lonely and Rainy Nights",
+   "published": "2026-12-21",
+   "views": 729,
+   "duration": "PT4H14M21S",
+   "channel": "Blues Old Ways",
+   "subs": 8610,
+   "channel_videos": 145,
+   "channel_since": "2026-05-10"
   },
   {
    "q": "night jazz whiskey",
    "title": "Midnight Chicago Blues – Relaxing Chicago Blues, Smooth Jazz for Late Night Whiskey Mood#33",
    "published": "2026-11-29",
-   "views": 676,
+   "views": 680,
    "duration": "PT2H14M55S",
    "channel": "Midnight Chicago Blues",
-   "subs": 3980,
-   "channel_videos": 82,
+   "subs": 3990,
+   "channel_videos": 81,
    "channel_since": "2026-07-01"
   },
   {
    "q": "night jazz whiskey",
    "title": "Whiskey & Southern Nights | Mississippi Delta 1930s | Raw Delta Blues & Jazz",
    "published": "2026-12-06",
-   "views": 631,
+   "views": 638,
    "duration": "PT1H28M45S",
    "channel": "Midnight Delta",
-   "subs": 42,
-   "channel_videos": 23,
+   "subs": 45,
+   "channel_videos": 24,
    "channel_since": "2026-11-27"
   },
   {
    "q": "night jazz whiskey",
    "title": "Midnight Chicago Blues – Relaxing Chicago Blues, Smooth Jazz for Late Night Whiskey Mood#36",
    "published": "2026-12-14",
-   "views": 597,
+   "views": 601,
    "duration": "PT2H37M52S",
    "channel": "Midnight Chicago Blues",
-   "subs": 3980,
-   "channel_videos": 82,
+   "subs": 3990,
+   "channel_videos": 81,
    "channel_since": "2026-07-01"
   },
   {
@@ -1155,9 +1166,20 @@
    "views": 516,
    "duration": "PT1H51M57S",
    "channel": "Windora Blue Syndicate",
-   "subs": 85,
-   "channel_videos": 144,
+   "subs": 86,
+   "channel_videos": 145,
    "channel_since": "2026-07-29"
+  },
+  {
+   "q": "night jazz whiskey",
+   "title": "Whiskey & Jazz – Midnight Collection | Music for Midnight Thoughts and Lonely Nights",
+   "published": "2026-12-19",
+   "views": 791,
+   "duration": "PT1H23M40S",
+   "channel": "Dirty Hands",
+   "subs": 1600,
+   "channel_videos": 42,
+   "channel_since": "2025-09-28"
   },
   {
    "q": "night jazz whiskey",
@@ -1167,14 +1189,14 @@
    "duration": "PT1H21M47S",
    "channel": "Gentlemen's Blues Club",
    "subs": 161,
-   "channel_videos": 222,
+   "channel_videos": 223,
    "channel_since": "2026-05-09"
   },
   {
    "q": "night jazz whiskey",
    "title": "Whiskey & Warm Vinyl by the Tree | Late Night New Year Jazz & Blues",
    "published": "2026-12-19",
-   "views": 432,
+   "views": 434,
    "duration": "PT44M24S",
    "channel": "Quiet Otis",
    "subs": 95,
@@ -1183,69 +1205,58 @@
   },
   {
    "q": "night jazz whiskey",
-   "title": "Whiskey Blues | Slow Blues Guitar And Smooth Whiskey Jazz For A Late Night At The Cigar Lounge",
-   "published": "2026-12-14",
-   "views": 862,
-   "duration": "PT2H9M55S",
-   "channel": "Old Whiskey Blues",
-   "subs": 41400,
-   "channel_videos": 74,
-   "channel_since": "2016-07-26"
+   "title": "Whiskey & Forgotten Nights 🥃 Mississippi Delta 1930s   Raw Southern Blues & Jazz",
+   "published": "2026-12-05",
+   "views": 908,
+   "duration": "PT57M20S",
+   "channel": "Delta Blues Revival",
+   "subs": 2230,
+   "channel_videos": 106,
+   "channel_since": "2026-09-10"
   },
   {
    "q": "night jazz whiskey",
-   "title": "Whiskey & Jazz – Midnight Collection | Music for Midnight Thoughts and Lonely Nights",
-   "published": "2026-12-19",
-   "views": 679,
-   "duration": "PT1H23M40S",
-   "channel": "Dirty Hands",
-   "subs": 1550,
-   "channel_videos": 42,
-   "channel_since": "2025-09-28"
+   "title": "Whiskey Blues | Slow Blues Guitar And Smooth Whiskey Jazz For A Late Night At The Cigar Lounge",
+   "published": "2026-12-14",
+   "views": 868,
+   "duration": "PT2H9M55S",
+   "channel": "Old Whiskey Blues",
+   "subs": 41500,
+   "channel_videos": 69,
+   "channel_since": "2016-07-26"
   },
   {
    "q": "night jazz whiskey",
    "title": "Whiskey Night & Jazz Blues - Soulful Vibes For Deep Relaxation And Elegant Night Mood Music",
    "published": "2026-12-07",
-   "views": 671,
+   "views": 686,
    "duration": "PT2H4M56S",
    "channel": "Blue Soul Loungee",
    "subs": 5400,
-   "channel_videos": 85,
+   "channel_videos": 73,
    "channel_since": "2016-12-11"
   },
   {
    "q": "night jazz whiskey",
    "title": "Whiskey Blues | Slow Blues Guitar And Smoky Bar Jazz For A Quiet Night With A Glass Of Bourbon",
    "published": "2026-12-16",
-   "views": 829,
+   "views": 836,
    "duration": "PT2H10M34S",
    "channel": "Old Whiskey Blues",
-   "subs": 41400,
-   "channel_videos": 74,
+   "subs": 41500,
+   "channel_videos": 69,
    "channel_since": "2016-07-26"
   },
   {
    "q": "night jazz whiskey",
    "title": "Whiskey Blues — Late Night Blues 🥃 | Slow Guitar, Piano Jazz & Lounge Mix | Relaxing Blues Music",
    "published": "2026-12-08",
-   "views": 915,
+   "views": 924,
    "duration": "PT11H54M59S",
    "channel": "Relaxing Blues Music",
    "subs": 126000,
    "channel_videos": 70,
    "channel_since": "2023-09-12"
-  },
-  {
-   "q": "night jazz whiskey",
-   "title": "Whiskey Blues & Slow Blues Guitar | Smoky Blues Music For Late Night Unwind And Deep Focus",
-   "published": "2026-11-25",
-   "views": 660,
-   "duration": "PT1H22M40S",
-   "channel": "Vintage Whiskey Blues",
-   "subs": 7450,
-   "channel_videos": 54,
-   "channel_since": "2024-01-14"
   },
   {
    "q": "night jazz whiskey",
@@ -1255,7 +1266,7 @@
    "duration": "PT1H5M9S",
    "channel": "Feel The Blues",
    "subs": 74,
-   "channel_videos": 90,
+   "channel_videos": 91,
    "channel_since": "2026-09-23"
   },
   {
@@ -1266,19 +1277,8 @@
    "duration": "PT1H30M49S",
    "channel": "Night-Blues27",
    "subs": 131,
-   "channel_videos": 85,
+   "channel_videos": 86,
    "channel_since": "2026-09-30"
-  },
-  {
-   "q": "night jazz whiskey",
-   "title": "Soulful Blues 🎸 | Slow Blues Guitar & Deep Soul Music for Whiskey Nights",
-   "published": "2026-11-28",
-   "views": 328,
-   "duration": "PT28M17S",
-   "channel": "Soulful Guitar Blues",
-   "subs": 339,
-   "channel_videos": 72,
-   "channel_since": "2026-11-20"
   },
   {
    "q": "night jazz whiskey",
@@ -1288,7 +1288,7 @@
    "duration": "PT1H46M15S",
    "channel": "Bravento Blues",
    "subs": 84,
-   "channel_videos": 144,
+   "channel_videos": 145,
    "channel_since": "2026-08-01"
   }
  ]

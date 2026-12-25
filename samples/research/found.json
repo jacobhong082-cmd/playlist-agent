@@ -1,12 +1,17 @@
 {
- "seoul night city": [],
- "han river night": [],
+ "seoul night": [],
  "seoul skyline night": [],
+ "han river night": [],
+ "namsan tower night": [],
+ "seoul bridge night": [],
+ "seoul rain night": [],
  "rain window night": [],
- "whiskey glass bar": [],
- "city lights night window": [],
- "coffee cup steam": [],
- "cafe interior empty": [],
- "bookstore cafe": [],
- "rainy cafe window": []
+ "city lights bokeh": [],
+ "jazz bar": [],
+ "whiskey glass": [],
+ "vinyl record": [],
+ "coffee cup": [],
+ "coffee shop interior": [],
+ "cafe window rain": [],
+ "latte art": []
 }
