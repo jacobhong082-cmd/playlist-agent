@@ -30,6 +30,9 @@ jobs:
         run: |
           mapfile -t Q < <(grep -v '^#' music/clip-search.txt | sed '/^$/d')
           python music/real/pixabay_search.py pixabay "${Q[@]}" || true
+      - name: Pixabay 영상 받기 시험
+        env: { PIXABAY_API_KEY: "${{ secrets.PIXABAY_API_KEY }}" }
+        run: python music/real/fetch_clips.py music/real/pixtest.json /tmp/pt && ls -la /tmp/pt || true
       - name: samples 브랜치에 저장
         run: |
           git config user.name "playlist-bot"; git config user.email "actions@users.noreply.github.com"
