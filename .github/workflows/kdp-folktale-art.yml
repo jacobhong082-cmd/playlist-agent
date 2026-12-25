@@ -1,0 +1,50 @@
+name: 📚 동화 그림책 일러스트 (무료 FLUX)
+
+# kdp/folktale_art 를 고쳐 올리면, 아직 없는 장면만 그려서 folktale-art 브랜치에 쌓아요.
+# 무료 사용량이 끝나면 멈추고, 다음 날 다시 올리면 이어서 그려요. 텔레그램으로는 보내지 않아요.
+on:
+  push:
+    branches: ["claude/**"]
+    paths: ["kdp/folktale_art/**", ".github/workflows/kdp-folktale-art.yml"]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: folktale-art
+  cancel-in-progress: false
+
+jobs:
+  art:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - name: 그림 공장 열쇠 (YESSA와 같은 무료 공장, 다시 올리지 않음)
+        id: key
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+        run: |
+          k=$(printf '%s' "yessa-img:${TELEGRAM_BOT_TOKEN}" | sha256sum | cut -c1-24)
+          echo "::add-mask::$k"
+          echo "k=$k" >> "$GITHUB_OUTPUT"
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install pillow==11.3.0
+      - name: 지금까지 그린 그림 가져오기
+        run: |
+          git clone -q --depth 1 --branch folktale-art "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" art \
+            || (mkdir art && cd art && git init -q -b folktale-art)
+      - name: 그리기
+        env:
+          IMG_URL: https://yessa-img.jacobhong082.workers.dev
+          IMG_KEY: ${{ steps.key.outputs.k }}
+          OUT: ${{ github.workspace }}/art
+        run: python kdp/folktale_art/make_art.py
+      - name: 그림 올리기 (브랜치 folktale-art)
+        if: always()
+        run: |
+          cd art && git add -A
+          git -c user.name=kdp-agent -c user.email=kdp-agent@users.noreply.github.com commit -qm "art $(date -u +%F)" || exit 0
+          git push -q "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" HEAD:folktale-art
