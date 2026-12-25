@@ -1,41 +1,41 @@
 {
  "_설명": "YESSA 멤버 얼굴 후보용 그림 설명. 실제 연예인 얼굴을 닮지 않은 '새 인물'만 만들어요. 멤버를 고르면 yessa-assets 브랜치 faces/ 에 저장돼요.",
- "style": "candid smartphone photo of an original fictional young woman, a K-pop girl group trainee (not a real person, not a celebrity), taken by a friend on an iPhone in a basement dance practice room, natural framing, soft daylight-balanced light, clear smooth healthy glowing skin with subtle natural texture, no blemishes, no acne, fresh light K-beauty makeup, pretty idol visual, natural slightly asymmetric face, a few loose baby hairs, everyday clothes, practice room background with mirrors and a couple of water bottles, real photo, not a photoshoot, not airbrushed, not plastic Waist-up framing so posture and build show.",
+ "style": "Full-body vertical photo, head to toe including shoes, of a K-pop girl group idol trainee standing in a bright clean dance practice room with mirrors, natural relaxed pose. Idol proportions: very small face, slim neck, narrow shoulders, slender toned figure, long straight legs, about 8-head-tall ratio, model-like silhouette. Stunning top-tier K-pop visual: flawless clear glowing skin, refined delicate features, bright clear eyes, professional light idol makeup and styled hair. High-quality natural photo with soft daylight, sharp focus on the face, realistic, not plastic, not doll-like, not a cartoon.",
  "members": [
   {
    "id": "hajin",
    "name": "HAJIN",
    "ko": "하진",
    "role": "리더 · 메인보컬 · 한국 21세",
-   "look": "Korean young woman, elegant mature 'older sister' K-pop idol leader visual, long oval face, calm deep almond eyes slightly downturned at the corners, straight refined nose, very long straight glossy jet-black hair with a center part, fair porcelain skin, soft muted rose makeup, small silver earrings, fitted black t-shirt, poised gentle closed-mouth smile, quiet charisma, height 167cm, tall and slender"
+   "look": "Korean young woman, elegant mature 'older sister' K-pop idol leader visual, long oval face, calm deep almond eyes slightly downturned at the corners, straight refined nose, very long straight glossy jet-black hair with a center part, fair porcelain skin, soft muted rose makeup, small silver earrings, fitted black t-shirt, poised gentle closed-mouth smile, quiet charisma, body: 167cm, slender and graceful with a straight elegant posture"
   },
   {
    "id": "serin",
    "name": "SERIN",
    "ko": "세린",
    "role": "메인댄서 · 부산 20세",
-   "look": "Korean young woman from Busan, energetic girl-crush K-pop main dancer visual, rounder face with sharp upturned cat eyes and bold straight brows, healthy sun-kissed warm skin tone, chin-length chestnut-brown layered bob with face-framing pieces tucked behind one ear, small hoop earrings, peach-coral makeup, cropped grey track jacket over a white tee, wide confident grin showing teeth, sporty and bright, height 163cm, athletic dancer build"
+   "look": "Korean young woman from Busan, energetic girl-crush K-pop main dancer visual, rounder face with sharp upturned cat eyes and bold straight brows, healthy sun-kissed warm skin tone, chin-length chestnut-brown layered bob with face-framing pieces tucked behind one ear, small hoop earrings, peach-coral makeup, cropped grey track jacket over a white tee, wide confident grin showing teeth, sporty and bright, body: 163cm, toned athletic dancer body with a slim waist"
   },
   {
    "id": "danbi",
    "name": "DANBI",
    "ko": "단비",
    "role": "비주얼 · 서브보컬 · 한국 19세",
-   "look": "Korean young woman, sweet 'first love' K-pop visual, soft heart-shaped face, big round doe eyes with aegyo-sal, small lips, long light-honey-brown hair in soft loose waves with see-through bangs, very subtle natural pink blush and soft pink lips, cream knit cardigan, innocent angelic smile with a tiny mischievous glint, pure and lovely, height 160cm, slim"
+   "look": "Korean young woman, sweet 'first love' K-pop visual, soft heart-shaped face, big round doe eyes with aegyo-sal, small lips, long light-honey-brown hair in soft loose waves with see-through bangs, very subtle natural pink blush and soft pink lips, cream knit cardigan, innocent angelic smile with a tiny mischievous glint, pure and lovely, body: 160cm, slim and delicate"
   },
   {
    "id": "mio",
    "name": "MIO",
    "ko": "미오",
    "role": "보컬 · 오사카 19세",
-   "look": "Japanese young woman, cute playful K-pop vocalist visual, small round baby face, droopy puppy eyes that crescent when smiling, button nose, glossy black short bob with full blunt bangs, barely-there natural makeup with soft brown eyes, no colored eyeshadow, pastel yellow hoodie, big cheerful laugh with scrunched eyes, warm comic energy, height 154cm, the most petite"
+   "look": "Japanese young woman, cute playful K-pop vocalist visual, small round baby face, droopy puppy eyes that crescent when smiling, button nose, glossy black short bob with full blunt bangs, barely-there natural makeup with soft brown eyes, no colored eyeshadow, pastel yellow hoodie, big cheerful laugh with scrunched eyes, warm comic energy, body: 154cm, petite and small-framed but well-proportioned"
   },
   {
    "id": "skye",
    "name": "SKYE",
    "ko": "스카이",
    "role": "막내 · 래퍼 · LA 17세",
-   "look": "Korean-American young woman from LA, cool hip-hop K-pop rapper maknae visual, defined V-line jaw, sharp bright monolid eyes with a little winged liner, high sleek ash-blonde ponytail with darker roots, small silver ear cuffs, neutral bronze makeup, navy varsity jacket, cheeky one-sided smirk, youthful and confident, height 171cm, the tallest, long legs"
+   "look": "Korean-American young woman from LA, cool hip-hop K-pop rapper maknae visual, defined V-line jaw, sharp bright monolid eyes with a little winged liner, high sleek ash-blonde ponytail with darker roots, small silver ear cuffs, neutral bronze makeup, navy varsity jacket, cheeky one-sided smirk, youthful and confident, body: tall 171cm with the longest legs, model-like"
   }
  ],
  "per_member": 1,
@@ -60,5 +60,7 @@
   "serin",
   "danbi",
   "mio"
- ]
+ ],
+ "width": 768,
+ "height": 1344
 }

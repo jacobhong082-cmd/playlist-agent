@@ -87,6 +87,7 @@ def _draw(model: str, prompt: str, seed: int, steps: int) -> bytes:
         return _gemini(prompt)
     url, key = os.environ["IMG_URL"].rstrip("/"), os.environ["IMG_KEY"]
     body = json.dumps({"prompt": prompt, "seed": seed, "model": model,
+                       "width": CFG.get("width", 1024), "height": CFG.get("height", 1024),
                        **({"steps": steps} if steps else {})}).encode()
     last = ""
     for i in range(3):
