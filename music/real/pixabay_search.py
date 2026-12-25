@@ -4,6 +4,7 @@
 import json, os, sys, urllib.parse, urllib.request
 from pathlib import Path
 
+UA = {"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36", "Accept": "application/json"}
 KEY = os.environ.get("PIXABAY_API_KEY", "").strip()
 out_dir = Path(sys.argv[1]); (out_dir / "pix").mkdir(parents=True, exist_ok=True)
 found, seen = {}, set()
@@ -15,9 +16,9 @@ for q in sys.argv[2:]:
     u = "https://pixabay.com/api/videos/?" + urllib.parse.urlencode(
         {"key": KEY, "q": q, "per_page": 50, "safesearch": "true", "min_width": 1920})
     try:
-        j = json.load(urllib.request.urlopen(u, timeout=60))
+        j = json.load(urllib.request.urlopen(urllib.request.Request(u, headers=UA), timeout=60))
     except Exception as e:
-        print(q, "FAIL", e, file=sys.stderr); found[q] = []; continue
+        print(q, "FAIL", e, getattr(e, "read", lambda: b"")()[:200], file=sys.stderr); found[q] = []; continue
     rows = []
     for h in j.get("hits", []):
         v = h["videos"].get("large") or h["videos"].get("medium") or {}
@@ -27,7 +28,7 @@ for q in sys.argv[2:]:
         if h["id"] not in seen and v.get("thumbnail"):
             seen.add(h["id"])
             try:
-                urllib.request.urlretrieve(v["thumbnail"], out_dir / "pix" / f"px{h['id']}.jpg")
+                (out_dir / "pix" / f"px{h['id']}.jpg").write_bytes(urllib.request.urlopen(urllib.request.Request(v["thumbnail"], headers=UA), timeout=60).read())
             except Exception:
                 pass
     found[q] = rows
