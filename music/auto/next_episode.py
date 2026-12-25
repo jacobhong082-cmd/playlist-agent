@@ -185,6 +185,18 @@ def main():
 
     pool = json.load(open(AUTO / "clips.json"))["clips"]  # {tag: [clip ids]}
     used = Counter(s.get("clip") for e in old for s in e["songs"])
+    # 예전 회차에 한 번이라도 쓴 장면·썸네일은 다시 안 씀 (Jacob 12/25 "사용했던 썸네일과 이미지는 중복으로 쓰지 않게 해줘")
+    old_clips = set(used) | {e.get("thumb_clip") for e in old}
+    pool = {t: [c for c in v if c not in old_clips] for t, v in pool.items()}
+    fresh = {c for t in th["tags"] for c in pool.get(t, [])}
+    need = max(6, n_songs // 4)  # 1시간 6개, 3시간 16개 이상
+    if len(fresh) < need:
+        Path("skip_reason.txt").write_text(
+            f"{th['key']} 주제에 아직 안 쓴 장면이 {len(fresh)}개뿐이라 이번 회차는 건너뛰었어요 "
+            f"(최소 {need}개 필요, {need - len(fresh)}개 부족). 새 장면을 추가해야 해요.")
+        print(f"not enough fresh clips: {len(fresh)}/{need}", file=sys.stderr)
+        print("")
+        return
     taken = set()
 
     def pick(tag):
