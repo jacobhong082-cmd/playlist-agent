@@ -7,184 +7,128 @@
   "videoCount": "4"
  },
  "per_video": {
-  "status": 403,
+  "status": 200,
   "body": {
-   "error": {
-    "code": 403,
-    "message": "YouTube Analytics API has not been used in project 719535511248 before or it is disabled. Enable it by visiting https://console.developers.google.com/apis/api/youtubeanalytics.googleapis.com/overview?project=719535511248 then retry. If you enabled this API recently, wait a few minutes for the action to propagate to our systems and retry.",
-    "errors": [
-     {
-      "message": "YouTube Analytics API has not been used in project 719535511248 before or it is disabled. Enable it by visiting https://console.developers.google.com/apis/api/youtubeanalytics.googleapis.com/overview?project=719535511248 then retry. If you enabled this API recently, wait a few minutes for the action to propagate to our systems and retry.",
-      "domain": "usageLimits",
-      "reason": "accessNotConfigured",
-      "extendedHelp": "https://console.developers.google.com"
-     }
-    ],
-    "status": "PERMISSION_DENIED",
-    "details": [
-     {
-      "@type": "type.googleapis.com/google.rpc.ErrorInfo",
-      "reason": "SERVICE_DISABLED",
-      "domain": "googleapis.com",
-      "metadata": {
-       "activationUrl": "https://console.developers.google.com/apis/api/youtubeanalytics.googleapis.com/overview?project=719535511248",
-       "service": "youtubeanalytics.googleapis.com",
-       "consumer": "projects/719535511248",
-       "serviceTitle": "YouTube Analytics API",
-       "containerInfo": "719535511248"
-      }
-     },
-     {
-      "@type": "type.googleapis.com/google.rpc.LocalizedMessage",
-      "locale": "en-US",
-      "message": "YouTube Analytics API has not been used in project 719535511248 before or it is disabled. Enable it by visiting https://console.developers.google.com/apis/api/youtubeanalytics.googleapis.com/overview?project=719535511248 then retry. If you enabled this API recently, wait a few minutes for the action to propagate to our systems and retry."
-     },
-     {
-      "@type": "type.googleapis.com/google.rpc.Help",
-      "links": [
-       {
-        "description": "Google developers console API activation",
-        "url": "https://console.developers.google.com/apis/api/youtubeanalytics.googleapis.com/overview?project=719535511248"
-       }
-      ]
-     }
+   "kind": "youtubeAnalytics#resultTable",
+   "columnHeaders": [
+    {
+     "name": "video",
+     "columnType": "DIMENSION",
+     "dataType": "STRING"
+    },
+    {
+     "name": "views",
+     "columnType": "METRIC",
+     "dataType": "INTEGER"
+    },
+    {
+     "name": "estimatedMinutesWatched",
+     "columnType": "METRIC",
+     "dataType": "INTEGER"
+    },
+    {
+     "name": "averageViewDuration",
+     "columnType": "METRIC",
+     "dataType": "INTEGER"
+    },
+    {
+     "name": "averageViewPercentage",
+     "columnType": "METRIC",
+     "dataType": "FLOAT"
+    },
+    {
+     "name": "subscribersGained",
+     "columnType": "METRIC",
+     "dataType": "INTEGER"
+    }
+   ],
+   "rows": [
+    [
+     "SdvhzetvJgw",
+     1,
+     0,
+     8,
+     0.25,
+     0
     ]
-   }
+   ]
   }
  },
  "traffic": {
-  "status": 403,
+  "status": 200,
   "body": {
-   "error": {
-    "code": 403,
-    "message": "YouTube Analytics API has not been used in project 719535511248 before or it is disabled. Enable it by visiting https://console.developers.google.com/apis/api/youtubeanalytics.googleapis.com/overview?project=719535511248 then retry. If you enabled this API recently, wait a few minutes for the action to propagate to our systems and retry.",
-    "errors": [
-     {
-      "message": "YouTube Analytics API has not been used in project 719535511248 before or it is disabled. Enable it by visiting https://console.developers.google.com/apis/api/youtubeanalytics.googleapis.com/overview?project=719535511248 then retry. If you enabled this API recently, wait a few minutes for the action to propagate to our systems and retry.",
-      "domain": "usageLimits",
-      "reason": "accessNotConfigured",
-      "extendedHelp": "https://console.developers.google.com"
-     }
+   "kind": "youtubeAnalytics#resultTable",
+   "columnHeaders": [
+    {
+     "name": "insightTrafficSourceType",
+     "columnType": "DIMENSION",
+     "dataType": "STRING"
+    },
+    {
+     "name": "views",
+     "columnType": "METRIC",
+     "dataType": "INTEGER"
+    },
+    {
+     "name": "estimatedMinutesWatched",
+     "columnType": "METRIC",
+     "dataType": "INTEGER"
+    }
+   ],
+   "rows": [
+    [
+     "RELATED_VIDEO",
+     13,
+     6
     ],
-    "status": "PERMISSION_DENIED",
-    "details": [
-     {
-      "@type": "type.googleapis.com/google.rpc.ErrorInfo",
-      "reason": "SERVICE_DISABLED",
-      "domain": "googleapis.com",
-      "metadata": {
-       "consumer": "projects/719535511248",
-       "containerInfo": "719535511248",
-       "service": "youtubeanalytics.googleapis.com",
-       "serviceTitle": "YouTube Analytics API",
-       "activationUrl": "https://console.developers.google.com/apis/api/youtubeanalytics.googleapis.com/overview?project=719535511248"
-      }
-     },
-     {
-      "@type": "type.googleapis.com/google.rpc.LocalizedMessage",
-      "locale": "en-US",
-      "message": "YouTube Analytics API has not been used in project 719535511248 before or it is disabled. Enable it by visiting https://console.developers.google.com/apis/api/youtubeanalytics.googleapis.com/overview?project=719535511248 then retry. If you enabled this API recently, wait a few minutes for the action to propagate to our systems and retry."
-     },
-     {
-      "@type": "type.googleapis.com/google.rpc.Help",
-      "links": [
-       {
-        "description": "Google developers console API activation",
-        "url": "https://console.developers.google.com/apis/api/youtubeanalytics.googleapis.com/overview?project=719535511248"
-       }
-      ]
-     }
+    [
+     "YT_CHANNEL",
+     7,
+     6
+    ],
+    [
+     "NO_LINK_OTHER",
+     1,
+     0
+    ],
+    [
+     "EXT_URL",
+     1,
+     0
     ]
-   }
+   ]
   }
  },
  "country": {
-  "status": 403,
+  "status": 200,
   "body": {
-   "error": {
-    "code": 403,
-    "message": "YouTube Analytics API has not been used in project 719535511248 before or it is disabled. Enable it by visiting https://console.developers.google.com/apis/api/youtubeanalytics.googleapis.com/overview?project=719535511248 then retry. If you enabled this API recently, wait a few minutes for the action to propagate to our systems and retry.",
-    "errors": [
-     {
-      "message": "YouTube Analytics API has not been used in project 719535511248 before or it is disabled. Enable it by visiting https://console.developers.google.com/apis/api/youtubeanalytics.googleapis.com/overview?project=719535511248 then retry. If you enabled this API recently, wait a few minutes for the action to propagate to our systems and retry.",
-      "domain": "usageLimits",
-      "reason": "accessNotConfigured",
-      "extendedHelp": "https://console.developers.google.com"
-     }
-    ],
-    "status": "PERMISSION_DENIED",
-    "details": [
-     {
-      "@type": "type.googleapis.com/google.rpc.ErrorInfo",
-      "reason": "SERVICE_DISABLED",
-      "domain": "googleapis.com",
-      "metadata": {
-       "containerInfo": "719535511248",
-       "consumer": "projects/719535511248",
-       "serviceTitle": "YouTube Analytics API",
-       "activationUrl": "https://console.developers.google.com/apis/api/youtubeanalytics.googleapis.com/overview?project=719535511248",
-       "service": "youtubeanalytics.googleapis.com"
-      }
-     },
-     {
-      "@type": "type.googleapis.com/google.rpc.LocalizedMessage",
-      "locale": "en-US",
-      "message": "YouTube Analytics API has not been used in project 719535511248 before or it is disabled. Enable it by visiting https://console.developers.google.com/apis/api/youtubeanalytics.googleapis.com/overview?project=719535511248 then retry. If you enabled this API recently, wait a few minutes for the action to propagate to our systems and retry."
-     },
-     {
-      "@type": "type.googleapis.com/google.rpc.Help",
-      "links": [
-       {
-        "description": "Google developers console API activation",
-        "url": "https://console.developers.google.com/apis/api/youtubeanalytics.googleapis.com/overview?project=719535511248"
-       }
-      ]
-     }
-    ]
-   }
+   "kind": "youtubeAnalytics#resultTable",
+   "columnHeaders": [
+    {
+     "name": "country",
+     "columnType": "DIMENSION",
+     "dataType": "STRING"
+    },
+    {
+     "name": "views",
+     "columnType": "METRIC",
+     "dataType": "INTEGER"
+    }
+   ],
+   "rows": []
   }
  },
  "impressions": {
-  "status": 403,
+  "status": 400,
   "body": {
    "error": {
-    "code": 403,
-    "message": "YouTube Analytics API has not been used in project 719535511248 before or it is disabled. Enable it by visiting https://console.developers.google.com/apis/api/youtubeanalytics.googleapis.com/overview?project=719535511248 then retry. If you enabled this API recently, wait a few minutes for the action to propagate to our systems and retry.",
+    "code": 400,
+    "message": "Unknown identifier (impressions) given in field parameters.metrics.",
     "errors": [
      {
-      "message": "YouTube Analytics API has not been used in project 719535511248 before or it is disabled. Enable it by visiting https://console.developers.google.com/apis/api/youtubeanalytics.googleapis.com/overview?project=719535511248 then retry. If you enabled this API recently, wait a few minutes for the action to propagate to our systems and retry.",
-      "domain": "usageLimits",
-      "reason": "accessNotConfigured",
-      "extendedHelp": "https://console.developers.google.com"
-     }
-    ],
-    "status": "PERMISSION_DENIED",
-    "details": [
-     {
-      "@type": "type.googleapis.com/google.rpc.ErrorInfo",
-      "reason": "SERVICE_DISABLED",
-      "domain": "googleapis.com",
-      "metadata": {
-       "containerInfo": "719535511248",
-       "activationUrl": "https://console.developers.google.com/apis/api/youtubeanalytics.googleapis.com/overview?project=719535511248",
-       "serviceTitle": "YouTube Analytics API",
-       "consumer": "projects/719535511248",
-       "service": "youtubeanalytics.googleapis.com"
-      }
-     },
-     {
-      "@type": "type.googleapis.com/google.rpc.LocalizedMessage",
-      "locale": "en-US",
-      "message": "YouTube Analytics API has not been used in project 719535511248 before or it is disabled. Enable it by visiting https://console.developers.google.com/apis/api/youtubeanalytics.googleapis.com/overview?project=719535511248 then retry. If you enabled this API recently, wait a few minutes for the action to propagate to our systems and retry."
-     },
-     {
-      "@type": "type.googleapis.com/google.rpc.Help",
-      "links": [
-       {
-        "description": "Google developers console API activation",
-        "url": "https://console.developers.google.com/apis/api/youtubeanalytics.googleapis.com/overview?project=719535511248"
-       }
-      ]
+      "message": "Unknown identifier (impressions) given in field parameters.metrics.",
+      "domain": "global",
+      "reason": "invalid"
      }
     ]
    }
@@ -195,7 +139,7 @@
    "q": "christmas jazz cafe",
    "title": "Winter Fireplace ❄️🔥 Relaxing Christmas Jazz & Crackling Fire Sounds for a Cozy Snowy Night",
    "published": "2026-11-24",
-   "views": 2419533,
+   "views": 2420704,
    "duration": "PT3H11S",
    "channel": "Amber Fireplace Jazz",
    "subs": 2360,
@@ -206,8 +150,19 @@
    "q": "christmas jazz cafe",
    "title": "Framed TV Christmas Art | Christmas on Trolly Lane (The Original) | Vintage Jazz Ambience",
    "published": "2026-11-28",
-   "views": 2497257,
+   "views": 2498330,
    "duration": "PT3H58S",
+   "channel": "Bramble & Melody",
+   "subs": 25200,
+   "channel_videos": 54,
+   "channel_since": "2026-09-23"
+  },
+  {
+   "q": "christmas jazz cafe",
+   "title": "Framed TV Christmas Art | Christmas in the Village | Vintage Jazz",
+   "published": "2026-11-22",
+   "views": 2490506,
+   "duration": "PT3H30M11S",
    "channel": "Bramble & Melody",
    "subs": 25200,
    "channel_videos": 54,
@@ -226,20 +181,9 @@
   },
   {
    "q": "christmas jazz cafe",
-   "title": "Framed TV Christmas Art | Christmas in the Village | Vintage Jazz",
-   "published": "2026-11-22",
-   "views": 2487506,
-   "duration": "PT3H30M11S",
-   "channel": "Bramble & Melody",
-   "subs": 25200,
-   "channel_videos": 54,
-   "channel_since": "2026-09-23"
-  },
-  {
-   "q": "christmas jazz cafe",
    "title": "【あつ森BGM】おうちで過ごすクリスマス🎄Cozy Christmas Jazz & 暖炉の焚き火の環境音｜作業・勉強・リラックス用【ACNH】",
    "published": "2026-11-20",
-   "views": 2100528,
+   "views": 2100852,
    "duration": "PT3H4M33S",
    "channel": "Chill Mori BGM",
    "subs": 40500,
@@ -261,7 +205,7 @@
    "q": "christmas jazz cafe",
    "title": "Quiet Christmas Street Wrapped in Golden Lights 🎄 Cozy Winter Jazz & Peaceful Winter Nights ✨",
    "published": "2026-12-05",
-   "views": 1645451,
+   "views": 1645708,
    "duration": "PT3H20M55S",
    "channel": "Positive Jazz Music ",
    "subs": 61700,
@@ -272,7 +216,7 @@
    "q": "christmas jazz cafe",
    "title": "Cozy Winter Coffee Shop Jazz Music | Relaxing Piano Jazz & Warm Cafe Ambience For Studying",
    "published": "2026-11-25",
-   "views": 1131781,
+   "views": 1131815,
    "duration": "PT2H1M42S",
    "channel": "Warm Cup Jazz",
    "subs": 3640,
@@ -283,7 +227,7 @@
    "q": "christmas jazz cafe",
    "title": "Playlist | Christmas in New York, Vintage Jazz to Set the Mood | Christmas Jazz · Vintage Jazz",
    "published": "2026-11-30",
-   "views": 755115,
+   "views": 755270,
    "duration": "PT2H26M7S",
    "channel": "VELNOVE",
    "subs": 5040,
@@ -294,7 +238,7 @@
    "q": "christmas jazz cafe",
    "title": "Magical Christmas Ambience in a Winter Town ❄️ Sweet Jazz & Cozy Library Cafe for Happy Holidays 🎄",
    "published": "2026-12-04",
-   "views": 961697,
+   "views": 962407,
    "duration": "PT3H23M57S",
    "channel": "Positive Jazz Music ",
    "subs": 61700,
@@ -305,7 +249,7 @@
    "q": "christmas jazz cafe",
    "title": "Cozy Winter Coffee Shop Jazz | Relaxing Winter Jazz Piano & Warm Coffee Ambience For Work And Focus",
    "published": "2026-12-02",
-   "views": 622062,
+   "views": 622076,
    "duration": "PT2H4M26S",
    "channel": "Warm Cup Jazz",
    "subs": 3640,
@@ -316,7 +260,7 @@
    "q": "christmas jazz cafe",
    "title": "When the Winter Town Falls Asleep 🎄 Cozy Winter Jazz, Glowing Lights & Peaceful Christmas Nights ✨",
    "published": "2026-12-03",
-   "views": 740559,
+   "views": 740600,
    "duration": "PT3H26M40S",
    "channel": "Positive Jazz Music ",
    "subs": 61700,
@@ -327,7 +271,7 @@
    "q": "christmas jazz cafe",
    "title": "Magical Christmas Eve in New York ❄️ Relaxing Vintage Vocal Jazz [4K]",
    "published": "2026-12-11",
-   "views": 741067,
+   "views": 741128,
    "duration": "PT1H2M49S",
    "channel": "New York Visuals",
    "subs": 2970,
@@ -338,7 +282,7 @@
    "q": "christmas jazz cafe",
    "title": "A Charlie Brown Christmas Jazz | Vince Guaraldi, Linus and Lucy, Skating | 3 Hours",
    "published": "2026-11-21",
-   "views": 618989,
+   "views": 619184,
    "duration": "PT3H25S",
    "channel": "Jazzeau",
    "subs": 5500,
@@ -349,7 +293,7 @@
    "q": "christmas jazz cafe",
    "title": "Christmas Coffee Shop Lo-Fi Ambience | Winter Holiday Fireplace for Reading & Relaxing | 4K No AI",
    "published": "2026-12-01",
-   "views": 610100,
+   "views": 610199,
    "duration": "PT4H1S",
    "channel": "Midnight Blue Hollow",
    "subs": 74700,
@@ -360,7 +304,7 @@
    "q": "christmas jazz cafe",
    "title": "Snoopy’s Peaceful Christmas Snow Ride ❄️Relaxing Christmas Jazz for Stress Relief & Peaceful Moments",
    "published": "2026-11-25",
-   "views": 546917,
+   "views": 546999,
    "duration": "PT3H26S",
    "channel": "Snoopy On Vinyl",
    "subs": 1830,
@@ -371,7 +315,7 @@
    "q": "christmas jazz cafe",
    "title": "Christmas at the Train Station Cafe [NO AI] ~ Cozy Christmas Jazz Ambience with a Crackling Fire",
    "published": "2026-12-03",
-   "views": 600764,
+   "views": 600953,
    "duration": "PT8H20S",
    "channel": "Calmed By Nature",
    "subs": 788000,
@@ -382,7 +326,7 @@
    "q": "christmas jazz cafe",
    "title": "Christmas Cafe Ambience☕🎄Smooth Jazz Piano & Christmas Bossa Nova Instrumental for Holiday Vibes",
    "published": "2026-11-24",
-   "views": 502806,
+   "views": 502882,
    "duration": "PT3H14M39S",
    "channel": "Bossa Cozy Moments",
    "subs": 3860,
@@ -393,7 +337,7 @@
    "q": "christmas jazz cafe",
    "title": "첫눈이 내려앉은 파리의 창가, 고요히 번지는 크리스마스 재즈 | Christmas Vintage Jazz Playlist",
    "published": "2026-11-23",
-   "views": 527266,
+   "views": 527306,
    "duration": "PT3H2M3S",
    "channel": "Brewlyst",
    "subs": 14600,
@@ -404,7 +348,7 @@
    "q": "christmas jazz cafe",
    "title": "Strolling Through a Quiet Winter Night Street ❄️ Cozy Winter Jazz & Peaceful Christmas Ambience 🎄",
    "published": "2026-11-24",
-   "views": 541847,
+   "views": 541874,
    "duration": "PT3H24M4S",
    "channel": "Positive Jazz Music ",
    "subs": 61700,
@@ -415,7 +359,7 @@
    "q": "christmas jazz cafe",
    "title": "Relaxing Christmas Coffee Jazz 🎄Smooth Holiday Piano Jazz & Sweet Bossa Nova for a Cozy Winter Night",
    "published": "2026-11-21",
-   "views": 366193,
+   "views": 366544,
    "duration": "PT4H2M1S",
    "channel": "Coffee Glow Jazz",
    "subs": 1610,
@@ -426,7 +370,7 @@
    "q": "christmas jazz cafe",
    "title": "Winter Fireplace ❄️🔥 Relaxing Christmas Jazz & Crackling Fire Sounds for a Peaceful Snowy Night",
    "published": "2026-12-03",
-   "views": 363899,
+   "views": 363935,
    "duration": "PT3H6M57S",
    "channel": "Amber Fireplace Jazz",
    "subs": 2360,
@@ -437,7 +381,7 @@
    "q": "christmas jazz cafe",
    "title": "Christmas Fireplace Jazz Music ⛄ Relaxing Piano Jazz & Crackling Fire for Cozy Winter Nights",
    "published": "2026-12-01",
-   "views": 415439,
+   "views": 415643,
    "duration": "PT2H30M7S",
    "channel": "Golden Hour Jazz ",
    "subs": 31700,
@@ -448,7 +392,7 @@
    "q": "christmas jazz cafe",
    "title": "Snowy Ambience on a Winter Night Street ❄️ Exquisite Jazz, Christmas Lights & Cozy Coffee Shop ☃️",
    "published": "2026-11-30",
-   "views": 342058,
+   "views": 342200,
    "duration": "PT11H54M56S",
    "channel": "Positive Jazz Music ",
    "subs": 61700,
@@ -459,7 +403,7 @@
    "q": "christmas jazz cafe",
    "title": "Not Your Average Christmas Jazz ✨ Groovy Tunes & Warm Vibes  - One Hour Vinyl Session",
    "published": "2026-11-28",
-   "views": 454469,
+   "views": 454591,
    "duration": "PT1H6M50S",
    "channel": "ELIJAZZ",
    "subs": 13800,
@@ -470,7 +414,7 @@
    "q": "seoul night jazz",
    "title": "Seoul Drive 🎧 12 Hours - Calm Lo-fi Chill Beats | Relaxing Work, Study",
    "published": "2026-11-29",
-   "views": 13818,
+   "views": 13829,
    "duration": "PT11H59M32S",
    "channel": "Seoul Drive",
    "subs": 20700,
@@ -646,7 +590,7 @@
    "q": "seoul night jazz",
    "title": "𝑃𝐿𝐴𝑌𝐿𝐼𝑆𝑇 | A Peaceful Snowy Christmas Evening in Seoul | Christmas Jazz",
    "published": "2026-12-05",
-   "views": 204,
+   "views": 205,
    "duration": "PT2H42M14S",
    "channel": "ChristMas Music",
    "subs": 5,
@@ -745,7 +689,7 @@
    "q": "cozy coffee shop jazz",
    "title": "Winter Fireplace ❄️🔥 Relaxing Christmas Jazz & Crackling Fire Sounds for a Cozy Snowy Night",
    "published": "2026-11-24",
-   "views": 2419533,
+   "views": 2420704,
    "duration": "PT3H11S",
    "channel": "Amber Fireplace Jazz",
    "subs": 2360,
@@ -767,7 +711,7 @@
    "q": "cozy coffee shop jazz",
    "title": "【あつ森BGM】おうちで過ごすクリスマス🎄Cozy Christmas Jazz & 暖炉の焚き火の環境音｜作業・勉強・リラックス用【ACNH】",
    "published": "2026-11-20",
-   "views": 2100528,
+   "views": 2100852,
    "duration": "PT3H4M33S",
    "channel": "Chill Mori BGM",
    "subs": 40500,
@@ -811,7 +755,7 @@
    "q": "cozy coffee shop jazz",
    "title": "Quiet Christmas Street Wrapped in Golden Lights 🎄 Cozy Winter Jazz & Peaceful Winter Nights ✨",
    "published": "2026-12-05",
-   "views": 1645451,
+   "views": 1645708,
    "duration": "PT3H20M55S",
    "channel": "Positive Jazz Music ",
    "subs": 61700,
@@ -822,7 +766,7 @@
    "q": "cozy coffee shop jazz",
    "title": "Cozy Winter Coffee Shop Jazz Music | Relaxing Piano Jazz & Warm Cafe Ambience For Studying",
    "published": "2026-11-25",
-   "views": 1131781,
+   "views": 1131815,
    "duration": "PT2H1M42S",
    "channel": "Warm Cup Jazz",
    "subs": 3640,
@@ -833,7 +777,7 @@
    "q": "cozy coffee shop jazz",
    "title": "A Snowy Night at the Grinch's House | Oldies Playing in Another Room & Cozy Fireplace",
    "published": "2026-12-05",
-   "views": 961439,
+   "views": 962032,
    "duration": "PT3H1M23S",
    "channel": "Vintage Corner",
    "subs": 1930,
@@ -844,7 +788,7 @@
    "q": "cozy coffee shop jazz",
    "title": "Morning Jazz House | Soul Grooves for Bright Easy Days",
    "published": "2026-12-09",
-   "views": 1306921,
+   "views": 1307029,
    "duration": "PT1H1M14S",
    "channel": "pan haus",
    "subs": 18500,
@@ -855,7 +799,7 @@
    "q": "cozy coffee shop jazz",
    "title": "Magical Christmas Ambience in a Winter Town ❄️ Sweet Jazz & Cozy Library Cafe for Happy Holidays 🎄",
    "published": "2026-12-04",
-   "views": 961697,
+   "views": 962407,
    "duration": "PT3H23M57S",
    "channel": "Positive Jazz Music ",
    "subs": 61700,
@@ -866,7 +810,7 @@
    "q": "cozy coffee shop jazz",
    "title": "Cozy Winter Coffee Shop Jazz | Relaxing Winter Jazz Piano & Warm Coffee Ambience For Work And Focus",
    "published": "2026-12-02",
-   "views": 622062,
+   "views": 622076,
    "duration": "PT2H4M26S",
    "channel": "Warm Cup Jazz",
    "subs": 3640,
@@ -877,7 +821,7 @@
    "q": "cozy coffee shop jazz",
    "title": "Christmas Coffee Shop Lo-Fi Ambience | Winter Holiday Fireplace for Reading & Relaxing | 4K No AI",
    "published": "2026-12-01",
-   "views": 610100,
+   "views": 610199,
    "duration": "PT4H1S",
    "channel": "Midnight Blue Hollow",
    "subs": 74700,
@@ -888,7 +832,7 @@
    "q": "cozy coffee shop jazz",
    "title": "Christmas at the Train Station Cafe [NO AI] ~ Cozy Christmas Jazz Ambience with a Crackling Fire",
    "published": "2026-12-03",
-   "views": 600764,
+   "views": 600953,
    "duration": "PT8H20S",
    "channel": "Calmed By Nature",
    "subs": 788000,
@@ -899,7 +843,7 @@
    "q": "cozy coffee shop jazz",
    "title": "Christmas Cafe Ambience☕🎄Smooth Jazz Piano & Christmas Bossa Nova Instrumental for Holiday Vibes",
    "published": "2026-11-24",
-   "views": 502806,
+   "views": 502882,
    "duration": "PT3H14M39S",
    "channel": "Bossa Cozy Moments",
    "subs": 3860,
@@ -910,7 +854,7 @@
    "q": "cozy coffee shop jazz",
    "title": "Strolling Through a Quiet Winter Night Street ❄️ Cozy Winter Jazz & Peaceful Christmas Ambience 🎄",
    "published": "2026-11-24",
-   "views": 541847,
+   "views": 541874,
    "duration": "PT3H24M4S",
    "channel": "Positive Jazz Music ",
    "subs": 61700,
@@ -921,7 +865,7 @@
    "q": "cozy coffee shop jazz",
    "title": "Home Alone Christmas Ambience | 90s Nostalgic Christmas Music for Relaxing and Studying | 4K No AI",
    "published": "2026-11-22",
-   "views": 534113,
+   "views": 534286,
    "duration": "PT4H1M1S",
    "channel": "Midnight Blue Hollow",
    "subs": 74700,
@@ -932,7 +876,7 @@
    "q": "cozy coffee shop jazz",
    "title": "Relaxing Christmas Coffee Jazz 🎄Smooth Holiday Piano Jazz & Sweet Bossa Nova for a Cozy Winter Night",
    "published": "2026-11-21",
-   "views": 366193,
+   "views": 366544,
    "duration": "PT4H2M1S",
    "channel": "Coffee Glow Jazz",
    "subs": 1610,
@@ -943,7 +887,7 @@
    "q": "cozy coffee shop jazz",
    "title": "(NO MID - ROLL ADS) An Enchanting Christmas Eve at a Snowy Bakery🎄Soft Jazz & Cozy Holiday Ambience",
    "published": "2026-12-03",
-   "views": 415724,
+   "views": 415782,
    "duration": "PT4H20M52S",
    "channel": "Cozy Jazz Village",
    "subs": 2080,
@@ -954,7 +898,7 @@
    "q": "cozy coffee shop jazz",
    "title": "Winter Fireplace ❄️🔥 Relaxing Christmas Jazz & Crackling Fire Sounds for a Peaceful Snowy Night",
    "published": "2026-12-03",
-   "views": 363899,
+   "views": 363935,
    "duration": "PT3H6M57S",
    "channel": "Amber Fireplace Jazz",
    "subs": 2360,
@@ -965,7 +909,7 @@
    "q": "cozy coffee shop jazz",
    "title": "Jazz House Mix | The Perfect Vibe for Your Morning Coffee",
    "published": "2026-11-25",
-   "views": 321092,
+   "views": 321114,
    "duration": "PT1H3M15S",
    "channel": "pan haus",
    "subs": 18500,
@@ -976,7 +920,7 @@
    "q": "cozy coffee shop jazz",
    "title": "Snowy Ambience on a Winter Night Street ❄️ Exquisite Jazz, Christmas Lights & Cozy Coffee Shop ☃️",
    "published": "2026-11-30",
-   "views": 342058,
+   "views": 342200,
    "duration": "PT11H54M56S",
    "channel": "Positive Jazz Music ",
    "subs": 61700,
@@ -987,7 +931,7 @@
    "q": "cozy coffee shop jazz",
    "title": "A Cozy December Christmas with Snoopy ☕ Soft Jazz Music for Stress Relief & Relaxation",
    "published": "2026-12-01",
-   "views": 283070,
+   "views": 283156,
    "duration": "PT3H3M23S",
    "channel": "Chill Jazzz Corner",
    "subs": 9110,
@@ -1009,7 +953,7 @@
    "q": "cozy coffee shop jazz",
    "title": "Not Your Average Christmas Jazz ✨ Groovy Tunes & Warm Vibes  - One Hour Vinyl Session",
    "published": "2026-11-28",
-   "views": 454469,
+   "views": 454591,
    "duration": "PT1H6M50S",
    "channel": "ELIJAZZ",
    "subs": 13800,
@@ -1020,7 +964,7 @@
    "q": "night jazz whiskey",
    "title": "Late Night Whiskey Blues 🥃 Slow Blues for When You’re Alone & Need to Think",
    "published": "2026-11-28",
-   "views": 384611,
+   "views": 384753,
    "duration": "PT1H21M39S",
    "channel": "Dirty Hands",
    "subs": 1600,
@@ -1090,7 +1034,7 @@
    "duration": "PT1H51M12S",
    "channel": "Blended Blues FM",
    "subs": 10,
-   "channel_videos": 11,
+   "channel_videos": 10,
    "channel_since": "2026-11-26"
   },
   {
@@ -1218,7 +1162,7 @@
    "q": "night jazz whiskey",
    "title": "Whiskey Blues | Slow Blues Guitar And Smooth Whiskey Jazz For A Late Night At The Cigar Lounge",
    "published": "2026-12-14",
-   "views": 868,
+   "views": 869,
    "duration": "PT2H9M55S",
    "channel": "Old Whiskey Blues",
    "subs": 41500,
