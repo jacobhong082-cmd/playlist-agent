@@ -164,7 +164,8 @@ jobs:
         with:
           path: clips
           key: pexels-${{ hashFiles('music/real/library.json') }}
-      - name: 실사 영상 받기 (무료 Pexels)
+      - name: 실사 영상 받기 (무료 Pexels·Pixabay)
+        env: { PIXABAY_API_KEY: "${{ secrets.PIXABAY_API_KEY }}" }
         run: python music/real/fetch_clips.py music/episodes/$EP.json clips
       - name: 영상 만들기
         env:
