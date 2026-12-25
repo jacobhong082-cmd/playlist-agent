@@ -52,7 +52,7 @@ def draw(s):
 
 made = 0
 for s in CFG["scenes"]:
-    p = OUT / f"{s['id']}.jpg"
+    p = OUT / (f"{s['id']}_v{s['v']}.jpg" if s.get("v") else f"{s['id']}.jpg")
     if p.exists():
         continue
     try:
@@ -66,5 +66,5 @@ for s in CFG["scenes"]:
         print(f"  {s['id']} 참고 그림 대기"); continue
     p.write_bytes(img); made += 1
     print(f"  {s['id']} ✓")
-left = [s["id"] for s in CFG["scenes"] if not (OUT / f"{s['id']}.jpg").exists()]
+left = [s["id"] for s in CFG["scenes"] if not (OUT / (f"{s['id']}_v{s['v']}.jpg" if s.get("v") else f"{s['id']}.jpg")).exists()]
 print(f"이번에 {made}장, 남은 장면 {len(left)}: {left}")

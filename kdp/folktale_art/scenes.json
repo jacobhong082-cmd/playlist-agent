@@ -1,19 +1,117 @@
 {
-  "style": "Children's picture book illustration, soft watercolor and gouache, warm pastel palette, gentle golden light, cute rounded characters, Joseon-era Korean village, same art style as the reference images. No text, no letters, no watermark.",
-  "scenes": [
-    {"id": "tiger1", "refs": ["snail1"], "prompt": "A small Korean village of thatched-roof houses on a snowy winter night, soft snow falling, warm yellow light glowing through paper windows, strings of orange dried persimmons hanging under the eaves, a big round moon, snowy pine trees and mountains behind."},
-    {"id": "cow1", "refs": ["snail1", "shade1"], "prompt": "A lazy young man with a messy topknot in a rumpled light-green hanbok lies yawning on the wooden porch (maru) of a thatched-roof house on a sunny afternoon, while his hardworking mother in a beige hanbok sweeps the yard behind him. Chickens peck nearby, a persimmon tree, gentle green hills. Funny, warm mood."},
-    {"id": "shade2", "refs": ["shade1", "snail1"], "prompt": "Same two characters as the first reference: the greedy rich old man (gray topknot, black gat hat, white hanbok, folding fan) laughs as he takes five brass coins from the clever young man in a light-blue hanbok, under the big zelkova tree by the gate of a tiled-roof house, hot summer day."},
-    {"id": "shade3", "refs": ["shade1", "snail1"], "prompt": "Same two characters as the first reference: in the evening the long shadow of the big zelkova tree stretches across the yard and into the open door of the rich man's tiled-roof house; the clever young man in a light-blue hanbok sits happily inside the shadow on the wooden floor while the rich old man in white hanbok and black gat stares in shock. Orange sunset light."},
-    {"id": "shade4", "refs": ["shade1", "snail1"], "prompt": "Same young man in a light-blue hanbok as the first reference, now relaxing with happy villagers, children and grandparents in the cool shade of the big zelkova tree on a summer day, children playing, a dog napping, a watermelon cut on a straw mat. Joyful scene."},
-    {"id": "weaver2", "refs": ["weaver1", "snail1"], "prompt": "Same princess as the first reference: the weaver princess Jingnyeo in a flowing pale pink and lavender hanbok weaves shimmering rainbow-colored silk on a wooden loom in a palace among soft clouds in the sky kingdom, stars twinkling."},
-    {"id": "weaver3", "refs": ["weaver1", "snail1"], "prompt": "Same two characters as the first reference: the princess in pink and lavender hanbok stands on the left bank and the young herdsman in light-blue hanbok with his brown ox stands on the right bank of a wide, sparkling Milky Way river of stars in a deep blue night sky, reaching toward each other sadly, tears like little raindrops."},
-    {"id": "weaver4", "refs": ["weaver1", "snail1"], "prompt": "Same two characters as the first reference: hundreds of black-and-white magpies and crows join their wings to make a bridge across the starry Milky Way; the princess in pink and lavender hanbok and the herdsman in light-blue hanbok meet in the middle of the bird bridge and hold hands, happy, glowing night sky."},
-    {"id": "tiger2", "refs": ["tiger1", "snail1"], "prompt": "In the same snowy village as the first reference, a big orange tiger with round friendly cartoon eyes (cute, not scary) crouches outside the glowing paper window of a thatched-roof house, ears perked up, listening curiously. Dried persimmons hang under the eaves."},
-    {"id": "tiger3", "refs": ["tiger2", "tiger1"], "prompt": "Inside a cozy warm Korean room with paper windows and a floor cushion, a mother in a soft yellow hanbok smiles and gives a sweet orange dried persimmon to her baby, who stops crying and smiles. The shadow of a tiger's ears can be seen on the paper window. Warm lamp light."},
-    {"id": "tiger4", "refs": ["tiger2", "tiger1"], "prompt": "The same cute orange tiger runs away in panic through the snowy night toward the mountains, eyes wide and funny, while a startled thief in dark clothes clings to its back. Snow flying, moonlight, pine trees. Funny, not scary."},
-    {"id": "cow2", "refs": ["cow1", "snail1"], "prompt": "The same lazy young man in a light-green hanbok meets a mysterious smiling old man with a long white beard who is carving a funny wooden cow mask on a forest path; the old man holds the mask out to him. Dappled sunlight."},
-    {"id": "cow3", "refs": ["cow1", "snail1"], "prompt": "A brown cow with a sad funny face and a tiny topknot tuft of hair on its head pulls a wooden plow through a rice field, a farmer in a straw hat behind it, sweat drops, mountains in the background. The cow is clearly the lazy man transformed. Humorous."},
-    {"id": "cow4", "refs": ["cow1", "snail1"], "prompt": "The same young man in a light-green hanbok, now a hard worker, happily carries a big bundle of firewood home while his mother smiles at the gate of the thatched-roof house; a field of white radishes nearby, sunset light. Warm happy ending."}
-  ]
+ "style": "Children's picture book illustration, soft watercolor and gouache, warm pastel palette, gentle golden light, cute rounded characters, Joseon-era Korean village, same art style as the reference images. No text, no letters, no watermark.",
+ "scenes": [
+  {
+   "id": "tiger1",
+   "refs": [
+    "snail1"
+   ],
+   "prompt": "A small Korean village of thatched-roof houses on a snowy winter night, soft snow falling, warm yellow light glowing through paper windows, strings of orange dried persimmons hanging under the eaves, a big round moon, snowy pine trees and mountains behind."
+  },
+  {
+   "id": "cow1",
+   "refs": [
+    "snail1",
+    "shade1"
+   ],
+   "prompt": "A lazy young man with a messy topknot in a rumpled light-green hanbok lies yawning on the wooden porch (maru) of a thatched-roof house on a sunny afternoon, while his hardworking mother in a beige hanbok sweeps the yard behind him. Chickens peck nearby, a persimmon tree, gentle green hills. Funny, warm mood."
+  },
+  {
+   "id": "shade2",
+   "refs": [
+    "shade1",
+    "snail1"
+   ],
+   "prompt": "Same two characters as the first reference: the greedy rich old man (gray topknot, black gat hat, white hanbok, folding fan) laughs as he takes five brass coins from the clever young man in a light-blue hanbok, under the big zelkova tree by the gate of a tiled-roof house, hot summer day."
+  },
+  {
+   "id": "shade3",
+   "refs": [
+    "shade1",
+    "snail1"
+   ],
+   "prompt": "Same two characters as the first reference: in the evening the long shadow of the big zelkova tree stretches across the yard and into the open door of the rich man's tiled-roof house; the clever young man in a light-blue hanbok sits happily inside the shadow on the wooden floor while the rich old man in white hanbok and black gat stares in shock. Orange sunset light."
+  },
+  {
+   "id": "shade4",
+   "refs": [
+    "shade2",
+    "snail1"
+   ],
+   "prompt": "The clever young man in a light-blue hanbok with a topknot (same as the reference) relaxes and laughs with happy villagers, children and grandparents in the cool shade of the big zelkova tree on a summer day; children play, a dog naps, a cut watermelon on a straw mat. The rich old man is NOT in this picture: no old man in a black gat hat.",
+   "v": 2
+  },
+  {
+   "id": "weaver2",
+   "refs": [
+    "weaver1",
+    "snail1"
+   ],
+   "prompt": "Same princess as the first reference: the weaver princess Jingnyeo in a flowing pale pink and lavender hanbok weaves shimmering rainbow-colored silk on a wooden loom in a palace among soft clouds in the sky kingdom, stars twinkling."
+  },
+  {
+   "id": "weaver3",
+   "refs": [
+    "weaver1",
+    "snail1"
+   ],
+   "prompt": "Same two characters as the first reference: the princess in pink and lavender hanbok stands on the left bank and the young herdsman in light-blue hanbok with his brown ox stands on the right bank of a wide, sparkling Milky Way river of stars in a deep blue night sky, reaching toward each other sadly, tears like little raindrops."
+  },
+  {
+   "id": "weaver4",
+   "refs": [
+    "weaver1",
+    "snail1"
+   ],
+   "prompt": "Same two characters as the first reference: hundreds of black-and-white magpies and crows join their wings to make a bridge across the starry Milky Way; the princess in pink and lavender hanbok and the herdsman in light-blue hanbok meet in the middle of the bird bridge and hold hands, happy, glowing night sky."
+  },
+  {
+   "id": "tiger2",
+   "refs": [
+    "tiger1",
+    "snail1"
+   ],
+   "prompt": "In the same snowy village as the first reference, a big orange tiger with round friendly cartoon eyes (cute, not scary) crouches outside the glowing paper window of a thatched-roof house, ears perked up, listening curiously. Dried persimmons hang under the eaves."
+  },
+  {
+   "id": "tiger3",
+   "refs": [
+    "tiger2",
+    "tiger1"
+   ],
+   "prompt": "Inside a cozy warm Korean room with paper windows and a floor cushion, a mother in a soft yellow hanbok smiles and gives a sweet orange dried persimmon to her baby, who stops crying and smiles. The shadow of a tiger's ears can be seen on the paper window. Warm lamp light."
+  },
+  {
+   "id": "tiger4",
+   "refs": [
+    "tiger2",
+    "tiger1"
+   ],
+   "prompt": "The same cute orange tiger runs away in panic through the snowy night toward the mountains, eyes wide and funny, while a startled thief in dark clothes clings to its back. Snow flying, moonlight, pine trees. Funny, not scary."
+  },
+  {
+   "id": "cow2",
+   "refs": [
+    "cow1",
+    "snail1"
+   ],
+   "prompt": "The same lazy young man in a light-green hanbok meets a mysterious smiling old man with a long white beard who is carving a funny wooden cow mask on a forest path; the old man holds the mask out to him. Dappled sunlight."
+  },
+  {
+   "id": "cow3",
+   "refs": [
+    "cow1",
+    "snail1"
+   ],
+   "prompt": "A brown cow with a sad funny face and a tiny topknot tuft of hair on its head pulls a wooden plow through a rice field, a farmer in a straw hat behind it, sweat drops, mountains in the background. The cow is clearly the lazy man transformed. Humorous."
+  },
+  {
+   "id": "cow4",
+   "refs": [
+    "cow1",
+    "snail1"
+   ],
+   "prompt": "The same young man in a light-green hanbok, now a hard worker, happily carries a big bundle of firewood home while his mother smiles at the gate of the thatched-roof house; a field of white radishes nearby, sunset light. Warm happy ending."
+  }
+ ]
 }
