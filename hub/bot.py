@@ -252,7 +252,9 @@ def handle_callback(cb: dict) -> None:
             toast = None
             item = record_decision(key, choice)
             result = f"{label} · {kst(time.time())}"
-            if choice in DONE_CHOICES:
+            if item is None:  # 정리된 지난 카드 → 아무 작업도 시작하지 않음
+                result = f"⏭ 지난 카드라 처리하지 않았어요. 최신 카드에서 눌러 주세요 · {kst(time.time())}"
+            if choice in DONE_CHOICES and item is not None:
                 close_siblings(key, group_of(key, item))
             hrs = ((item or {}).get("snooze") or {}).get(choice)
             if hrs:
@@ -591,7 +593,10 @@ def main() -> None:
         else:
             sys.exit("목소리 만들기 실패")
         return
-    reask = [a.split("=", 1)[1] for a in sys.argv if a.startswith("--reask=") and a.split("=", 1)[1]]
+    close = [a.split("=", 1)[1] for a in sys.argv if a.startswith("--close=") and a.split("=", 1)[1]]
+    if close:  # "정리해줘": 지난 승인 카드를 목록에서 빼고 버튼을 지움 (새 메시지 없음)
+        s.close_pending(keys=[k.strip() for k in close[0].split(",") if k.strip()])
+        reask = [a.split("=", 1)[1] for a in sys.argv if a.startswith("--reask=") and a.split("=", 1)[1]]
     if reask:  # "다시 보내줘": 아직 안 누른 승인 요청을 새 메시지로 다시 보내고 바로 듣기 모드로
         for key in reask[0].split(","):
             key = key.strip()

@@ -236,6 +236,7 @@ def weekly():
     # 받아 두고 아직 안 올린 책이 있으면 새 책 대신 그 책을 다시 물어봄
     for bid, rec in data.items():
         if rec.get("status") in WAITING:
+            s.close_pending(prefix=f"kdp-{bid}-posted")  # 지난주 같은 질문 카드는 정리 (같은 책 카드가 쌓이지 않게)
             s.ask(AGENT, f"kdp-{bid}-posted-{today}", f"'{spec_of(bid)['title']}' 아직 안 올리셨나요?",
                   "지난번 보낸 파일·문구로 올리면 돼요. Publish 까지 눌렀으면 ✅, 초안 저장만 했으면 📝",
                   buttons=KDP_BUTTONS, confirm=True,

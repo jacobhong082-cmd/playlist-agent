@@ -443,6 +443,31 @@ def state_delete(name: str, sha: str) -> bool:
     return code == 200
 
 
+def close_pending(prefix: str = "", keys: list | None = None, keep: str | None = None) -> list:
+    """지난 승인 카드 정리: 승인 대기 목록에서 빼고, 텔레그램 카드의 버튼을 지워요 (새 메시지는 안 보냄).
+    prefix 로 시작하는 것 또는 keys 에 든 것 (keep 은 남김). 정리한 이름 목록을 돌려줘요."""
+    code, j = _gh("GET", f"/repos/{HUB_REPO}/contents/hub/state/pending?ref={HUB_BRANCH}")
+    if code != 200 or not isinstance(j, list):
+        return []
+    done = []
+    for f in j:
+        name = f["name"][:-5] if f["name"].endswith(".json") else None
+        if not name or name == keep or not ((prefix and name.startswith(prefix)) or name in (keys or [])):
+            continue
+        item, sha = state_get(f"pending/{name}")
+        if item and item.get("message_id"):
+            try:
+                tg("editMessageReplyMarkup", {**{"chat_id": route(item.get("agent", "hub"))["chat_id"]},
+                                              "message_id": item["message_id"],
+                                              "reply_markup": {"inline_keyboard": []}})
+            except RuntimeError as e:
+                print(f"(버튼 지우기 실패 {name}: {e})")
+        if sha and state_delete(f"pending/{name}", sha):
+            done.append(name)
+    print("지난 카드 정리:", done or "없음")
+    return done
+
+
 def register_pending(item: dict) -> None:
     """승인 대기 목록에 올림 (24시간 리마인드·'⏳ 승인 대기' 버튼용). 실패해도 승인 버튼은 그대로 작동."""
     if not (os.environ.get("HUB_TOKEN") or os.environ.get("GITHUB_TOKEN")):
