@@ -1,44 +1,49 @@
 {
  "_설명": "YESSA 멤버 얼굴 후보용 그림 설명. 실제 연예인 얼굴을 닮지 않은 '새 인물'만 만들어요. 멤버를 고르면 yessa-assets 브랜치 faces/ 에 저장돼요.",
- "style": "Full-body vertical photo, head to toe including shoes, of a K-pop girl group idol trainee standing in a bright clean dance practice room with mirrors, natural relaxed pose. Idol proportions: very small face, slim neck, narrow shoulders, slender toned figure, long straight legs, about 8-head-tall ratio, model-like silhouette. Stunning top-tier K-pop visual: flawless clear glowing skin, refined delicate features, bright clear eyes, professional light idol makeup and styled hair. High-quality natural photo with soft daylight, sharp focus on the face, realistic, not plastic, not doll-like, not a cartoon.",
+ "style": "Full-body vertical photo, head to toe including shoes, of an adult K-pop idol in her early twenties standing in a bright clean dance practice room with mirrors, natural relaxed pose. Clearly an adult woman (21-22 years old) with a fresh, youthful, bright face, light natural idol makeup, clear glowing skin, refined features, styled hair. Modest, fully covered practice clothes as described; nothing revealing, no crop tops, no shorts. High-quality natural photo with soft daylight, sharp focus on the face, realistic, not plastic, not doll-like.",
  "members": [
   {
    "id": "hajin",
    "name": "HAJIN",
    "ko": "하진",
    "role": "리더 · 메인보컬 · 한국 21세",
-   "look": "Korean young woman, elegant mature 'older sister' K-pop idol leader visual, long oval face, calm deep almond eyes slightly downturned at the corners, straight refined nose, very long straight glossy jet-black hair with a center part, fair porcelain skin, soft muted rose makeup, small silver earrings, fitted black t-shirt, poised gentle closed-mouth smile, quiet charisma, body: 167cm, slender and graceful with a straight elegant posture"
+   "look": "Korean young woman, elegant 'older sister' K-pop idol leader visual, long oval face, calm deep almond eyes slightly downturned at the corners, straight refined nose, very long straight glossy jet-black hair with a center part, fair porcelain skin, soft muted rose makeup, small silver earrings, poised gentle closed-mouth smile, quiet charisma, age 22, height 167cm, outfit: plain black t-shirt, black wide-leg pants, white sneakers",
+   "age": 22
   },
   {
    "id": "serin",
    "name": "SERIN",
    "ko": "세린",
    "role": "메인댄서 · 부산 20세",
-   "look": "Korean young woman from Busan, energetic girl-crush K-pop main dancer visual, rounder face with sharp upturned cat eyes and bold straight brows, healthy sun-kissed warm skin tone, chin-length chestnut-brown layered bob with face-framing pieces tucked behind one ear, small hoop earrings, peach-coral makeup, cropped grey track jacket over a white tee, wide confident grin showing teeth, sporty and bright, body: 163cm, toned athletic dancer body with a slim waist"
+   "look": "Korean young woman from Busan, energetic girl-crush K-pop main dancer visual, rounder face with sharp upturned cat eyes and bold straight brows, healthy sun-kissed warm skin tone, chin-length chestnut-brown layered bob with face-framing pieces tucked behind one ear, small hoop earrings, peach-coral makeup, wide confident grin showing teeth, sporty and bright, age 21, height 163cm, outfit: grey zip-up track jacket over a white tee, matching grey track pants, white sneakers",
+   "age": 21
   },
   {
    "id": "danbi",
    "name": "DANBI",
    "ko": "단비",
    "role": "비주얼 · 서브보컬 · 한국 19세",
-   "look": "Korean young woman, sweet 'first love' K-pop visual, soft heart-shaped face, big round doe eyes with aegyo-sal, small lips, long light-honey-brown hair in soft loose waves with see-through bangs, very subtle natural pink blush and soft pink lips, cream knit cardigan, innocent angelic smile with a tiny mischievous glint, pure and lovely, body: 160cm, slim and delicate"
+   "look": "Korean young woman, sweet 'first love' K-pop visual, soft heart-shaped face, big round doe eyes with aegyo-sal, small lips, long light-honey-brown hair in soft loose waves with see-through bangs, very subtle natural pink blush and soft pink lips, innocent angelic smile with a tiny mischievous glint, pure and lovely, age 20, height 160cm, outfit: cream knit cardigan over a white tee, straight light-blue jeans, white sneakers",
+   "age": 20
   },
   {
    "id": "nao",
    "name": "NAO",
    "ko": "나오",
    "role": "보컬 · 오사카 19세",
-   "look": "Japanese young woman from Osaka, warm bright K-pop main vocalist visual, soft oval face with gentle smiling eyes that curve into crescents, small nose, cute natural lips, shoulder-length dark chocolate-brown hair with soft inward C-curl ends and airy wispy bangs, half-up with a small white ribbon, fair clear skin, soft coral makeup, modest practice outfit: oversized lavender sweatshirt, loose light-grey jogger pants, white sneakers, friendly sunny smile, body: 162cm, slim and well-proportioned"
+   "look": "Japanese young woman from Osaka, warm bright K-pop main vocalist visual, soft oval face with gentle smiling eyes that curve into crescents, small nose, cute natural lips, shoulder-length dark chocolate-brown hair with soft inward C-curl ends and airy wispy bangs, half-up with a small white ribbon, fair clear skin, soft coral makeup, friendly sunny smile, age 20, height 162cm, outfit: oversized lavender sweatshirt, loose light-grey jogger pants, white sneakers",
+   "age": 20
   },
   {
    "id": "skye",
    "name": "REESE",
    "ko": "리스",
    "role": "막내 · 래퍼 · LA 17세",
-   "look": "Korean-American young woman from LA, cool hip-hop K-pop rapper maknae visual, defined V-line jaw, sharp bright monolid eyes with a little winged liner, high sleek ash-blonde ponytail with darker roots, small silver ear cuffs, neutral bronze makeup, navy varsity jacket, cheeky one-sided smirk, youthful and confident, body: tall 171cm with the longest legs, model-like"
+   "look": "Korean-American young woman from LA, cool hip-hop K-pop rapper maknae visual, defined V-line jaw, sharp bright monolid eyes with a little winged liner, high sleek ash-blonde ponytail with darker roots, small silver ear cuffs, neutral bronze makeup, cheeky one-sided smirk, youthful and confident, age 19, height 171cm, tall, outfit: navy varsity jacket over a white tee, loose black track pants, white sneakers",
+   "age": 19
   }
  ],
- "per_member": 3,
+ "per_member": 1,
  "variations": [
   "facing the camera, soft smile",
   "three-quarter view, chin slightly down",
@@ -55,7 +60,11 @@
  "max_new_per_run": 7,
  "_models_설명": "klein = FLUX.2 klein 9B (무료 하루 1만 뉴런 중 장당 약 1,364 → 하루 7장). flux2 는 장당 약 3,750이라 하루 2장뿐.",
  "only": [
-  "nao"
+  "hajin",
+  "serin",
+  "nao",
+  "danbi",
+  "skye"
  ],
  "width": 768,
  "height": 1344
