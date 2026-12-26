@@ -1,0 +1,31 @@
+name: 🩷 YESSA 시청자 유입 분석 (읽기만)
+
+on:
+  push:
+    branches: ["claude/**"]
+    paths: ["research/yessa_hooks.py", ".github/workflows/yessa-research.yml"]
+
+permissions:
+  contents: write
+
+jobs:
+  research:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install -q requests
+      - name: 유튜브 쇼츠 데이터 모으기
+        env:
+          GOOGLE_CLIENT_ID: ${{ secrets.GOOGLE_CLIENT_ID }}
+          GOOGLE_CLIENT_SECRET: ${{ secrets.GOOGLE_CLIENT_SECRET }}
+          GOOGLE_REFRESH_TOKEN: ${{ secrets.GOOGLE_REFRESH_TOKEN }}
+        run: python research/yessa_hooks.py
+      - name: research-yessa 브랜치에 저장
+        if: always()
+        run: |
+          mkdir -p pv && cp out/*.json pv/ 2>/dev/null || echo none > pv/none.txt
+          cd pv && git init -q -b research-yessa && git add -A && git -c user.name=yessa-agent -c user.email=yessa-agent@users.noreply.github.com commit -qm research
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" HEAD:research-yessa
