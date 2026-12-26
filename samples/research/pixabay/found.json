@@ -48,7 +48,7 @@
    "h": 2160,
    "page": "https://pixabay.com/videos/id-337459/",
    "user": "YounStudios",
-   "views": 38303
+   "views": 38304
   },
   {
    "id": "px336755",
@@ -58,7 +58,7 @@
    "h": 2160,
    "page": "https://pixabay.com/videos/id-336755/",
    "user": "YounStudios",
-   "views": 36234
+   "views": 36235
   },
   {
    "id": "px218013",
@@ -471,16 +471,6 @@
    "views": 9806
   },
   {
-   "id": "px169951",
-   "tags": "starry, sky, mountains, milky, way, night, clouds, scenic, nature, landscape, forest, beautiful, outdoors, celestial, photography, dark, hiking, majestic, cosmos, galaxy",
-   "sec": 11,
-   "w": 3840,
-   "h": 2160,
-   "page": "https://pixabay.com/videos/id-169951/",
-   "user": "Kanenori",
-   "views": 435322
-  },
-  {
    "id": "px382950",
    "tags": "timelapse, sky, clouds, mountain, Seoul, South Korea, nature, landscape, outdoors, day, scenic, travel, vacation, Korea, skyline, blue, horizon, panorama, calm, relaxing",
    "sec": 30,
@@ -491,14 +481,24 @@
    "views": 375
   },
   {
-   "id": "px90877",
-   "tags": "aurora, borealis, northern, lights, sky, night, stars, celestial, nature, glow, green, atmospheric, phenomenon, earth, celestial, motion, astronomy, beautiful, scene, cosmic",
-   "sec": 30,
-   "w": 2560,
-   "h": 1440,
-   "page": "https://pixabay.com/videos/id-90877/",
-   "user": "6696758",
-   "views": 397567
+   "id": "px169951",
+   "tags": "starry, sky, mountains, milky, way, night, clouds, scenic, nature, landscape, forest, beautiful, outdoors, celestial, photography, dark, hiking, majestic, cosmos, galaxy",
+   "sec": 11,
+   "w": 3840,
+   "h": 2160,
+   "page": "https://pixabay.com/videos/id-169951/",
+   "user": "Kanenori",
+   "views": 435322
+  },
+  {
+   "id": "px23819",
+   "tags": "Seoul, South Korea, traffic, city, street, road, car, bus, vehicle, pedestrian, sidewalk, urban, transportation, overhead view, tilt-shift, motion blur, road marking, fifty, daytime, building",
+   "sec": 9,
+   "w": 3840,
+   "h": 2160,
+   "page": "https://pixabay.com/videos/id-23819/",
+   "user": "RafterJr72",
+   "views": 13585
   }
  ],
  "seoul skyline night": [
@@ -520,7 +520,7 @@
    "h": 2160,
    "page": "https://pixabay.com/videos/id-337459/",
    "user": "YounStudios",
-   "views": 38303
+   "views": 38304
   },
   {
    "id": "px336755",
@@ -530,7 +530,7 @@
    "h": 2160,
    "page": "https://pixabay.com/videos/id-336755/",
    "user": "YounStudios",
-   "views": 36234
+   "views": 36235
   },
   {
    "id": "px263844",
@@ -723,16 +723,6 @@
    "views": 4504
   },
   {
-   "id": "px14385",
-   "tags": "Saigon, landscape, Vietnam, travel, light, city, cityscape, night, reflection, river, skyline, water, architecture, urban, scenery, lights, ho-chi-minh-city, nightlife, buildings, modern",
-   "sec": 5,
-   "w": 3840,
-   "h": 2160,
-   "page": "https://pixabay.com/videos/id-14385/",
-   "user": "kieutruongphoto",
-   "views": 504953
-  },
-  {
    "id": "px225661",
    "tags": "fireworks, night view, lake, cityscape, Japan, summer, Lake Biwa, celebration, festival, colorful, reflection, scenic, event, skyline, nightlife, aerial view, urban, culture, tourism, evening",
    "sec": 37,
@@ -741,6 +731,16 @@
    "page": "https://pixabay.com/videos/id-225661/",
    "user": "Kanenori",
    "views": 103510
+  },
+  {
+   "id": "px14385",
+   "tags": "Saigon, landscape, Vietnam, travel, light, city, cityscape, night, reflection, river, skyline, water, architecture, urban, scenery, lights, ho-chi-minh-city, nightlife, buildings, modern",
+   "sec": 5,
+   "w": 3840,
+   "h": 2160,
+   "page": "https://pixabay.com/videos/id-14385/",
+   "user": "kieutruongphoto",
+   "views": 504953
   },
   {
    "id": "px6782",
@@ -893,16 +893,6 @@
    "views": 375
   },
   {
-   "id": "px31956",
-   "tags": "dubai, skyline, architecture, skyscraper, sunset, cityscape, downtown, emirates, clouds, urban, landscape, modern, metropolis, towers, buildings, twilight, horizon, urban-skyline, city, uae",
-   "sec": 16,
-   "w": 3840,
-   "h": 2160,
-   "page": "https://pixabay.com/videos/id-31956/",
-   "user": "RicardoVallejos",
-   "views": 270253
-  },
-  {
    "id": "px222365",
    "tags": "Han River, Seoul, South Korea, river, bridge, cityscape, skyline, high-rise, apartment building, water, blue, sky, cloud, mountain, urban, waterfront, landscape, daylight, wide shot, calm",
    "sec": 10,
@@ -911,6 +901,16 @@
    "page": "https://pixabay.com/videos/id-222365/",
    "user": "stchois",
    "views": 4497
+  },
+  {
+   "id": "px31956",
+   "tags": "dubai, skyline, architecture, skyscraper, sunset, cityscape, downtown, emirates, clouds, urban, landscape, modern, metropolis, towers, buildings, twilight, horizon, urban-skyline, city, uae",
+   "sec": 16,
+   "w": 3840,
+   "h": 2160,
+   "page": "https://pixabay.com/videos/id-31956/",
+   "user": "RicardoVallejos",
+   "views": 270253
   },
   {
    "id": "px223076",
@@ -993,14 +993,14 @@
    "views": 165989
   },
   {
-   "id": "px46950",
-   "tags": "fireworks, skyline, buildings, dubai, burj khalifa, new year, celebration, night, light show, cityscape, architecture, uae, nightlife, urban, skyscraper, lights, arab city, festive, illumination, dubai night",
-   "sec": 34,
+   "id": "px127690",
+   "tags": "street, pedestrian, crowd, shopping street, Seoul, South Korea, night, storefront, neon sign, illuminated, urban, tourism, walking, motion blur, long exposure, restaurant, food stall, pavement, billboard, Korean sign, city, evening",
+   "sec": 18,
    "w": 3840,
    "h": 2160,
-   "page": "https://pixabay.com/videos/id-46950/",
-   "user": "masterbert0427",
-   "views": 179539
+   "page": "https://pixabay.com/videos/id-127690/",
+   "user": "u_1p3mkvqzd2",
+   "views": 14326
   }
  ],
  "han river night": [
@@ -1385,16 +1385,6 @@
    "views": 89483
   },
   {
-   "id": "px173201",
-   "tags": "Chongqing, China, city, skyline, skyscraper, high-rise, river, bridge, night, aerial, drone, urban, architecture, building, road, traffic, city-light, reflection, waterfront, downtown",
-   "sec": 55,
-   "w": 3840,
-   "h": 2160,
-   "page": "https://pixabay.com/videos/id-173201/",
-   "user": "D-GM",
-   "views": 17496
-  },
-  {
    "id": "px168104",
    "tags": "living room, interior, sofa, window, panoramic window, river, full moon, moonlight, forest, mountain, night, cozy, modern, house, wood floor, coffee table, armchair, reflection, landscape, serene",
    "sec": 60,
@@ -1403,6 +1393,16 @@
    "page": "https://pixabay.com/videos/id-168104/",
    "user": "Shayea_Kim",
    "views": 41811
+  },
+  {
+   "id": "px173201",
+   "tags": "Chongqing, China, city, skyline, skyscraper, high-rise, river, bridge, night, aerial, drone, urban, architecture, building, road, traffic, city-light, reflection, waterfront, downtown",
+   "sec": 55,
+   "w": 3840,
+   "h": 2160,
+   "page": "https://pixabay.com/videos/id-173201/",
+   "user": "D-GM",
+   "views": 17496
   },
   {
    "id": "px8129",
@@ -1495,14 +1495,14 @@
    "views": 409373
   },
   {
-   "id": "px169249",
-   "tags": "waterfall, stream, river, mountain, nature, park, water, tourism, trees, moss, landscape, forest, scenic, outdoors, travel, greenery, natural, freshwater, outdoor, environment",
-   "sec": 30,
-   "w": 4096,
-   "h": 2160,
-   "page": "https://pixabay.com/videos/id-169249/",
-   "user": "Leolo212",
-   "views": 428172
+   "id": "px187511",
+   "tags": "fireworks, celebration, night, pyrotechnics, city, skyline, waterfront, reflection, colorful, pink, purple, light, festival, New Year, burst, firework display, urban, river, illumination, spectacle",
+   "sec": 5,
+   "w": 1920,
+   "h": 1080,
+   "page": "https://pixabay.com/videos/id-187511/",
+   "user": "victorsteep",
+   "views": 16208
   }
  ],
  "namsan tower night": [
@@ -1517,16 +1517,6 @@
    "views": 86675
   },
   {
-   "id": "px335407",
-   "tags": "Seoul, South Korea, Hangang River, Yeouido, N Seoul Tower, Namsan Mountain, aerial view, drone footage, cityscape, urban skyline, financial district, skyscrapers, landmark, travel destination, Asia, cinematic, business center, horizon, metropolis, sunset",
-   "sec": 20,
-   "w": 3840,
-   "h": 2160,
-   "page": "https://pixabay.com/videos/id-335407/",
-   "user": "YounStudios",
-   "views": 3253
-  },
-  {
    "id": "px27057",
    "tags": "ferris-wheel, amusement-park, night, fairs, rides, illuminated, colorful-lights, festival, carnival, giant-wheel, nightlife, entertainment, thrill, theme-park, lit-up, spin, motion, attractions, tower, excitement",
    "sec": 34,
@@ -1535,6 +1525,16 @@
    "page": "https://pixabay.com/videos/id-27057/",
    "user": "Engin_Akyurt",
    "views": 178120
+  },
+  {
+   "id": "px335407",
+   "tags": "Seoul, South Korea, Hangang River, Yeouido, N Seoul Tower, Namsan Mountain, aerial view, drone footage, cityscape, urban skyline, financial district, skyscrapers, landmark, travel destination, Asia, cinematic, business center, horizon, metropolis, sunset",
+   "sec": 20,
+   "w": 3840,
+   "h": 2160,
+   "page": "https://pixabay.com/videos/id-335407/",
+   "user": "YounStudios",
+   "views": 3253
   },
   {
    "id": "px220942",
@@ -1557,16 +1557,6 @@
    "views": 838159
   },
   {
-   "id": "px200692",
-   "tags": "skyscraper, tower, Taipei, Taiwan, landmark, architecture, building, urban, cityscape, night, moon, crescent moon, illumination, green, lighting, modern, high-rise, skyline, night sky, observation tower",
-   "sec": 6,
-   "w": 2160,
-   "h": 3840,
-   "page": "https://pixabay.com/videos/id-200692/",
-   "user": "MagicTV",
-   "views": 10017
-  },
-  {
    "id": "px91716",
    "tags": "cosmos, pink flower, yellow flower, flowerbed, garden, meadow, grass, greenery, park, nature, mountain, cityscape, apartment building, urban, outdoors, close-up, blossom, landscape, Korea, Seoul, Namsan Park",
    "sec": 31,
@@ -1575,6 +1565,16 @@
    "page": "https://pixabay.com/videos/id-91716/",
    "user": "BAEHYOYEOL",
    "views": 6070
+  },
+  {
+   "id": "px200692",
+   "tags": "skyscraper, tower, Taipei, Taiwan, landmark, architecture, building, urban, cityscape, night, moon, crescent moon, illumination, green, lighting, modern, high-rise, skyline, night sky, observation tower",
+   "sec": 6,
+   "w": 2160,
+   "h": 3840,
+   "page": "https://pixabay.com/videos/id-200692/",
+   "user": "MagicTV",
+   "views": 10017
   },
   {
    "id": "px211067",
@@ -1647,16 +1647,6 @@
    "views": 25470
   },
   {
-   "id": "px29224",
-   "tags": "cathedral, gothic, architecture, tower, europe, historic, medieval, stone, ornate, city, landmark, sky, tourism, barcelona, spanish, heritage, travel, towering, ancient, building",
-   "sec": 18,
-   "w": 1920,
-   "h": 1080,
-   "page": "https://pixabay.com/videos/id-29224/",
-   "user": "caelan",
-   "views": 201228
-  },
-  {
    "id": "px40645",
    "tags": "Paris, France, Eiffel Tower, firework, spark, night, twilight, cityscape, skyline, landmark, architecture, tourism, travel, urban, tower, light, glowing, blue, orange, European, panorama, celebration",
    "sec": 6,
@@ -1665,6 +1655,16 @@
    "page": "https://pixabay.com/videos/id-40645/",
    "user": "Mohamed_hassan",
    "views": 115418
+  },
+  {
+   "id": "px29224",
+   "tags": "cathedral, gothic, architecture, tower, europe, historic, medieval, stone, ornate, city, landmark, sky, tourism, barcelona, spanish, heritage, travel, towering, ancient, building",
+   "sec": 18,
+   "w": 1920,
+   "h": 1080,
+   "page": "https://pixabay.com/videos/id-29224/",
+   "user": "caelan",
+   "views": 201228
   },
   {
    "id": "px57243",
@@ -1677,16 +1677,6 @@
    "views": 18450
   },
   {
-   "id": "px285663",
-   "tags": "starry, night, sky, milky-way, clouds, log-cabin, forest, nature, astronomy, galaxy, stars, trees, wooden-house, night-sky, stargazing, dark, outdoor, cabin, celestial",
-   "sec": 27,
-   "w": 2160,
-   "h": 3840,
-   "page": "https://pixabay.com/videos/id-285663/",
-   "user": "Kanenori",
-   "views": 87016
-  },
-  {
    "id": "px63977",
    "tags": "snow, cold, winter, dark, night, 4k, evening, snowing, city, urban, street, church, tower, trees",
    "sec": 16,
@@ -1695,6 +1685,16 @@
    "page": "https://pixabay.com/videos/id-63977/",
    "user": "Matthias_Groeneveld",
    "views": 13676
+  },
+  {
+   "id": "px285663",
+   "tags": "starry, night, sky, milky-way, clouds, log-cabin, forest, nature, astronomy, galaxy, stars, trees, wooden-house, night-sky, stargazing, dark, outdoor, cabin, celestial",
+   "sec": 27,
+   "w": 2160,
+   "h": 3840,
+   "page": "https://pixabay.com/videos/id-285663/",
+   "user": "Kanenori",
+   "views": 87016
   },
   {
    "id": "px287386",
@@ -1737,16 +1737,6 @@
    "views": 13598
   },
   {
-   "id": "px5624",
-   "tags": "city, night, cityscape, urban, skyline, building, architecture, skyscraper, downtown, business-district, waterfront, water, reflection, street, traffic, window, illuminated, black-and-white, monochrome, nightscape, high-angle",
-   "sec": 15,
-   "w": 1920,
-   "h": 1080,
-   "page": "https://pixabay.com/videos/id-5624/",
-   "user": "Coverr-Free-Footage",
-   "views": 63526
-  },
-  {
    "id": "px224415",
    "tags": "cityscape, skyline, night, skyscraper, architecture, waterfront, reflection, water, illumination, purple, tower, high-rise, urban, building, facade, office, light, modern, city light, night view, calm water",
    "sec": 59,
@@ -1765,6 +1755,16 @@
    "page": "https://pixabay.com/videos/id-226996/",
    "user": "ChristianBodhi",
    "views": 8313
+  },
+  {
+   "id": "px5624",
+   "tags": "city, night, cityscape, urban, skyline, building, architecture, skyscraper, downtown, business-district, waterfront, water, reflection, street, traffic, window, illuminated, black-and-white, monochrome, nightscape, high-angle",
+   "sec": 15,
+   "w": 1920,
+   "h": 1080,
+   "page": "https://pixabay.com/videos/id-5624/",
+   "user": "Coverr-Free-Footage",
+   "views": 63526
   },
   {
    "id": "px53688",
@@ -1834,7 +1834,7 @@
    "h": 2160,
    "page": "https://pixabay.com/videos/id-390432/",
    "user": "acresoffilm",
-   "views": 827
+   "views": 828
   },
   {
    "id": "px260581",
@@ -1917,16 +1917,6 @@
    "views": 6942
   },
   {
-   "id": "px169951",
-   "tags": "starry, sky, mountains, milky, way, night, clouds, scenic, nature, landscape, forest, beautiful, outdoors, celestial, photography, dark, hiking, majestic, cosmos, galaxy",
-   "sec": 11,
-   "w": 3840,
-   "h": 2160,
-   "page": "https://pixabay.com/videos/id-169951/",
-   "user": "Kanenori",
-   "views": 435322
-  },
-  {
    "id": "px8131",
    "tags": "swing ride, chair-o-plane, carousel, amusement ride, fairground, spinning, ride, silhouette, rider, sky, cloud, sunlight, backlight, tower, chain, motion, leisure, festival, outdoor, blue sky",
    "sec": 17,
@@ -1935,6 +1925,16 @@
    "page": "https://pixabay.com/videos/id-8131/",
    "user": "glorydays2012pro",
    "views": 64076
+  },
+  {
+   "id": "px169951",
+   "tags": "starry, sky, mountains, milky, way, night, clouds, scenic, nature, landscape, forest, beautiful, outdoors, celestial, photography, dark, hiking, majestic, cosmos, galaxy",
+   "sec": 11,
+   "w": 3840,
+   "h": 2160,
+   "page": "https://pixabay.com/videos/id-169951/",
+   "user": "Kanenori",
+   "views": 435322
   },
   {
    "id": "px90877",
@@ -2146,7 +2146,7 @@
    "h": 2160,
    "page": "https://pixabay.com/videos/id-337459/",
    "user": "YounStudios",
-   "views": 38303
+   "views": 38304
   },
   {
    "id": "px336755",
@@ -2156,7 +2156,7 @@
    "h": 2160,
    "page": "https://pixabay.com/videos/id-336755/",
    "user": "YounStudios",
-   "views": 36234
+   "views": 36235
   },
   {
    "id": "px7260",
@@ -2199,16 +2199,6 @@
    "views": 196497
   },
   {
-   "id": "px223076",
-   "tags": "railway bridge, passenger train, steel truss bridge, Han River, Seoul, South Korea, river, rail transport, urban skyline, cityscape, bridge, infrastructure, railway, crossing, green, steel, water, overcast sky, evening, architecture",
-   "sec": 20,
-   "w": 3840,
-   "h": 2160,
-   "page": "https://pixabay.com/videos/id-223076/",
-   "user": "santorihan",
-   "views": 5771
-  },
-  {
    "id": "px131195",
    "tags": "Seoul, South Korea, cityscape, sunset, twilight, pink sky, cloud, river, bridge, highway, traffic, skyscraper, apartment, skyline, reflection, aerial view, evening, urban, panorama, city light",
    "sec": 64,
@@ -2217,6 +2207,16 @@
    "page": "https://pixabay.com/videos/id-131195/",
    "user": "tvchrist",
    "views": 26646
+  },
+  {
+   "id": "px223076",
+   "tags": "railway bridge, passenger train, steel truss bridge, Han River, Seoul, South Korea, river, rail transport, urban skyline, cityscape, bridge, infrastructure, railway, crossing, green, steel, water, overcast sky, evening, architecture",
+   "sec": 20,
+   "w": 3840,
+   "h": 2160,
+   "page": "https://pixabay.com/videos/id-223076/",
+   "user": "santorihan",
+   "views": 5771
   },
   {
    "id": "px26353",
@@ -2339,16 +2339,6 @@
    "views": 409707
   },
   {
-   "id": "px216809",
-   "tags": "bridge, truss-bridge, river, boat, passenger-boat, night, city, skyline, skyscraper, Chongqing, China, aerial, drone, red, illumination, cityscape, urban, waterfront, architecture, night-light, city-traffic",
-   "sec": 49,
-   "w": 3840,
-   "h": 2160,
-   "page": "https://pixabay.com/videos/id-216809/",
-   "user": "D-GM",
-   "views": 5899
-  },
-  {
    "id": "px129430",
    "tags": "river, urban park, Seoul, South Korea, Han River, skyline, skyscraper, architecture, cityscape, bridge, tree, grass, pathway, pedestrian, walking, daylight, summer, riverside, landscape, urban, blue sky, tourism",
    "sec": 14,
@@ -2357,6 +2347,16 @@
    "page": "https://pixabay.com/videos/id-129430/",
    "user": "ginlimone",
    "views": 6319
+  },
+  {
+   "id": "px216809",
+   "tags": "bridge, truss-bridge, river, boat, passenger-boat, night, city, skyline, skyscraper, Chongqing, China, aerial, drone, red, illumination, cityscape, urban, waterfront, architecture, night-light, city-traffic",
+   "sec": 49,
+   "w": 3840,
+   "h": 2160,
+   "page": "https://pixabay.com/videos/id-216809/",
+   "user": "D-GM",
+   "views": 5899
   },
   {
    "id": "px129455",
@@ -2399,16 +2399,6 @@
    "views": 117764
   },
   {
-   "id": "px173197",
-   "tags": "Chongqing, China, bridge, river, night, cityscape, skyline, urban, waterfront, reflection, illumination, high-rise, skyscraper, cable-stayed bridge, truss bridge, city light, magenta, pan shot, architecture, travel, water",
-   "sec": 39,
-   "w": 3840,
-   "h": 2160,
-   "page": "https://pixabay.com/videos/id-173197/",
-   "user": "D-GM",
-   "views": 6997
-  },
-  {
    "id": "px141320",
    "tags": "Christmas, Christmas-tree, holiday, decoration, light, snowfall, snowflake, winter, night, city, Seoul, building, facade, red, white, star, festive, illumination, outdoor, year-end",
    "sec": 22,
@@ -2417,6 +2407,16 @@
    "page": "https://pixabay.com/videos/id-141320/",
    "user": "KIMDAEJEUNG",
    "views": 6539
+  },
+  {
+   "id": "px173197",
+   "tags": "Chongqing, China, bridge, river, night, cityscape, skyline, urban, waterfront, reflection, illumination, high-rise, skyscraper, cable-stayed bridge, truss bridge, city light, magenta, pan shot, architecture, travel, water",
+   "sec": 39,
+   "w": 3840,
+   "h": 2160,
+   "page": "https://pixabay.com/videos/id-173197/",
+   "user": "D-GM",
+   "views": 6997
   },
   {
    "id": "px176521",
@@ -2558,7 +2558,7 @@
    "h": 2160,
    "page": "https://pixabay.com/videos/id-337459/",
    "user": "YounStudios",
-   "views": 38303
+   "views": 38304
   },
   {
    "id": "px336755",
@@ -2568,7 +2568,7 @@
    "h": 2160,
    "page": "https://pixabay.com/videos/id-336755/",
    "user": "YounStudios",
-   "views": 36234
+   "views": 36235
   },
   {
    "id": "px11722",
@@ -2781,16 +2781,6 @@
    "views": 37490
   },
   {
-   "id": "px141606",
-   "tags": "rainy, weather, cityscape, nighttime, urban, rain, raindrops, window, buildings, skyscrapers, downtown, lights, night, city, dark, towers, architecture, metropolis, water, evening",
-   "sec": 60,
-   "w": 1920,
-   "h": 1080,
-   "page": "https://pixabay.com/videos/id-141606/",
-   "user": "Nils_Vega",
-   "views": 71962
-  },
-  {
    "id": "px40034",
    "tags": "forest, rain, fog, conifer, spruce, fir, hillside, mountain, cloud, overcast, nature, landscape, weather, misty, woodland, dark, evergreen, rainfall, moody, gray",
    "sec": 40,
@@ -2799,6 +2789,16 @@
    "page": "https://pixabay.com/videos/id-40034/",
    "user": "Relaxing_Guru",
    "views": 164584
+  },
+  {
+   "id": "px141606",
+   "tags": "rainy, weather, cityscape, nighttime, urban, rain, raindrops, window, buildings, skyscrapers, downtown, lights, night, city, dark, towers, architecture, metropolis, water, evening",
+   "sec": 60,
+   "w": 1920,
+   "h": 1080,
+   "page": "https://pixabay.com/videos/id-141606/",
+   "user": "Nils_Vega",
+   "views": 71962
   },
   {
    "id": "px88481",
@@ -2881,16 +2881,6 @@
    "views": 54443
   },
   {
-   "id": "px127690",
-   "tags": "street, pedestrian, crowd, shopping street, Seoul, South Korea, night, storefront, neon sign, illuminated, urban, tourism, walking, motion blur, long exposure, restaurant, food stall, pavement, billboard, Korean sign, city, evening",
-   "sec": 18,
-   "w": 3840,
-   "h": 2160,
-   "page": "https://pixabay.com/videos/id-127690/",
-   "user": "u_1p3mkvqzd2",
-   "views": 14326
-  },
-  {
    "id": "px44457",
    "tags": "horror, house, thunderstorm, beautiful wallpaper, night, gruesome, fantasy, rain, flashes, fear, dark, scary, haunted house, villa, halloween, witch, background, black",
    "sec": 18,
@@ -2901,16 +2891,6 @@
    "views": 156653
   },
   {
-   "id": "px86184",
-   "tags": "person, silhouette, rain, storm, thunderstorm, lightning, sea, wave, coast, cliff, hill, landscape, horizon, solitude, weather, downpour, dark, dramatic, panoramic, wind",
-   "sec": 8,
-   "w": 1920,
-   "h": 1080,
-   "page": "https://pixabay.com/videos/id-86184/",
-   "user": "kadumago",
-   "views": 100715
-  },
-  {
    "id": "px120483",
    "tags": "bedroom, bed, cityscape, night, window, city skyline, modern, interior, apartment, sleep, pillow, duvet, lamp, ceiling light, starry sky, blue, urban, peaceful, nighttime, architecture",
    "sec": 25,
@@ -2919,6 +2899,26 @@
    "page": "https://pixabay.com/videos/id-120483/",
    "user": "jodywhiteley",
    "views": 65350
+  },
+  {
+   "id": "px127690",
+   "tags": "street, pedestrian, crowd, shopping street, Seoul, South Korea, night, storefront, neon sign, illuminated, urban, tourism, walking, motion blur, long exposure, restaurant, food stall, pavement, billboard, Korean sign, city, evening",
+   "sec": 18,
+   "w": 3840,
+   "h": 2160,
+   "page": "https://pixabay.com/videos/id-127690/",
+   "user": "u_1p3mkvqzd2",
+   "views": 14326
+  },
+  {
+   "id": "px86184",
+   "tags": "person, silhouette, rain, storm, thunderstorm, lightning, sea, wave, coast, cliff, hill, landscape, horizon, solitude, weather, downpour, dark, dramatic, panoramic, wind",
+   "sec": 8,
+   "w": 1920,
+   "h": 1080,
+   "page": "https://pixabay.com/videos/id-86184/",
+   "user": "kadumago",
+   "views": 100715
   },
   {
    "id": "px120382",
@@ -2991,6 +2991,16 @@
    "views": 129718
   },
   {
+   "id": "px167659",
+   "tags": "car, vehicle, road, BMW, speed, night, reflection, urban, headlights, street, motion, racing, rain, wet, silhouette, city, sportscar, luxury, performance, speeding",
+   "sec": 7,
+   "w": 2560,
+   "h": 1440,
+   "page": "https://pixabay.com/videos/id-167659/",
+   "user": "Ali_fathy",
+   "views": 1108643
+  },
+  {
    "id": "px7093",
    "tags": "moon, moonlight, night, full-moon, sky, darkness, night-shot, mystical, eerie, ghostly, clouds, creepy, gloomy, spooky, dark, cloud-movement, night-sky, spectral, haunting, atmospheric",
    "sec": 30,
@@ -2999,16 +3009,6 @@
    "page": "https://pixabay.com/videos/id-7093/",
    "user": "Hans",
    "views": 838159
-  },
-  {
-   "id": "px137022",
-   "tags": "han river, seoul, korea, birds, swarm, city",
-   "sec": 48,
-   "w": 3840,
-   "h": 2160,
-   "page": "https://pixabay.com/videos/id-137022/",
-   "user": "KIMDAEJEUNG",
-   "views": 6768
   }
  ],
  "rain window night": [
@@ -3273,16 +3273,6 @@
    "views": 17989
   },
   {
-   "id": "px246241",
-   "tags": "cat, sleeping, tabby cat, domestic cat, illustration, animation, cozy, living room, sofa, window, night, rain, rainy night, pillow, relaxation, lofi, ambient, solitude, indoor, blue light, warm light, bookshelf, loop",
-   "sec": 75,
-   "w": 3840,
-   "h": 2160,
-   "page": "https://pixabay.com/videos/id-246241/",
-   "user": "Earth_to_Infinity",
-   "views": 9655
-  },
-  {
    "id": "px125494",
    "tags": "downpour, rain, storm, house, cabin, roof, tree, window, night, rainfall, heavy-rain, stormy-weather, water-drop, darkness, rural, silhouette, moody, cinematic, blue, exterior, stormy-night, rain-on-roof",
    "sec": 10,
@@ -3291,6 +3281,16 @@
    "page": "https://pixabay.com/videos/id-125494/",
    "user": "Amazighe93",
    "views": 23570
+  },
+  {
+   "id": "px246241",
+   "tags": "cat, sleeping, tabby cat, domestic cat, illustration, animation, cozy, living room, sofa, window, night, rain, rainy night, pillow, relaxation, lofi, ambient, solitude, indoor, blue light, warm light, bookshelf, loop",
+   "sec": 75,
+   "w": 3840,
+   "h": 2160,
+   "page": "https://pixabay.com/videos/id-246241/",
+   "user": "Earth_to_Infinity",
+   "views": 9655
   },
   {
    "id": "px120583",
@@ -3353,16 +3353,6 @@
    "views": 5773
   },
   {
-   "id": "px208621",
-   "tags": "cabin, bedroom, bed, window, rain, winter, mountain, forest, night, wood, fireplace, warm-light, rustic, cozy, retreat, panoramic-window, blanket, nature, wooden-cabin, bedding, interior, blue-light, AI-generated",
-   "sec": 20,
-   "w": 3840,
-   "h": 2160,
-   "page": "https://pixabay.com/videos/id-208621/",
-   "user": "ryllium_4",
-   "views": 9646
-  },
-  {
    "id": "px200968",
    "tags": "woman, sleep, sleeping, train, sleeper-train, berth, bed, pillow, blanket, night, rain, window, travel, passenger, rest, cabin, blue, calm, night-rain, rail-travel",
    "sec": 68,
@@ -3371,6 +3361,16 @@
    "page": "https://pixabay.com/videos/id-200968/",
    "user": "sun4real",
    "views": 14837
+  },
+  {
+   "id": "px208621",
+   "tags": "cabin, bedroom, bed, window, rain, winter, mountain, forest, night, wood, fireplace, warm-light, rustic, cozy, retreat, panoramic-window, blanket, nature, wooden-cabin, bedding, interior, blue-light, AI-generated",
+   "sec": 20,
+   "w": 3840,
+   "h": 2160,
+   "page": "https://pixabay.com/videos/id-208621/",
+   "user": "ryllium_4",
+   "views": 9646
   },
   {
    "id": "px265906",
@@ -3473,16 +3473,6 @@
    "views": 3938
   },
   {
-   "id": "px248669",
-   "tags": "anime, illustration, woman, bedroom, bed, window, rain, night, cityscape, city-light, hoodie, sitting, looking, pillow, blanket, lamp, relaxation, solitude, blue, loop",
-   "sec": 20,
-   "w": 1920,
-   "h": 1080,
-   "page": "https://pixabay.com/videos/id-248669/",
-   "user": "46151325",
-   "views": 4054
-  },
-  {
    "id": "px74585",
    "tags": "rain, raindrop, window, glass, water, streak, wet, downpour, city, night, light, reflection, bokeh, urban, blur, storm, moody, calm, ambience, weather",
    "sec": 13,
@@ -3491,6 +3481,16 @@
    "page": "https://pixabay.com/videos/id-74585/",
    "user": "quocvo_net",
    "views": 35439
+  },
+  {
+   "id": "px248669",
+   "tags": "anime, illustration, woman, bedroom, bed, window, rain, night, cityscape, city-light, hoodie, sitting, looking, pillow, blanket, lamp, relaxation, solitude, blue, loop",
+   "sec": 20,
+   "w": 1920,
+   "h": 1080,
+   "page": "https://pixabay.com/videos/id-248669/",
+   "user": "46151325",
+   "views": 4054
   },
   {
    "id": "px211548",
@@ -3685,16 +3685,6 @@
    "views": 51166
   },
   {
-   "id": "px44373",
-   "tags": "chain, metal, foreground, city, street, urban, traffic, pedestrian, walking, car, traffic light, red light, beautiful wallpaper, blur, bokeh, shallow depth of field, selective focus, background, daylight, motion, architecture",
-   "sec": 20,
-   "w": 3840,
-   "h": 2160,
-   "page": "https://pixabay.com/videos/id-44373/",
-   "user": "ForceLabs",
-   "views": 11562
-  },
-  {
    "id": "px35392",
    "tags": "bokeh, city, night, beautiful wallpaper, light, streetlight, defocused, blur, colorful, urban, background, abstract, illumination, orange, green, red, blue, yellow, circle, shallow depth of field, out of focus, glow, warm",
    "sec": 16,
@@ -3705,14 +3695,14 @@
    "views": 15757
   },
   {
-   "id": "px10873",
-   "tags": "lights, bokeh, blur, street, beautiful wallpaper, night, road, traffic, blinking, background",
-   "sec": 17,
-   "w": 1920,
-   "h": 1080,
-   "page": "https://pixabay.com/videos/id-10873/",
-   "user": "Life-Of-Vids",
-   "views": 24000
+   "id": "px44373",
+   "tags": "chain, metal, foreground, city, street, urban, traffic, pedestrian, walking, car, traffic light, red light, beautiful wallpaper, blur, bokeh, shallow depth of field, selective focus, background, daylight, motion, architecture",
+   "sec": 20,
+   "w": 3840,
+   "h": 2160,
+   "page": "https://pixabay.com/videos/id-44373/",
+   "user": "ForceLabs",
+   "views": 11562
   },
   {
    "id": "px6130",
@@ -3725,6 +3715,16 @@
    "views": 53562
   },
   {
+   "id": "px10873",
+   "tags": "lights, bokeh, blur, street, beautiful wallpaper, night, road, traffic, blinking, background",
+   "sec": 17,
+   "w": 1920,
+   "h": 1080,
+   "page": "https://pixabay.com/videos/id-10873/",
+   "user": "Life-Of-Vids",
+   "views": 24000
+  },
+  {
    "id": "px148",
    "tags": "pedestrian, car, traffic, street, sidewalk, city, urban, blurred, out-of-focus, walking, crossing, motorcycle, scooter, road, traffic-light, tree, vehicle, bokeh, commuter, intersection",
    "sec": 24,
@@ -3733,6 +3733,16 @@
    "page": "https://pixabay.com/videos/id-148/",
    "user": "Coverr-Free-Footage",
    "views": 18572
+  },
+  {
+   "id": "px2269",
+   "tags": "cars, traffic, street, road, movement, bokeh, blur, vehicles, transport, driving, motion, automobile, urban, city, lights, commute, outdoors, metropolitan, evening, defocused",
+   "sec": 18,
+   "w": 1920,
+   "h": 1080,
+   "page": "https://pixabay.com/videos/id-2269/",
+   "user": "Coverr-Free-Footage",
+   "views": 27928
   },
   {
    "id": "px6376",
@@ -3753,16 +3763,6 @@
    "page": "https://pixabay.com/videos/id-6033/",
    "user": "knalava",
    "views": 30751
-  },
-  {
-   "id": "px2269",
-   "tags": "cars, traffic, street, road, movement, bokeh, blur, vehicles, transport, driving, motion, automobile, urban, city, lights, commute, outdoors, metropolitan, evening, defocused",
-   "sec": 18,
-   "w": 1920,
-   "h": 1080,
-   "page": "https://pixabay.com/videos/id-2269/",
-   "user": "Coverr-Free-Footage",
-   "views": 27928
   },
   {
    "id": "px34329",
@@ -3955,16 +3955,6 @@
    "views": 12670
   },
   {
-   "id": "px209759",
-   "tags": "rain, raindrop, wet-pavement, puddle, reflection, streetlight, night, urban, asphalt, water, ripple, rainfall, orange-light, blue-light, bokeh, close-up, moody, weather, wet-ground, light",
-   "sec": 16,
-   "w": 1920,
-   "h": 1080,
-   "page": "https://pixabay.com/videos/id-209759/",
-   "user": "Afzaal0001",
-   "views": 7119
-  },
-  {
    "id": "px88802",
    "tags": "car, traffic, headlight, taillight, road, night, city, bokeh, defocused, reflection, wet-road, driving, urban, light-trail, abstract, cinematic, red-light, yellow-light, blue-light, motion-blur",
    "sec": 60,
@@ -3973,6 +3963,16 @@
    "page": "https://pixabay.com/videos/id-88802/",
    "user": "Engin_Akyurt",
    "views": 8039
+  },
+  {
+   "id": "px209759",
+   "tags": "rain, raindrop, wet-pavement, puddle, reflection, streetlight, night, urban, asphalt, water, ripple, rainfall, orange-light, blue-light, bokeh, close-up, moody, weather, wet-ground, light",
+   "sec": 16,
+   "w": 1920,
+   "h": 1080,
+   "page": "https://pixabay.com/videos/id-209759/",
+   "user": "Afzaal0001",
+   "views": 7119
   },
   {
    "id": "px106026",
@@ -4137,16 +4137,6 @@
    "views": 43792
   },
   {
-   "id": "px34203",
-   "tags": "cafe, restaurant, interior, patron, man, woman, customer, table, chair, window, street, city, urban, brick, pendant-light, daylight, time-lapse, laptop, storefront, architecture, people",
-   "sec": 30,
-   "w": 1920,
-   "h": 1080,
-   "page": "https://pixabay.com/videos/id-34203/",
-   "user": "caelan",
-   "views": 61743
-  },
-  {
    "id": "px200260",
    "tags": "coffee, cafe, espresso machine, coffee cup, counter, interior, coffeehouse, bar stool, window, warm lighting, teal light, cozy, empty, modern, hospitality, beverage, caffeine, cinematic, urban, AI-generated",
    "sec": 30,
@@ -4155,6 +4145,16 @@
    "page": "https://pixabay.com/videos/id-200260/",
    "user": "BackgroundsCHAIR",
    "views": 47522
+  },
+  {
+   "id": "px34203",
+   "tags": "cafe, restaurant, interior, patron, man, woman, customer, table, chair, window, street, city, urban, brick, pendant-light, daylight, time-lapse, laptop, storefront, architecture, people",
+   "sec": 30,
+   "w": 1920,
+   "h": 1080,
+   "page": "https://pixabay.com/videos/id-34203/",
+   "user": "caelan",
+   "views": 61743
   },
   {
    "id": "px22034",
@@ -4175,6 +4175,16 @@
    "page": "https://pixabay.com/videos/id-200259/",
    "user": "BackgroundsCHAIR",
    "views": 52526
+  },
+  {
+   "id": "px204007",
+   "tags": "jazz, band, illustration, musician, ensemble, performance, guitar, trumpet, double bass, saxophone, piano, keyboard, music, concert, cartoon, animation, instrument, colorful, player, rhythm, bow",
+   "sec": 10,
+   "w": 1920,
+   "h": 1080,
+   "page": "https://pixabay.com/videos/id-204007/",
+   "user": "Gam-Ol",
+   "views": 20277
   },
   {
    "id": "px1056",
@@ -4207,16 +4217,6 @@
    "views": 17299
   },
   {
-   "id": "px204007",
-   "tags": "jazz, band, illustration, musician, ensemble, performance, guitar, trumpet, double bass, saxophone, piano, keyboard, music, concert, cartoon, animation, instrument, colorful, player, rhythm, bow",
-   "sec": 10,
-   "w": 1920,
-   "h": 1080,
-   "page": "https://pixabay.com/videos/id-204007/",
-   "user": "Gam-Ol",
-   "views": 20277
-  },
-  {
    "id": "px23842",
    "tags": "beer, lager, beer glass, foam, pouring, golden, beverage, alcohol, condensation, bubble, wooden table, outdoors, garden, sunlight, refreshment, close-up, filling, glass, beer foam, cold, sunny",
    "sec": 60,
@@ -4227,16 +4227,6 @@
    "views": 54545
   },
   {
-   "id": "px24916",
-   "tags": "beer, alcohol, bar, pub, beverage, cup, foam, glass, thirst, taste, drinks, amber, cold, ale, refreshing, gold, delicious, refreshment",
-   "sec": 51,
-   "w": 3840,
-   "h": 2160,
-   "page": "https://pixabay.com/videos/id-24916/",
-   "user": "Engin_Akyurt",
-   "views": 48332
-  },
-  {
    "id": "px20459",
    "tags": "door, padlock, wooden door, weathered wood, rustic, old, lock, latch, metal, handle, entrance, shed, forest, countryside, security, decay, texture, exterior, closed, close-up",
    "sec": 11,
@@ -4245,6 +4235,16 @@
    "page": "https://pixabay.com/videos/id-20459/",
    "user": "Matthias_Groeneveld",
    "views": 28191
+  },
+  {
+   "id": "px24916",
+   "tags": "beer, alcohol, bar, pub, beverage, cup, foam, glass, thirst, taste, drinks, amber, cold, ale, refreshing, gold, delicious, refreshment",
+   "sec": 51,
+   "w": 3840,
+   "h": 2160,
+   "page": "https://pixabay.com/videos/id-24916/",
+   "user": "Engin_Akyurt",
+   "views": 48332
   },
   {
    "id": "px81655",
@@ -4367,16 +4367,6 @@
    "views": 27326
   },
   {
-   "id": "px246809",
-   "tags": "beer, foam, fluid, head, prost, glass",
-   "sec": 9,
-   "w": 3840,
-   "h": 2160,
-   "page": "https://pixabay.com/videos/id-246809/",
-   "user": "19168820",
-   "views": 1847
-  },
-  {
    "id": "px3427",
    "tags": "drum, drumset, drummer, music, band, percussion, instrument, tom-tom, ride, concert, live, cymbals, crash, sticks, microphone, rock, jazz, artist, rhythm",
    "sec": 11,
@@ -4385,6 +4375,16 @@
    "page": "https://pixabay.com/videos/id-3427/",
    "user": "Surprise",
    "views": 37554
+  },
+  {
+   "id": "px246809",
+   "tags": "beer, foam, fluid, head, prost, glass",
+   "sec": 9,
+   "w": 3840,
+   "h": 2160,
+   "page": "https://pixabay.com/videos/id-246809/",
+   "user": "19168820",
+   "views": 1847
   },
   {
    "id": "px13444",
@@ -4407,6 +4407,16 @@
    "views": 53242
   },
   {
+   "id": "px133617",
+   "tags": "jazz, coffee, sign, beach, pebble, shoreline, sea, wave, water, music, treble-clef, cafe, caffeine, coastal, relaxing, close-up, surf, text, blue, brown, foam",
+   "sec": 59,
+   "w": 3840,
+   "h": 2160,
+   "page": "https://pixabay.com/videos/id-133617/",
+   "user": "Engin_Akyurt",
+   "views": 8328
+  },
+  {
    "id": "px118104",
    "tags": "glitch, abstract, digital, background, distortion, pixel, interference, signal, technology, data, geometric, rectangle, line, neon, green, beautiful wallpaper, cyan, black, animation, motion, graphic, texture, computer, error, digital-bar",
    "sec": 10,
@@ -4427,16 +4437,6 @@
    "views": 32715
   },
   {
-   "id": "px9535",
-   "tags": "beer, bottle, glass, pouring, hand, foam, beer-foam, beverage, drink, amber, liquid, carbonation, wooden-table, dark-background, studio, close-up, refreshment, golden, stream, beer-pouring",
-   "sec": 15,
-   "w": 1440,
-   "h": 720,
-   "page": "https://pixabay.com/videos/id-9535/",
-   "user": "silvioross",
-   "views": 46368
-  },
-  {
    "id": "px223624",
    "tags": "glassware, wineglass, stemware, drinking-glass, hanging, upside-down, rack, bar, restaurant, hospitality, drinkware, transparent, reflection, light, bokeh, blur, close-up, shallow-focus, interior, clean",
    "sec": 10,
@@ -4447,24 +4447,14 @@
    "views": 8403
   },
   {
-   "id": "px133617",
-   "tags": "jazz, coffee, sign, beach, pebble, shoreline, sea, wave, water, music, treble-clef, cafe, caffeine, coastal, relaxing, close-up, surf, text, blue, brown, foam",
-   "sec": 59,
-   "w": 3840,
-   "h": 2160,
-   "page": "https://pixabay.com/videos/id-133617/",
-   "user": "Engin_Akyurt",
-   "views": 8328
-  },
-  {
-   "id": "px124867",
-   "tags": "saxophone, saxophonist, musician, playing, music, jazz, performance, brass-instrument, wind-instrument, golden, sunset, waterfront, water, pier, coast, outdoor, close-up, melody, leisure, horizon, shirt",
-   "sec": 7,
-   "w": 3840,
-   "h": 2160,
-   "page": "https://pixabay.com/videos/id-124867/",
-   "user": "Engin_Akyurt",
-   "views": 17262
+   "id": "px9535",
+   "tags": "beer, bottle, glass, pouring, hand, foam, beer-foam, beverage, drink, amber, liquid, carbonation, wooden-table, dark-background, studio, close-up, refreshment, golden, stream, beer-pouring",
+   "sec": 15,
+   "w": 1440,
+   "h": 720,
+   "page": "https://pixabay.com/videos/id-9535/",
+   "user": "silvioross",
+   "views": 46368
   },
   {
    "id": "px29506",
@@ -4477,16 +4467,6 @@
    "views": 19839
   },
   {
-   "id": "px122439",
-   "tags": "beer, bar, drink, refreshing, cold, barley, wheat, fun, summer, beautiful wallpaper, cafe, restaurant, alcohol, inebriation, culture, traditional, tourism, coast, beach, background, celebration, relaxing",
-   "sec": 17,
-   "w": 4096,
-   "h": 2160,
-   "page": "https://pixabay.com/videos/id-122439/",
-   "user": "Engin_Akyurt",
-   "views": 10586
-  },
-  {
    "id": "px3634",
    "tags": "whiskey, whisky, glass, drinking glass, liquor, spirit, alcohol, beverage, amber, golden, shaking, wobbling, movement, tabletop, close-up, transparent, liquid, drink, barware, group",
    "sec": 13,
@@ -4495,6 +4475,16 @@
    "page": "https://pixabay.com/videos/id-3634/",
    "user": "Coverr-Free-Footage",
    "views": 23805
+  },
+  {
+   "id": "px122439",
+   "tags": "beer, bar, drink, refreshing, cold, barley, wheat, fun, summer, beautiful wallpaper, cafe, restaurant, alcohol, inebriation, culture, traditional, tourism, coast, beach, background, celebration, relaxing",
+   "sec": 17,
+   "w": 4096,
+   "h": 2160,
+   "page": "https://pixabay.com/videos/id-122439/",
+   "user": "Engin_Akyurt",
+   "views": 10586
   },
   {
    "id": "px4906",
@@ -4507,14 +4497,24 @@
    "views": 34397
   },
   {
-   "id": "px123765",
-   "tags": "saxophone, musician, man, hand, playing, jazz, music, performance, close-up, gold, brass, wind instrument, musical instrument, melody, key, suit, outdoor, patio, lounge chair, live music, finger, elegance",
-   "sec": 20,
+   "id": "px124867",
+   "tags": "saxophone, saxophonist, musician, playing, music, jazz, performance, brass-instrument, wind-instrument, golden, sunset, waterfront, water, pier, coast, outdoor, close-up, melody, leisure, horizon, shirt",
+   "sec": 7,
    "w": 3840,
    "h": 2160,
-   "page": "https://pixabay.com/videos/id-123765/",
+   "page": "https://pixabay.com/videos/id-124867/",
    "user": "Engin_Akyurt",
-   "views": 25789
+   "views": 17262
+  },
+  {
+   "id": "px13446",
+   "tags": "ski lift, drag lift, T-bar, tow bar, pulley, sheave, cable, steel cable, turnaround station, lift station, ski resort, skiing, winter sport, ropeway, machinery, transport, blue sky, outdoor, metal, ski tow",
+   "sec": 10,
+   "w": 3840,
+   "h": 2160,
+   "page": "https://pixabay.com/videos/id-13446/",
+   "user": "Hans",
+   "views": 3629
   }
  ],
  "whiskey glass": [
@@ -4659,16 +4659,6 @@
    "views": 141601
   },
   {
-   "id": "px27594",
-   "tags": "lens, reflection, optics, glare, light, round, aperture, close-up, optical, photography, camera, glass, technology, focus, circles, bright, illumination, sharp, metal, circular",
-   "sec": 13,
-   "w": 2560,
-   "h": 1440,
-   "page": "https://pixabay.com/videos/id-27594/",
-   "user": "Danil_Shostak",
-   "views": 100777
-  },
-  {
    "id": "px3593",
    "tags": "escalator, airport, terminal, moving, transport, technology, modern, walkway, perspective, architecture, indoors, glass, light, motion, travel, pathway, conveyor, ceiling, corridor, design",
    "sec": 20,
@@ -4679,14 +4669,14 @@
    "views": 113285
   },
   {
-   "id": "px3735",
-   "tags": "elevator, glass elevator, atrium, architecture, interior, upward view, motion, vertical, golden light, gold, amber, illuminated ceiling, marble, luxury, modern, building, perspective, high-rise, geometric, elevator shaft, lighting",
-   "sec": 46,
-   "w": 1920,
-   "h": 1080,
-   "page": "https://pixabay.com/videos/id-3735/",
-   "user": "Skylent",
-   "views": 102382
+   "id": "px27594",
+   "tags": "lens, reflection, optics, glare, light, round, aperture, close-up, optical, photography, camera, glass, technology, focus, circles, bright, illumination, sharp, metal, circular",
+   "sec": 13,
+   "w": 2560,
+   "h": 1440,
+   "page": "https://pixabay.com/videos/id-27594/",
+   "user": "Danil_Shostak",
+   "views": 100777
   },
   {
    "id": "px4315",
@@ -4697,6 +4687,16 @@
    "page": "https://pixabay.com/videos/id-4315/",
    "user": "bottlein",
    "views": 142556
+  },
+  {
+   "id": "px3735",
+   "tags": "elevator, glass elevator, atrium, architecture, interior, upward view, motion, vertical, golden light, gold, amber, illuminated ceiling, marble, luxury, modern, building, perspective, high-rise, geometric, elevator shaft, lighting",
+   "sec": 46,
+   "w": 1920,
+   "h": 1080,
+   "page": "https://pixabay.com/videos/id-3735/",
+   "user": "Skylent",
+   "views": 102382
   },
   {
    "id": "px209424",
@@ -4759,16 +4759,6 @@
    "views": 15891
   },
   {
-   "id": "px115985",
-   "tags": "beer, dark-beer, pint-glass, beer-foam, dance, dancing, cartoon, 3D-animation, anthropomorphic, character, glass, alcohol, beverage, brown, white-background, isolated, funny, mascot, movement, cheerful",
-   "sec": 6,
-   "w": 1920,
-   "h": 1080,
-   "page": "https://pixabay.com/videos/id-115985/",
-   "user": "julientromeur",
-   "views": 27267
-  },
-  {
    "id": "px211771",
    "tags": "beer, beverage, glass, foam, froth, pint-glass, golden, amber, bubble, carbonation, close-up, macro, liquid, alcoholic-drink, beer-head, lacing, overflow, texture, refreshment, drink",
    "sec": 9,
@@ -4777,6 +4767,16 @@
    "page": "https://pixabay.com/videos/id-211771/",
    "user": "19168820",
    "views": 9628
+  },
+  {
+   "id": "px115985",
+   "tags": "beer, dark-beer, pint-glass, beer-foam, dance, dancing, cartoon, 3D-animation, anthropomorphic, character, glass, alcohol, beverage, brown, white-background, isolated, funny, mascot, movement, cheerful",
+   "sec": 6,
+   "w": 1920,
+   "h": 1080,
+   "page": "https://pixabay.com/videos/id-115985/",
+   "user": "julientromeur",
+   "views": 27267
   },
   {
    "id": "px216671",
@@ -4839,16 +4839,6 @@
    "views": 12958
   },
   {
-   "id": "px165242",
-   "tags": "glass, architecture, window, modern, abstract, geometric, reflection, perspective, interior, building, corridor, structure, facade, transparent, turquoise, futuristic, motion, tracking-shot, glass-wall, urban, architectural-visualization",
-   "sec": 10,
-   "w": 3840,
-   "h": 2160,
-   "page": "https://pixabay.com/videos/id-165242/",
-   "user": "tommyvideo",
-   "views": 4816
-  },
-  {
    "id": "px129723",
    "tags": "milk, pouring, glass, beverage, dairy, white, liquid, milk-pouring, fresh-milk, table, wooden-table, close-up, stream, filling, clear-glass, foam, food, nutrition, breakfast",
    "sec": 21,
@@ -4857,6 +4847,16 @@
    "page": "https://pixabay.com/videos/id-129723/",
    "user": "Dx21",
    "views": 20890
+  },
+  {
+   "id": "px165242",
+   "tags": "glass, architecture, window, modern, abstract, geometric, reflection, perspective, interior, building, corridor, structure, facade, transparent, turquoise, futuristic, motion, tracking-shot, glass-wall, urban, architectural-visualization",
+   "sec": 10,
+   "w": 3840,
+   "h": 2160,
+   "page": "https://pixabay.com/videos/id-165242/",
+   "user": "tommyvideo",
+   "views": 4816
   },
   {
    "id": "px152183",
@@ -4939,6 +4939,16 @@
    "views": 12127
   },
   {
+   "id": "px57916",
+   "tags": "Santa, Christmas, newspaper, fireplace, armchair, decorations, candle, glasses, beard, holiday, cozy, reading, festive, wine-glass, smile, living-room, suspenders, celebration, tree, magazine",
+   "sec": 69,
+   "w": 1920,
+   "h": 1080,
+   "page": "https://pixabay.com/videos/id-57916/",
+   "user": "GermanSu",
+   "views": 89309
+  },
+  {
    "id": "px122504",
    "tags": "coffee, espresso, pouring, glass, shot glass, barista, cafe, beverage, drink, coffee preparation, stirring, spoon, black coffee, caffeine, hot drink, close-up, countertop, liquid, fresh, serving, hospitality",
    "sec": 18,
@@ -4957,16 +4967,6 @@
    "page": "https://pixabay.com/videos/id-199623/",
    "user": "MujtabaAhemad",
    "views": 157301
-  },
-  {
-   "id": "px57916",
-   "tags": "Santa, Christmas, newspaper, fireplace, armchair, decorations, candle, glasses, beard, holiday, cozy, reading, festive, wine-glass, smile, living-room, suspenders, celebration, tree, magazine",
-   "sec": 69,
-   "w": 1920,
-   "h": 1080,
-   "page": "https://pixabay.com/videos/id-57916/",
-   "user": "GermanSu",
-   "views": 89309
   },
   {
    "id": "px26452",
@@ -5141,16 +5141,6 @@
    "views": 18506
   },
   {
-   "id": "px65387",
-   "tags": "vinyl record, turntable, record player, stylus, tonearm, cartridge, spinning, rotation, analog, music, audio, groove, close-up, retro, vintage, playback, platter, black, teal, audio equipment, home listening",
-   "sec": 9,
-   "w": 3840,
-   "h": 2160,
-   "page": "https://pixabay.com/videos/id-65387/",
-   "user": "Matthias_Groeneveld",
-   "views": 19676
-  },
-  {
    "id": "px125503",
    "tags": "turntable, vinyl, record, record-player, music, audio, playback, spinning, rotation, stylus, tonearm, needle, groove, close-up, macro, retro, vintage, analog, sound, black",
    "sec": 20,
@@ -5159,6 +5149,16 @@
    "page": "https://pixabay.com/videos/id-125503/",
    "user": "YS-Park",
    "views": 11389
+  },
+  {
+   "id": "px65387",
+   "tags": "vinyl record, turntable, record player, stylus, tonearm, cartridge, spinning, rotation, analog, music, audio, groove, close-up, retro, vintage, playback, platter, black, teal, audio equipment, home listening",
+   "sec": 9,
+   "w": 3840,
+   "h": 2160,
+   "page": "https://pixabay.com/videos/id-65387/",
+   "user": "Matthias_Groeneveld",
+   "views": 19676
   },
   {
    "id": "px185370",
@@ -5351,16 +5351,6 @@
    "views": 9913
   },
   {
-   "id": "px57296",
-   "tags": "vinyl-record, turntable, record-player, stylus, tonearm, cartridge, record-groove, rotation, spinning, analog, music, audio, playback, close-up, vintage, retro, black, LP, needle, sound-recording",
-   "sec": 40,
-   "w": 3840,
-   "h": 2160,
-   "page": "https://pixabay.com/videos/id-57296/",
-   "user": "padrinan",
-   "views": 18112
-  },
-  {
    "id": "px64333",
    "tags": "turntable, vinyl record, record player, rotation, spinning, analog, music, sound, audio, retro, vintage, close-up, warm lighting, amber, orange, black, platter, spindle, hi-fi, nostalgia, home listening",
    "sec": 67,
@@ -5369,6 +5359,16 @@
    "page": "https://pixabay.com/videos/id-64333/",
    "user": "franekyvp_photo",
    "views": 13156
+  },
+  {
+   "id": "px57296",
+   "tags": "vinyl-record, turntable, record-player, stylus, tonearm, cartridge, record-groove, rotation, spinning, analog, music, audio, playback, close-up, vintage, retro, black, LP, needle, sound-recording",
+   "sec": 40,
+   "w": 3840,
+   "h": 2160,
+   "page": "https://pixabay.com/videos/id-57296/",
+   "user": "padrinan",
+   "views": 18112
   },
   {
    "id": "px311148",
@@ -5501,16 +5501,6 @@
    "views": 3092
   },
   {
-   "id": "px65394",
-   "tags": "vinyl record, turntable, record player, tonearm, stylus, needle, spinning, rotation, music, audio, analog, vintage, retro, close-up, platter, groove, playback, sound, shallow focus, warm light",
-   "sec": 7,
-   "w": 3840,
-   "h": 2160,
-   "page": "https://pixabay.com/videos/id-65394/",
-   "user": "Matthias_Groeneveld",
-   "views": 3342
-  },
-  {
    "id": "px125832",
    "tags": "turntable, vinyl, record, music, audio, analog, playback, spinning, rotation, tonearm, stylus, needle, platter, record player, stereo, vintage, retro, close-up, red light, black, home audio",
    "sec": 35,
@@ -5519,6 +5509,16 @@
    "page": "https://pixabay.com/videos/id-125832/",
    "user": "Panals",
    "views": 3580
+  },
+  {
+   "id": "px65394",
+   "tags": "vinyl record, turntable, record player, tonearm, stylus, needle, spinning, rotation, music, audio, analog, vintage, retro, close-up, platter, groove, playback, sound, shallow focus, warm light",
+   "sec": 7,
+   "w": 3840,
+   "h": 2160,
+   "page": "https://pixabay.com/videos/id-65394/",
+   "user": "Matthias_Groeneveld",
+   "views": 3342
   }
  ],
  "coffee cup": [
@@ -5743,16 +5743,6 @@
    "views": 131983
   },
   {
-   "id": "px142370",
-   "tags": "coffee, beverage, mug, cup, laptop, computer, keyboard, desk, wood, workspace, work, caffeine, black-coffee, hot-drink, close-up, still-life, technology, productivity, liquid, gray, wooden-desk",
-   "sec": 33,
-   "w": 1920,
-   "h": 1080,
-   "page": "https://pixabay.com/videos/id-142370/",
-   "user": "u_50q7hv51at",
-   "views": 15113
-  },
-  {
    "id": "px86867",
    "tags": "woman, bedroom, sitting, drinking, mug, hot drink, relaxation, home, comfort, loungewear, barefoot, bed, interior, natural light, cozy, window, calm, lifestyle, rest, rug",
    "sec": 12,
@@ -5761,6 +5751,16 @@
    "page": "https://pixabay.com/videos/id-86867/",
    "user": "atiqurrahman0047",
    "views": 56206
+  },
+  {
+   "id": "px142370",
+   "tags": "coffee, beverage, mug, cup, laptop, computer, keyboard, desk, wood, workspace, work, caffeine, black-coffee, hot-drink, close-up, still-life, technology, productivity, liquid, gray, wooden-desk",
+   "sec": 33,
+   "w": 1920,
+   "h": 1080,
+   "page": "https://pixabay.com/videos/id-142370/",
+   "user": "u_50q7hv51at",
+   "views": 15113
   },
   {
    "id": "px19161",
@@ -5843,16 +5843,6 @@
    "views": 28858
   },
   {
-   "id": "px24882",
-   "tags": "coffee, pouring, coffee cup, white cup, ceramic, hot drink, beverage, liquid, foam, crema, saucer, close-up, sunlight, tabletop, brown, refreshment, caffeine, breakfast, warmth, serving",
-   "sec": 9,
-   "w": 1920,
-   "h": 1080,
-   "page": "https://pixabay.com/videos/id-24882/",
-   "user": "vkhima",
-   "views": 69710
-  },
-  {
    "id": "px4882",
    "tags": "coffee, cup, porcelain, beverage, pouring, hot, espresso, brown, breakfast, goldrim, luxury, drink, caffeine, morning, elegant, smooth, steaming, rich, indulgence, warm",
    "sec": 9,
@@ -5861,6 +5851,16 @@
    "page": "https://pixabay.com/videos/id-4882/",
    "user": "klimkin",
    "views": 62625
+  },
+  {
+   "id": "px24882",
+   "tags": "coffee, pouring, coffee cup, white cup, ceramic, hot drink, beverage, liquid, foam, crema, saucer, close-up, sunlight, tabletop, brown, refreshment, caffeine, breakfast, warmth, serving",
+   "sec": 9,
+   "w": 1920,
+   "h": 1080,
+   "page": "https://pixabay.com/videos/id-24882/",
+   "user": "vkhima",
+   "views": 69710
   },
   {
    "id": "px93268",
@@ -6155,16 +6155,6 @@
    "views": 9677
   },
   {
-   "id": "px208093",
-   "tags": "coffee shop, cafe, fireplace, fire, interior, cozy, relaxing, bookshelf, book, houseplant, window, table, chair, pendant lamp, warm light, digital illustration, animation, background, wood, curtain",
-   "sec": 30,
-   "w": 2568,
-   "h": 1439,
-   "page": "https://pixabay.com/videos/id-208093/",
-   "user": "39034061",
-   "views": 5120
-  },
-  {
    "id": "px33703",
    "tags": "cafe, coffee-shop, barista, coffee, counter, employee, beanie, houseplant, interior, beverage, bottle, shelf, menu-board, customer-service, hospitality, restaurant, retail, workspace, work, adjusting-hat",
    "sec": 59,
@@ -6173,6 +6163,16 @@
    "page": "https://pixabay.com/videos/id-33703/",
    "user": "3632036",
    "views": 17254
+  },
+  {
+   "id": "px208093",
+   "tags": "coffee shop, cafe, fireplace, fire, interior, cozy, relaxing, bookshelf, book, houseplant, window, table, chair, pendant lamp, warm light, digital illustration, animation, background, wood, curtain",
+   "sec": 30,
+   "w": 2568,
+   "h": 1439,
+   "page": "https://pixabay.com/videos/id-208093/",
+   "user": "39034061",
+   "views": 5120
   },
   {
    "id": "px210241",
@@ -6325,16 +6325,6 @@
    "views": 29758
   },
   {
-   "id": "px233024",
-   "tags": "apple pie, pie, dessert, fruit pie, coffee, coffee cup, serving, slice, pastry, apple, cinnamon, walnut, autumn, homemade, baking, food, overhead, table, plate, knife",
-   "sec": 12,
-   "w": 2560,
-   "h": 1440,
-   "page": "https://pixabay.com/videos/id-233024/",
-   "user": "xBriantcx",
-   "views": 52151
-  },
-  {
    "id": "px24114",
    "tags": "shopping mall, atrium, escalator, shopper, retail store, department store, shopping, commerce, customer, crowd, architecture, interior, multi-level, balcony, glass railing, walkway, fashion, consumerism, modern, public space, movement, wide-angle",
    "sec": 13,
@@ -6343,6 +6333,16 @@
    "page": "https://pixabay.com/videos/id-24114/",
    "user": "wcw6900",
    "views": 169705
+  },
+  {
+   "id": "px233024",
+   "tags": "apple pie, pie, dessert, fruit pie, coffee, coffee cup, serving, slice, pastry, apple, cinnamon, walnut, autumn, homemade, baking, food, overhead, table, plate, knife",
+   "sec": 12,
+   "w": 2560,
+   "h": 1440,
+   "page": "https://pixabay.com/videos/id-233024/",
+   "user": "xBriantcx",
+   "views": 52151
   },
   {
    "id": "px177164",
@@ -6485,6 +6485,16 @@
    "views": 20120
   },
   {
+   "id": "px181977",
+   "tags": "living room, sunset, cityscape, Paris, Eiffel Tower, panoramic window, woman, sofa, armchair, coffee table, floor lamp, cozy, interior, evening, skyline, digital art, AI-generated, warm light, modern apartment, relaxation",
+   "sec": 60,
+   "w": 1920,
+   "h": 1080,
+   "page": "https://pixabay.com/videos/id-181977/",
+   "user": "Shayea_Kim",
+   "views": 64622
+  },
+  {
    "id": "px1046",
    "tags": "keyboard, hands, typing, computer, mouse, writing, notes, workspace, office, technology, desk, study, coffee, work, design, business, project, notebook, focus, productivity",
    "sec": 17,
@@ -6503,16 +6513,6 @@
    "page": "https://pixabay.com/videos/id-209420/",
    "user": "NGUYENTHONG7997",
    "views": 11861
-  },
-  {
-   "id": "px181977",
-   "tags": "living room, sunset, cityscape, Paris, Eiffel Tower, panoramic window, woman, sofa, armchair, coffee table, floor lamp, cozy, interior, evening, skyline, digital art, AI-generated, warm light, modern apartment, relaxation",
-   "sec": 60,
-   "w": 1920,
-   "h": 1080,
-   "page": "https://pixabay.com/videos/id-181977/",
-   "user": "Shayea_Kim",
-   "views": 64622
   },
   {
    "id": "px27230",
@@ -6607,6 +6607,16 @@
    "views": 7765
   },
   {
+   "id": "px334252",
+   "tags": "cozy, cafe, rain, window, fireplace, cinemagraph, aesthetic, rainy, warm, interior, relaxing, coffee, ambiance, calming, hygge, peaceful, ambient, slow, tranquil, soothing",
+   "sec": 60,
+   "w": 3840,
+   "h": 2160,
+   "page": "https://pixabay.com/videos/id-334252/",
+   "user": "IAmTheDrama",
+   "views": 3072
+  },
+  {
    "id": "px211551",
    "tags": "pub, bar, interior, empty, restaurant, cafe, wooden table, chair, window, rain, rainy day, wet pavement, moody, vintage, brick, lantern, urban, daylight, reflection, hospitality",
    "sec": 30,
@@ -6627,16 +6637,6 @@
    "views": 4695
   },
   {
-   "id": "px334252",
-   "tags": "cozy, cafe, rain, window, fireplace, cinemagraph, aesthetic, rainy, warm, interior, relaxing, coffee, ambiance, calming, hygge, peaceful, ambient, slow, tranquil, soothing",
-   "sec": 60,
-   "w": 3840,
-   "h": 2160,
-   "page": "https://pixabay.com/videos/id-334252/",
-   "user": "IAmTheDrama",
-   "views": 3072
-  },
-  {
    "id": "px210246",
    "tags": "cafe, pub, interior, rain, window, raindrop, table, chair, pendant-light, warm-light, empty, cozy, wooden, dining, condiment, greenery, rainy-day, ambient-lighting, urban, AI-generated",
    "sec": 30,
@@ -6645,16 +6645,6 @@
    "page": "https://pixabay.com/videos/id-210246/",
    "user": "BackgroundsCHAIR",
    "views": 8007
-  },
-  {
-   "id": "px331618",
-   "tags": "cafe, coffee, lofi, reading, book, anime, rain, animated, cozy, night, tables, lamps, window, chill, indoor, waterfront, cloudy, relaxing, ambiance, fictive",
-   "sec": 6,
-   "w": 1920,
-   "h": 1080,
-   "page": "https://pixabay.com/videos/id-331618/",
-   "user": "camilatpb",
-   "views": 4572
   },
   {
    "id": "px205005",
@@ -6675,6 +6665,16 @@
    "page": "https://pixabay.com/videos/id-210244/",
    "user": "BackgroundsCHAIR",
    "views": 12855
+  },
+  {
+   "id": "px331618",
+   "tags": "cafe, coffee, lofi, reading, book, anime, rain, animated, cozy, night, tables, lamps, window, chill, indoor, waterfront, cloudy, relaxing, ambiance, fictive",
+   "sec": 6,
+   "w": 1920,
+   "h": 1080,
+   "page": "https://pixabay.com/videos/id-331618/",
+   "user": "camilatpb",
+   "views": 4572
   },
   {
    "id": "px211548",
@@ -7279,16 +7279,6 @@
    "views": 259477
   },
   {
-   "id": "px58193",
-   "tags": "ink, colors, underwater, smoke, background, macro, abstract, paint, art, painting, design, pattern, blend, messy, drop, flow, wave, artistic, vibrant, dynamic",
-   "sec": 43,
-   "w": 3840,
-   "h": 2160,
-   "page": "https://pixabay.com/videos/id-58193/",
-   "user": "Engin_Akyurt",
-   "views": 290809
-  },
-  {
    "id": "px6266",
    "tags": "background, blue, lines, abstract, light, waves, backdrop, swirls, gradient, design, motion, pattern, texture, curve, art, digital, smooth, purple, flow, dynamics",
    "sec": 35,
@@ -7307,6 +7297,16 @@
    "page": "https://pixabay.com/videos/id-22908/",
    "user": "FreeCreativeStuff",
    "views": 327279
+  },
+  {
+   "id": "px58193",
+   "tags": "ink, colors, underwater, smoke, background, macro, abstract, paint, art, painting, design, pattern, blend, messy, drop, flow, wave, artistic, vibrant, dynamic",
+   "sec": 43,
+   "w": 3840,
+   "h": 2160,
+   "page": "https://pixabay.com/videos/id-58193/",
+   "user": "Engin_Akyurt",
+   "views": 290809
   },
   {
    "id": "px5095",
@@ -7429,6 +7429,16 @@
    "views": 12934
   },
   {
+   "id": "px145114",
+   "tags": "cave, cavern, fantasy, science-fiction, underground, rocky, glowing, light-beam, blue-light, orange-glow, particle, atmospheric, mysterious, landscape, digital-art, concept-art, cave-entrance, stone, subterranean, otherworldly",
+   "sec": 59,
+   "w": 1920,
+   "h": 1080,
+   "page": "https://pixabay.com/videos/id-145114/",
+   "user": "davidfoxx",
+   "views": 35560
+  },
+  {
    "id": "px132209",
    "tags": "geometry, geometric, abstract, background, cgi, computer art, abstract art, modern art, abstraction, beautiful wallpaper, 3d render",
    "sec": 8,
@@ -7447,16 +7457,6 @@
    "page": "https://pixabay.com/videos/id-223439/",
    "user": "AdisResic",
    "views": 14156
-  },
-  {
-   "id": "px145114",
-   "tags": "cave, cavern, fantasy, science-fiction, underground, rocky, glowing, light-beam, blue-light, orange-glow, particle, atmospheric, mysterious, landscape, digital-art, concept-art, cave-entrance, stone, subterranean, otherworldly",
-   "sec": 59,
-   "w": 1920,
-   "h": 1080,
-   "page": "https://pixabay.com/videos/id-145114/",
-   "user": "davidfoxx",
-   "views": 35560
   },
   {
    "id": "px33628",

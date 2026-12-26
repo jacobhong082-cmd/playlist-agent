@@ -1,0 +1,425 @@
+{
+ "asof": "2026-12-26",
+ "genres": {
+  "focus_study": {
+   "new_channels_checked": 54,
+   "median_of_medians": 90,
+   "share_ge_1k": 0.04,
+   "share_ge_10k": 0.0,
+   "share_one_hit": 0.02,
+   "top": [
+    {
+     "channel": "Work & Focus",
+     "since": "2026-08-24",
+     "subs": 2790,
+     "n": 14,
+     "median": 2716,
+     "best": 6074,
+     "titles": [
+      "How Music and Visual Rhythm Influence the Editing Process",
+      "Productive Deep Work Music - Soft Ambient Rhythms for Clear Thinking and Distraction-Free Work"
+     ]
+    },
+    {
+     "channel": "Work Focus Aurora",
+     "since": "2026-09-26",
+     "subs": 1590,
+     "n": 19,
+     "median": 1919,
+     "best": 18855,
+     "titles": [
+      "Deep Focus Music For Work - Calm Background Music For Work And High Productivity",
+      "Deep Work Music For Focus - Calm Background Music For Work And Deep Concentration"
+     ]
+    },
+    {
+     "channel": "Sad Lo-fi 23 ",
+     "since": "2026-11-22",
+     "subs": 991,
+     "n": 11,
+     "median": 878,
+     "best": 449550,
+     "titles": [
+      "ACHI LAGTI HO 💞 Ultimate MindRelaxing Lofi Beats | Study Sleep &Chill lofi |#lofimusic#trending",
+      "Sad Lo-fi 💔🥺 l unlimited relax song l relax study music #sadlofi "
+     ]
+    },
+    {
+     "channel": "Deep Focus Works",
+     "since": "2026-07-29",
+     "subs": 3000,
+     "n": 15,
+     "median": 473,
+     "best": 1721,
+     "titles": [
+      "Deep Focus Music | Soft Soundscapes for Calm Precision & Problem Solving",
+      "Deep Work Music | Cinematic Ambient Layers for Focused Thinking & Peak Efficiency"
+     ]
+    },
+    {
+     "channel": "Deep Mode 365",
+     "since": "2026-08-20",
+     "subs": 267,
+     "n": 16,
+     "median": 389,
+     "best": 1010,
+     "titles": [
+      "Deep Focus Music — Find Your Nighttime Flow for Work, Study & Coding | 60 Minutes",
+      "Deep Focus Music — Focus Through the Night for Work, Study & Coding | 60 Minutes"
+     ]
+    },
+    {
+     "channel": "Rest Here Tonight",
+     "since": "2026-11-25",
+     "subs": 13,
+     "n": 5,
+     "median": 317,
+     "best": 1572,
+     "titles": [
+      "When Winter Feels Endless, Let Your Mind Rest ❄️ Emotional Piano Music for Relaxation",
+      "Feeling Tired? Rest Here for a While. | Relaxing Winter Sleep Music"
+     ]
+    },
+    {
+     "channel": "Nocturne Classical Music",
+     "since": "2026-09-23",
+     "subs": 92,
+     "n": 16,
+     "median": 307,
+     "best": 1358,
+     "titles": [
+      "Antonín Dvořák Style Adagios for Cello, Piano & Violin | Romantic Classical Music",
+      "12 Most Beautiful Violin & Piano Adagios - Relaxing Classical Music for the Soul"
+     ]
+    },
+    {
+     "channel": "The Quiet Sanctuary — Deep Focus Music",
+     "since": "2026-09-23",
+     "subs": 35,
+     "n": 24,
+     "median": 284,
+     "best": 1100,
+     "titles": [
+      "Clear Thinking in a Quiet Room｜Felt Piano & Cello for Focus",
+      "Making Sense of It All｜Cello & Felt Piano for Deep Concentration"
+     ]
+    }
+   ]
+  },
+  "cozy_fantasy": {
+   "new_channels_checked": 36,
+   "median_of_medians": 80,
+   "share_ge_1k": 0.08,
+   "share_ge_10k": 0.0,
+   "share_one_hit": 0.03,
+   "top": [
+    {
+     "channel": "Silver Hollow",
+     "since": "2026-10-22",
+     "subs": 277,
+     "n": 5,
+     "median": 3173,
+     "best": 6174,
+     "titles": [
+      "The Winter Witch and the Castle of Light ❄️ Celtic Music | Medieval Fantasy Ambience",
+      "The Witch Who Guards the Ancient Forest ❄️ Celtic Music | Medieval Winter Ambience"
+     ]
+    },
+    {
+     "channel": "Lorien Vale",
+     "since": "2026-09-19",
+     "subs": 3290,
+     "n": 5,
+     "median": 3166,
+     "best": 23236,
+     "titles": [
+      "A Gentle Winter in Lorien Vale ❄️ Celtic Fantasy Music | Peaceful Medieval Ambience",
+      "The Secret Life of a Winter Witch ❄️ Enchanted Celtic Music | Medieval Fantasy Ambience"
+     ]
+    },
+    {
+     "channel": "Medieval Celtic Cosmo",
+     "since": "2026-08-14",
+     "subs": 1530,
+     "n": 5,
+     "median": 2452,
+     "best": 14563,
+     "titles": [
+      "🏰 Medieval Celtic Music 🎄 The Enchanted Forest Village | Peaceful Winter Fantasy Melodies",
+      "🍂 Relaxing Celtic Music ❄️ The Forgotten Winter Tavern | Cozy Medieval Fantasy Ambience"
+     ]
+    },
+    {
+     "channel": "Medieval Music & Reverie",
+     "since": "2026-10-13",
+     "subs": 24,
+     "n": 7,
+     "median": 402,
+     "best": 887,
+     "titles": [
+      "A Snowy Afternoon in the Castle Library 📚  Relaxing Medieval Music | Cozy Fantasy Ambience",
+      "A Winter Journey Through the Ancient Woods — Peaceful Medieval Melodies | Fantasy Ambience"
+     ]
+    },
+    {
+     "channel": "Mythical Escape",
+     "since": "2026-06-29",
+     "subs": 2030,
+     "n": 23,
+     "median": 396,
+     "best": 342245,
+     "titles": [
+      "Witch's Winter Study🕯️Medieval Celtic Fantasy Music & Cozy Fireplace Ambience",
+      "So rest here by the cauldron fire…"
+     ]
+    },
+    {
+     "channel": "Thornwood Vale",
+     "since": "2026-07-08",
+     "subs": 47,
+     "n": 9,
+     "median": 218,
+     "best": 1190,
+     "titles": [
+      "Cozy Meadery Cellar | Medieval Celtic Winter Music for Deep Focus",
+      "Snowy Medieval Cabin | Relaxing Medieval & Celtic Music for Sleep & Rest"
+     ]
+    },
+    {
+     "channel": "AELORWYN",
+     "since": "2026-11-23",
+     "subs": 20,
+     "n": 16,
+     "median": 155,
+     "best": 480,
+     "titles": [
+      "Relaxing Fantasy Music | Clear Celtic tunes in a port town | Sleep · Relaxation · Focus",
+      "Soothing Fantasy Music | Soft Celtic Tunes in a Harbor Town | Sleep · Relaxation · Focus"
+     ]
+    },
+    {
+     "channel": "Everwild Hollow",
+     "since": "2026-11-06",
+     "subs": 31,
+     "n": 14,
+     "median": 132,
+     "best": 380,
+     "titles": [
+      "Lanternlit Mountain Inn | Medieval Celtic Winter Music for Deep Sleep",
+      "Mystical Snow Greenhouse | Medieval Celtic Winter Music for Deep Sleep and Relaxation"
+     ]
+    }
+   ]
+  },
+  "house": {
+   "new_channels_checked": 59,
+   "median_of_medians": 84,
+   "share_ge_1k": 0.05,
+   "share_ge_10k": 0.0,
+   "share_one_hit": 0.0,
+   "top": [
+    {
+     "channel": "FVibes Music",
+     "since": "2026-07-13",
+     "subs": 3490,
+     "n": 16,
+     "median": 9746,
+     "best": 366311,
+     "titles": [
+      "🌺 Best Of Tropical Deep House 2027 🌺 Summer Chill Soothing Tropical Vibes Mix 4K UHD | Feel Vibes",
+      "🌺 Best Of Tropical Deep House 2027 🌊 Summer Chill Soothing Tropical Vibes Mix 4K UHD | Feel Vibes"
+     ]
+    },
+    {
+     "channel": "Slow Burn Deep House",
+     "since": "2026-07-28",
+     "subs": 868,
+     "n": 25,
+     "median": 2922,
+     "best": 50076,
+     "titles": [
+      "KOLEKSI LAGU DANGDUT LAWAS PILIHAN TERBAIK UNTUK TEMAN AKTIVITAS SEHARI HARI",
+      "DANGDUT ORKES FULL ALBUM RHOMA IRAMA PILIHAN TERBAIK"
+     ]
+    },
+    {
+     "channel": "fateeh mix",
+     "since": "2026-08-12",
+     "subs": 2910,
+     "n": 16,
+     "median": 1860,
+     "best": 12375,
+     "titles": [
+      "Dark Mood — اشتياق | Arabic Deep Chill House Mix 2026 • Vocal House / Night Vibes",
+      "Dark Mood — تملي معاك | Arabic Deep Chill House Mix 2026 • Vocal House / Night Vibes"
+     ]
+    },
+    {
+     "channel": "Just Smoke",
+     "since": "2026-08-20",
+     "subs": 2580,
+     "n": 16,
+     "median": 678,
+     "best": 7488,
+     "titles": [
+      "Smoke Mood - Just Relax | Chill House & Deep House Mix 🎧 Chill / Night Vibes Vol 112 / Stress Relief",
+      "Smoke Mood - Just Relax | Chill House & Deep House Mix 🎧 Chill / Night Vibes Vol 111 / Stress Relief"
+     ]
+    },
+    {
+     "channel": "SmokeNexa Mix",
+     "since": "2026-07-21",
+     "subs": 92,
+     "n": 15,
+     "median": 578,
+     "best": 6210,
+     "titles": [
+      "Smoke Mood - Just Relax | Chill House & Deep House Mix 🎧 Chill / Night Vibes Vol 14 / Stress Relief",
+      "Smoke Mood - Just Relax | Chill House & Deep House Mix 🎧 Chill / Night Vibes Vol 14 / Stress Relief"
+     ]
+    },
+    {
+     "channel": "Arabian Noir",
+     "since": "2026-08-07",
+     "subs": 263,
+     "n": 16,
+     "median": 497,
+     "best": 812,
+     "titles": [
+      "Dark Mood — أبغاه | Arabic Deep Chill House Mix 2026 • Vocal House / Luxury Lounge",
+      "Dark Mood — معاك | Arabic Deep House Mix 2026 • Vocal House / Midnight Vibes"
+     ]
+    },
+    {
+     "channel": "DEEP NOCTIVA",
+     "since": "2026-11-24",
+     "subs": 99,
+     "n": 16,
+     "median": 496,
+     "best": 4705,
+     "titles": [
+      "Vocal Deep House 2026 🔥 Nu Disco,Chill House & Deep Grooves 🔥🎧",
+      "Deep House 2026 🌌 Vocal Deep House, Nu Disco & Midnight House Mix 🎧🎧"
+     ]
+    },
+    {
+     "channel": "Arabian Velvet Mix",
+     "since": "2026-10-28",
+     "subs": 100,
+     "n": 17,
+     "median": 420,
+     "best": 1513,
+     "titles": [
+      "Dark Mood — أبغاه | Arabic Deep Chill House Mix 2027 • Vocal House / Night Vibes",
+      "Dark Mood — أبغاه | Arabic Deep Chill House Mix 2026 • Vocal House / Night Vibes"
+     ]
+    }
+   ]
+  },
+  "cafe_jazz_now": {
+   "new_channels_checked": 37,
+   "median_of_medians": 54,
+   "share_ge_1k": 0.03,
+   "share_ge_10k": 0.0,
+   "share_one_hit": 0.0,
+   "top": [
+    {
+     "channel": "Tranquil Jazz Café",
+     "since": "2026-10-01",
+     "subs": 1350,
+     "n": 8,
+     "median": 2231,
+     "best": 3749,
+     "titles": [
+      "Slow Night Jazz Piano & Cozy Ocean Lounge 🌙 Midnight Jazz Music For Study, Focus & Deep Relaxation",
+      "Quiet Late Night by the Moonlit Ocean - Cozy Piano Jazz & Golden Lights, Peaceful Seaside Ambience"
+     ]
+    },
+    {
+     "channel": "The Cozy Note",
+     "since": "2026-11-30",
+     "subs": 59,
+     "n": 13,
+     "median": 494,
+     "best": 963,
+     "titles": [
+      "【Home Café Jazz】お気に入りのコーヒーと幸せな時間 ☕ Soft Female Vocals & Cozy Jazz",
+      "【Cozy Morning Jazz】幸せがそっと始まる朝 ☕ 優しい女性ボーカルジャズ   Relaxing Café BGM"
+     ]
+    },
+    {
+     "channel": "MIVELLE SOUNDS",
+     "since": "2026-11-26",
+     "subs": 63,
+     "n": 16,
+     "median": 380,
+     "best": 2157,
+     "titles": [
+      "Good Mood Jazz ☕ 1940s Swing｜ご機嫌な一日を過ごすカフェジャズ｜作業用・リラックス",
+      "Good Day Jazz ☕ Warm Home Swing｜今日はいい日になりそうなおうちジャズBGM（1940s風）"
+     ]
+    },
+    {
+     "channel": "Cozy Night Jazz",
+     "since": "2026-11-27",
+     "subs": 32,
+     "n": 12,
+     "median": 252,
+     "best": 934,
+     "titles": [
+      "Cozy Night Jazz - Relaxing Jazz Music & Smooth Jazz Piano For Deep Sleep And Chill Out",
+      "Cozy Night Jazz - Relaxing Jazz Music & Smooth Jazz Piano For Deep Sleep & Chill"
+     ]
+    },
+    {
+     "channel": "Afterglow Night Jazz",
+     "since": "2026-09-05",
+     "subs": 1760,
+     "n": 9,
+     "median": 233,
+     "best": 517,
+     "titles": [
+      "Peaceful Winter Night Jazz & Calm Winter Jazz Music - Deep Sleep Winter Jazz Beats",
+      "Relaxing Winter Jazz Music For Work - Smooth Winter Jazz & Cozy Winter Piano Jazz Melodies"
+     ]
+    },
+    {
+     "channel": "Noir Midnight Jazz",
+     "since": "2026-09-30",
+     "subs": 29,
+     "n": 16,
+     "median": 195,
+     "best": 664,
+     "titles": [
+      "Relaxing Night Jazz & Smooth Jazz Music - Cozy Midnight Jazz Piano For Deep Sleep And Pure Focus",
+      "Relaxing Night Jazz - Soft Jazz Piano Music For Deep Sleep & City Midnight Chillout"
+     ]
+    },
+    {
+     "channel": "Nuvélique",
+     "since": "2026-11-02",
+     "subs": 568,
+     "n": 16,
+     "median": 183,
+     "best": 55944,
+     "titles": [
+      "Midnight Jazz Piano Music For Sleep And Deep Relaxation At A Luxury Night Lounge | Nuvélique",
+      "Midnight Jazz & Smooth Saxophone Music - Relaxing Lounge Jazz For Deep Sleep And Work | Nuvélique"
+     ]
+    },
+    {
+     "channel": "Snowfall Jazz Room",
+     "since": "2026-10-26",
+     "subs": 96,
+     "n": 6,
+     "median": 181,
+     "best": 472,
+     "titles": [
+      "December Jazz in a Snowy Bookshop ❄️ #Shorts",
+      "Follow the Glow to a Snowy Corner Bookshop Café ❄️ Cozy Winter Jazz for December Nights & Relaxation"
+     ]
+    }
+   ]
+  }
+ }
+}
