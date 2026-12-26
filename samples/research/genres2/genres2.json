@@ -1,0 +1,3094 @@
+{
+ "asof": "2026-12-26",
+ "after": "2026-06-26",
+ "groups": {
+  "house": {
+   "jazz house": {
+    "query": "jazz house mix",
+    "videos": 53,
+    "median_views": 852351,
+    "top10_median": 3162192,
+    "over_100k": 53,
+    "over_1m": 19,
+    "median_subs": 19500,
+    "new_channel_share": 0.17,
+    "countries_top40": {
+     "US": 17,
+     "?": 6,
+     "LU": 3,
+     "PM": 2,
+     "DE": 1,
+     "AR": 1
+    },
+    "new_channels": [
+     {
+      "channel": "Lunnimo",
+      "since": "2026-08-24",
+      "country": "US",
+      "subs": 8700,
+      "subs_per_month": 2132,
+      "videos": 108,
+      "recent_avg_views": 855,
+      "recent_median_views": 785,
+      "holiday_share": 0.03,
+      "mentions_ai": true,
+      "says_no_ai": false,
+      "sample_titles": [
+       "calm LUNNIMO jazz be productive it feels so ILLEGAL | urban quiet café & elegant jazz for deep focus",
+       "lost in the low cortisol LUNNIMO jazz | calm jazz in the urban coffee shop when your mind won't stop",
+       "nothing but jazz and a cup of coffee | ambient LUNNIMO jazz for a quiet mind and deep focus"
+      ]
+     },
+     {
+      "channel": "pan haus",
+      "since": "2026-11-11",
+      "country": "US",
+      "subs": 19500,
+      "subs_per_month": 13173,
+      "videos": 30,
+      "recent_avg_views": 100855,
+      "recent_median_views": 2566,
+      "holiday_share": 0.07,
+      "mentions_ai": false,
+      "says_no_ai": false,
+      "sample_titles": [
+       "Happy Xmas Week at Pan Haus ✨🎁",
+       "Cozy Morning Jazz | Soulful House Grooves for Christmas & Coffee",
+       "Slow Mornings at Pan Haus🥐🎷"
+      ]
+     },
+     {
+      "channel": "Rainy Jazz Club - Topic",
+      "since": "2026-08-01",
+      "country": null,
+      "subs": 414,
+      "subs_per_month": 85,
+      "videos": 0,
+      "recent_avg_views": 0,
+      "recent_median_views": 0,
+      "holiday_share": 0.0,
+      "mentions_ai": false,
+      "says_no_ai": false,
+      "sample_titles": []
+     },
+     {
+      "channel": "Indoor Jazz Music",
+      "since": "2026-06-27",
+      "country": "US",
+      "subs": 5950,
+      "subs_per_month": 993,
+      "videos": 228,
+      "recent_avg_views": 125,
+      "recent_median_views": 129,
+      "holiday_share": 0.37,
+      "mentions_ai": false,
+      "says_no_ai": false,
+      "sample_titles": [
+       "Positive Morning Jazz in a Luxury Forest Living Room | Soft Winter Jazz for Focus & Relaxation",
+       "Christmas Morning Jazz in an Elegant Garden Lounge | Soft Winter Jazz for Reading and Relaxation",
+       "December Jazz in a Cozy Forest Living Room | A Warm Fireplace and Soft Music for Holiday Reading"
+      ]
+     },
+     {
+      "channel": "47 Rain Avenue",
+      "since": "2026-07-09",
+      "country": null,
+      "subs": 3040,
+      "subs_per_month": 543,
+      "videos": 111,
+      "recent_avg_views": 1209,
+      "recent_median_views": 732,
+      "holiday_share": 0.1,
+      "mentions_ai": false,
+      "says_no_ai": false,
+      "sample_titles": [
+       "\"Gotham Still Needs Me... But Tonight, the Rain Wins.\" | 90s Batman Noir Mood | Dark Jazz Mix",
+       "Christmas Eve, Walking Home Alone — Dark Jazz Noir for Winter Nights",
+       "\"Another Long Night in the Batcave...\" | 90s Batman Noir Mood | Dark Jazz for Late Night Work"
+      ]
+     }
+    ],
+    "top": [
+     {
+      "title": "ㅤㅤㅤㅤㅤㅤㅤㅤㅤㅤㅤㅤㅤㅤㅤㅤㅤㅤㅤㅤㅤㅤㅤㅤㅤㅤㅤㅤㅤㅤㅤㅤㅤㅤㅤㅤㅤㅤㅤㅤㅤㅤㅤㅤㅤㅤㅤㅤㅤㅤㅤㅤㅤㅤㅤㅤㅤㅤㅤㅤㅤㅤㅤㅤㅤㅤㅤㅤㅤㅤㅤㅤㅤㅤㅤㅤㅤㅤㅤㅤㅤㅤㅤㅤㅤㅤㅤㅤㅤㅤㅤㅤㅤㅤㅤㅤㅤㅤㅤㅤ",
+      "views": 14700442,
+      "published": "2026-08-12",
+      "duration": "PT2H25M8S",
+      "channel": "ㅤㅤㅤㅤㅤㅤㅤㅤㅤㅤㅤㅤㅤㅤㅤㅤㅤㅤㅤㅤㅤㅤㅤㅤㅤㅤㅤㅤㅤㅤㅤㅤㅤㅤㅤㅤㅤㅤㅤㅤㅤㅤㅤㅤㅤㅤꞋꞌꞋꞌ",
+      "cid": "UCRv7T0DoP6Ndf469wcGiQNg",
+      "subs": 173000,
+      "since": "2025-04-09",
+      "country": "PM"
+     },
+     {
+      "title": "alpine house therapy",
+      "views": 5521655,
+      "published": "2026-09-02",
+      "duration": "PT1H25M5S",
+      "channel": "Chris Luno",
+      "cid": "UCjNpCOBtNDyk7kcs-wrX_dg",
+      "subs": 581000,
+      "since": "2019-05-29",
+      "country": "DE"
+     },
+     {
+      "title": "ㅤㅤㅤㅤㅤㅤㅤㅤㅤㅤㅤㅤㅤㅤㅤㅤㅤㅤㅤㅤㅤㅤㅤㅤㅤㅤㅤㅤㅤㅤㅤㅤㅤㅤㅤㅤㅤㅤㅤㅤㅤㅤㅤㅤㅤㅤㅤㅤㅤㅤㅤㅤㅤㅤㅤㅤㅤㅤㅤㅤㅤㅤㅤㅤㅤㅤㅤㅤㅤㅤㅤㅤㅤㅤㅤㅤㅤㅤㅤㅤㅤㅤㅤㅤㅤㅤㅤㅤㅤㅤㅤㅤㅤㅤㅤㅤㅤㅤㅤㅤ",
+      "views": 4620641,
+      "published": "2026-09-23",
+      "duration": "PT2H6M34S",
+      "channel": "ㅤㅤㅤㅤㅤㅤㅤㅤㅤㅤㅤㅤㅤㅤㅤㅤㅤㅤㅤㅤㅤㅤㅤㅤㅤㅤㅤㅤㅤㅤㅤㅤㅤㅤㅤㅤㅤㅤㅤㅤㅤㅤㅤㅤㅤㅤꞋꞌꞋꞌ",
+      "cid": "UCRv7T0DoP6Ndf469wcGiQNg",
+      "subs": 173000,
+      "since": "2025-04-09",
+      "country": "PM"
+     },
+     {
+      "title": "Sade - Love Deluxe ( 1992 ) | Midnight Vinyl Session - Reuploaded",
+      "views": 3326895,
+      "published": "2026-09-29",
+      "duration": "PT46M18S",
+      "channel": "Vinyl 1954",
+      "cid": "UC63qng-wtX3VWI-Pt-RcZEQ",
+      "subs": 116000,
+      "since": "2026-05-08",
+      "country": null
+     },
+     {
+      "title": "low cortisol LUNNIMO jazz in the urban quiet café | elegant jazz tones for work, study & deep focus",
+      "views": 3249663,
+      "published": "2026-09-19",
+      "duration": "PT2H3M22S",
+      "channel": "Lunnimo",
+      "cid": "UC3s-yYBHJTLd8NvVvhR_Ong",
+      "subs": 8700,
+      "since": "2026-08-24",
+      "country": "US"
+     },
+     {
+      "title": "House Music Sunset Mix in the Desert",
+      "views": 3074721,
+      "published": "2026-09-16",
+      "duration": "PT53M46S",
+      "channel": "Maldo",
+      "cid": "UCgwG7Tb7WohCHrDwLxB6JQQ",
+      "subs": 301000,
+      "since": "2013-05-07",
+      "country": "AR"
+     },
+     {
+      "title": "Sands of Cairo at Night | Egyptian Jazz & Relaxing Arabic Lounge 🌙",
+      "views": 3013465,
+      "published": "2026-08-20",
+      "duration": "PT1H47S",
+      "channel": "Moonlit Cairo",
+      "cid": "UCssOhCPYLrYtktcDsm06X8g",
+      "subs": 9030,
+      "since": "2026-06-18",
+      "country": "US"
+     },
+     {
+      "title": "when bro hits u with the niche deep house + 90s commercials combo",
+      "views": 2388773,
+      "published": "2026-08-17",
+      "duration": "PT45M38S",
+      "channel": "Denz1000",
+      "cid": "UC5ChaM4pM8tVdZc3CF7AFNA",
+      "subs": 98800,
+      "since": "2020-11-04",
+      "country": "AU"
+     }
+    ]
+   },
+   "chill house": {
+    "query": "chill house mix relax",
+    "videos": 59,
+    "median_views": 723054,
+    "top10_median": 2185625,
+    "over_100k": 59,
+    "over_1m": 20,
+    "median_subs": 10700,
+    "new_channel_share": 0.29,
+    "countries_top40": {
+     "US": 14,
+     "?": 5,
+     "RO": 3,
+     "CH": 3,
+     "ID": 2,
+     "VN": 2
+    },
+    "new_channels": [
+     {
+      "channel": "Deep Isla",
+      "since": "2026-08-10",
+      "country": "RO",
+      "subs": 7550,
+      "subs_per_month": 1663,
+      "videos": 54,
+      "recent_avg_views": 44484,
+      "recent_median_views": 15100,
+      "holiday_share": 0.0,
+      "mentions_ai": false,
+      "says_no_ai": false,
+      "sample_titles": [
+       "4K UHD Tropical House Mix - Style of Kygo, Avicii, Dua Lipa, Martin Garrix & Robin Schulz",
+       "Tropical Deep House 2027 🌴 Best Of Summer Vibes, Vocal House & Chill House Relax Mix | 4K UHD",
+       "4K UHD Tropical Chill Mix - Style of Kygo, Robin Schulz, Dua Lipa - Summer 2027 | Deep Isla"
+      ]
+     },
+     {
+      "channel": "On in 2AM",
+      "since": "2026-07-17",
+      "country": "CH",
+      "subs": 6020,
+      "subs_per_month": 1129,
+      "videos": 39,
+      "recent_avg_views": 82677,
+      "recent_median_views": 1778,
+      "holiday_share": 0.0,
+      "mentions_ai": false,
+      "says_no_ai": false,
+      "sample_titles": [
+       "Smoke Mood — Just Relax | Best Deep House 2026 | Feeling Good Mix | Night Vibes / Stress Relief #38",
+       "Smoke Mood — Just Relax | Chill House & Deep House Mix 2026 🎧 Night Vibes / Stress Relief #37",
+       "Smoke Mood — Just Relax | Best Deep House 2026 | Feeling Good Mix | Night Vibes / Stress Relief #36"
+      ]
+     },
+     {
+      "channel": "4K Tropical DeepMix",
+      "since": "2026-08-05",
+      "country": "US",
+      "subs": 3460,
+      "subs_per_month": 735,
+      "videos": 113,
+      "recent_avg_views": 677,
+      "recent_median_views": 619,
+      "holiday_share": 0.0,
+      "mentions_ai": false,
+      "says_no_ai": false,
+      "sample_titles": [
+       "Tropical Summer Escape 2027🏖️| Feel Good Chill Deep House & Relaxing Beach Vibes in 4K UHD | Lounge",
+       "Tropical Deep House Vocal Chill Mix 2027 🌊 Best Summer Beach Vibes 4K UHD | 4K Tropical DeepMix",
+       "🏖️ Best Summer Chill Deep House Mix 2027 🍹 Tropical Relaxing Vibes in 4K UHD | 4K Tropical DeepMix"
+      ]
+     },
+     {
+      "channel": "Pure Vibes Music",
+      "since": "2026-09-11",
+      "country": "RO",
+      "subs": 2570,
+      "subs_per_month": 737,
+      "videos": 77,
+      "recent_avg_views": 1416,
+      "recent_median_views": 561,
+      "holiday_share": 0.0,
+      "mentions_ai": false,
+      "says_no_ai": false,
+      "sample_titles": [
+       "❤️‍🔥 Vocal Tropical Deep House Mix 2027 🌸 Relaxing Summer Chill Vibes 4K UHD | Pure Vibes Music",
+       "🌅 Ibiza Sunset Deep House Mix 2027 🍸 Best Vocal Chill Summer Vibes 4K UHD | Pure Vibes Music",
+       "Best of Deep House Mix 2027 🌊 Relaxing Vocal Tropical House Summer Music 4K UHD | Pure Vibes Music"
+      ]
+     },
+     {
+      "channel": "Vespera Deep",
+      "since": "2026-08-10",
+      "country": "US",
+      "subs": 2220,
+      "subs_per_month": 489,
+      "videos": 139,
+      "recent_avg_views": 120,
+      "recent_median_views": 23,
+      "holiday_share": 0.0,
+      "mentions_ai": false,
+      "says_no_ai": false,
+      "sample_titles": [
+       "Smoke Mood - Just Relax | Chill House & Deep House Mix 🎧 Chill / Night Vibes Vol 27 / Stress Relief",
+       "Smoke Mood - Just Relax | Chill House & Deep House Mix 🎧 Chill / Night Vibes Vol 02 / Stress Relief",
+       "Smoke Mood - Just Relax | Chill House & Deep House Mix 🎧 Chill / Night Vibes Vol 59 / Stress Relief"
+      ]
+     }
+    ],
+    "top": [
+     {
+      "title": "alpine house therapy",
+      "views": 5521655,
+      "published": "2026-09-02",
+      "duration": "PT1H25M5S",
+      "channel": "Chris Luno",
+      "cid": "UCjNpCOBtNDyk7kcs-wrX_dg",
+      "subs": 581000,
+      "since": "2019-05-29",
+      "country": "DE"
+     },
+     {
+      "title": "House Music Sunset Mix in the Desert",
+      "views": 3074721,
+      "published": "2026-09-16",
+      "duration": "PT53M46S",
+      "channel": "Maldo",
+      "cid": "UCgwG7Tb7WohCHrDwLxB6JQQ",
+      "subs": 301000,
+      "since": "2013-05-07",
+      "country": "AR"
+     },
+     {
+      "title": "Deep Chill Mix 2026 🌌 Emotional House & Soulful Vibes for Study • Focus • Relax",
+      "views": 2615266,
+      "published": "2026-07-06",
+      "duration": "PT1H47S",
+      "channel": "Rhythm Flow",
+      "cid": "UC5vDPdE_fc2BqIUyxq_u3eg",
+      "subs": 29200,
+      "since": "2025-10-20",
+      "country": "ID"
+     },
+     {
+      "title": "Alan Walker, Dua Lipa, Coldplay, Martin Garrix & Kygo, The Chainsmokers Style - 4K Summer Vibes #87",
+      "views": 2507644,
+      "published": "2026-09-24",
+      "duration": "PT1H40M17S",
+      "channel": "Selected chill waves",
+      "cid": "UCUS0YEYoaxDTXdq4Dc_zL6Q",
+      "subs": 13700,
+      "since": "2011-01-04",
+      "country": "HR"
+     },
+     {
+      "title": "Avicii, Dua Lipa, Coldplay, Martin Garrix & Kygo, The Chainsmokers Style - 4K UHD Tropical House",
+      "views": 2280126,
+      "published": "2026-09-22",
+      "duration": "PT1H49M36S",
+      "channel": "Deep Isla",
+      "cid": "UCku7fbJ67ZQPjtc3br_9jSg",
+      "subs": 7550,
+      "since": "2026-08-10",
+      "country": "RO"
+     },
+     {
+      "title": "[90 Phút Lạc Trong Không Gian Huyền Ảo] Mixset Chillout Hoài Niệm | Nhạc Lạnh Hot Tiktok 2026",
+      "views": 2091124,
+      "published": "2026-08-08",
+      "duration": "PT1H32M17S",
+      "channel": "Bee Chill",
+      "cid": "UCG-e5P6KgiHUQL23Tyu1rXA",
+      "subs": 11000,
+      "since": "2009-10-08",
+      "country": "VN"
+     },
+     {
+      "title": "Avicii, Dua Lipa, Coldplay, Martin Garrix & Kygo, The Chainsmokers Style - 4K UHD Tropical House #1",
+      "views": 2074508,
+      "published": "2026-09-27",
+      "duration": "PT2H24M9S",
+      "channel": "Deep Isla",
+      "cid": "UCku7fbJ67ZQPjtc3br_9jSg",
+      "subs": 7550,
+      "since": "2026-08-10",
+      "country": "RO"
+     },
+     {
+      "title": "SHAWTY P Cafe Chill Vibe : R&B, POP, Miami Bass, Amapiano and Live Mashup VOL.2 | @ UNHOUR",
+      "views": 2059443,
+      "published": "2026-07-27",
+      "duration": "PT43M41S",
+      "channel": "DJ SHAWTY P",
+      "cid": "UCyetT9qMjvs9nwIrdCYywZg",
+      "subs": 17500,
+      "since": "2023-10-25",
+      "country": null
+     }
+    ]
+   },
+   "deep house night": {
+    "query": "deep house night drive mix",
+    "videos": 52,
+    "median_views": 341291,
+    "top10_median": 1330129,
+    "over_100k": 52,
+    "over_1m": 9,
+    "median_subs": 11900,
+    "new_channel_share": 0.27,
+    "countries_top40": {
+     "US": 19,
+     "GB": 6,
+     "DE": 5,
+     "TR": 3,
+     "CA": 2,
+     "KH": 1
+    },
+    "new_channels": [
+     {
+      "channel": "Deep House Escape",
+      "since": "2026-09-19",
+      "country": "US",
+      "subs": 13600,
+      "subs_per_month": 4218,
+      "videos": 114,
+      "recent_avg_views": 108,
+      "recent_median_views": 106,
+      "holiday_share": 0.0,
+      "mentions_ai": false,
+      "says_no_ai": false,
+      "sample_titles": [
+       "🌌 Deep House Mix 2027 💫 Melodic Deep House 🎶 Atmospheric Sounds 🔊 Deep Bass 🌙 Relaxing",
+       "🔴 LIVE | Chill House 2026 🎧 Smooth Grooves & Midnight Vibes | The Best Relaxation",
+       "🔴 LIVE | Luxury Deep House Mix 2026 ✨ Vocal House & Nu Disco | The Best Bassline"
+      ]
+     },
+     {
+      "channel": "Nemi FM",
+      "since": "2026-07-24",
+      "country": "US",
+      "subs": 9900,
+      "subs_per_month": 1941,
+      "videos": 19,
+      "recent_avg_views": 208656,
+      "recent_median_views": 23341,
+      "holiday_share": 0.0,
+      "mentions_ai": false,
+      "says_no_ai": false,
+      "sample_titles": [
+       "L U C I D I T Y | 明晰 | CHILL PHONK VOL.11 | NEMI",
+       "A L O N E | 独り | CHILL PHONK VOL.10 | NEMI",
+       "S Y N C | 同調 | CHILL PHONK VOL.9 | NEMI"
+      ]
+     },
+     {
+      "channel": "Deep Skyline",
+      "since": "2026-07-24",
+      "country": "US",
+      "subs": 3280,
+      "subs_per_month": 643,
+      "videos": 140,
+      "recent_avg_views": 227,
+      "recent_median_views": 200,
+      "holiday_share": 0.0,
+      "mentions_ai": false,
+      "says_no_ai": false,
+      "sample_titles": [
+       "Deep House Mix 2026 🌃 Night Drive Vibes | Vocal House, Nu Disco & Late Night Deep House Vol.140",
+       "Deep House Mix 2026 🌃 Night Drive Vibes | Vocal House, Nu Disco & Late Night Deep House Vol.139",
+       "Deep House Mix 2026 🌃 Night Drive Vibes | Vocal House, Nu Disco & Late Night Deep House Vol.138"
+      ]
+     },
+     {
+      "channel": "DORIX",
+      "since": "2026-08-05",
+      "country": "US",
+      "subs": 13500,
+      "subs_per_month": 2869,
+      "videos": 64,
+      "recent_avg_views": 12310,
+      "recent_median_views": 5887,
+      "holiday_share": 0.03,
+      "mentions_ai": false,
+      "says_no_ai": false,
+      "sample_titles": [
+       "DORIX - Deep House 2027 🔥 Deep Bass & Bass Boosted | Luxury Cars & Night Drive",
+       "DORIX - Christmas Deep House 🔥 The Ultimate Night Drive Mix | Bass Boosted & Luxury Cars",
+       "DORIX - Deep House Mix 2027🔥 Bass Boosted | The Ultimate Driving Experience & Car Music"
+      ]
+     },
+     {
+      "channel": "DeepChill Tones",
+      "since": "2026-07-23",
+      "country": "DE",
+      "subs": 2790,
+      "subs_per_month": 543,
+      "videos": 126,
+      "recent_avg_views": 1234,
+      "recent_median_views": 706,
+      "holiday_share": 0.0,
+      "mentions_ai": false,
+      "says_no_ai": false,
+      "sample_titles": [
+       "Deep House Mix 2027 🔥 After Dark Vibes | Vocal House & Deep Night Drive",
+       "Deep House 2027 🎧 Winter Chill Mix | Vocal Deep House & Nu Disco",
+       "Deep House Mix 2027 💜 Magical Winter Night | Emotional Vocals & Chill House"
+      ]
+     }
+    ],
+    "top": [
+     {
+      "title": "Deep House 2026 🌌 Vocal Deep House, Nu Disco & Midnight House Mix",
+      "views": 2889545,
+      "published": "2026-09-29",
+      "duration": "PT1H1M46S",
+      "channel": "Deep House Escape",
+      "cid": "UCYq-bcrhmVshnQQtiBCJOfw",
+      "subs": 13600,
+      "since": "2026-09-19",
+      "country": "US"
+     },
+     {
+      "title": "A F T E R D A R K | 深夜ドライブ | CHILL PHONK MIX |  [phonk/wave/nightdrive] NEMI",
+      "views": 2626221,
+      "published": "2026-08-16",
+      "duration": "PT1H",
+      "channel": "Nemi FM",
+      "cid": "UCmlC43XYIMxBF70MkxzlTaQ",
+      "subs": 9900,
+      "since": "2026-07-24",
+      "country": "US"
+     },
+     {
+      "title": "MOON - Deep House Mix 2026 🌙 | Best Luxury Deep House, Night Drive, Car Music 2026",
+      "views": 2466476,
+      "published": "2026-07-31",
+      "duration": "PT2H16M20S",
+      "channel": "MOON Crystal Music",
+      "cid": "UCXKFUyyrIm3nUkJTXNAfXGA",
+      "subs": 27300,
+      "since": "2026-04-10",
+      "country": "US"
+     },
+     {
+      "title": "KENZY - Deep House Mix 2026 🔥 Best Bass Boosted Tracks | Luxury Car & Night Drive Music",
+      "views": 1532229,
+      "published": "2026-09-30",
+      "duration": "PT1H9M43S",
+      "channel": "KENZY",
+      "cid": "UC8PbmKv9RJUFTbScSl-O4LA",
+      "subs": 23600,
+      "since": "2026-04-21",
+      "country": "GB"
+     },
+     {
+      "title": "KENZY - Bass Boosted Deep House 2026 🚗 Ultimate Night Drive Mix | Luxury Car Music",
+      "views": 1387734,
+      "published": "2026-09-12",
+      "duration": "PT1H10M14S",
+      "channel": "KENZY",
+      "cid": "UC8PbmKv9RJUFTbScSl-O4LA",
+      "subs": 23600,
+      "since": "2026-04-21",
+      "country": "GB"
+     },
+     {
+      "title": "MOON - Best Deep House Mix 2026 🚗 Night Drive Music | Bass Boosted Car Music",
+      "views": 1272524,
+      "published": "2026-08-03",
+      "duration": "PT2H2M43S",
+      "channel": "MOON Crystal Music",
+      "cid": "UCXKFUyyrIm3nUkJTXNAfXGA",
+      "subs": 27300,
+      "since": "2026-04-10",
+      "country": "US"
+     },
+     {
+      "title": "Luxury Deep House Mix | Midnight Pulse",
+      "views": 1216815,
+      "published": "2026-07-09",
+      "duration": "PT1H3M48S",
+      "channel": "Beat Wave Studio - Deep House",
+      "cid": "UCtqSJexWsrmFTi6NeE5i4ag",
+      "subs": 10700,
+      "since": "2026-02-28",
+      "country": "TR"
+     },
+     {
+      "title": "Deep House Mix 2026 | Vogue After Dark — Luxury Night Drive",
+      "views": 1054158,
+      "published": "2026-08-28",
+      "duration": "PT1H1M43S",
+      "channel": "Titan Beats",
+      "cid": "UC5vj0aLWxOPDO5yYMmrbQ7A",
+      "subs": 8180,
+      "since": "2026-06-05",
+      "country": "KH"
+     }
+    ]
+   },
+   "lounge": {
+    "query": "lounge music chill bar",
+    "videos": 54,
+    "median_views": 336203,
+    "top10_median": 1228913,
+    "over_100k": 50,
+    "over_1m": 8,
+    "median_subs": 8485,
+    "new_channel_share": 0.13,
+    "countries_top40": {
+     "US": 22,
+     "?": 6,
+     "VN": 4,
+     "IT": 2,
+     "ID": 1,
+     "JP": 1
+    },
+    "new_channels": [
+     {
+      "channel": "Lunnimo",
+      "since": "2026-08-24",
+      "country": "US",
+      "subs": 8700,
+      "subs_per_month": 2132,
+      "videos": 108,
+      "recent_avg_views": 855,
+      "recent_median_views": 785,
+      "holiday_share": 0.03,
+      "mentions_ai": true,
+      "says_no_ai": false,
+      "sample_titles": [
+       "calm LUNNIMO jazz be productive it feels so ILLEGAL | urban quiet café & elegant jazz for deep focus",
+       "lost in the low cortisol LUNNIMO jazz | calm jazz in the urban coffee shop when your mind won't stop",
+       "nothing but jazz and a cup of coffee | ambient LUNNIMO jazz for a quiet mind and deep focus"
+      ]
+     },
+     {
+      "channel": "RAW AND ROAST - Chill R&B & Cafe Music -",
+      "since": "2026-08-15",
+      "country": "JP",
+      "subs": 4260,
+      "subs_per_month": 973,
+      "videos": 109,
+      "recent_avg_views": 3454,
+      "recent_median_views": 3276,
+      "holiday_share": 0.03,
+      "mentions_ai": false,
+      "says_no_ai": false,
+      "sample_titles": [
+       "𝐏𝐥𝐚𝐲𝐥𝐢𝐬𝐭 ☕ Barista's Quiet Pour｜Chill R&B & Café Music",
+       "𝐏𝐥𝐚𝐲𝐥𝐢𝐬𝐭 ☕ Fresh Pour, Pine Light｜Chill R&B & Café Music",
+       "𝐏𝐥𝐚𝐲𝐥𝐢𝐬𝐭 ☕ Window Seat, Warm Cup｜Chill R&B & Café Music"
+      ]
+     },
+     {
+      "channel": "Rainy Jazz Club - Topic",
+      "since": "2026-08-01",
+      "country": null,
+      "subs": 414,
+      "subs_per_month": 85,
+      "videos": 0,
+      "recent_avg_views": 0,
+      "recent_median_views": 0,
+      "holiday_share": 0.0,
+      "mentions_ai": false,
+      "says_no_ai": false,
+      "sample_titles": []
+     },
+     {
+      "channel": "Café Bleu Vibes",
+      "since": "2026-07-27",
+      "country": "US",
+      "subs": 8270,
+      "subs_per_month": 1654,
+      "videos": 87,
+      "recent_avg_views": 969,
+      "recent_median_views": 913,
+      "holiday_share": 0.0,
+      "mentions_ai": false,
+      "says_no_ai": false,
+      "sample_titles": [
+       "Bleu Cafe Music - Deep House Lounge For Luxury Summer Relaxation And Coastal Chillout Vibes",
+       "Bleu Cafe Music | Relaxing Deep House With Soft Piano And Saxophone On A Seaside Terrace",
+       "Bleu Cafe Music | Sunset Deep House With Soft Piano And Gentle Saxophone By The Sea"
+      ]
+     },
+     {
+      "channel": "Ibiza Sunset Escape",
+      "since": "2026-07-09",
+      "country": "US",
+      "subs": 3670,
+      "subs_per_month": 656,
+      "videos": 55,
+      "recent_avg_views": 4559,
+      "recent_median_views": 2911,
+      "holiday_share": 0.0,
+      "mentions_ai": false,
+      "says_no_ai": false,
+      "sample_titles": [
+       "Café Del Mar Ibiza | Deep Chillout With Muted Nylon Guitar For A Golden Hour By The Sea",
+       "Café Del Mar Ibiza | Deep Chillout With Airy Synth Pads On A Seaside Terrace At Sunset",
+       "Café Del Mar Ibiza | Deep Chillout With Nylon Guitar And Electric Piano At Sunset"
+      ]
+     }
+    ],
+    "top": [
+     {
+      "title": "Autumn Fireplace Jazz | Cozy Crackling Fire Ambience",
+      "views": 5164154,
+      "published": "2026-09-13",
+      "duration": "PT2H9M37S",
+      "channel": "Midnight Fika",
+      "cid": "UCwTkN5YoWDV1EJl1lH2e-Dw",
+      "subs": 6960,
+      "since": "2025-04-05",
+      "country": null
+     },
+     {
+      "title": "low cortisol LUNNIMO jazz in the urban quiet café | elegant jazz tones for work, study & deep focus",
+      "views": 3249663,
+      "published": "2026-09-19",
+      "duration": "PT2H3M22S",
+      "channel": "Lunnimo",
+      "cid": "UC3s-yYBHJTLd8NvVvhR_Ong",
+      "subs": 8700,
+      "since": "2026-08-24",
+      "country": "US"
+     },
+     {
+      "title": "Deep Chill Mix 2026 🌌 Emotional House & Soulful Vibes for Study • Focus • Relax",
+      "views": 2615266,
+      "published": "2026-07-06",
+      "duration": "PT1H47S",
+      "channel": "Rhythm Flow",
+      "cid": "UC5vDPdE_fc2BqIUyxq_u3eg",
+      "subs": 29200,
+      "since": "2025-10-20",
+      "country": "ID"
+     },
+     {
+      "title": "Morning Soul // Coffee & Spliff // Vinyl Selection | no. 29",
+      "views": 1683649,
+      "published": "2026-09-28",
+      "duration": "PT45M32S",
+      "channel": "Chilled Sundays™",
+      "cid": "UC17coaatvLI6x0ojn-_0Ugw",
+      "subs": 113000,
+      "since": "2024-08-01",
+      "country": "IT"
+     },
+     {
+      "title": "Dolce Vita 🇮🇹 Luxury Italian Lounge Music | Elegant Café Jazz, Piano & Mediterranean Vibes",
+      "views": 1309737,
+      "published": "2026-07-11",
+      "duration": "PT1H26M28S",
+      "channel": "ITALIAN MAFIA LOFI",
+      "cid": "UCcJsvbMpPqL544OHYS3IFQg",
+      "subs": 15800,
+      "since": "2025-05-03",
+      "country": "US"
+     },
+     {
+      "title": "𝐏𝐥𝐚𝐲𝐥𝐢𝐬𝐭 ☕ Watching the Street Wake Up Slowly｜Chill R&B & Café Music",
+      "views": 1148090,
+      "published": "2026-09-03",
+      "duration": "PT3H22M11S",
+      "channel": "RAW AND ROAST - Chill R&B & Cafe Music -",
+      "cid": "UCS_CIxyRyV0JUpIvTIRiGGQ",
+      "subs": 4260,
+      "since": "2026-08-15",
+      "country": "JP"
+     },
+     {
+      "title": "Jazz Cafe Music – Coffee Shop Ambience for Work & Study",
+      "views": 1141998,
+      "published": "2026-08-05",
+      "duration": "PT2H1M9S",
+      "channel": "Rainy Jazz Club - Topic",
+      "cid": "UCMJqedJ0OZgh9mjdRf26Xzg",
+      "subs": 414,
+      "since": "2026-08-01",
+      "country": null
+     },
+     {
+      "title": "Reggae Songs for Relaxing 🌴 Chill Reggae Playlist for Peaceful Days",
+      "views": 1122438,
+      "published": "2026-06-27",
+      "duration": "PT3H10M35S",
+      "channel": "Reggae Songs Playlist",
+      "cid": "UC_Aev9kKRMftovYzrWUpajA",
+      "subs": 4470,
+      "since": "2026-06-05",
+      "country": "JM"
+     }
+    ]
+   },
+   "tropical house": {
+    "query": "tropical house relax mix",
+    "videos": 50,
+    "median_views": 633329,
+    "top10_median": 2752405,
+    "over_100k": 50,
+    "over_1m": 18,
+    "median_subs": 6950,
+    "new_channel_share": 0.3,
+    "countries_top40": {
+     "US": 18,
+     "RO": 6,
+     "HR": 5,
+     "DE": 2,
+     "PL": 2,
+     "AR": 1
+    },
+    "new_channels": [
+     {
+      "channel": "Deep House Escape",
+      "since": "2026-09-19",
+      "country": "US",
+      "subs": 13600,
+      "subs_per_month": 4218,
+      "videos": 114,
+      "recent_avg_views": 109,
+      "recent_median_views": 106,
+      "holiday_share": 0.0,
+      "mentions_ai": false,
+      "says_no_ai": false,
+      "sample_titles": [
+       "🌌 Deep House Mix 2027 💫 Melodic Deep House 🎶 Atmospheric Sounds 🔊 Deep Bass 🌙 Relaxing",
+       "🔴 LIVE | Chill House 2026 🎧 Smooth Grooves & Midnight Vibes | The Best Relaxation",
+       "🔴 LIVE | Luxury Deep House Mix 2026 ✨ Vocal House & Nu Disco | The Best Bassline"
+      ]
+     },
+     {
+      "channel": "Deep Isla",
+      "since": "2026-08-10",
+      "country": "RO",
+      "subs": 7550,
+      "subs_per_month": 1663,
+      "videos": 54,
+      "recent_avg_views": 44484,
+      "recent_median_views": 15100,
+      "holiday_share": 0.0,
+      "mentions_ai": false,
+      "says_no_ai": false,
+      "sample_titles": [
+       "4K UHD Tropical House Mix - Style of Kygo, Avicii, Dua Lipa, Martin Garrix & Robin Schulz",
+       "Tropical Deep House 2027 🌴 Best Of Summer Vibes, Vocal House & Chill House Relax Mix | 4K UHD",
+       "4K UHD Tropical Chill Mix - Style of Kygo, Robin Schulz, Dua Lipa - Summer 2027 | Deep Isla"
+      ]
+     },
+     {
+      "channel": "Dan Nigro Deep",
+      "since": "2026-07-03",
+      "country": "RO",
+      "subs": 9320,
+      "subs_per_month": 1609,
+      "videos": 127,
+      "recent_avg_views": 10722,
+      "recent_median_views": 5415,
+      "holiday_share": 0.0,
+      "mentions_ai": false,
+      "says_no_ai": false,
+      "sample_titles": [
+       "Summer Relaxing Vibes 4K UHD 2026 🍹 Chill Tropical Deep House Mix | DAN Nigro Deep #136",
+       "Ibiza Summer Mix 2027 🍓 Best Of Tropical Deep House Music Chill Out Mix 2027 🍓 Chillout Lounge #135",
+       "☀️ Best Tropical House Mix 2026 🌊 Chill House Vocals & Relaxing Summer in 4K UHD | DAN NIGRO DEEP"
+      ]
+     },
+     {
+      "channel": "Mahalo Grooves",
+      "since": "2026-07-14",
+      "country": "US",
+      "subs": 4570,
+      "subs_per_month": 841,
+      "videos": 162,
+      "recent_avg_views": 359,
+      "recent_median_views": 115,
+      "holiday_share": 0.0,
+      "mentions_ai": false,
+      "says_no_ai": false,
+      "sample_titles": [
+       "Relaxing Reggae Mix 2026 🌴 Take a Break From Everything | Warm Tropical Island Grooves",
+       "Happy Island Reggae 🌺 When You Need a Better Day | Smooth Tropical Music & Positive Energy",
+       "Positive Reggae Playlist ☀️ A Better Day Starts Here | Happy Tropical Grooves & Island Energy"
+      ]
+     },
+     {
+      "channel": "4K Tropical DeepMix",
+      "since": "2026-08-05",
+      "country": "US",
+      "subs": 3460,
+      "subs_per_month": 735,
+      "videos": 113,
+      "recent_avg_views": 678,
+      "recent_median_views": 618,
+      "holiday_share": 0.0,
+      "mentions_ai": false,
+      "says_no_ai": false,
+      "sample_titles": [
+       "Tropical Summer Escape 2027🏖️| Feel Good Chill Deep House & Relaxing Beach Vibes in 4K UHD | Lounge",
+       "Tropical Deep House Vocal Chill Mix 2027 🌊 Best Summer Beach Vibes 4K UHD | 4K Tropical DeepMix",
+       "🏖️ Best Summer Chill Deep House Mix 2027 🍹 Tropical Relaxing Vibes in 4K UHD | 4K Tropical DeepMix"
+      ]
+     }
+    ],
+    "top": [
+     {
+      "title": "alpine house therapy",
+      "views": 5521655,
+      "published": "2026-09-02",
+      "duration": "PT1H25M5S",
+      "channel": "Chris Luno",
+      "cid": "UCjNpCOBtNDyk7kcs-wrX_dg",
+      "subs": 581000,
+      "since": "2019-05-29",
+      "country": "DE"
+     },
+     {
+      "title": "Avicii, Dua Lipa, Coldplay, Martin Garrix & Kygo, The Chainsmokers Style - 4K UHD Tropical House #71",
+      "views": 4245056,
+      "published": "2026-09-08",
+      "duration": "PT1H57M19S",
+      "channel": "Selected chill waves",
+      "cid": "UCUS0YEYoaxDTXdq4Dc_zL6Q",
+      "subs": 13700,
+      "since": "2011-01-04",
+      "country": "HR"
+     },
+     {
+      "title": "Avicii, Dua Lipa, Coldplay, Martin Garrix & Kygo, The Chainsmokers Style - 4K UHD Tropical House",
+      "views": 3691479,
+      "published": "2026-10-28",
+      "duration": "PT2H29M12S",
+      "channel": "Selected chill waves",
+      "cid": "UCUS0YEYoaxDTXdq4Dc_zL6Q",
+      "subs": 13700,
+      "since": "2011-01-04",
+      "country": "HR"
+     },
+     {
+      "title": "House Music Sunset Mix in the Desert",
+      "views": 3074721,
+      "published": "2026-09-16",
+      "duration": "PT53M46S",
+      "channel": "Maldo",
+      "cid": "UCgwG7Tb7WohCHrDwLxB6JQQ",
+      "subs": 301000,
+      "since": "2013-05-07",
+      "country": "AR"
+     },
+     {
+      "title": "Deep House 2026 🌌 Vocal Deep House, Nu Disco & Midnight House Mix",
+      "views": 2889545,
+      "published": "2026-09-29",
+      "duration": "PT1H1M46S",
+      "channel": "Deep House Escape",
+      "cid": "UCYq-bcrhmVshnQQtiBCJOfw",
+      "subs": 13600,
+      "since": "2026-09-19",
+      "country": "US"
+     },
+     {
+      "title": "Deep Chill Mix 2026 🌌 Emotional House & Soulful Vibes for Study • Focus • Relax",
+      "views": 2615266,
+      "published": "2026-07-06",
+      "duration": "PT1H47S",
+      "channel": "Rhythm Flow",
+      "cid": "UC5vDPdE_fc2BqIUyxq_u3eg",
+      "subs": 29200,
+      "since": "2025-10-20",
+      "country": "ID"
+     },
+     {
+      "title": "Alan Walker, Dua Lipa, Coldplay, Martin Garrix & Kygo, The Chainsmokers Style - 4K Summer Vibes #87",
+      "views": 2507644,
+      "published": "2026-09-24",
+      "duration": "PT1H40M17S",
+      "channel": "Selected chill waves",
+      "cid": "UCUS0YEYoaxDTXdq4Dc_zL6Q",
+      "subs": 13700,
+      "since": "2011-01-04",
+      "country": "HR"
+     },
+     {
+      "title": "Avicii, Dua Lipa, Coldplay, Martin Garrix & Kygo, The Chainsmokers Style - 4K UHD Tropical House",
+      "views": 2280126,
+      "published": "2026-09-22",
+      "duration": "PT1H49M36S",
+      "channel": "Deep Isla",
+      "cid": "UCku7fbJ67ZQPjtc3br_9jSg",
+      "subs": 7550,
+      "since": "2026-08-10",
+      "country": "RO"
+     }
+    ]
+   },
+   "afro house": {
+    "query": "afro house mix",
+    "videos": 58,
+    "median_views": 658281,
+    "top10_median": 2087483,
+    "over_100k": 58,
+    "over_1m": 16,
+    "median_subs": 22700,
+    "new_channel_share": 0.09,
+    "countries_top40": {
+     "US": 11,
+     "ZA": 5,
+     "MX": 5,
+     "?": 4,
+     "CA": 2,
+     "GB": 2
+    },
+    "new_channels": [
+     {
+      "channel": "Mirage Afro House",
+      "since": "2026-07-02",
+      "country": "US",
+      "subs": 6120,
+      "subs_per_month": 1051,
+      "videos": 175,
+      "recent_avg_views": 5241,
+      "recent_median_views": 617,
+      "holiday_share": 0.0,
+      "mentions_ai": true,
+      "says_no_ai": false,
+      "sample_titles": [
+       "Turkish Afro House 2026 | Midnight in Cappadocia",
+       "Oriental Afro House 2026 | Mystic Turkish-Arabic Nights",
+       "Arabic Afro House 2026 | Desert Moonlight & Smooth Grooves"
+      ]
+     },
+     {
+      "channel": "Club Afro House",
+      "since": "2026-08-20",
+      "country": "US",
+      "subs": 2980,
+      "subs_per_month": 707,
+      "videos": 130,
+      "recent_avg_views": 1081,
+      "recent_median_views": 905,
+      "holiday_share": 0.07,
+      "mentions_ai": false,
+      "says_no_ai": false,
+      "sample_titles": [
+       "Afro House 2026 Mix  Deep Melodic Set 🎧  Black Coffee Style Vol 130",
+       "Afro House 2026 Mix  Deep Melodic Set 🎧  Black Coffee Style Vol 129",
+       "BLACK COFFEE – Christmas Special 🎄  Premium Deep Melodic Afro House 2026  Luxury Night Mix VOL 128"
+      ]
+     },
+     {
+      "channel": "Afro Kelyra",
+      "since": "2026-07-11",
+      "country": "ZA",
+      "subs": 1980,
+      "subs_per_month": 358,
+      "videos": 122,
+      "recent_avg_views": 384,
+      "recent_median_views": 216,
+      "holiday_share": 0.0,
+      "mentions_ai": false,
+      "says_no_ai": false,
+      "sample_titles": [
+       "HUGEL 2027 🔥 I Adore You, Morenita, La Verdolaga | Best of HUGEL",
+       "HUGEL 2027 🔥 Movin’ To The Sun, I Adore You, Think Of Me | Afro House Mix",
+       "HUGEL 2027 🔥 Movin' To The Sun | Afro House & Ibiza Beach Club Party"
+      ]
+     },
+     {
+      "channel": "DJVERAMENDEZ",
+      "since": "2026-07-12",
+      "country": null,
+      "subs": 1970,
+      "subs_per_month": 358,
+      "videos": 10,
+      "recent_avg_views": 91423,
+      "recent_median_views": 9929,
+      "holiday_share": 0.0,
+      "mentions_ai": false,
+      "says_no_ai": false,
+      "sample_titles": [
+       "𝙳𝙹 𝚅𝚎𝚛𝚊𝚖𝚎𝚗𝚍𝚎𝚣  𝐵2𝐵 𝙳𝙹 𝙴𝚉𝙴𝚀𝚄𝙸𝙴𝙻❤️‍🔥🫂 - 𝓜𝓮𝓽𝓲𝓭𝓸𝓼 𝓟𝓸𝓻 𝓔𝓵 𝓑𝓪𝓻𝓻𝓲𝓸🏁❤️⚡",
+       "Special Set 2k26        Cuando portes la seriedad habla conmigo🤙🏽😤🕺🏽💫 // DJVERAMENDEZ🤴🏽❤️‍🔥",
+       "SET// El tiempo corre...Pero el estilo nunca se detiene🏌🏽‍♂️❤️🌪️/DJ VERAMENDEZ"
+      ]
+     },
+     {
+      "channel": "VANTA AFRO HOUSE",
+      "since": "2026-07-07",
+      "country": "US",
+      "subs": 7780,
+      "subs_per_month": 1375,
+      "videos": 153,
+      "recent_avg_views": 774,
+      "recent_median_views": 696,
+      "holiday_share": 0.0,
+      "mentions_ai": true,
+      "says_no_ai": false,
+      "sample_titles": [
+       "Afro House 2026 | Deep Melodic Set | Black Coffee Style | DJ VANTA | 1 Hour Vol.153",
+       "Afro House 2026 | Deep Melodic Set | Black Coffee Style | DJ VANTA | 1 Hour Vol.152",
+       "Afro House 2026 | Deep Melodic Set | Black Coffee Style | DJ VANTA | 1 Hour Vol.151"
+      ]
+     }
+    ],
+    "top": [
+     {
+      "title": "alpine house therapy",
+      "views": 5521655,
+      "published": "2026-09-02",
+      "duration": "PT1H25M5S",
+      "channel": "Chris Luno",
+      "cid": "UCjNpCOBtNDyk7kcs-wrX_dg",
+      "subs": 581000,
+      "since": "2019-05-29",
+      "country": "DE"
+     },
+     {
+      "title": "THE ULTIMATE AMAPIANO MIX 2026 | Best Afrobeats & African Party Hits",
+      "views": 4717044,
+      "published": "2026-10-06",
+      "duration": "PT20M24S",
+      "channel": "NeoAfro Studio",
+      "cid": "UCe2-JBO34_3NF0sqJv-D_lA",
+      "subs": 88400,
+      "since": "2025-10-16",
+      "country": "CA"
+     },
+     {
+      "title": "DLALA THUKZIN DJ SET | Kunye Durban V, South Africa",
+      "views": 3993321,
+      "published": "2026-09-11",
+      "duration": "PT57M52S",
+      "channel": "Kunye Records",
+      "cid": "UCYns9k9ludBlhO8vwkZ7wIQ",
+      "subs": 135000,
+      "since": "2020-10-29",
+      "country": "ZA"
+     },
+     {
+      "title": "House Music Sunset Mix in the Desert",
+      "views": 3074721,
+      "published": "2026-09-16",
+      "duration": "PT53M46S",
+      "channel": "Maldo",
+      "cid": "UCgwG7Tb7WohCHrDwLxB6JQQ",
+      "subs": 301000,
+      "since": "2013-05-07",
+      "country": "AR"
+     },
+     {
+      "title": "MICHAEL BIBI B2B FRANKY RIZARDO Live at MAXA x Robot Heart - Burning Man 2026",
+      "views": 2195173,
+      "published": "2026-10-30",
+      "duration": "PT1H59M28S",
+      "channel": "MAXA",
+      "cid": "UCxpNMTKby9orDcuKAKsDQ2A",
+      "subs": 7260,
+      "since": "2024-09-08",
+      "country": "US"
+     },
+     {
+      "title": "Julio Iglesias, Eros, Enrique, Bocelli & Pausini Style - Luxury Mediterranean Sunset Afro House #3",
+      "views": 1979794,
+      "published": "2026-07-19",
+      "duration": "PT1H56M55S",
+      "channel": "Luna Weiss",
+      "cid": "UCh6PPsSosvpiyweD-FOqntA",
+      "subs": 27000,
+      "since": "2026-01-13",
+      "country": "MX"
+     },
+     {
+      "title": "Summer Afro House Sunset Mix | Lake Como 🇮🇹",
+      "views": 1722857,
+      "published": "2026-07-24",
+      "duration": "PT1H30M58S",
+      "channel": "Kayro",
+      "cid": "UCyEiHppbuEB2eqWwXGE5F5Q",
+      "subs": 4800,
+      "since": "2026-05-30",
+      "country": "PL"
+     },
+     {
+      "title": "THE GROOVE ROOM | SCORPION KINGS LIVE SET AT ULTRA SOUTH AFRICA, JOHANNESBURG 2026",
+      "views": 1702423,
+      "published": "2026-10-09",
+      "duration": "PT1H40M15S",
+      "channel": "The Groove Room",
+      "cid": "UCaulAVjUdl43CwdAqhZ6K_w",
+      "subs": 13400,
+      "since": "2025-05-20",
+      "country": "ZA"
+     }
+    ]
+   }
+  },
+  "piano": {
+   "study piano": {
+    "query": "piano music for studying focus",
+    "videos": 44,
+    "median_views": 960136,
+    "top10_median": 1652898,
+    "over_100k": 44,
+    "over_1m": 21,
+    "median_subs": 18200,
+    "new_channel_share": 0.18,
+    "countries_top40": {
+     "US": 14,
+     "DE": 4,
+     "KR": 3,
+     "AT": 2,
+     "IT": 2,
+     "PT": 2
+    },
+    "new_channels": [
+     {
+      "channel": "Midnight Jazz Room",
+      "since": "2026-08-27",
+      "country": "US",
+      "subs": 8920,
+      "subs_per_month": 2241,
+      "videos": 175,
+      "recent_avg_views": 1631,
+      "recent_median_views": 972,
+      "holiday_share": 0.67,
+      "mentions_ai": false,
+      "says_no_ai": false,
+      "sample_titles": [
+       "Night Jazz By A Snowy Lake | Smooth Jazz Piano For Reading And Unwinding After Dark",
+       "Cozy Christmas Jazz By The Fireplace | Gentle Cool Jazz Piano For A Quiet Winter Night",
+       "Cozy Christmas Jazz For Reading | Cool Jazz Piano With A Moonlit View Of The City Lights"
+      ]
+     },
+     {
+      "channel": "Celestial Relaxing Sounds",
+      "since": "2026-07-01",
+      "country": "US",
+      "subs": 17900,
+      "subs_per_month": 3057,
+      "videos": 134,
+      "recent_avg_views": 8870,
+      "recent_median_views": 3817,
+      "holiday_share": 0.07,
+      "mentions_ai": false,
+      "says_no_ai": false,
+      "sample_titles": [
+       "Divine Peaceful Escape 🌿 Peaceful Water Sounds and Healing Music for Relaxation, Meditation & Sleep",
+       "Soothing Christmas Piano Music with Flowing Water Sounds 🌿 Deep Sleep, Meditation & Relaxation Music",
+       "A Moment of Peace 🌿 Soothing Instrumental Piano Music for Relaxation, Calm Mind & Deep Meditation"
+      ]
+     },
+     {
+      "channel": "Warm Cup Jazz",
+      "since": "2026-11-05",
+      "country": "PT",
+      "subs": 3720,
+      "subs_per_month": 2217,
+      "videos": 38,
+      "recent_avg_views": 16333,
+      "recent_median_views": 11115,
+      "holiday_share": 0.0,
+      "mentions_ai": false,
+      "says_no_ai": false,
+      "sample_titles": [
+       "Cozy Winter Cafe Jazz - Relaxing Piano Music & Smooth Instrumental Background for Work,Study, Focus",
+       "Relaxing Winter Jazz Music & A Crackling Fireplace For A Quiet Coffee Break On A Snowy Day",
+       "Cozy Winter Jazz Music | Warm Piano & A Crackling Fireplace In A Snowy Village Cafe"
+      ]
+     },
+     {
+      "channel": "Forest Whisper Haven",
+      "since": "2026-07-17",
+      "country": "US",
+      "subs": 5940,
+      "subs_per_month": 1114,
+      "videos": 17,
+      "recent_avg_views": 158292,
+      "recent_median_views": 449,
+      "holiday_share": 0.0,
+      "mentions_ai": false,
+      "says_no_ai": false,
+      "sample_titles": [
+       "(No Ads)Rain Ambience and Calm Piano Music – Peaceful Sleep Relaxation for Stress and Anxiety Relief",
+       "(No Ads) Relaxing Rain & Piano Music for Sleep – Calm Anxiety and Drift into Deep Rest",
+       "No Ads | Gentle Rain & Piano for Deep Sleep – Soothing Music for Relaxation & Stress Relief"
+      ]
+     },
+     {
+      "channel": "Indoor Jazz Music",
+      "since": "2026-06-27",
+      "country": "US",
+      "subs": 5950,
+      "subs_per_month": 993,
+      "videos": 228,
+      "recent_avg_views": 125,
+      "recent_median_views": 129,
+      "holiday_share": 0.37,
+      "mentions_ai": false,
+      "says_no_ai": false,
+      "sample_titles": [
+       "Positive Morning Jazz in a Luxury Forest Living Room | Soft Winter Jazz for Focus & Relaxation",
+       "Christmas Morning Jazz in an Elegant Garden Lounge | Soft Winter Jazz for Reading and Relaxation",
+       "December Jazz in a Cozy Forest Living Room | A Warm Fireplace and Soft Music for Holiday Reading"
+      ]
+     }
+    ],
+    "top": [
+     {
+      "title": "Hyperfocus | LOCK IN for 3 Hours | Deep Work Study With Me (Pomodoro 50/10)",
+      "views": 8750085,
+      "published": "2026-09-07",
+      "duration": "PT2H51M58S",
+      "channel": "Work With Paul",
+      "cid": "UCoHXax_u6FAiqGC5xISkiAw",
+      "subs": 31200,
+      "since": "2025-11-26",
+      "country": "AT"
+     },
+     {
+      "title": "Alright, Time to Think | Cello & Felt Piano for Deep Concentration",
+      "views": 2269597,
+      "published": "2026-08-23",
+      "duration": "PT2H30M19S",
+      "channel": "Thinking Sanctuary",
+      "cid": "UCEzqDfLkv9iIficKN-0B9ZQ",
+      "subs": 22500,
+      "since": "2026-06-09",
+      "country": "US"
+     },
+     {
+      "title": "music for overthinkers | felt piano & cello for deep focus",
+      "views": 1917299,
+      "published": "2026-07-09",
+      "duration": "PT1H47S",
+      "channel": "OTIUM",
+      "cid": "UCCWyfmgu-a16cLXLk6Bucwg",
+      "subs": 37700,
+      "since": "2026-02-15",
+      "country": "ES"
+     },
+     {
+      "title": "Piano Sleep Music with Relaxing Rain 🎶 Calm Your Mind, Relieve Anxiety and Deep Sleep Instantly",
+      "views": 1745941,
+      "published": "2026-07-23",
+      "duration": "PT3H23M37S",
+      "channel": "Piano Rain Retreat",
+      "cid": "UCt2eaRSBtCdUOOtG6B_g_Wg",
+      "subs": 33000,
+      "since": "2011-02-24",
+      "country": "US"
+     },
+     {
+      "title": "Peaceful Autumn - Soft Piano Session for Deep Focus, Study & Relaxation",
+      "views": 1659938,
+      "published": "2026-11-16",
+      "duration": "PT2H3M34S",
+      "channel": "Giuseppe Centonze",
+      "cid": "UCiNpDDZ51Yz5qjma43107wg",
+      "subs": 88200,
+      "since": "2014-12-18",
+      "country": "IT"
+     },
+     {
+      "title": "[No Ads] Uplifting Morning Piano Music 🌿 | Fresh & Positive Energy Classic BGM | Elise Piano",
+      "views": 1645858,
+      "published": "2026-07-05",
+      "duration": "PT3H3M41S",
+      "channel": "Elise Piano",
+      "cid": "UCyaJqqSWHsNC4Gdxhk55jhA",
+      "subs": 30000,
+      "since": "2025-11-11",
+      "country": "KR"
+     },
+     {
+      "title": "Relax your mind 🌷🌤️ Soft Piano for Stress Relief",
+      "views": 1623947,
+      "published": "2026-08-25",
+      "duration": "PT1H15S",
+      "channel": "REMEMBER ME",
+      "cid": "UCrss5zy5x6wQ22HQrAVcrVA",
+      "subs": 18500,
+      "since": "2025-09-10",
+      "country": "KH"
+     },
+     {
+      "title": "Promise & Presence Instrumental | Elevation Worship",
+      "views": 1609910,
+      "published": "2026-08-21",
+      "duration": "PT1H40M20S",
+      "channel": "Elevation Worship",
+      "cid": "UCSf-NCzjwcnXErUBW_qeFvA",
+      "subs": 8720000,
+      "since": "2009-03-03",
+      "country": "US"
+     }
+    ]
+   },
+   "classical study": {
+    "query": "classical music for studying",
+    "videos": 46,
+    "median_views": 1196281,
+    "top10_median": 2306273,
+    "over_100k": 46,
+    "over_1m": 30,
+    "median_subs": 19850,
+    "new_channel_share": 0.22,
+    "countries_top40": {
+     "US": 19,
+     "?": 4,
+     "KR": 4,
+     "DE": 3,
+     "ES": 2,
+     "JP": 2
+    },
+    "new_channels": [
+     {
+      "channel": "createyt",
+      "since": "2026-10-13",
+      "country": "SI",
+      "subs": 21500,
+      "subs_per_month": 8832,
+      "videos": 23,
+      "recent_avg_views": 214097,
+      "recent_median_views": 24570,
+      "holiday_share": 0.0,
+      "mentions_ai": false,
+      "says_no_ai": false,
+      "sample_titles": [
+       "this playlist is for your next big breakthrough",
+       "4 hours of music that helps you get out of your head",
+       "focus music for getting ahead while others rest"
+      ]
+     },
+     {
+      "channel": "Lunnimo",
+      "since": "2026-08-24",
+      "country": "US",
+      "subs": 8700,
+      "subs_per_month": 2132,
+      "videos": 108,
+      "recent_avg_views": 855,
+      "recent_median_views": 785,
+      "holiday_share": 0.03,
+      "mentions_ai": true,
+      "says_no_ai": false,
+      "sample_titles": [
+       "calm LUNNIMO jazz be productive it feels so ILLEGAL | urban quiet café & elegant jazz for deep focus",
+       "lost in the low cortisol LUNNIMO jazz | calm jazz in the urban coffee shop when your mind won't stop",
+       "nothing but jazz and a cup of coffee | ambient LUNNIMO jazz for a quiet mind and deep focus"
+      ]
+     },
+     {
+      "channel": "Pure Grit Studio",
+      "since": "2026-06-30",
+      "country": "DE",
+      "subs": 21200,
+      "subs_per_month": 3600,
+      "videos": 106,
+      "recent_avg_views": 2031,
+      "recent_median_views": 1571,
+      "holiday_share": 0.0,
+      "mentions_ai": true,
+      "says_no_ai": false,
+      "sample_titles": [
+       "music to stay hard.",
+       "8h playlist to stop scrolling.",
+       "playlist to stay locked in."
+      ]
+     },
+     {
+      "channel": "The Romantic Maestro",
+      "since": "2026-10-26",
+      "country": "US",
+      "subs": 7340,
+      "subs_per_month": 3657,
+      "videos": 20,
+      "recent_avg_views": 114503,
+      "recent_median_views": 587,
+      "holiday_share": 0.1,
+      "mentions_ai": true,
+      "says_no_ai": false,
+      "sample_titles": [
+       "Emotional Orchestral Christmas Music | Carol of the Bells, O Holy Night & More | 20 Songs",
+       "Tchaikovsky: Waltz of the Flowers (The Nutcracker) | The Romantic Maestro",
+       "Chopin – Fantaisie-Impromptu in C-Sharp Minor, Op. 66"
+      ]
+     },
+     {
+      "channel": "Work & Focus",
+      "since": "2026-08-24",
+      "country": "US",
+      "subs": 2790,
+      "subs_per_month": 683,
+      "videos": 75,
+      "recent_avg_views": 1580,
+      "recent_median_views": 789,
+      "holiday_share": 0.0,
+      "mentions_ai": true,
+      "says_no_ai": false,
+      "sample_titles": [
+       "Deep Work Music for Concentration - Minimal Ambient Grooves for Coding and Intellectual Tasks",
+       "Deep Work Music for Uninterrupted Focus | Atmospheric Electronic Sounds for Productive Sessions",
+       "Deep Work Music for Flow State | Minimal Electronic Beats in a Sunlit Brutalist Office Space"
+      ]
+     }
+    ],
+    "top": [
+     {
+      "title": "music that makes 4 hours feel like 40 minutes",
+      "views": 3492567,
+      "published": "2026-11-04",
+      "duration": "PT4H14M45S",
+      "channel": "createyt",
+      "cid": "UCmaW8JZ-PsyspOwCWQgjnnw",
+      "subs": 21500,
+      "since": "2026-10-13",
+      "country": "SI"
+     },
+     {
+      "title": "low cortisol LUNNIMO jazz in the urban quiet café | elegant jazz tones for work, study & deep focus",
+      "views": 3249663,
+      "published": "2026-09-19",
+      "duration": "PT2H3M22S",
+      "channel": "Lunnimo",
+      "cid": "UC3s-yYBHJTLd8NvVvhR_Ong",
+      "subs": 8700,
+      "since": "2026-08-24",
+      "country": "US"
+     },
+     {
+      "title": "music that will get you to flowstate.",
+      "views": 3210583,
+      "published": "2026-07-12",
+      "duration": "PT2H25M24S",
+      "channel": "Pure Grit Studio",
+      "cid": "UCvmx1gtN04dl3ol7cVkCAlw",
+      "subs": 21200,
+      "since": "2026-06-30",
+      "country": "DE"
+     },
+     {
+      "title": "15 Most Listened Classical Melodies (No Ads) | Mozart, Beethoven, Chopin, Vivaldi ✨ Relax, Heal",
+      "views": 2805714,
+      "published": "2026-08-28",
+      "duration": "PT50M18S",
+      "channel": "Classical Relaxation 4K",
+      "cid": "UCa3heozYHLMpUVgJdB3r0Iw",
+      "subs": 37300,
+      "since": "2026-01-12",
+      "country": "US"
+     },
+     {
+      "title": "Morning Cafe Jazz Music | Positive Coffee Jazz & Relaxing Bossa Nova for a Happy Mood",
+      "views": 2342949,
+      "published": "2026-07-20",
+      "duration": "PT3H8M24S",
+      "channel": "Cat Coffee",
+      "cid": "UCcVXJ4M2mVEwZQEeJcQMmaQ",
+      "subs": 56100,
+      "since": "2018-09-21",
+      "country": "US"
+     },
+     {
+      "title": "Alright, Time to Think | Cello & Felt Piano for Deep Concentration",
+      "views": 2269597,
+      "published": "2026-08-23",
+      "duration": "PT2H30M19S",
+      "channel": "Thinking Sanctuary",
+      "cid": "UCEzqDfLkv9iIficKN-0B9ZQ",
+      "subs": 22500,
+      "since": "2026-06-09",
+      "country": "US"
+     },
+     {
+      "title": "Dark Jazz Noir for Deep Focus, Work & Night Study | Floating in Silence",
+      "views": 2234309,
+      "published": "2026-07-22",
+      "duration": "PT32M2S",
+      "channel": "What can I get you?",
+      "cid": "UCFFe3yvBz97xBKz_azqcKrg",
+      "subs": 22100,
+      "since": "2026-03-03",
+      "country": null
+     },
+     {
+      "title": "Bach - Classical Study Music for Deep Focus & Peaceful Thinking (2 Hours)",
+      "views": 2170170,
+      "published": "2026-10-28",
+      "duration": "PT1H58M42S",
+      "channel": "Quantum Classic",
+      "cid": "UCnKnFvvjrHSrEFKWA2YJdrQ",
+      "subs": 15900,
+      "since": "2025-10-08",
+      "country": "US"
+     }
+    ]
+   },
+   "dark academia": {
+    "query": "dark academia classical playlist",
+    "videos": 52,
+    "median_views": 38028,
+    "top10_median": 446196,
+    "over_100k": 19,
+    "over_1m": 0,
+    "median_subs": 9950,
+    "new_channel_share": 0.15,
+    "countries_top40": {
+     "US": 20,
+     "?": 9,
+     "JP": 3,
+     "CA": 3,
+     "AU": 3,
+     "KR": 1
+    },
+    "new_channels": [
+     {
+      "channel": "Study Sanctuary",
+      "since": "2026-07-02",
+      "country": "JP",
+      "subs": 9600,
+      "subs_per_month": 1648,
+      "videos": 170,
+      "recent_avg_views": 431,
+      "recent_median_views": 369,
+      "holiday_share": 0.0,
+      "mentions_ai": true,
+      "says_no_ai": false,
+      "sample_titles": [
+       "The Library of the Bronze Rings | classical music for deep work, no lyrics",
+       "The Library of the Sleeping Whale | classical music for deep work, no lyrics",
+       "The Library of the Carved Gate | classical music for deep work, no lyrics"
+      ]
+     },
+     {
+      "channel": "Mélancolie FM",
+      "since": "2026-08-18",
+      "country": null,
+      "subs": 402,
+      "subs_per_month": 94,
+      "videos": 81,
+      "recent_avg_views": 458,
+      "recent_median_views": 420,
+      "holiday_share": 0.0,
+      "mentions_ai": false,
+      "says_no_ai": false,
+      "sample_titles": [
+       "Dark Academia Playlist",
+       "you are the last student awake before the exam",
+       "you study for hours in a room full of old books"
+      ]
+     },
+     {
+      "channel": "Velvet Academia",
+      "since": "2026-08-18",
+      "country": "US",
+      "subs": 3240,
+      "subs_per_month": 757,
+      "videos": 83,
+      "recent_avg_views": 8049,
+      "recent_median_views": 1396,
+      "holiday_share": 0.1,
+      "mentions_ai": false,
+      "says_no_ai": false,
+      "sample_titles": [
+       "Gothic Castle Ambience - Dark Academia Felt Piano For Reading On A Snowy Winter Night",
+       "Gothic Castle Ambience For Studying - Soft Piano And Viola Under A Full Winter Moon",
+       "Victorian Library Ambience - Soft Felt Piano And Viola At A Moonlit Gothic Castle"
+      ]
+     },
+     {
+      "channel": "Kenan",
+      "since": "2026-07-19",
+      "country": null,
+      "subs": 137,
+      "subs_per_month": 26,
+      "videos": 5,
+      "recent_avg_views": 11875,
+      "recent_median_views": 514,
+      "holiday_share": 0.0,
+      "mentions_ai": false,
+      "says_no_ai": false,
+      "sample_titles": [
+       "reflect like an 19th-century scholar | dark academia",
+       "obsession beats talent, every time | dark academia",
+       "pov: you are studying alone at night in a castle | dark academia"
+      ]
+     }
+    ],
+    "top": [
+     {
+      "title": "The Library of Everything | classical music for deep work, no lyrics",
+      "views": 987961,
+      "published": "2026-08-10",
+      "duration": "PT3H12M26S",
+      "channel": "Study Sanctuary",
+      "cid": "UCDzwgCBRXRitUidXbRPdAzg",
+      "subs": 9600,
+      "since": "2026-07-02",
+      "country": "JP"
+     },
+     {
+      "title": "“The Forgotten Village” — A Rainy Autumn Cottages by the Sea | Dark academia Playlist",
+      "views": 636510,
+      "published": "2026-08-09",
+      "duration": "PT3H8M24S",
+      "channel": "Winter Quill",
+      "cid": "UCCLFE5RU6d1oqN5_efG5YHQ",
+      "subs": 33300,
+      "since": "2020-03-29",
+      "country": null
+     },
+     {
+      "title": "A Winter Evening in an Old European Town, Where Every Light Feels Like Home | Dark Academia Piano",
+      "views": 578665,
+      "published": "2026-11-23",
+      "duration": "PT3H9M17S",
+      "channel": "Veylmere Melancholia",
+      "cid": "UCmspfnrdVSAN6ANS38hxLNA",
+      "subs": 2190,
+      "since": "2021-04-26",
+      "country": "US"
+     },
+     {
+      "title": "“Snowy Town on a Winter Night”— Snowy European Town & Melancholic Piano for Reading | Dark Academia",
+      "views": 562922,
+      "published": "2026-11-17",
+      "duration": "PT3H6M33S",
+      "channel": "Winter Quill",
+      "cid": "UCCLFE5RU6d1oqN5_efG5YHQ",
+      "subs": 33300,
+      "since": "2020-03-29",
+      "country": null
+     },
+     {
+      "title": "Midnight Waltz | Dark Gothic Classical Music for Focus & Study",
+      "views": 535716,
+      "published": "2026-08-10",
+      "duration": "PT1H35M13S",
+      "channel": "Nocturne Symphony",
+      "cid": "UCX32qoyWnfpFiMWSJ96Sf5g",
+      "subs": 5370,
+      "since": "2026-05-11",
+      "country": "US"
+     },
+     {
+      "title": "villain era classical playlist for studying at midnight",
+      "views": 356676,
+      "published": "2026-10-08",
+      "duration": "PT58M15S",
+      "channel": "Mélancolie FM",
+      "cid": "UC2VPadnFYI5Gv2NWynmAOAg",
+      "subs": 402,
+      "since": "2026-08-18",
+      "country": null
+     },
+     {
+      "title": "Cozy Autumn Library 🍂📚 Dark Academia Fantasy Music & Ambience for Reading, Studying & Relaxing",
+      "views": 348568,
+      "published": "2026-08-12",
+      "duration": "PT1H23M47S",
+      "channel": "Whispering Realms",
+      "cid": "UCe3BH2Wh0YWpgcW0P4mNCIw",
+      "subs": 14900,
+      "since": "2025-05-15",
+      "country": "CA"
+     },
+     {
+      "title": "Where the Village Bookshop Glows Through the Snow | Wistful Piano & Dark Academia Reading Ambience",
+      "views": 346589,
+      "published": "2026-11-03",
+      "duration": "PT3H18M",
+      "channel": "Aeterna Nocturne",
+      "cid": "UCG044j_tMWILZRvqaZkGqlQ",
+      "subs": 10600,
+      "since": "2011-03-09",
+      "country": "US"
+     }
+    ]
+   },
+   "ghibli piano": {
+    "query": "ghibli piano relaxing",
+    "videos": 66,
+    "median_views": 3887,
+    "top10_median": 704933,
+    "over_100k": 13,
+    "over_1m": 1,
+    "median_subs": 3910,
+    "new_channel_share": 0.08,
+    "countries_top40": {
+     "US": 16,
+     "JP": 10,
+     "KR": 4,
+     "VN": 3,
+     "?": 3,
+     "CA": 1
+    },
+    "new_channels": [
+     {
+      "channel": "De tuin van Monet",
+      "since": "2026-07-15",
+      "country": "CA",
+      "subs": 2570,
+      "subs_per_month": 476,
+      "videos": 92,
+      "recent_avg_views": 910,
+      "recent_median_views": 426,
+      "holiday_share": 0.0,
+      "mentions_ai": false,
+      "says_no_ai": false,
+      "sample_titles": [
+       "Winter TV Art ❄️ Snowy Bavarian Castle & Fireworks | Vintage Winter Jazz & Cozy Ambience",
+       "snowy village window ❄️ cozy winter jazz piano for slow mornings before the world wakes up",
+       "Winter Frame TV Art | Alpine Ski Chalet | 4K Textured Oil Painting & Cozy Vintage Jazz"
+      ]
+     },
+     {
+      "channel": "Mori Dream Music",
+      "since": "2026-09-24",
+      "country": "ID",
+      "subs": 167,
+      "subs_per_month": 54,
+      "videos": 20,
+      "recent_avg_views": 3873,
+      "recent_median_views": 807,
+      "holiday_share": 0.0,
+      "mentions_ai": true,
+      "says_no_ai": false,
+      "sample_titles": [
+       "countryball Indonesia vs countryball malayasia  #countryballs",
+       "When Japan’s Robot Starts Dancing Like a Chicken! 🐔🤣 #countryballs #japan #countryballanimation",
+       "Dreamy Night Ambience ✨ Calm Music for Sleep, Relaxation & Healing | 1 Hour 🎶"
+      ]
+     },
+     {
+      "channel": "미스코덕",
+      "since": "2026-09-15",
+      "country": "KR",
+      "subs": 27,
+      "subs_per_month": 8,
+      "videos": 24,
+      "recent_avg_views": 2369,
+      "recent_median_views": 1758,
+      "holiday_share": 0.0,
+      "mentions_ai": false,
+      "says_no_ai": false,
+      "sample_titles": [
+       "미스달시 한국 방문, 한국 화장품 회사가 울린 사연",
+       "미스달시 티르티르 쿠션, 1400억에 팔아준 흑누나 ㄷ",
+       "한국 화장품 덕분에 연하남편 한방먹임 ㅋ"
+      ]
+     },
+     {
+      "channel": "Anime Soundscape",
+      "since": "2026-08-19",
+      "country": "US",
+      "subs": 5,
+      "subs_per_month": 1,
+      "videos": 8,
+      "recent_avg_views": 438,
+      "recent_median_views": 299,
+      "holiday_share": 0.0,
+      "mentions_ai": false,
+      "says_no_ai": false,
+      "sample_titles": [
+       "Beautiful Ghibli Piano Songs 🍃 Soft & Dreamy Music for Study, Sleep & Healing",
+       "Beautiful Ghibli Piano Songs 🍃 Soft & Dreamy Music for Study, Sleep & Healing",
+       "Beautiful Ghibli Piano Songs 🍃 Soft & Dreamy Music for Study, Sleep & Healing"
+      ]
+     },
+     {
+      "channel": "Sunrise Relaxing Studio",
+      "since": "2026-09-11",
+      "country": "KH",
+      "subs": 39,
+      "subs_per_month": 11,
+      "videos": 70,
+      "recent_avg_views": 101,
+      "recent_median_views": 78,
+      "holiday_share": 0.0,
+      "mentions_ai": true,
+      "says_no_ai": false,
+      "sample_titles": [
+       "Take a Coffee Break with Calm Piano 🦋 #Shorts",
+       "Ghibli Piano Cafe ☕ 3 Hours of Cozy Relaxing Music",
+       "Ghibli Piano for a Slow Countryside Walk 🌿#shorts"
+      ]
+     }
+    ],
+    "top": [
+     {
+      "title": "Chopin for Autumn Nights — Peaceful Piano for Relaxation (432Hz)",
+      "views": 1023845,
+      "published": "2026-09-05",
+      "duration": "PT1H18M29S",
+      "channel": "Rain Whisper Classics",
+      "cid": "UCuwPl6BETUTTawRzSnusr2Q",
+      "subs": 57200,
+      "since": "2025-08-05",
+      "country": "KR"
+     },
+     {
+      "title": "【Studio Ghibli Piano】心が落ち着く名曲集 🎹 作業・勉強・読書用BGM 📚 千と千尋の神隠し・ハウルの動く城・ラピュタ",
+      "views": 978594,
+      "published": "2026-06-26",
+      "duration": "PT3H4M3S",
+      "channel": "Sunrise Calm Studio",
+      "cid": "UCzdvbI8jk4_WqkzWNwt7N7A",
+      "subs": 3910,
+      "since": "2026-04-14",
+      "country": "JP"
+     },
+     {
+      "title": "Ghibli Inspired Rainy Mountain Café | Cozy Rain Ambiance",
+      "views": 933219,
+      "published": "2026-11-30",
+      "duration": "PT2H",
+      "channel": "Araphen",
+      "cid": "UCFEWnOE99XHreX1-IKK1K0w",
+      "subs": 14700,
+      "since": "2023-01-24",
+      "country": "US"
+     },
+     {
+      "title": "2-HOUR STUDY WITH ME | 🏰 Disney Piano Music | 🔥 Fire Crackling, Study ASMR Ambience | Pomodoro 50/10",
+      "views": 778602,
+      "published": "2026-11-21",
+      "duration": "PT1H51M46S",
+      "channel": "the late desk",
+      "cid": "UC4757asiqAhQmTkP7GUOXKg",
+      "subs": 6460,
+      "since": "2026-03-16",
+      "country": "VN"
+     },
+     {
+      "title": "📝 2 HOURS OF POMODORO (30/5) | 🌧️ Relaxing Piano & Rain Sounds for Studying, Reading & Learning",
+      "views": 709285,
+      "published": "2026-08-05",
+      "duration": "PT2H15M52S",
+      "channel": "Melodies of Calmora",
+      "cid": "UC-cH5NJApZZCd9D85Panizw",
+      "subs": 7890,
+      "since": "2026-06-05",
+      "country": "KR"
+     },
+     {
+      "title": "【6時間スタジオジブリピアノ広告なし】宮崎駿アニメーションソング - 千と千尋の神隠し, ハウルの動く城 Studio Ghibli Soothing Piano OST Playlist",
+      "views": 700582,
+      "published": "2026-06-28",
+      "duration": "PT6H51M47S",
+      "channel": "Serene Noctis",
+      "cid": "UC6TeRyaxMypsG8W1pJg3tjw",
+      "subs": 5840,
+      "since": "2026-03-09",
+      "country": "JP"
+     },
+     {
+      "title": "Ost.Howl's Moving Castle - Music Ghibli 🎵 | Relaxing Music for sleep 💤",
+      "views": 613024,
+      "published": "2026-07-02",
+      "duration": "PT2H1S",
+      "channel": "BFour Family",
+      "cid": "UCzZuOVUo6VMe3FlWKiFec0A",
+      "subs": 773,
+      "since": "2013-02-07",
+      "country": null
+     },
+     {
+      "title": "【作業用BGM】ジブリ Instrumental Jazz 15曲3時間 | 深夜のジャズラウンジ | 人生のメリーゴーランド, さんぽ, いつも何度でも +more",
+      "views": 608398,
+      "published": "2026-07-11",
+      "duration": "PT2H51M37S",
+      "channel": "GINZA Midnight",
+      "cid": "UCP3ux2r1W5wW028qcXvJuHQ",
+      "subs": 29200,
+      "since": "2026-03-15",
+      "country": "JP"
+     }
+    ]
+   },
+   "sad piano": {
+    "query": "sad piano music",
+    "videos": 58,
+    "median_views": 261030,
+    "top10_median": 1152064,
+    "over_100k": 44,
+    "over_1m": 7,
+    "median_subs": 18500,
+    "new_channel_share": 0.05,
+    "countries_top40": {
+     "US": 11,
+     "DE": 5,
+     "?": 5,
+     "KR": 4,
+     "KH": 3,
+     "ID": 2
+    },
+    "new_channels": [
+     {
+      "channel": "SONELIUM",
+      "since": "2026-07-19",
+      "country": null,
+      "subs": 13000,
+      "subs_per_month": 2470,
+      "videos": 237,
+      "recent_avg_views": 3388,
+      "recent_median_views": 419,
+      "holiday_share": 0.03,
+      "mentions_ai": false,
+      "says_no_ai": false,
+      "sample_titles": [
+       "Deep Focus Music | Deep Work & Productivity | Pomodoro 25/5 Timer with Sound Alerts",
+       "Luxury Restaurant Music | Elegant Fine Dining & Romantic Instrumental Music",
+       "Deep Focus Music | Pomodoro 25/5 Timer with Sound Alerts | Work, Study & Concentration"
+      ]
+     },
+     {
+      "channel": "Beautiful Adagio Music",
+      "since": "2026-09-24",
+      "country": "JP",
+      "subs": 2550,
+      "subs_per_month": 833,
+      "videos": 93,
+      "recent_avg_views": 1458,
+      "recent_median_views": 1326,
+      "holiday_share": 0.0,
+      "mentions_ai": false,
+      "says_no_ai": false,
+      "sample_titles": [
+       "Most Beautiful Adagio for Violin, Piano & Cello – Melancholic Classical Music for Quiet Evenings",
+       "Most Beautiful Adagio for Violin, Piano & Cello – Intimate Classical Music for Sleep & Relaxation",
+       "Most Beautiful Adagio for Violin, Piano & Cello – Somber Classical Music for Deep Focus"
+      ]
+     },
+     {
+      "channel": "CLASSICAL DAWN",
+      "since": "2026-08-30",
+      "country": "KR",
+      "subs": 3940,
+      "subs_per_month": 1015,
+      "videos": 20,
+      "recent_avg_views": 48660,
+      "recent_median_views": 5428,
+      "holiday_share": 0.05,
+      "mentions_ai": false,
+      "says_no_ai": false,
+      "sample_titles": [
+       "A Winter Night Filled with Memories, Longing and Tears | Emotional Romantic Era Classical",
+       "Tchaikovsky, The Loneliness of a Love That Could Never Be Returned | Sad Cinematic Classical",
+       "A Snowy Evening in a Timeless Music Room 🎄 Peaceful & Romantic Classical"
+      ]
+     }
+    ],
+    "top": [
+     {
+      "title": "Relax your mind 🌷🌤️ Soft Piano for Stress Relief",
+      "views": 1623947,
+      "published": "2026-08-25",
+      "duration": "PT1H15S",
+      "channel": "REMEMBER ME",
+      "cid": "UCrss5zy5x6wQ22HQrAVcrVA",
+      "subs": 18500,
+      "since": "2025-09-10",
+      "country": "KH"
+     },
+     {
+      "title": "The Calm After the Storm - Classical Music for Emotional Healing (1 Hour)",
+      "views": 1317982,
+      "published": "2026-08-01",
+      "duration": "PT1H5M21S",
+      "channel": "Reverie Classical",
+      "cid": "UCrXfae8eaJaYnmBAofU9AzA",
+      "subs": 12000,
+      "since": "2015-05-11",
+      "country": "ID"
+     },
+     {
+      "title": "the bitter taste of life 【 no AI piano 】",
+      "views": 1297612,
+      "published": "2026-07-27",
+      "duration": "PT38M17S",
+      "channel": "BigRicePiano",
+      "cid": "UCaF5KLxGJkasLlSG67NjqVw",
+      "subs": 149000,
+      "since": "2009-07-08",
+      "country": "DE"
+     },
+     {
+      "title": "If We Could Meet Again ❄️ A Waltz for Someone Who Left | Romantic Winter Orchestra (1 Hour)",
+      "views": 1263504,
+      "published": "2026-10-03",
+      "duration": "PT54M26S",
+      "channel": "모노로그 레코드",
+      "cid": "UC1KtBbJSVudCnugJy9_d4AA",
+      "subs": 34500,
+      "since": "2025-12-08",
+      "country": "KR"
+     },
+     {
+      "title": "The Most Beautiful Rachmaninoff-Inspired Adagios | Quiet Cello & Felt Piano for the Soul",
+      "views": 1173406,
+      "published": "2026-08-10",
+      "duration": "PT1H1M39S",
+      "channel": "Adagio Melancholia",
+      "cid": "UCpa26DNuTLyduhiNYFpzFLw",
+      "subs": 22300,
+      "since": "2025-08-10",
+      "country": "JP"
+     },
+     {
+      "title": "Sad Songs🥹🎧Lofi Mashup✨ [Slowed+Reverb] || Alone😔 Lofi mashup || 😴 | Heart melting Songs🎵💫",
+      "views": 1130722,
+      "published": "2026-08-10",
+      "duration": "PT29M21S",
+      "channel": "SukoonSad",
+      "cid": "UCUMSy15hSTFvDbBkahaxKLQ",
+      "subs": 4160,
+      "since": "2025-11-23",
+      "country": "IN"
+     },
+     {
+      "title": "The Beauty of Silence | Felt Piano & Ethereal Strings",
+      "views": 1069619,
+      "published": "2026-06-29",
+      "duration": "PT1H29S",
+      "channel": "The Lonely Piano",
+      "cid": "UCHuf1Kj8yIJwhhxhsJXfDKA",
+      "subs": 15400,
+      "since": "2026-03-20",
+      "country": "UA"
+     },
+     {
+      "title": "Music That Stays When Everyone Else Slipped Away: Deep Emotional Piano & Violin",
+      "views": 920917,
+      "published": "2026-08-07",
+      "duration": "PT1H6M4S",
+      "channel": "Deep Emotional Music",
+      "cid": "UC-ZrQZ9CC_ZvWl8-1GQ5EbQ",
+      "subs": 38900,
+      "since": "2025-09-05",
+      "country": "US"
+     }
+    ]
+   }
+  },
+  "fantasy": {
+   "celtic": {
+    "query": "celtic fantasy music",
+    "videos": 41,
+    "median_views": 222398,
+    "top10_median": 616596,
+    "over_100k": 35,
+    "over_1m": 0,
+    "median_subs": 10900,
+    "new_channel_share": 0.22,
+    "countries_top40": {
+     "US": 9,
+     "JP": 7,
+     "?": 6,
+     "GB": 3,
+     "PL": 3,
+     "ID": 3
+    },
+    "new_channels": [
+     {
+      "channel": "Lirenvale | Medieval Fantasy Music",
+      "since": "2026-06-26",
+      "country": "JP",
+      "subs": 10600,
+      "subs_per_month": 1760,
+      "videos": 106,
+      "recent_avg_views": 4222,
+      "recent_median_views": 1993,
+      "holiday_share": 0.67,
+      "mentions_ai": false,
+      "says_no_ai": false,
+      "sample_titles": [
+       "The White Stag of Yule ❄️ Enchanted Celtic Christmas Music | A Lantern in the Snow",
+       "By the Yule Fire ❄️ Enchanted Celtic Christmas Music | A Sleeping Cat in a Winter Cottage",
+       "While the Cat Sleeps ❄️ Enchanted Celtic Yule Music | Cozy Christmas Ambience by the Fire"
+      ]
+     },
+     {
+      "channel": "Escape Somewhere",
+      "since": "2026-07-03",
+      "country": null,
+      "subs": 4280,
+      "subs_per_month": 739,
+      "videos": 107,
+      "recent_avg_views": 2587,
+      "recent_median_views": 1132,
+      "holiday_share": 0.27,
+      "mentions_ai": false,
+      "says_no_ai": false,
+      "sample_titles": [
+       "Cozy Camping Under the Northern Lights 🌌 | Crackling Campfire & Arctic Ambience",
+       "Christmas Eve by the Window 🎄 | Beautiful Nostalgic Christmas Music & Cozy Ambience",
+       "Christmas Fireplace Jazz 🎄 | Cozy Crackling Fire Ambience"
+      ]
+     },
+     {
+      "channel": "Moonlight FanTaisia",
+      "since": "2026-08-06",
+      "country": "GB",
+      "subs": 39600,
+      "subs_per_month": 8477,
+      "videos": 17,
+      "recent_avg_views": 111480,
+      "recent_median_views": 76363,
+      "holiday_share": 0.18,
+      "mentions_ai": true,
+      "says_no_ai": false,
+      "sample_titles": [
+       "[NO AI] Stars for an Old Friend | Christmas Carols & Peaceful Winter Hand-Painted Ambience | 4K",
+       "Eclipse: The Making of a Cinematic Orchestral Album | Thomas J. Curran",
+       "[NO AI] Snow Unicorns ❄️ Gentle Piano by a Snowy Cottage Window | Cosy Winter Hand-Painted Ambience"
+      ]
+     },
+     {
+      "channel": "Mythical Escape",
+      "since": "2026-06-29",
+      "country": "VN",
+      "subs": 2030,
+      "subs_per_month": 342,
+      "videos": 59,
+      "recent_avg_views": 20783,
+      "recent_median_views": 721,
+      "holiday_share": 0.17,
+      "mentions_ai": false,
+      "says_no_ai": false,
+      "sample_titles": [
+       "Winter Solstice in a Cozy Cottage🕯️Medieval Celtic Fantasy Music & Fireplace Ambience",
+       "Yule at the Witch’s Cottage🎄 Medieval Celtic Fantasy Music & Winter Solstice Ambience",
+       "Witch's Winter Study🕯️Medieval Celtic Fantasy Music & Cozy Fireplace Ambience"
+      ]
+     },
+     {
+      "channel": "Medieval Reverie",
+      "since": "2026-06-27",
+      "country": "US",
+      "subs": 8540,
+      "subs_per_month": 1426,
+      "videos": 114,
+      "recent_avg_views": 12426,
+      "recent_median_views": 6975,
+      "holiday_share": 1.0,
+      "mentions_ai": false,
+      "says_no_ai": false,
+      "sample_titles": [
+       "Christmas at the Ancient Treebound Cottage ❄️ Medieval & Celtic Music for Peaceful Winter Nights",
+       "The Grand Christmas Lodge of Thornwood ❄️ Medieval & Celtic Music for Peaceful Winter Nights",
+       "Enchanted Medieval Christmas Market❄️Celtic Winter Music, Fantasy Ambience for Study, Relax & Sleep"
+      ]
+     }
+    ],
+    "top": [
+     {
+      "title": "I’ve Had Enough of This Fate | Dark Celtic Music for D&D, Work & Relaxation",
+      "views": 815991,
+      "published": "2026-10-07",
+      "duration": "PT1H2M5S",
+      "channel": "Sanctuary Celtic Music",
+      "cid": "UCzlNILdqkmG1YXhwGSGTN0w",
+      "subs": 7650,
+      "since": "2026-05-20",
+      "country": "JP"
+     },
+     {
+      "title": "Wander Through an Autumn Medieval World 🍂 Relaxing Fantasy & Celtic Music",
+      "views": 815191,
+      "published": "2026-09-08",
+      "duration": "PT1H1M45S",
+      "channel": "Lirenvale | Medieval Fantasy Music",
+      "cid": "UCAtnMPKo47hCslSDYErmkqQ",
+      "subs": 10600,
+      "since": "2026-06-26",
+      "country": "JP"
+     },
+     {
+      "title": "The Sound of Ancient Ireland and Scotland",
+      "views": 815152,
+      "published": "2026-07-13",
+      "duration": "PT1H4M50S",
+      "channel": "Celtic Mist Soundscapes",
+      "cid": "UCO_QeAfO4K8iACd2OaHcDoQ",
+      "subs": 10900,
+      "since": "2026-06-22",
+      "country": "US"
+     },
+     {
+      "title": "Epic Celtic Music That Awakens the Spirit of the Highlands",
+      "views": 764523,
+      "published": "2026-07-18",
+      "duration": "PT1H12M26S",
+      "channel": "Celtic Mist Soundscapes",
+      "cid": "UCO_QeAfO4K8iACd2OaHcDoQ",
+      "subs": 10900,
+      "since": "2026-06-22",
+      "country": "US"
+     },
+     {
+      "title": "Escape to a Cozy Medieval Inn 🕯️ | Fireplace & Relaxing Medieval Music",
+      "views": 623896,
+      "published": "2026-09-15",
+      "duration": "PT3H3M14S",
+      "channel": "Escape Somewhere",
+      "cid": "UCtqVp9dBxkVc9xLXa0m2x5Q",
+      "subs": 4280,
+      "since": "2026-07-03",
+      "country": null
+     },
+     {
+      "title": "[NO AI] The Quiet Glade | Enchanted Fantasy Music & Hand-Painted Unicorn Ambience",
+      "views": 609297,
+      "published": "2026-08-20",
+      "duration": "PT8H",
+      "channel": "Moonlight FanTaisia",
+      "cid": "UCxYmZZm17L4WxgwLobj9JAw",
+      "subs": 39600,
+      "since": "2026-08-06",
+      "country": "GB"
+     },
+     {
+      "title": "Fairy Lands 🧚✨ | Enchanted Window Ambience & Relaxing Fantasy Music",
+      "views": 480554,
+      "published": "2026-08-22",
+      "duration": "PT1H2S",
+      "channel": "Window Diary",
+      "cid": "UCz7ryu-lbg-xlonH4EQOfig",
+      "subs": 13600,
+      "since": "2024-01-17",
+      "country": "TR"
+     },
+     {
+      "title": "Spend Autumn Days with the Forest Witch 🍂 Medieval Fantasy & Celtic Music",
+      "views": 478906,
+      "published": "2026-09-05",
+      "duration": "PT1H21M58S",
+      "channel": "Lirenvale | Medieval Fantasy Music",
+      "cid": "UCAtnMPKo47hCslSDYErmkqQ",
+      "subs": 10600,
+      "since": "2026-06-26",
+      "country": "JP"
+     }
+    ]
+   },
+   "tavern": {
+    "query": "medieval tavern music",
+    "videos": 53,
+    "median_views": 17485,
+    "top10_median": 265161,
+    "over_100k": 9,
+    "over_1m": 0,
+    "median_subs": 6870,
+    "new_channel_share": 0.21,
+    "countries_top40": {
+     "US": 12,
+     "?": 8,
+     "JP": 4,
+     "DE": 3,
+     "PL": 3,
+     "DK": 3
+    },
+    "new_channels": [
+     {
+      "channel": "Escape Somewhere",
+      "since": "2026-07-03",
+      "country": null,
+      "subs": 4280,
+      "subs_per_month": 739,
+      "videos": 107,
+      "recent_avg_views": 2587,
+      "recent_median_views": 1132,
+      "holiday_share": 0.27,
+      "mentions_ai": false,
+      "says_no_ai": false,
+      "sample_titles": [
+       "Cozy Camping Under the Northern Lights 🌌 | Crackling Campfire & Arctic Ambience",
+       "Christmas Eve by the Window 🎄 | Beautiful Nostalgic Christmas Music & Cozy Ambience",
+       "Christmas Fireplace Jazz 🎄 | Cozy Crackling Fire Ambience"
+      ]
+     },
+     {
+      "channel": "Medieval Reverie",
+      "since": "2026-06-27",
+      "country": "US",
+      "subs": 8540,
+      "subs_per_month": 1426,
+      "videos": 114,
+      "recent_avg_views": 12426,
+      "recent_median_views": 6974,
+      "holiday_share": 1.0,
+      "mentions_ai": false,
+      "says_no_ai": false,
+      "sample_titles": [
+       "Christmas at the Ancient Treebound Cottage ❄️ Medieval & Celtic Music for Peaceful Winter Nights",
+       "The Grand Christmas Lodge of Thornwood ❄️ Medieval & Celtic Music for Peaceful Winter Nights",
+       "Enchanted Medieval Christmas Market❄️Celtic Winter Music, Fantasy Ambience for Study, Relax & Sleep"
+      ]
+     },
+     {
+      "channel": "Mythical Escape",
+      "since": "2026-06-29",
+      "country": "VN",
+      "subs": 2030,
+      "subs_per_month": 342,
+      "videos": 59,
+      "recent_avg_views": 20783,
+      "recent_median_views": 721,
+      "holiday_share": 0.17,
+      "mentions_ai": false,
+      "says_no_ai": false,
+      "sample_titles": [
+       "Winter Solstice in a Cozy Cottage🕯️Medieval Celtic Fantasy Music & Fireplace Ambience",
+       "Yule at the Witch’s Cottage🎄 Medieval Celtic Fantasy Music & Winter Solstice Ambience",
+       "Witch's Winter Study🕯️Medieval Celtic Fantasy Music & Cozy Fireplace Ambience"
+      ]
+     },
+     {
+      "channel": "Medieval Wayfarer",
+      "since": "2026-08-10",
+      "country": "KZ",
+      "subs": 48,
+      "subs_per_month": 10,
+      "videos": 1,
+      "recent_avg_views": 15557,
+      "recent_median_views": 15557,
+      "holiday_share": 0.0,
+      "mentions_ai": false,
+      "says_no_ai": false,
+      "sample_titles": [
+       "Medieval Tavern Music & Ambience | Cozy Fantasy Inn, Rain & Fireplace"
+      ]
+     },
+     {
+      "channel": "Medieval Celtic Cosmo",
+      "since": "2026-08-14",
+      "country": "US",
+      "subs": 1530,
+      "subs_per_month": 347,
+      "videos": 58,
+      "recent_avg_views": 10932,
+      "recent_median_views": 2394,
+      "holiday_share": 0.73,
+      "mentions_ai": false,
+      "says_no_ai": false,
+      "sample_titles": [
+       "🌲 Relaxing Celtic Music 🔥 The Secret Winter Hot Spring | Magical Medieval Forest Ambience",
+       "🔥 Relaxing Celtic Music ❄️ The Forgotten Christmas Village | Cozy Medieval Fantasy Ambience",
+       "🔥 Relaxing Celtic Music 🌙 The Ancient Yule Ritual | Enchanted Winter Forest Ambience"
+      ]
+     }
+    ],
+    "top": [
+     {
+      "title": "Escape to a Cozy Medieval Inn 🕯️ | Fireplace & Relaxing Medieval Music",
+      "views": 623896,
+      "published": "2026-09-15",
+      "duration": "PT3H3M14S",
+      "channel": "Escape Somewhere",
+      "cid": "UCtqVp9dBxkVc9xLXa0m2x5Q",
+      "subs": 4280,
+      "since": "2026-07-03",
+      "country": null
+     },
+     {
+      "title": "wizard-bloke plays dj set in a castle-ruin",
+      "views": 520119,
+      "published": "2026-09-09",
+      "duration": "PT1H4M47S",
+      "channel": "Ephy Pinkman",
+      "cid": "UC-oTY23_SSjkGnVQXC9MT0g",
+      "subs": 25100,
+      "since": "2010-10-10",
+      "country": "DE"
+     },
+     {
+      "title": "A Tavern in the North - Soothing Medieval Music for Rest and Reflection",
+      "views": 372347,
+      "published": "2026-11-15",
+      "duration": "PT1H1M59S",
+      "channel": "Fantasy Medieval Music",
+      "cid": "UCauearyNkXbV41q25cedQWw",
+      "subs": 19100,
+      "since": "2021-07-17",
+      "country": "PL"
+     },
+     {
+      "title": "Where the Old Wizard Follows the Fireflies | Quiet Fantasy Medieval Music",
+      "views": 296486,
+      "published": "2026-10-03",
+      "duration": "PT2H42M8S",
+      "channel": "Fantasy Medieval Journey",
+      "cid": "UCe5eIaHTvK4FV8nDa_Y0a-Q",
+      "subs": 25000,
+      "since": "2026-02-10",
+      "country": "US"
+     },
+     {
+      "title": "The Witch’s Familiar | Medieval Autumn Music & Cozy Fireplace Ambience",
+      "views": 268431,
+      "published": "2026-09-13",
+      "duration": "PT2H3M38S",
+      "channel": "Medieval Hearth",
+      "cid": "UCYyje0PjGkLpQZ0tqM4GUPw",
+      "subs": 16000,
+      "since": "2025-12-09",
+      "country": "US"
+     },
+     {
+      "title": "The Fox & Lantern | A Warm Tavern at the Forest’s Edge | Relaxing Medieval Folk Music",
+      "views": 261892,
+      "published": "2026-06-29",
+      "duration": "PT2H2M20S",
+      "channel": "The Bard's Tavern",
+      "cid": "UCUAOaGYC3nzXk6fADYCY38Q",
+      "subs": 3080,
+      "since": "2026-05-20",
+      "country": "PL"
+     },
+     {
+      "title": "The Elf Maid's Rest at Riverside Tavern | Relaxing Fantasy Medieval Music for Focus & Inner Peace",
+      "views": 214441,
+      "published": "2026-08-26",
+      "duration": "PT2H38M6S",
+      "channel": "Fantasy Medieval Journey",
+      "cid": "UCe5eIaHTvK4FV8nDa_Y0a-Q",
+      "subs": 25000,
+      "since": "2026-02-10",
+      "country": "US"
+     },
+     {
+      "title": "Medieval Tavern 🍃 Relaxing Fantasy Music with Female Vocals & Enchanted Forest Views",
+      "views": 154488,
+      "published": "2026-08-03",
+      "duration": "PT3H",
+      "channel": "Mystic Lady Ambience",
+      "cid": "UCs8tqY1mMneNpPrmmA5YlqA",
+      "subs": 82500,
+      "since": "2024-08-16",
+      "country": null
+     }
+    ]
+   },
+   "nordic": {
+    "query": "nordic viking music",
+    "videos": 54,
+    "median_views": 264995,
+    "top10_median": 1039102,
+    "over_100k": 53,
+    "over_1m": 6,
+    "median_subs": 8760,
+    "new_channel_share": 0.33,
+    "countries_top40": {
+     "US": 19,
+     "?": 5,
+     "UA": 3,
+     "SE": 2,
+     "BR": 2,
+     "NO": 2
+    },
+    "new_channels": [
+     {
+      "channel": "Valhalla Beats",
+      "since": "2026-07-22",
+      "country": "US",
+      "subs": 11100,
+      "subs_per_month": 2149,
+      "videos": 79,
+      "recent_avg_views": 2308,
+      "recent_median_views": 1750,
+      "holiday_share": 0.0,
+      "mentions_ai": false,
+      "says_no_ai": false,
+      "sample_titles": [
+       "VIKING EPIC MUSIC 2026 ⚔️ WE DO NOT KNEEL | 30 Nordic Tracks For Gym, Work & War | 2 Hours 🔥",
+       "VIKING EPIC MUSIC 2026 🖤 CARRY ME NORTH | 30 Emotional Nordic Female Vocals | 2 Hours ❄️",
+       "VIKING EPIC MUSIC 2026 🖤 SISTERS OF VALHALLA | 30 Emotional Nordic Female Vocals | 2 Hours ❄️"
+      ]
+     },
+     {
+      "channel": "Ryder Black",
+      "since": "2026-10-28",
+      "country": "US",
+      "subs": 4880,
+      "subs_per_month": 2514,
+      "videos": 4,
+      "recent_avg_views": 182573,
+      "recent_median_views": 720,
+      "holiday_share": 0.0,
+      "mentions_ai": false,
+      "says_no_ai": false,
+      "sample_titles": [
+       "Axel Frosten - VIKINGS BY HEART (feat. Daughter) | Father-Daughter Duo | Viking Music Official",
+       "Mama Dont Close Your Eyes-Bjorn Bonebreaker⚔️Viking Duet Music 2026 -Emotional Viking Dark Folk Rock",
+       "Mama, Don't Close Your Eyes - Bjorn Bonebreaker x Ryder Black - Epic Emotional Viking Rock Song"
+      ]
+     },
+     {
+      "channel": "EIRNOXA",
+      "since": "2026-10-21",
+      "country": "SE",
+      "subs": 8950,
+      "subs_per_month": 4122,
+      "videos": 47,
+      "recent_avg_views": 6972,
+      "recent_median_views": 2144,
+      "holiday_share": 0.0,
+      "mentions_ai": true,
+      "says_no_ai": false,
+      "sample_titles": [
+       "Best Viking Duets ❤️ Father & Daughter | 12 Epic Emotional Viking Songs",
+       "Mom and Dad, Please Don't Grow Old ❤️ EIRNOXA | Emotional Viking Music | Epic Nordic Song",
+       "TOP 10 Viking Songs Nonstop 🔥 Epic Viking Music Mix | Emotional Nordic Folk Rock [HOT VIKING 2027]"
+      ]
+     },
+     {
+      "channel": "Nordic Gospel",
+      "since": "2026-07-07",
+      "country": "BR",
+      "subs": 9890,
+      "subs_per_month": 1748,
+      "videos": 74,
+      "recent_avg_views": 3730,
+      "recent_median_views": 1268,
+      "holiday_share": 0.0,
+      "mentions_ai": false,
+      "says_no_ai": false,
+      "sample_titles": [
+       "FORÇA NÓRDICA ⚔️ | Treino de Elite",
+       "Nordic Gospel! Você Não Está Treinando o Suficiente",
+       "SEJA UM BERSERKER: A MENTALIDADE DE AÇO"
+      ]
+     },
+     {
+      "channel": "FROSTBORNE",
+      "since": "2026-08-16",
+      "country": "UA",
+      "subs": 4380,
+      "subs_per_month": 1008,
+      "videos": 34,
+      "recent_avg_views": 6517,
+      "recent_median_views": 1803,
+      "holiday_share": 0.0,
+      "mentions_ai": false,
+      "says_no_ai": false,
+      "sample_titles": [
+       "ODIN'S CHOSEN | Until Valhalla Calls Our Names | Viking War Chants",
+       "THE IRON OATH | Epic Viking War Music | Songs of Honor, Blood and Brotherhood",
+       "BLÓÐJÁRN ⚔️ | Aggressive Viking Music | Primal Norse War Chants & Berserker Battle Music"
+      ]
+     }
+    ],
+    "top": [
+     {
+      "title": "VIKING EPIC MUSIC 2026 ⚔️ THE LONG WINTER | 30 Nordic Tracks For Gym, Work & War | 2 Hours 🔥",
+      "views": 1553456,
+      "published": "2026-08-05",
+      "duration": "PT1H44M23S",
+      "channel": "Valhalla Beats",
+      "cid": "UCPHq_T2J-TSgMovp-7aI8og",
+      "subs": 11100,
+      "since": "2026-07-22",
+      "country": "US"
+     },
+     {
+      "title": "VALHALLA ECHO ⚔️ & INGRID 🖤— LIVE CONCERT | Full 33-Minute Performance",
+      "views": 1503479,
+      "published": "2026-09-29",
+      "duration": "PT33M4S",
+      "channel": "Valhalla Echo",
+      "cid": "UCGlFywzmt7KlSV-HxtZ43Kg",
+      "subs": 25100,
+      "since": "2026-05-09",
+      "country": null
+     },
+     {
+      "title": "VIKING MOTIVATIONAL SONGS 2026 ⚔️ 20 Epic Tracks For Gym, Work & War  | 1+ Hour 💖",
+      "views": 1327979,
+      "published": "2026-06-27",
+      "duration": "PT1H32M40S",
+      "channel": "VIKING MUSICA",
+      "cid": "UCyEu2kscT6iPtwSAYXF4dWg",
+      "subs": 21300,
+      "since": "2026-01-17",
+      "country": "US"
+     },
+     {
+      "title": "Valhalla Calling🔥 | Epic Viking Music | Viking Song | Viking Duet ⚔️ Norse Warrior Anthem",
+      "views": 1080047,
+      "published": "2026-07-14",
+      "duration": "PT2H3M35S",
+      "channel": "NØRTH BLOOD",
+      "cid": "UCu9twYfy_UOQVgAva6_sONA",
+      "subs": 9820,
+      "since": "2025-12-15",
+      "country": "US"
+     },
+     {
+      "title": "Veyra ft Rhyen - VIKING OF THE NORTH | Epic Viking Duet | Nordic Folk Music 2026",
+      "views": 1068080,
+      "published": "2026-09-07",
+      "duration": "PT54M55S",
+      "channel": "Veyra",
+      "cid": "UCPTc0XTYcut94F5_K4zIkRg",
+      "subs": 22100,
+      "since": "2007-12-08",
+      "country": "US"
+     },
+     {
+      "title": "BOB DOMINATOR - GOLD DOMINATOR, PT 1 (FULL ALBUM)",
+      "views": 1010125,
+      "published": "2026-08-28",
+      "duration": "PT30M25S",
+      "channel": "Bob Dominator",
+      "cid": "UCLsU68ippvdi6e_1O-je2tg",
+      "subs": 417000,
+      "since": "2026-04-10",
+      "country": null
+     },
+     {
+      "title": "Mama Dont Close Your Eyes-Bjorn Bonebreaker⚔️Viking Duet Music 2026 -Emotional Viking Dark Folk Rock",
+      "views": 728742,
+      "published": "2026-11-05",
+      "duration": "PT1H47S",
+      "channel": "Ryder Black",
+      "cid": "UCibg15aNVvI5Ik4WXwC_dfA",
+      "subs": 4880,
+      "since": "2026-10-28",
+      "country": "US"
+     },
+     {
+      "title": "VIKING EPIC MUSIC 2026 ⚔️ MAMA, DON'T CLOSE YOUR EYES | 1 Hour Emotional Viking Anthems",
+      "views": 728417,
+      "published": "2026-10-24",
+      "duration": "PT1H2M5S",
+      "channel": "EIRNOXA",
+      "cid": "UClaFJxWCTSRZX4YxrkkQ25w",
+      "subs": 8950,
+      "since": "2026-10-21",
+      "country": "SE"
+     }
+    ]
+   },
+   "cozy fantasy": {
+    "query": "cozy fantasy ambience music",
+    "videos": 44,
+    "median_views": 261618,
+    "top10_median": 616596,
+    "over_100k": 44,
+    "over_1m": 2,
+    "median_subs": 14250,
+    "new_channel_share": 0.27,
+    "countries_top40": {
+     "US": 12,
+     "?": 8,
+     "GB": 6,
+     "TR": 3,
+     "PL": 3,
+     "CZ": 1
+    },
+    "new_channels": [
+     {
+      "channel": "Midnight Blue Hollow",
+      "since": "2026-07-31",
+      "country": "US",
+      "subs": 75700,
+      "subs_per_month": 15549,
+      "videos": 41,
+      "recent_avg_views": 288115,
+      "recent_median_views": 62874,
+      "holiday_share": 0.43,
+      "mentions_ai": true,
+      "says_no_ai": false,
+      "sample_titles": [
+       "sketching a new years scene… I think I’m almost happy with the start of this one 🫠",
+       "Nostalgic 90s Christmas Morning Ambience | Oldies Playing in Another Room | 4K No AI No Midroll Ads",
+       "saturday morning sketching for the next video ✨"
+      ]
+     },
+     {
+      "channel": "Escape Somewhere",
+      "since": "2026-07-03",
+      "country": null,
+      "subs": 4280,
+      "subs_per_month": 739,
+      "videos": 107,
+      "recent_avg_views": 2587,
+      "recent_median_views": 1132,
+      "holiday_share": 0.27,
+      "mentions_ai": false,
+      "says_no_ai": false,
+      "sample_titles": [
+       "Cozy Camping Under the Northern Lights 🌌 | Crackling Campfire & Arctic Ambience",
+       "Christmas Eve by the Window 🎄 | Beautiful Nostalgic Christmas Music & Cozy Ambience",
+       "Christmas Fireplace Jazz 🎄 | Cozy Crackling Fire Ambience"
+      ]
+     },
+     {
+      "channel": "Moonlight FanTaisia",
+      "since": "2026-08-06",
+      "country": "GB",
+      "subs": 39600,
+      "subs_per_month": 8477,
+      "videos": 17,
+      "recent_avg_views": 111480,
+      "recent_median_views": 76363,
+      "holiday_share": 0.18,
+      "mentions_ai": true,
+      "says_no_ai": false,
+      "sample_titles": [
+       "[NO AI] Stars for an Old Friend | Christmas Carols & Peaceful Winter Hand-Painted Ambience | 4K",
+       "Eclipse: The Making of a Cinematic Orchestral Album | Thomas J. Curran",
+       "[NO AI] Snow Unicorns ❄️ Gentle Piano by a Snowy Cottage Window | Cosy Winter Hand-Painted Ambience"
+      ]
+     },
+     {
+      "channel": "Lirenvale | Medieval Fantasy Music",
+      "since": "2026-06-26",
+      "country": "JP",
+      "subs": 10600,
+      "subs_per_month": 1760,
+      "videos": 106,
+      "recent_avg_views": 4222,
+      "recent_median_views": 1993,
+      "holiday_share": 0.67,
+      "mentions_ai": false,
+      "says_no_ai": false,
+      "sample_titles": [
+       "The White Stag of Yule ❄️ Enchanted Celtic Christmas Music | A Lantern in the Snow",
+       "By the Yule Fire ❄️ Enchanted Celtic Christmas Music | A Sleeping Cat in a Winter Cottage",
+       "While the Cat Sleeps ❄️ Enchanted Celtic Yule Music | Cozy Christmas Ambience by the Fire"
+      ]
+     },
+     {
+      "channel": "Adelaide's Alcove",
+      "since": "2026-11-20",
+      "country": null,
+      "subs": 4100,
+      "subs_per_month": 3462,
+      "videos": 6,
+      "recent_avg_views": 124016,
+      "recent_median_views": 48067,
+      "holiday_share": 0.67,
+      "mentions_ai": true,
+      "says_no_ai": true,
+      "sample_titles": [
+       "NO AI Christmas Market 🎁✨ Christmas Jazz + City Ambience",
+       "NO AI Christmas Cat Living Room🎄🐈 Christmas Music + Fireplace Ambience",
+       "NO AI Jazzy Winter Tavern 🍻 Chill Music + Evening Ambience"
+      ]
+     }
+    ],
+    "top": [
+     {
+      "title": "Lord of the Rings | 🍂 The Woodland Realm, Peaceful Film Music & Ambience, Human/Fan-Made",
+      "views": 1212655,
+      "published": "2026-08-30",
+      "duration": "PT3H1S",
+      "channel": "Ambient Worlds",
+      "cid": "UCfR8HhkbpDAwvYxrecNg4Mg",
+      "subs": 1200000,
+      "since": "2017-01-08",
+      "country": "US"
+     },
+     {
+      "title": "Woodland Campfire & Cider Stand 🍎🔥 | Lofi Music for Relaxing, Drawing & Cozy Fall Nights | No AI",
+      "views": 1091873,
+      "published": "2026-10-01",
+      "duration": "PT2H4M13S",
+      "channel": "Midnight Blue Hollow",
+      "cid": "UCL2pjCRWsaRrLks12WJ3Zxg",
+      "subs": 75700,
+      "since": "2026-07-31",
+      "country": "US"
+     },
+     {
+      "title": "A Tiny Spider Knits | Oldies Playing in Another Room | Cozy Autumn Ambience 🕷️",
+      "views": 745439,
+      "published": "2026-09-22",
+      "duration": "PT3H3M16S",
+      "channel": "Brumbleberry ",
+      "cid": "UCiSQJvdECWOiyzGSVpqRZ3g",
+      "subs": 22100,
+      "since": "2019-10-08",
+      "country": null
+     },
+     {
+      "title": "Pumpkinshire 🎃 Ambience and Music | remastered version | no AI | cozy autumn village ambience",
+      "views": 737298,
+      "published": "2026-09-26",
+      "duration": "PT1H1M35S",
+      "channel": "Martia's Muses",
+      "cid": "UCgDe0wogoFVcEIQ5CClyTNw",
+      "subs": 102000,
+      "since": "2020-02-08",
+      "country": "CZ"
+     },
+     {
+      "title": "Escape to a Cozy Medieval Inn 🕯️ | Fireplace & Relaxing Medieval Music",
+      "views": 623896,
+      "published": "2026-09-15",
+      "duration": "PT3H3M14S",
+      "channel": "Escape Somewhere",
+      "cid": "UCtqVp9dBxkVc9xLXa0m2x5Q",
+      "subs": 4280,
+      "since": "2026-07-03",
+      "country": null
+     },
+     {
+      "title": "[NO AI] The Quiet Glade | Enchanted Fantasy Music & Hand-Painted Unicorn Ambience",
+      "views": 609297,
+      "published": "2026-08-20",
+      "duration": "PT8H",
+      "channel": "Moonlight FanTaisia",
+      "cid": "UCxYmZZm17L4WxgwLobj9JAw",
+      "subs": 39600,
+      "since": "2026-08-06",
+      "country": "GB"
+     },
+     {
+      "title": "Nordic Yule Fireplace Ambience ❄️ Cozy Winter Night & Yule Log Fireplace Sounds| 4K No AI",
+      "views": 604081,
+      "published": "2026-11-17",
+      "duration": "PT4H2S",
+      "channel": "Midnight Blue Hollow",
+      "cid": "UCL2pjCRWsaRrLks12WJ3Zxg",
+      "subs": 75700,
+      "since": "2026-07-31",
+      "country": "US"
+     },
+     {
+      "title": "Cozy Fall Diner Ambience with Vintage Jazz, Soft Rain & Calm Cafe Sounds [No AI & No Mid-Roll Ads]",
+      "views": 505924,
+      "published": "2026-09-03",
+      "duration": "PT8H8M50S",
+      "channel": "Calmed By Nature",
+      "cid": "UCJuMbdKSMThk2RpALASyXVQ",
+      "subs": 788000,
+      "since": "2017-01-02",
+      "country": "US"
+     }
+    ]
+   },
+   "elven": {
+    "query": "elven fantasy music",
+    "videos": 58,
+    "median_views": 14506,
+    "top10_median": 208861,
+    "over_100k": 8,
+    "over_1m": 1,
+    "median_subs": 9230,
+    "new_channel_share": 0.05,
+    "countries_top40": {
+     "FR": 22,
+     "?": 7,
+     "US": 6,
+     "GB": 2,
+     "JP": 1,
+     "CH": 1
+    },
+    "new_channels": [
+     {
+      "channel": "Moonlight FanTaisia",
+      "since": "2026-08-06",
+      "country": "GB",
+      "subs": 39600,
+      "subs_per_month": 8477,
+      "videos": 17,
+      "recent_avg_views": 111480,
+      "recent_median_views": 76363,
+      "holiday_share": 0.18,
+      "mentions_ai": true,
+      "says_no_ai": false,
+      "sample_titles": [
+       "[NO AI] Stars for an Old Friend | Christmas Carols & Peaceful Winter Hand-Painted Ambience | 4K",
+       "Eclipse: The Making of a Cinematic Orchestral Album | Thomas J. Curran",
+       "[NO AI] Snow Unicorns ❄️ Gentle Piano by a Snowy Cottage Window | Cosy Winter Hand-Painted Ambience"
+      ]
+     },
+     {
+      "channel": "Nysera Music",
+      "since": "2026-12-02",
+      "country": "TR",
+      "subs": 975,
+      "subs_per_month": 1235,
+      "videos": 11,
+      "recent_avg_views": 2204,
+      "recent_median_views": 1956,
+      "holiday_share": 0.0,
+      "mentions_ai": false,
+      "says_no_ai": false,
+      "sample_titles": [
+       "Even Kings Kneel for Love | Emotional Dark Fantasy Music & Cinematic Soundtrack",
+       "The Light of Eldoria ✨ | Mystical Elven Music & Ethereal Female Vocals | Celtic Fantasy",
+       "Queen of the Woodland Realm 🍂 | Mystical Elven Fantasy Music & Ethereal Female Vocals"
+      ]
+     }
+    ],
+    "top": [
+     {
+      "title": "Lord of the Rings | 🍂 The Woodland Realm, Peaceful Film Music & Ambience, Human/Fan-Made",
+      "views": 1212655,
+      "published": "2026-08-30",
+      "duration": "PT3H1S",
+      "channel": "Ambient Worlds",
+      "cid": "UCfR8HhkbpDAwvYxrecNg4Mg",
+      "subs": 1200000,
+      "since": "2017-01-08",
+      "country": "US"
+     },
+     {
+      "title": "The Elven Jewel Chamber | ASMR Fantasy Roleplay (handling jewellery & trying, personal attention)",
+      "views": 803716,
+      "published": "2026-08-16",
+      "duration": "PT32M34S",
+      "channel": "Moonlight Cottage ASMR",
+      "cid": "UCftD_LCuDAwlPipnM6Uikqw",
+      "subs": 1640000,
+      "since": "2019-10-01",
+      "country": "FR"
+     },
+     {
+      "title": "[NO AI] The Quiet Glade | Enchanted Fantasy Music & Hand-Painted Unicorn Ambience",
+      "views": 609297,
+      "published": "2026-08-20",
+      "duration": "PT8H",
+      "channel": "Moonlight FanTaisia",
+      "cid": "UCxYmZZm17L4WxgwLobj9JAw",
+      "subs": 39600,
+      "since": "2026-08-06",
+      "country": "GB"
+     },
+     {
+      "title": "VAELORA | Powerful Elven Vocals for Epic Fantasy & Warrior Quests",
+      "views": 284609,
+      "published": "2026-08-28",
+      "duration": "PT1H31M43S",
+      "channel": "Elven Fantasy Dreams",
+      "cid": "UCW3EX1dr4Z3gc63R4kogpOQ",
+      "subs": 9230,
+      "since": "2019-10-25",
+      "country": "FR"
+     },
+     {
+      "title": "The Elf Maid's Rest at Riverside Tavern | Relaxing Fantasy Medieval Music for Focus & Inner Peace",
+      "views": 214441,
+      "published": "2026-08-26",
+      "duration": "PT2H38M6S",
+      "channel": "Fantasy Medieval Journey",
+      "cid": "UCe5eIaHTvK4FV8nDa_Y0a-Q",
+      "subs": 25000,
+      "since": "2026-02-10",
+      "country": "US"
+     },
+     {
+      "title": "Even With Nowhere to Go | Quiet Elven Fantasy Music with Vocals for Sleep",
+      "views": 203282,
+      "published": "2026-12-08",
+      "duration": "PT2H15M59S",
+      "channel": "Eternal Fantasy Sounds",
+      "cid": "UCDmgfWHRQSwFWevnXPd5DtQ",
+      "subs": 55000,
+      "since": "2025-06-15",
+      "country": "JP"
+     },
+     {
+      "title": "Medieval Tavern 🍃 Relaxing Fantasy Music with Female Vocals & Enchanted Forest Views",
+      "views": 154488,
+      "published": "2026-08-03",
+      "duration": "PT3H",
+      "channel": "Mystic Lady Ambience",
+      "cid": "UCs8tqY1mMneNpPrmmA5YlqA",
+      "subs": 82500,
+      "since": "2024-08-16",
+      "country": null
+     },
+     {
+      "title": "DRACONIS II | Epic Elven Chants for Medieval Fantasy & Dragon Adventures",
+      "views": 145012,
+      "published": "2026-08-14",
+      "duration": "PT1H30M13S",
+      "channel": "Elven Fantasy Dreams",
+      "cid": "UCW3EX1dr4Z3gc63R4kogpOQ",
+      "subs": 9230,
+      "since": "2019-10-25",
+      "country": "FR"
+     }
+    ]
+   }
+  }
+ }
+}
