@@ -38,11 +38,11 @@ jobs:
           GOOGLE_CLIENT_ID: ${{ secrets.GOOGLE_CLIENT_ID }}
           GOOGLE_CLIENT_SECRET: ${{ secrets.GOOGLE_CLIENT_SECRET }}
           GOOGLE_REFRESH_TOKEN: ${{ secrets.GOOGLE_REFRESH_TOKEN }}
-        run: python music/stats/genre_research.py || true
+        run: python music/stats/genre_research2.py || true
       - name: samples 브랜치에 저장
         run: |
           git config user.name "playlist-bot"; git config user.email "actions@users.noreply.github.com"
           mkdir -p /tmp/r && cp stats.json found.json /tmp/r/ 2>/dev/null || true
           git fetch origin samples && git checkout -B samples origin/samples
-          mkdir -p samples/research && cp /tmp/r/* samples/research/ && rm -rf samples/research/pixabay && cp -r pixabay samples/research/ 2>/dev/null; rm -rf samples/research/genres; cp -r genres samples/research/ 2>/dev/null || true
+          mkdir -p samples/research && cp /tmp/r/* samples/research/ && rm -rf samples/research/pixabay && cp -r pixabay samples/research/ 2>/dev/null; rm -rf samples/research/genres2; cp -r genres2 samples/research/ 2>/dev/null || true
           git add samples && git commit -qm "research run" && git push origin samples
