@@ -62,8 +62,11 @@ def _gemini(prompt: str) -> bytes:
     key = os.environ["GEMINI_IMG_KEY"]
     model = os.environ.get("GEMINI_IMG_MODEL", "gemini-2.5-flash-image")
     url = f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent"
-    body = json.dumps({"contents": [{"parts": [{"text": prompt + " Square 1:1 photo."}]}],
-                       "generationConfig": {"responseModalities": ["IMAGE"]}}).encode()
+    w, h = CFG.get("width", 1024), CFG.get("height", 1024)
+    ratio = "9:16" if h > w else ("16:9" if w > h else "1:1")
+    body = json.dumps({"contents": [{"parts": [{"text": prompt}]}],
+                       "generationConfig": {"responseModalities": ["IMAGE"],
+                                            "imageConfig": {"aspectRatio": ratio}}}).encode()
     last = ""
     for i in range(3):
         req = urllib.request.Request(url, body, {"Content-Type": "application/json", "x-goog-api-key": key})
