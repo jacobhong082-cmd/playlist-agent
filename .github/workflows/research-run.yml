@@ -33,10 +33,16 @@ jobs:
       - name: Pixabay 영상 받기 시험
         env: { PIXABAY_API_KEY: "${{ secrets.PIXABAY_API_KEY }}" }
         run: python music/real/fetch_clips.py music/real/pixtest.json /tmp/pt && ls -la /tmp/pt || true
+      - name: 새 장르 시장 분석 (읽기만)
+        env:
+          GOOGLE_CLIENT_ID: ${{ secrets.GOOGLE_CLIENT_ID }}
+          GOOGLE_CLIENT_SECRET: ${{ secrets.GOOGLE_CLIENT_SECRET }}
+          GOOGLE_REFRESH_TOKEN: ${{ secrets.GOOGLE_REFRESH_TOKEN }}
+        run: python music/stats/genre_research.py || true
       - name: samples 브랜치에 저장
         run: |
           git config user.name "playlist-bot"; git config user.email "actions@users.noreply.github.com"
           mkdir -p /tmp/r && cp stats.json found.json /tmp/r/ 2>/dev/null || true
           git fetch origin samples && git checkout -B samples origin/samples
-          mkdir -p samples/research && cp /tmp/r/* samples/research/ && rm -rf samples/research/pixabay && cp -r pixabay samples/research/ 2>/dev/null || true
+          mkdir -p samples/research && cp /tmp/r/* samples/research/ && rm -rf samples/research/pixabay && cp -r pixabay samples/research/ 2>/dev/null; rm -rf samples/research/genres; cp -r genres samples/research/ 2>/dev/null || true
           git add samples && git commit -qm "research run" && git push origin samples
