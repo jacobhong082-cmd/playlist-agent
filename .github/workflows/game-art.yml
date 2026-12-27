@@ -1,0 +1,50 @@
+name: 🎮 게임 그림 시안 (무료 Cloudflare AI)
+
+# game-art/prompts.json 을 고쳐 올리면 그림을 그려 game-art 브랜치에 올려요. 텔레그램으로는 보내지 않아요.
+on:
+  push:
+    branches: ["claude/**"]
+    paths: ["game-art/**", ".github/workflows/game-art.yml"]
+
+permissions:
+  contents: write
+
+jobs:
+  art:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with: {ref: claude/yessa-faces, path: y}
+      - name: 그림 공장 열쇠
+        id: key
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+        run: |
+          k=$(printf '%s' "yessa-img:${TELEGRAM_BOT_TOKEN}" | sha256sum | cut -c1-24)
+          echo "::add-mask::$k"
+          echo "k=$k" >> "$GITHUB_OUTPUT"
+      - name: 그림 공장 올리기
+        id: cf
+        uses: cloudflare/wrangler-action@v3
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          workingDirectory: y/yessa/worker
+          wranglerVersion: "4.169.1"
+          secrets: |
+            IMG_KEY
+        env:
+          IMG_KEY: ${{ steps.key.outputs.k }}
+      - name: 그림 그리기
+        env:
+          IMG_URL: ${{ steps.cf.outputs.deployment-url }}
+          IMG_KEY: ${{ steps.key.outputs.k }}
+        run: python game-art/make.py
+      - name: 결과 올리기 (브랜치 game-art)
+        if: always()
+        run: |
+          mkdir pv && (cp out/game-art/*.png pv/ 2>/dev/null || echo none > pv/none.txt) && cd pv
+          git init -q -b game-art && git add -A && git -c user.name=game-agent -c user.email=game-agent@users.noreply.github.com commit -qm art
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" HEAD:game-art
