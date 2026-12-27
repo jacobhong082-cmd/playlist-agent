@@ -1,14 +1,9 @@
 {
- "_설명": "Day 100 장면 5장. 확정 얼굴 참고, 유료 Gemini (Jacob 12/27 승인, 약 275원).",
- "episode": "day100",
+ "_설명": "Day 100 장면 2·3·5 다시 (Jacob 12/27 승인, 약 165원)",
+ "episode": "day100v2",
  "model": "gemini",
  "style": "Vertical 9:16 cinematic still from a realistic Korean web drama, shot on a phone-style camera, natural soft light, clean healthy skin, all characters are adult women in their early twenties, modest fully covered everyday clothes, no text, no logos, no watermark.",
  "scenes": [
-  {
-   "id": "s1_d100",
-   "refs": [],
-   "prompt": "Extreme close-up of a sheet of white paper taped to a dance studio mirror with the big hand-written marker text 'D-100'. A flickering fluorescent tube light is reflected in the mirror. Old, slightly worn basement practice room. Moody, tense."
-  },
   {
    "id": "s2_ceo",
    "refs": [
@@ -17,7 +12,7 @@
     "danbi",
     "nao"
    ],
-   "prompt": "Wide shot of an old basement dance practice room with a sign 'ROOM 7' on the door. A tired middle-aged Korean man in a cheap suit (the agency CEO) tapes a paper to the mirror. Four young women stand apart awkwardly watching him: HAJIN, SERIN, DANBI, NAO. HAJIN wears black zip-up track jacket over a white t-shirt, black wide track pants; SERIN wears grey hoodie, grey jogger pants; DANBI wears oversized cream knit sweater, light blue straight jeans; NAO wears lavender sweatshirt, beige wide pants. Everyone looks serious and anxious."
+   "prompt": "Wide shot of an old basement dance practice room, door sign 'ROOM 7'. EXACTLY FIVE people are in the frame: one tired middle-aged Korean man in a cheap suit (the agency CEO) taping a paper to the mirror on the right, and FOUR young women standing in a loose row on the left, all four fully visible, facing him. From left to right: HAJIN (black zip-up track jacket, white t-shirt, black wide track pants), SERIN (grey hoodie, grey joggers), DANBI (oversized cream knit sweater, light blue jeans), NAO (lavender sweatshirt, beige wide pants). Each woman must match her reference photo. They look serious and anxious. Do not leave anyone out."
   },
   {
    "id": "s3_react",
@@ -26,22 +21,14 @@
     "serin",
     "nao"
    ],
-   "prompt": "Medium shot, three young women reacting in shock in a basement practice room. Front: REESE with wide eyes, mouth open in disbelief. Left: SERIN with arms crossed and a sharp, angry frown. Right: NAO tilting her head, confused, clearly not understanding. REESE wears navy varsity jacket over a black t-shirt, black joggers; SERIN wears grey hoodie, grey jogger pants; NAO wears lavender sweatshirt, beige wide pants."
-  },
-  {
-   "id": "s4_hajin",
-   "refs": [
-    "hajin",
-    "danbi"
-   ],
-   "prompt": "HAJIN steps forward with a determined, calm face, looking straight at the camera, standing in front of a mirror wall. Behind her, slightly out of focus, DANBI wipes a tear from her eye. HAJIN wears black zip-up track jacket over a white t-shirt, black wide track pants; DANBI wears oversized cream knit sweater, light blue straight jeans. Emotional, quiet strength."
+   "prompt": "Medium shot, three young women reacting with BIG, exaggerated K-drama shock in a basement practice room. Center front: REESE with eyes wide open, jaw dropped, both hands on her head. Left: SERIN glaring with a furious scowl, pointing forward, mouth open shouting. Right: NAO with a blank confused face, head tilted, one finger raised as if asking 'what?'. REESE wears a navy varsity jacket over a black t-shirt and black joggers; SERIN wears a grey hoodie and grey joggers; NAO wears a lavender sweatshirt and beige wide pants. Strong comedic expressions."
   },
   {
    "id": "s5_night",
    "refs": [
     "hajin"
    ],
-   "prompt": "Night. The practice room is dark except one dim light. HAJIN sits alone on the wooden floor hugging her knees, looking up at the 'D-100' paper on the mirror. Her face shows worry and fear. HAJIN wears black zip-up track jacket over a white t-shirt, black wide track pants. Lonely, cinematic, blue tones."
+   "prompt": "Night. Camera faces away from the mirror wall so there are NO reflections. Only ONE person in the whole frame: HAJIN sits alone on the wooden floor hugging her knees, seen from the side, looking up at a white paper with 'D-100' taped on the wall above her. Dark room lit by one dim lamp, blue tones. She wears a black zip-up track jacket, white t-shirt, black wide track pants. Worried, lonely, cinematic."
   }
  ]
 }
