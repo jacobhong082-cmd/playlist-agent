@@ -2,7 +2,12 @@ name: 📚 KDP 주간 책 만들기
 
 on:
   schedule:
-    - cron: "0 1 * * 0"     # 매주 일요일 10:00 (한국 시간). 공개 저장소라 무료
+    # 매주 일요일 10:00 (한국 시간). GitHub 예약이 가끔 빠져서 같은 날 3번 더 시도하고,
+    # 그날 이미 성공한 주간 실행이 있으면 건너뛰어요(중복 알림 없음).
+    - cron: "0 1 * * 0"
+    - cron: "17 2 * * 0"
+    - cron: "43 3 * * 0"
+    - cron: "29 5 * * 0"
   workflow_dispatch:
     inputs:
       book:
@@ -41,7 +46,15 @@ jobs:
           BOOK: ${{ inputs.book }}
           REDO: ${{ inputs.redo }}
           CHOICE: ${{ inputs.choice }}
+          GH_TOKEN: ${{ github.token }}
+          EVENT: ${{ github.event_name }}
         run: |
+          if [ "$EVENT" = schedule ]; then
+            today=$(date -u +%F)
+            done=$(gh api "repos/${{ github.repository }}/actions/workflows/kdp-book.yml/runs?event=schedule&status=success&created=${today}&per_page=5" \
+                   --jq '[.workflow_runs[] | select(.id != ${{ github.run_id }})] | length')
+            if [ "${done:-0}" -gt 0 ]; then echo "오늘 주간 실행은 이미 끝났어요. 건너뜀"; exit 0; fi
+          fi
           if [ -n "$CHOICE" ]; then
             python kdp/run.py choice --book "$BOOK" --redo "${REDO:-0}" --choice "$CHOICE"
           else

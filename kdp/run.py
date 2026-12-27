@@ -44,6 +44,12 @@ def plan() -> list[str]:
     return json.loads((HERE / "plan.json").read_text())["order"]
 
 
+def held() -> dict:
+    """보류한 책: 매주 다시 묻지도, 새로 만들지도 않음"""
+    p = json.loads((HERE / "plan.json").read_text())
+    return {**p.get("hold", {}), **p.get("in_chat", {})}   # 채팅으로 이미 전달한 책도 텔레그램으로 다시 묻지 않음
+
+
 def load_state():
     data, sha = s.state_get(STATE, {})
     return data or {}, sha
@@ -235,7 +241,7 @@ def weekly():
             mark(bid, live_checked=today)
     # 받아 두고 아직 안 올린 책이 있으면 새 책 대신 그 책을 다시 물어봄
     for bid, rec in data.items():
-        if rec.get("status") in WAITING:
+        if rec.get("status") in WAITING and bid not in held():
             s.close_pending(prefix=f"kdp-{bid}-posted")  # 지난주 같은 질문 카드는 정리 (같은 책 카드가 쌓이지 않게)
             s.ask(AGENT, f"kdp-{bid}-posted-{today}", f"'{spec_of(bid)['title']}' 아직 안 올리셨나요?",
                   "지난번 보낸 파일·문구로 올리면 돼요. Publish 까지 눌렀으면 ✅, 초안 저장만 했으면 📝",
@@ -243,10 +249,13 @@ def weekly():
                   attach_from=f"kdp-{bid}-r{rec.get('redo', 0)}",
                   on_choice={"workflow": WORKFLOW, "inputs": {"book": bid, "redo": str(rec.get("redo", 0))}})
             return
-    todo = [b for b in plan() if data.get(b, {}).get("status") not in PARKED]
+    todo = [b for b in plan() if data.get(b, {}).get("status") not in PARKED and b not in held()]
     asked = [b for b in todo if data.get(b, {}).get("status") == "asked"]
     if asked:
         print("결재 대기 중인 책이 있어 새로 만들지 않음:", asked[0])
+        return
+    if not todo and json.loads((HERE / "plan.json").read_text()).get("upcoming"):
+        print("이번 주 공장에서 만들 책 없음 (다음 책은 Claude 스레드에서 준비 중)")
         return
     if not todo:
         s.notify(AGENT, "📚 다음 책 재료가 떨어졌어요", "계획표의 책을 모두 만들었어요. Claude에게 '다음 KDP 책 만들어 줘'라고 해 주세요.",
