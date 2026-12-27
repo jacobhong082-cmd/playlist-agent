@@ -51,8 +51,11 @@ def draw(s):
     raise RuntimeError(last)
 
 
+MAX = int(os.environ.get("MAX_IMAGES", "6"))   # 하루 무료 몫(약 1만 뉴런)을 넘지 않게
 made = 0
 for s in CFG["scenes"]:
+    if made >= MAX:
+        break
     p = OUT / (f"{s['id']}_v{s['v']}.jpg" if s.get("v") else f"{s['id']}.jpg")
     if p.exists():
         continue
