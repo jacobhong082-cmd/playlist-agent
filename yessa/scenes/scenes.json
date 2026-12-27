@@ -1,13 +1,47 @@
 {
- "_설명": "확정된 얼굴(yessa-assets faces/)을 참고 사진으로 넣어 장면을 그려요. 무료 klein 모델. 참고 사진은 최대 4장.",
- "episode": "heights",
+ "_설명": "Day 100 장면 5장. 확정 얼굴 참고, 유료 Gemini (Jacob 12/27 승인, 약 275원).",
+ "episode": "day100",
+ "model": "gemini",
+ "style": "Vertical 9:16 cinematic still from a realistic Korean web drama, shot on a phone-style camera, natural soft light, clean healthy skin, all characters are adult women in their early twenties, modest fully covered everyday clothes, no text, no logos, no watermark.",
  "scenes": [
   {
-   "id": "group_fullbody",
+   "id": "s1_d100",
    "refs": [],
-   "width": 1344,
-   "height": 768,
-   "prompt": "Candid smartphone photo, full-body shot head to toe, five young women K-pop trainees standing in a row against the mirror wall of a bright basement dance practice room, wooden floor, all wearing sneakers, clearly different heights. From left: tall Korean-American girl about 171cm, high sleek ash-blonde ponytail, navy varsity jacket, black joggers, cheeky smirk; elegant Korean girl about 167cm, very long straight black hair, black t-shirt and black wide pants, calm smile; Korean girl about 163cm, chestnut chin-length bob, cropped grey track jacket, white tee, grey track pants, big grin; Korean girl about 160cm, long honey-brown soft waves with see-through bangs, cream knit cardigan, light jeans, sweet smile; petite Japanese girl about 154cm, glossy black short bob with blunt bangs, pastel yellow hoodie, denim shorts over black leggings, laughing. The height difference between the tallest and the shortest is obvious. Clean healthy skin, natural light makeup, pretty idol visuals, real photo, not a photoshoot."
+   "prompt": "Extreme close-up of a sheet of white paper taped to a dance studio mirror with the big hand-written marker text 'D-100'. A flickering fluorescent tube light is reflected in the mirror. Old, slightly worn basement practice room. Moody, tense."
+  },
+  {
+   "id": "s2_ceo",
+   "refs": [
+    "hajin",
+    "serin",
+    "danbi",
+    "nao"
+   ],
+   "prompt": "Wide shot of an old basement dance practice room with a sign 'ROOM 7' on the door. A tired middle-aged Korean man in a cheap suit (the agency CEO) tapes a paper to the mirror. Four young women stand apart awkwardly watching him: HAJIN, SERIN, DANBI, NAO. HAJIN wears black zip-up track jacket over a white t-shirt, black wide track pants; SERIN wears grey hoodie, grey jogger pants; DANBI wears oversized cream knit sweater, light blue straight jeans; NAO wears lavender sweatshirt, beige wide pants. Everyone looks serious and anxious."
+  },
+  {
+   "id": "s3_react",
+   "refs": [
+    "skye",
+    "serin",
+    "nao"
+   ],
+   "prompt": "Medium shot, three young women reacting in shock in a basement practice room. Front: REESE with wide eyes, mouth open in disbelief. Left: SERIN with arms crossed and a sharp, angry frown. Right: NAO tilting her head, confused, clearly not understanding. REESE wears navy varsity jacket over a black t-shirt, black joggers; SERIN wears grey hoodie, grey jogger pants; NAO wears lavender sweatshirt, beige wide pants."
+  },
+  {
+   "id": "s4_hajin",
+   "refs": [
+    "hajin",
+    "danbi"
+   ],
+   "prompt": "HAJIN steps forward with a determined, calm face, looking straight at the camera, standing in front of a mirror wall. Behind her, slightly out of focus, DANBI wipes a tear from her eye. HAJIN wears black zip-up track jacket over a white t-shirt, black wide track pants; DANBI wears oversized cream knit sweater, light blue straight jeans. Emotional, quiet strength."
+  },
+  {
+   "id": "s5_night",
+   "refs": [
+    "hajin"
+   ],
+   "prompt": "Night. The practice room is dark except one dim light. HAJIN sits alone on the wooden floor hugging her knees, looking up at the 'D-100' paper on the mirror. Her face shows worry and fear. HAJIN wears black zip-up track jacket over a white t-shirt, black wide track pants. Lonely, cinematic, blue tones."
   }
  ]
 }

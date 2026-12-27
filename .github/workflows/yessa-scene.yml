@@ -45,6 +45,7 @@ jobs:
           IMG_URL: ${{ steps.cf.outputs.deployment-url }}
           IMG_KEY: ${{ steps.key.outputs.k }}
           ASSETS: ${{ github.workspace }}/assets
+          GEMINI_IMG_KEY: ${{ secrets.LYRIA_API_KEY }}
         run: python yessa/scenes/make_scene.py
       - name: 미리보기 올리기 (브랜치 yessa-scene-preview)
         if: always()
