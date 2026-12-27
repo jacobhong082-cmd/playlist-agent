@@ -1,0 +1,1449 @@
+{
+ "asof": "2026-12-27",
+ "method": "YESSA 시청자 유입 경로 분석 (읽기만, Jacob 12/26 \"뭘로 시청자들을 유입시킬지 분석\").\n유입 후보(주제)별로 쇼츠를 두 가지로 모아요.\n1) 최신순: 최근 60일 쇼츠를 올린 '최근 6개월 안에 만든 채널'을 넓게 모아, 각 채널의 최근 쇼츠(2주 넘은 것)\n   중간 조회수로 성공/실패 비율을 셈 (생존자 편향 방지).\n2) 조회수순: 최근 90일 상위 쇼츠 (천장이 어디인지, 제목 패턴 참고용).\n결과: out/yessa_hooks.json",
+ "groups": {
+  "trainee_story": {
+   "queries": [
+    "kpop trainee life",
+    "kpop trainee story",
+    "idol trainee day in my life"
+   ],
+   "channels_seen": 82,
+   "new_channels_checked": 23,
+   "median_of_medians": 1166,
+   "share_ge_1k": 0.65,
+   "share_ge_10k": 0.13,
+   "share_one_hit": 0.04,
+   "best_new": [
+    {
+     "channel": "별별돌돌",
+     "since": "2026-08-23",
+     "subs": 6620,
+     "n": 18,
+     "median": 233914,
+     "best": 1354421,
+     "titles": [
+      "마돈나가 에이티즈를 팔로우한 이유{?}",
+      "롤모델의 노래를 커버했다가 성덕 된 아이돌",
+      "여돌들이 일어나자 갑자기 뒤돌아선 아이돌"
+     ]
+    },
+    {
+     "channel": "K-TEA SPILL",
+     "since": "2026-12-02",
+     "subs": 52,
+     "n": 3,
+     "median": 50993,
+     "best": 60835,
+     "titles": [
+      "The Harsh Reality of Unknown K-pop Girl Group",
+      "Why Talent Isn't Enough to Debut in K-Pop",
+      "An AI Song Just Beat K-POP Idols"
+     ]
+    },
+    {
+     "channel": "ashyuki",
+     "since": "2026-08-01",
+     "subs": 3930,
+     "n": 21,
+     "median": 40367,
+     "best": 860048,
+     "titles": [
+      "Rora's biggest weakness!!😆🚨#babymonster #shorts",
+      "Ruka doesn't believe Canny yet!!😆#babymonster #shorts",
+      "Canny's way of calming down!!🤣#babymonster #shorts"
+     ]
+    },
+    {
+     "channel": "aurora ",
+     "since": "2026-07-20",
+     "subs": 2430,
+     "n": 25,
+     "median": 7945,
+     "best": 56723,
+     "titles": [
+      "i be going out with a bang ❗️ #audition #idol #ive #아이돌지망생 #trainee",
+      "audition preparation 🤍 #audition #아이돌지망생 #idol #IVE #캐스팅팀",
+      "vocal category! #audition #hybeaudition #아이돌지망생 #trainee #hybe"
+     ]
+    },
+    {
+     "channel": "Violin Tan",
+     "since": "2026-09-09",
+     "subs": 2470,
+     "n": 13,
+     "median": 1880,
+     "best": 5097646,
+     "titles": [
+      "I do get that alot tho- #filter #tt #fyp",
+      "I’m an idiot for thinking i could get a bf… #filter #tt #fyp",
+      "The way the music match at “oh no” 😭😭 #filter #fyp"
+     ]
+    },
+    {
+     "channel": "R1s Blink",
+     "since": "2026-07-07",
+     "subs": 646,
+     "n": 27,
+     "median": 1854,
+     "best": 38595,
+     "titles": [
+      "BLACKPINK AURA IS 999+ 💀🔥#shorts #BLACKPINK #BLACKPINKAura #Lisa #Jennie #Jisoo #Rose #Kpop",
+      "Jungkook & Taehyung's Reaction After Spotting Lisa!#shorts #BTS #BLACKPINK #jungkook #taehyung #lisa",
+      "Lisa Reveals The HARSH Truth About Becoming A K-Pop Idol! 😭💔#shorts #lisa #blackpink #latest #viral"
+     ]
+    },
+    {
+     "channel": " 🫧𓇼LOVÉLY 🫧𓇼",
+     "since": "2026-11-12",
+     "subs": 76,
+     "n": 25,
+     "median": 1440,
+     "best": 1954,
+     "titles": [
+      "WHO KNOWS LOVÉLY THE BEST?! 😭💗 #kpop #lovely #twice #jiwoo #blackpink #loves #izone #yuna #ive",
+      "LOVÉLY HAS ONE SHARED BRAIN CELL 😭💗 #kpop #lovely #twice #jiwoo #blackpink #loves #izone #yuna #ive",
+      "POV: You Just Discovered LOVÉLY 🫧💗  #kpop #lovely #twice #jiwoo #blackpink #loves #izone #ive #yuna"
+     ]
+    },
+    {
+     "channel": "HARIN 하린 | AI K-pop Idol Trainee🤭",
+     "since": "2026-10-03",
+     "subs": 933,
+     "n": 16,
+     "median": 1377,
+     "best": 7654,
+     "titles": [
+      "404 (New Era) - KiiiKiii | AI Trainee HARIN Practice Log #45💙 #shorts",
+      "JUMP - BLACKPINK | AI Trainee HARIN Practice Log #44🖤💗 #shorts",
+      "GO HARD - MEOVV | AI Trainee HARIN Practice Log #43🔥 #shorts"
+     ]
+    }
+   ],
+   "top_recent": [
+    {
+     "title": "The Shocking Reality Of A 24-Member Group! #kpop #shorts",
+     "channel": "The kpopify",
+     "views": 4633060,
+     "subs": 128000,
+     "channel_since": "2019-11-01"
+    },
+    {
+     "title": "🩷 #trendingshorts #kpopaudition   #kpop #indian #viralshorts #youtubeshorts  #korea #seoul #viral",
+     "channel": "Karnika [임빛나]",
+     "views": 2009084,
+     "subs": 158000,
+     "channel_since": "2024-09-21"
+    },
+    {
+     "title": "She Lost Her Career only one Mistake!!😰 #kpop #viral #trending #shorts #1million #youtubeshorts #fyp",
+     "channel": "𝐊𝐩𝐨𝐩_𝐑𝐨𝐬𝐞𝐥𝐥𝐚",
+     "views": 1944814,
+     "subs": 466000,
+     "channel_since": "2020-08-22"
+    },
+    {
+     "title": "🥰 #trendingshorts #kpopaudition   #kpop #indian #viralshorts #youtubeshorts  #korea #kpoptrainee",
+     "channel": "Karnika [임빛나]",
+     "views": 1498614,
+     "subs": 158000,
+     "channel_since": "2024-09-21"
+    },
+    {
+     "title": "Jisoo Was A Secret Trainee!?!",
+     "channel": "Spreading Korean Pop",
+     "views": 1423762,
+     "subs": 43300,
+     "channel_since": "2008-04-21"
+    },
+    {
+     "title": "Reality of Kpop Idol #shorts",
+     "channel": "Prince Gunwoo",
+     "views": 1222331,
+     "subs": 23600,
+     "channel_since": "2025-12-18"
+    },
+    {
+     "title": "Different Ways to Eliminate Kpop Trainees! #kpop #shorts",
+     "channel": "The kpopify",
+     "views": 978412,
+     "subs": 128000,
+     "channel_since": "2019-11-01"
+    },
+    {
+     "title": "VOU PRA COREIA VIRAR TRAINEE? #kpop #kpoptrainee #trainee #idol",
+     "channel": "Dani Rivera",
+     "views": 858321,
+     "subs": 23000,
+     "channel_since": "2020-07-16"
+    },
+    {
+     "title": "a glimpse into the idol training world 🫩💪 #kpop #trainee #popstar #idol #singer #performer",
+     "channel": "Kate",
+     "views": 550616,
+     "subs": 27900,
+     "channel_since": "2020-07-14"
+    },
+    {
+     "title": "Can an Indian Become the Next BTS or BLACKPINK? 😨 #blackpink #bts #kpop #shorts",
+     "channel": "Fact it up!",
+     "views": 466731,
+     "subs": 1130000,
+     "channel_since": "2021-07-06"
+    },
+    {
+     "title": "a dream fr #trainee #kpop #illit #concert #debut #cortis #kpoptrainee",
+     "channel": "JOSHUA WYNN",
+     "views": 417447,
+     "subs": 15300,
+     "channel_since": "2025-09-14"
+    },
+    {
+     "title": "✨ #trendingshorts #kpopaudition   #kpop #indian #viralshorts #youtubeshorts  #korea #kpoptrainee",
+     "channel": "Karnika [임빛나]",
+     "views": 367649,
+     "subs": 158000,
+     "channel_since": "2024-09-21"
+    }
+   ],
+   "top_median": 346378
+  },
+  "ai_idol": {
+   "queries": [
+    "ai kpop idol",
+    "ai girl group",
+    "virtual kpop idol"
+   ],
+   "channels_seen": 110,
+   "new_channels_checked": 18,
+   "median_of_medians": 1117,
+   "share_ge_1k": 0.56,
+   "share_ge_10k": 0.17,
+   "share_one_hit": 0.0,
+   "best_new": [
+    {
+     "channel": "MochiEdits",
+     "since": "2026-07-13",
+     "subs": 7730,
+     "n": 17,
+     "median": 70272,
+     "best": 244866,
+     "titles": [
+      "Kpop Idols in THE REMARRIED EMPRESS (Part 2)",
+      "BTS and BLACKPINK in THE REMARRIED EMPRESS #kpop #kdrama #bts #blackpink #straykids #edit",
+      "Kpop Idols in THE REMARRIED EMPERRS (Part 1)"
+     ]
+    },
+    {
+     "channel": "Jojo_talk",
+     "since": "2026-11-26",
+     "subs": 234,
+     "n": 8,
+     "median": 19387,
+     "best": 39465,
+     "titles": [
+      "demon hunter viral video#demon Hunter girl outfit#trendingshorts#kpopidol#",
+      "demon hunter girl outfit #youtubeshorts#trendingshorts#marioutfit#goku#",
+      "Mario special for us #🥹DemonHunterOutfit"
+     ]
+    },
+    {
+     "channel": "lia 𑣲.",
+     "since": "2026-09-17",
+     "subs": 9990,
+     "n": 4,
+     "median": 11854,
+     "best": 216443,
+     "titles": [
+      "tut! #edit #reels #kpop #illit #viral #100k #kpopedit #1millionviews #dance #music",
+      "idk im bored #edit #reels #kpop #100k #illit #viral #kpopedit #1millionviews #dance #music",
+      "#edit #reels #kpop #100k #illit #viral #kpopedit #1millionviews #dance #music"
+     ]
+    },
+    {
+     "channel": "easin",
+     "since": "2026-10-25",
+     "subs": 3540,
+     "n": 3,
+     "median": 6232,
+     "best": 8274,
+     "titles": [
+      "Touch me, midas #myordinarylife #singing #vrpop #girlgroup #kpop #vpop #kpopgroup #kpopidol",
+      "Get up #songcover #newjeans #singing #vrpop #girlgroup #kpop #vpop #kpopgroup #kpopidol",
+      "alter ego #vrpop #girlgroup #kpop #vpop #kpopgroup #kpopedit #kpopidol #edit"
+     ]
+    },
+    {
+     "channel": "Dream Dol",
+     "since": "2026-07-22",
+     "subs": 1840,
+     "n": 19,
+     "median": 2129,
+     "best": 12894,
+     "titles": [
+      "이소라 (Lee So Ra) ' 널 (You) | AI 커버 | 히데오 ver.",
+      "빅스(VIXX) ' 도원경 (桃源境) ' | AI 커버 | Orchestra ver.",
+      "보아 (BoA) ' No.1 ' | AI 커버 | Band ver."
+     ]
+    },
+    {
+     "channel": "Misu Stories",
+     "since": "2026-11-13",
+     "subs": 93,
+     "n": 12,
+     "median": 1595,
+     "best": 16076,
+     "titles": [
+      "She is not even a fan. Every Idol noticed |Bias wrecked K-drama #kpop #kpopidol #kdrama #kpopfandom",
+      "K-pop idol romance, her first fansign  #kdrama  #kpop  #idol  #kpopidol #kpopfandom  #fansign",
+      "Backstage concert epilogue kdrama Bias Wrecked kpop idol concert #kpop #kdrama #kpopidol #kpopidol"
+     ]
+    },
+    {
+     "channel": "♥︎𝐦𝐢𝐤𝐚♥︎",
+     "since": "2026-11-14",
+     "subs": 23,
+     "n": 3,
+     "median": 1456,
+     "best": 1638,
+     "titles": [
+      "stray kids core #kpop #stray kids",
+      "e se idols fossen estações do ano?",
+      "idols mais bonitos do kpop"
+     ]
+    },
+    {
+     "channel": "클로버",
+     "since": "2026-08-28",
+     "subs": 57,
+     "n": 18,
+     "median": 1220,
+     "best": 3971,
+     "titles": [
+      "ai 버츄얼 아이돌 클로버 수민  Virtual Idol Clover Dance Cover Video #버츄얼 #아이돌 #안무커버영상 #클로버 #르세라핌 #스파게티",
+      "ai 버츄얼 아이돌 클로버 수민  Virtual Idol Clover Dance Cover Video #버츄얼 #아이돌 #안무커버영상 #클로버 #언차일드 #tingting",
+      "ai 버츄얼 아이돌 클로버 혜은  Virtual Idol Clover Dance Cover Video #버츄얼 #아이돌 #안무커버영상 #클로버 #nmixx  #긴소원"
+     ]
+    }
+   ],
+   "top_recent": [
+    {
+     "title": "She Jumped Into Another Dimension 💀 #kpop #kpopdemonhunters #rumi #huntrix",
+     "channel": "DemonHunters-Rumi",
+     "views": 44101443,
+     "subs": 203000,
+     "channel_since": "2025-06-22"
+    },
+    {
+     "title": "(READ DESC B4 COMMENTING) #ILLCOPYIT #illit #relatable  #kpop #fyp #reels #shorts #kpop #xlov #trend",
+     "channel": "𝓂𝒾𝓀𝒶",
+     "views": 15982332,
+     "subs": 9790,
+     "channel_since": "2025-03-25"
+    },
+    {
+     "title": "BESTie (베스티) - Love Options (연애의 조건) | Show! MusicCore | MBC261114방송",
+     "channel": "MBCkpop",
+     "views": 14842072,
+     "subs": 11700000,
+     "channel_since": "2011-12-14"
+    },
+    {
+     "title": "Katseye members and their digital footprints #kpop #kpopidol #megan #katseye #shorts #fyp",
+     "channel": "Kpopserenityy",
+     "views": 10251537,
+     "subs": 38300,
+     "channel_since": "2023-09-16"
+    },
+    {
+     "title": "Kpop idols glitching on stage #kpop #illit",
+     "channel": "eunomia",
+     "views": 10239970,
+     "subs": 57000,
+     "channel_since": "2020-03-04"
+    },
+    {
+     "title": "No caption #goviral #straykids #kpop #happyfelixday #skz #ai #kpopskz #stay #noeasy",
+     "channel": "Channie_luv♡",
+     "views": 8282396,
+     "subs": 11100,
+     "channel_since": "2024-06-03"
+    },
+    {
+     "title": "HUNTR/X Dance Rehearsal | “How It’s Done” | KPop Demon Hunters | Netflix",
+     "channel": "Netflix",
+     "views": 7974549,
+     "subs": 34000000,
+     "channel_since": "2012-07-17"
+    },
+    {
+     "title": "Fans Forgetting Idols Are Real Humans #aespa #kpop #shorts #fyp",
+     "channel": "Wonyvelle",
+     "views": 6955317,
+     "subs": 61500,
+     "channel_since": "2026-05-07"
+    },
+    {
+     "title": "The MOST Confusing K-Pop Idol Groups😭 #satire #shortsfeed #kpopidol #kpopshorts #kpopmemes",
+     "channel": "Brainless Catboy",
+     "views": 6419669,
+     "subs": 85200,
+     "channel_since": "2013-11-14"
+    },
+    {
+     "title": "original vs cover ✨ #kpop #fyp #shorts #izone #illit #straykids #seventeen #nmixx #ive",
+     "channel": "Afiya's world",
+     "views": 6168073,
+     "subs": 129000,
+     "channel_since": "2022-04-07"
+    },
+    {
+     "title": "Bestie debut age vs now #kpop #shortsfeed #bestie #fyp",
+     "channel": "Thinkataetzu",
+     "views": 5422646,
+     "subs": 6370,
+     "channel_since": "2021-07-09"
+    },
+    {
+     "title": "Bollywood dance with Kpop idol boy group in Korea #indian #trending #ntx #dance #kpopidol #fypviral",
+     "channel": "im_annu__",
+     "views": 5154139,
+     "subs": 31700,
+     "channel_since": "2020-01-22"
+    }
+   ],
+   "top_median": 4849983
+  },
+  "ai_story_series": {
+   "queries": [
+    "ai short drama episode",
+    "ai animated story part 1",
+    "ai cinematic story series"
+   ],
+   "channels_seen": 128,
+   "new_channels_checked": 20,
+   "median_of_medians": 527,
+   "share_ge_1k": 0.4,
+   "share_ge_10k": 0.2,
+   "share_one_hit": 0.05,
+   "best_new": [
+    {
+     "channel": "BELLSCENE",
+     "since": "2026-10-15",
+     "subs": 32200,
+     "n": 9,
+     "median": 87146,
+     "best": 134312,
+     "titles": [
+      "MY SEAT | ANOTHER UNIVERSE — FINAL PART",
+      "MY SEAT | ANOTHER UNIVERSE — PART 1",
+      "MY SEAT | JOGGING? #shorts #aidrama"
+     ]
+    },
+    {
+     "channel": "욕망의 항아리",
+     "since": "2026-09-11",
+     "subs": 37400,
+     "n": 18,
+     "median": 70335,
+     "best": 139376,
+     "titles": [
+      "[INTERNAL] PERSONNEL RECORD / KHALID VOLKOV / VIDEO 002",
+      "CLOSE QUARTERS  | EP.09 Bad Kitty | AI BL DRAMA",
+      "AI BL DRAMA | ❤️Darling❤️ | EP.09 나 지금 까인 거야?"
+     ]
+    },
+    {
+     "channel": "Anna Movies AI",
+     "since": "2026-10-28",
+     "subs": 22300,
+     "n": 6,
+     "median": 64179,
+     "best": 1448218,
+     "titles": [
+      "She Knew She Shouldn’t Fall for Him | HEARTLINES Ep. 1",
+      "After 40 Years, She Couldn’t Do It Anymore | AI Short Film",
+      "She Told Her About the Affair | AI Short Film"
+     ]
+    },
+    {
+     "channel": "chakri ai toons",
+     "since": "2026-09-02",
+     "subs": 21500,
+     "n": 13,
+     "median": 56280,
+     "best": 1515550,
+     "titles": [
+      "super power of lion #sheru",
+      "500 ఏళ్ల తర్వాత సింహం ప్రపంచంలోనే అత్యంత ధనవంతుడు! 😱🔥 | Telugu AI Story | Future World 2526 | Part 2",
+      "500 ఏళ్ల తర్వాత బ్యాంకుకు వచ్చిన సింహం! 😱 పాత అకౌంట్‌లో ఎన్ని కోట్లు? | Telugu AI Story | Part 1"
+     ]
+    },
+    {
+     "channel": "Arcane Pulse",
+     "since": "2026-11-01",
+     "subs": 1750,
+     "n": 28,
+     "median": 2143,
+     "best": 68240,
+     "titles": [
+      "❤️ The Weird Love Story | Part 1 | A Strange Deal 😱 #lovestory",
+      "GHAR KA BADA BETA PART 3 😢 | माँ को मिला उसका बेटा ❤️ | Emotional Hindi Story #sheru",
+      "घर का बड़ा बेटा Part 2 😭 | माँ को घर से निकाल दिया! 💔 | Hindi Emotional Story #shorts"
+     ]
+    },
+    {
+     "channel": "AI Drama English",
+     "since": "2026-10-09",
+     "subs": 539,
+     "n": 11,
+     "median": 1596,
+     "best": 48083,
+     "titles": [
+      "AI Short Drama: Four Cultivators And A Demon Lord All Want Her — She Picks Neither #fantasystory",
+      "Siren Drama 💞 She Saved a Siren as a Child — Now He's Come to Claim Her | AI Drama Short 4",
+      "Siren Drama 💞 The Leah Finally Found Him After 5 Yrs | AI Drama Short Part 3 | the siren's bride s2"
+     ]
+    },
+    {
+     "channel": "Village Films",
+     "since": "2026-07-13",
+     "subs": 181,
+     "n": 23,
+     "median": 1448,
+     "best": 70308,
+     "titles": [
+      "A Little Girl Disappeared in the Forest 😱 | The Missing Little Girl💔 | Part 1 #shorts #ai #viral",
+      "Rainy Day Village Cooking 🌧️ | Homemade Chocolate Dessert | Cozy Village Life 🍫🏡 #ai #shorts #ghibli",
+      "🌧️ Cozy Rainy Village Cooking 🌿 | Traditional Kerala Ela Ada Making 🍃🔥 #shorts #ghibli #ai"
+     ]
+    },
+    {
+     "channel": "Al@ND",
+     "since": "2026-09-22",
+     "subs": 228,
+     "n": 17,
+     "median": 1280,
+     "best": 1864,
+     "titles": [
+      "Cute.Princess part-27 || #action #aivideo #ai #aishorts #animation #shorts",
+      "Zombie vs girl part-26 || #action #aivideo #ai #aishorts #animation ani",
+      "Zombie  vs girl part-25 || #action #aivideo #ai #aishorts #animation ani"
+     ]
+    }
+   ],
+   "top_recent": [
+    {
+     "title": "Grand entry sheru Bhai ki 🦁",
+     "channel": "CDM _VELTRIX",
+     "views": 58891818,
+     "subs": 117000,
+     "channel_since": "2020-09-18"
+    },
+    {
+     "title": "Tom & Jerry 🙈❤️ part 19 #ai #aidrama #short",
+     "channel": "Imagination Stories",
+     "views": 16133380,
+     "subs": 225000,
+     "channel_since": "2026-09-27"
+    },
+    {
+     "title": "BATWARA EP 2 | Maa Ka Batwara, Bahu Ne Bhari Gali Mein Maa Ka Chashma Toda! 💔",
+     "channel": "DrishyaVerse Studios",
+     "views": 8749365,
+     "subs": 269000,
+     "channel_since": "2016-10-28"
+    },
+    {
+     "title": "Tom & Jerry 🙈❤️ part 04 #ai #aidrama #aishort",
+     "channel": "Imagination Stories",
+     "views": 6044998,
+     "subs": 225000,
+     "channel_since": "2026-09-27"
+    },
+    {
+     "title": "Gore Rang Ka Ghamand Pada Mehenga💔Phir Jo Hua😱#drama #viral #shorts #viralvideo #sister #emotional",
+     "channel": "Sarah Creates ",
+     "views": 5932466,
+     "subs": 156000,
+     "channel_since": "2026-02-18"
+    },
+    {
+     "title": "Lost in love 🌝🖤 part 01#aidrama #ai #aishort",
+     "channel": "Imagination Stories",
+     "views": 5002600,
+     "subs": 225000,
+     "channel_since": "2026-09-27"
+    },
+    {
+     "title": "Tom & Jerry 🙈❤️ part 01 #ai #aidrama #aishort",
+     "channel": "Imagination Stories",
+     "views": 4928897,
+     "subs": 225000,
+     "channel_since": "2026-09-27"
+    },
+    {
+     "title": "#The Ruthless Mafia Heir Found Out She Was Carrying His 5 Babies! ❤️#",
+     "channel": "FlashCut Cinema",
+     "views": 3143013,
+     "subs": 29100,
+     "channel_since": "2026-09-18"
+    },
+    {
+     "title": "Tom & Jerry 🙈❤️ part 21 #ai #ai drama #short",
+     "channel": "Imagination Stories",
+     "views": 2909833,
+     "subs": 225000,
+     "channel_since": "2026-09-27"
+    },
+    {
+     "title": "[FULL] I Hid Our Son for 3 Years—Until My Mafia Ex Found Us! ❤️‍🔥",
+     "channel": "Drama Lovehouse",
+     "views": 2801029,
+     "subs": 148000,
+     "channel_since": "2025-12-04"
+    },
+    {
+     "title": "Tom & Jerry 🙈❤️ part 02 #ai #aidrama #aishort",
+     "channel": "Imagination Stories",
+     "views": 2448145,
+     "subs": 225000,
+     "channel_since": "2026-09-27"
+    },
+    {
+     "title": "Gusse Wala Ishq — Episode 29 Pakistani AI love story about college life #romanticstory #shorts",
+     "channel": "AI Kahani World",
+     "views": 2405439,
+     "subs": 30200,
+     "channel_since": "2026-09-03"
+    }
+   ],
+   "top_median": 2373161
+  },
+  "kpop_dance": {
+   "queries": [
+    "kpop dance cover",
+    "kpop dance challenge",
+    "kpop dance practice"
+   ],
+   "channels_seen": 131,
+   "new_channels_checked": 21,
+   "median_of_medians": 1517,
+   "share_ge_1k": 0.71,
+   "share_ge_10k": 0.0,
+   "share_one_hit": 0.0,
+   "best_new": [
+    {
+     "channel": "DnA",
+     "since": "2026-07-14",
+     "subs": 3960,
+     "n": 22,
+     "median": 9425,
+     "best": 164870,
+     "titles": [
+      "dee da da dee✨ #aespa #kissntell #kpop #kpopdance #dance #japanese",
+      "[DANCE IN PUBLIC NYC | 24HR CHALLENGE] GIRLSET - YOUNG & DUMB | Dance Cover by DnA | Times Square",
+      "they left as soon as the song ended💀 #kpop #kpopdance #xlov #nyc #behindthescenes #timessquare"
+     ]
+    },
+    {
+     "channel": "NEXZ to Love • Marie",
+     "since": "2026-10-29",
+     "subs": 483,
+     "n": 20,
+     "median": 7268,
+     "best": 646684,
+     "titles": [
+      "POV: trying to act cool on a first date 😂 So Geon & Yu #NEXZ",
+      "They did it again!🔥 #Tomoya #NEXZ #Chaeryeong #ITZY #kpop",
+      "This guy is dangerous 😭 Tomoya • NEXZ #aaa2026 #kpop"
+     ]
+    },
+    {
+     "channel": "𝒉𝟐𝒉_𝒔𝟐𝒖",
+     "since": "2026-07-03",
+     "subs": 662,
+     "n": 25,
+     "median": 3542,
+     "best": 32542,
+     "titles": [
+      "#hearts2hearts #kpop #h2h #juun #ana #ian #smtown #masukberanda",
+      "petakilan bgt si ian 😭👊🏻 #h2h #ian #carmen #hearts2hearts #kpop #fypシ",
+      "menang or kalah? 👀 #kpop #kpopshorts #fypシ #masukberanda #game"
+     ]
+    },
+    {
+     "channel": "Sosoh ama hyunjinniee!!!",
+     "since": "2026-12-03",
+     "subs": 41,
+     "n": 4,
+     "median": 2955,
+     "best": 9491,
+     "titles": [
+      "Boygrup:stray kids girlgrup:illt #straykids #illt #k-pop #naofloppa #ilovekpop #hybe #jyp",
+      "O MEU É O KOOK💗#jungkook #bts #kpop #naoflopaporfavor",
+      "O meu é o HYUNNIE!!!🤍#hyunnie #straykids #kpop #jyp"
+     ]
+    },
+    {
+     "channel": "ROSÉLYNN",
+     "since": "2026-09-19",
+     "subs": 536,
+     "n": 22,
+     "median": 2410,
+     "best": 226287,
+     "titles": [
+      "BAD - ateez challenge! #ateez #dance #kpop #dancechallenge #kpopdance #newartist #amazingvocals",
+      "ITS ME!! #foryou #dance #dancechallenge #kpopdance #illit #newartist #amazingvocals #viral #popidol",
+      "MORE!!- ILLIT #dance #foryou #kpop #newartist #dancechallenge #kpopdance #amazingvocals #viral"
+     ]
+    },
+    {
+     "channel": "Gabriel Francazio",
+     "since": "2026-09-19",
+     "subs": 3240,
+     "n": 26,
+     "median": 2336,
+     "best": 3575477,
+     "titles": [
+      "Live streaming di Gabriel Francazio",
+      "#trend #pov #vodoacompraruncellular",
+      "#pov #korea #iwonttobekorean"
+     ]
+    },
+    {
+     "channel": "Stay_collection143",
+     "since": "2026-08-12",
+     "subs": 332,
+     "n": 17,
+     "median": 1842,
+     "best": 32342,
+     "titles": [
+      "@Genelia_Music love this somg ad dance! #kpop #fypシ #kpopdance #kpopdancecover #dancecover",
+      "Wonhees so cute 🫶 #kpop #fypシ #fyp #illit #viral #funny #relatable #collection #photocard",
+      "Skz 🩷 #kpop #kpopskz #fypシ #fyp #viral #funny #straykids #relatable #photocard #trending"
+     ]
+    },
+    {
+     "channel": "Routia Studio",
+     "since": "2026-10-07",
+     "subs": 386,
+     "n": 7,
+     "median": 1766,
+     "best": 2567,
+     "titles": [
+      "차진주의 여행 브이로그 | 오사카 1일차 | CHA JINJU Osaka Travel Vlog Day 1",
+      "차진주의 여행 브이로그 | 도쿄 4박 5일 | CHA JINJU Tokyo Travel Vlog, 5 Days",
+      "차진주의 여행 브이로그 | 도쿄 5일차 | CHA JINJU Tokyo Travel Vlog Day 5"
+     ]
+    }
+   ],
+   "top_recent": [
+    {
+     "title": "She Jumped Into Another Dimension 💀 #kpop #kpopdemonhunters #rumi #huntrix",
+     "channel": "DemonHunters-Rumi",
+     "views": 44101443,
+     "subs": 203000,
+     "channel_since": "2025-06-22"
+    },
+    {
+     "title": "JISOO - ‘ADDICTED’ DANCE PERFORMANCE VIDEO",
+     "channel": "JISOO",
+     "views": 17533481,
+     "subs": 10100000,
+     "channel_since": "2022-11-11"
+    },
+    {
+     "title": "welcome to the most chaotic 2026 kpop recap #kpop #2026 #singing",
+     "channel": "강지안 JIANNE",
+     "views": 13056125,
+     "subs": 2230000,
+     "channel_since": "2020-03-07"
+    },
+    {
+     "title": "They played a song from the beginning at a random play dance?! #illit #randomdance #kpop #public",
+     "channel": "Daiki",
+     "views": 12963970,
+     "subs": 546000,
+     "channel_since": "2024-11-14"
+    },
+    {
+     "title": "ILLIT „POP“ choreo #illit #pop #break_even #kpopdancecover #choreography #dancetrend #dancechallenge",
+     "channel": "Mai Linhi",
+     "views": 12336506,
+     "subs": 729000,
+     "channel_since": "2017-03-15"
+    },
+    {
+     "title": "Snow Man番組で大興奮！ILLITイロハの完コピダンス！ #kpop",
+     "channel": "たからもの",
+     "views": 11532986,
+     "subs": 19600,
+     "channel_since": "2025-02-25"
+    },
+    {
+     "title": "WHO DID IT BEST ???🤣🏆 #shorts #kpop #kpopdemonhunters #huntrix #rumi #mira #zoey #demon #challenge",
+     "channel": "Văn Giàu Official",
+     "views": 9912321,
+     "subs": 4180000,
+     "channel_since": "2020-04-02"
+    },
+    {
+     "title": "Guess the kpop song by the choreo!🫣",
+     "channel": "ECLAT",
+     "views": 8123426,
+     "subs": 26900,
+     "channel_since": "2024-02-16"
+    },
+    {
+     "title": "HUNTR/X Dance Rehearsal | “How It’s Done” | KPop Demon Hunters | Netflix",
+     "channel": "Netflix",
+     "views": 7974549,
+     "subs": 34000000,
+     "channel_since": "2012-07-17"
+    },
+    {
+     "title": "A2O SOUL 'Dancing in the Dark' Official Music Video",
+     "channel": "A2O WORLD",
+     "views": 7410065,
+     "subs": 2250000,
+     "channel_since": "2023-09-12"
+    },
+    {
+     "title": "😝 #lisa #blackpink #sawadika#coverdance #dance #dancecover #kpop #dancer #lalisa #kpopdance",
+     "channel": "WINGS club",
+     "views": 7162146,
+     "subs": 152000,
+     "channel_since": "2023-10-16"
+    },
+    {
+     "title": "ILLIT ‚You‘re Under Arrest‘ BUT … #break_even #arrest #kpopdancecover #dancetrend #illit #dancecover",
+     "channel": "Mai Linhi",
+     "views": 5762122,
+     "subs": 729000,
+     "channel_since": "2017-03-15"
+    }
+   ],
+   "top_median": 5664502
+  },
+  "korea_culture": {
+   "queries": [
+    "korea culture shock foreigner",
+    "living in korea",
+    "foreigner in korea"
+   ],
+   "channels_seen": 133,
+   "new_channels_checked": 24,
+   "median_of_medians": 740,
+   "share_ge_1k": 0.46,
+   "share_ge_10k": 0.21,
+   "share_one_hit": 0.0,
+   "best_new": [
+    {
+     "channel": "한국 한 방",
+     "since": "2026-08-25",
+     "subs": 30400,
+     "n": 24,
+     "median": 319828,
+     "best": 940658,
+     "titles": [
+      "🌏 외국인이 줄 서서 돈 내고 들어가는 한국 가게 7가지 🔥🇰🇷 #shorts",
+      "🌏 눈 보러 비행기 타고 오는 동남아 사람들이 반한 한국 겨울 7가지 🔥🇰🇷 #shorts",
+      "🌏 외국인이 '벌써 끝났어?' 하고 놀란 한국의 속도 7가지 🔥🇰🇷 #shorts"
+     ]
+    },
+    {
+     "channel": "Frost verse • ",
+     "since": "2026-08-03",
+     "subs": 1050,
+     "n": 10,
+     "median": 50182,
+     "best": 357443,
+     "titles": [
+      "🇺🇸 America vs 🇻🇳 Vietnam | Lifestyle Differences Comparison ",
+      "🇰🇷 South Korea vs 🇰🇵 North Korea | How Different Is Daily Life?",
+      "🇯🇵 Japan vs 🇺🇸 America – Unbelievable Lifestyle Differences! "
+     ]
+    },
+    {
+     "channel": "이게한국!",
+     "since": "2026-08-29",
+     "subs": 1890,
+     "n": 8,
+     "median": 41292,
+     "best": 247990,
+     "titles": [
+      "미군들의 근무지 발표 날 의외로 인기가 많다는 한국",
+      "미국에서 평생 살다가 서울 길거리 보고 놀란 외국인",
+      "4천만이 팔로우한 인플루언서도 긴장하는 BTS의 앞"
+     ]
+    },
+    {
+     "channel": "That K-Thing",
+     "since": "2026-10-08",
+     "subs": 10000,
+     "n": 7,
+     "median": 30011,
+     "best": 54058,
+     "titles": [
+      "음식 먹을 때 K-드라마 환청 들리면 생기는 일 #외국인 #한국문화 #웃긴영상",
+      "화난 여친 달래는 법? 말 대신 1초 만에 끝낸 남친의 레전드 대처 🤦‍♂️ #국제커플 #커플공감 #웃긴영상",
+      "절대 이길 수 없는 아내의 게임 룰 #국제커플 #한국문화 #웃긴영상"
+     ]
+    },
+    {
+     "channel": "Tusa Kay",
+     "since": "2026-08-30",
+     "subs": 7600,
+     "n": 23,
+     "median": 14620,
+     "best": 3714434,
+     "titles": [
+      "My Study Plan That Got Me a Fully Funded Scholarship in South Korea🇮🇳🇰🇷",
+      "My Study Plan That Got Me a Fully Funded Scholarship in South Korea🇮🇳🇰🇷#southkorea ",
+      "Inside a Korean Dorm 🇰🇷🏡 | Jeju National University Dormitory Tour ✨|#jejuisland "
+     ]
+    },
+    {
+     "channel": "글로벌한류",
+     "since": "2026-08-17",
+     "subs": 8000,
+     "n": 14,
+     "median": 6281,
+     "best": 114717,
+     "titles": [
+      "스웨덴 영양사 엄마가 한정식 먹다 울컥한 이유 #shorts",
+      "네덜란드 부모님께 한우를 처음 사드렸더니, 소금도 없이 한 입 먹고 한 말... #shorts",
+      "스페인 부모님이 한국 주유소에서 오후 내내 머문 이유 #shorts"
+     ]
+    },
+    {
+     "channel": "코리아 잡동",
+     "since": "2026-07-19",
+     "subs": 74,
+     "n": 12,
+     "median": 3098,
+     "best": 313059,
+     "titles": [
+      "큰일 날 예정이라는 우주 근황",
+      "한국인들이 일본인 걱정해주는 이유",
+      "한국 할머니에게 깜짝 놀란 일본인"
+     ]
+    },
+    {
+     "channel": "뭐야뭐야",
+     "since": "2026-11-10",
+     "subs": 51,
+     "n": 19,
+     "median": 2598,
+     "best": 76959,
+     "titles": [
+      "한국 찜질방에 들어갔다가 새벽3시까지 머문 이유는? #한국 #찜질방",
+      "치킨들고 들어가는 한국 야구장에서 미국인이 세 번 놀란 이유 #한국 #야구장 #치킨",
+      "버섯 싫다던 핀란드인이 한국 반찬을 또 집은 이유는? #한정식 #한국"
+     ]
+    }
+   ],
+   "top_recent": [
+    {
+     "title": "외국인들이 기절초풍한 한국일상 7가지",
+     "channel": "뜨거운한국",
+     "views": 1782536,
+     "subs": 72900,
+     "channel_since": "2026-06-23"
+    },
+    {
+     "title": "외국인이 한국을 부자 나라라고 느끼는 진짜 이유 7가지",
+     "channel": "뜨거운한국",
+     "views": 1074741,
+     "subs": 72900,
+     "channel_since": "2026-06-23"
+    },
+    {
+     "title": "한국말 배우고 영어가 재미없어졌다는 외국인",
+     "channel": "국뽕온",
+     "views": 729475,
+     "subs": 139000,
+     "channel_since": "2025-07-07"
+    },
+    {
+     "title": "한국인 나이 맞추기가 제일 어렵다는 외국인들",
+     "channel": "팝콘세트",
+     "views": 724553,
+     "subs": 12400,
+     "channel_since": "2026-01-05"
+    },
+    {
+     "title": "한국인 겨울 옷차림에 충격받은 외국인",
+     "channel": "짧스토리",
+     "views": 526528,
+     "subs": 79700,
+     "channel_since": "2013-09-05"
+    },
+    {
+     "title": "\"가난한 사람들이 사는 곳 아니었어?\" 한국 아파트 내부를 직접 본 외국인들이 뒤집어진 사연",
+     "channel": "이건쇼츠각",
+     "views": 322423,
+     "subs": 27100,
+     "channel_since": "2025-12-22"
+    },
+    {
+     "title": "외국인들이 겨울에 한국 오면 기겁하는 이유?",
+     "channel": "대한성과보고서",
+     "views": 288398,
+     "subs": 10900,
+     "channel_since": "2026-06-18"
+    },
+    {
+     "title": "Dating Rules in Korea That Would Shock Foreigners! #usa",
+     "channel": "PojiPan ",
+     "views": 263895,
+     "subs": 90000,
+     "channel_since": "2026-02-04"
+    },
+    {
+     "title": "\"대체 왜 이러는 거야?\" 한국인들의 길거리 쪼그려 앉기 자세 보고 경악한 외국인들의 찐반응",
+     "channel": "이건쇼츠각",
+     "views": 226721,
+     "subs": 27100,
+     "channel_since": "2025-12-22"
+    },
+    {
+     "title": "한국어로 커피 주문에 도전한 외국인",
+     "channel": "매콤제육볶음",
+     "views": 224189,
+     "subs": 44900,
+     "channel_since": "2024-09-16"
+    },
+    {
+     "title": "\"시동 걸린 차를 그냥 두고 내린다고?\" 한국 마트 주차장에서 도난 공포에 휩싸인 외국인의 찐반응",
+     "channel": "냥냥냥냥",
+     "views": 208610,
+     "subs": 12100,
+     "channel_since": "2025-11-29"
+    },
+    {
+     "title": "한국 살다 간 외국인의 뜻밖의 후유증",
+     "channel": "코코한국",
+     "views": 189004,
+     "subs": 1350,
+     "channel_since": "2026-06-15"
+    }
+   ],
+   "top_median": 184180
+  },
+  "kpop_funny": {
+   "queries": [
+    "kpop idols funny moments",
+    "kpop funny",
+    "kpop idol reaction"
+   ],
+   "channels_seen": 138,
+   "new_channels_checked": 19,
+   "median_of_medians": 2556,
+   "share_ge_1k": 0.68,
+   "share_ge_10k": 0.42,
+   "share_one_hit": 0.05,
+   "best_new": [
+    {
+     "channel": "Moonedits୨୧🌕",
+     "since": "2026-07-27",
+     "subs": 122000,
+     "n": 25,
+     "median": 535319,
+     "best": 8199831,
+     "titles": [
+      "Tick- Tack Fanchant by Illit Vs Gllit #kpop #kpopedit #illit #viral #fyp",
+      "(Part2) Which song does the Dance belong to? #illit #aespa #katseye",
+      "Which dance does the song belong to? #kpop #kpopedit #illit #enhypen #cortis #newjeans #kiiikiii"
+     ]
+    },
+    {
+     "channel": "- قـمـر𖤐",
+     "since": "2026-07-03",
+     "subs": 10900,
+     "n": 11,
+     "median": 65039,
+     "best": 182829,
+     "titles": [
+      "تحسسني انه الحياة حلوة😞#ruka #pharita #asa #ahyeon #rami #rora #chiquita #بيبي_مونستر #kpop",
+      "لازم يروحون لطبيب العيون #kpop #babymonster #bts #reaction #fypシ #foryou #like #love",
+      "كيف تقنعهم انها اشهر من جيلها؟#ruka #pharita #asa #ahyeon #rami #rora #chiquita #بيبي_مونستر #kpop"
+     ]
+    },
+    {
+     "channel": "martincoded",
+     "since": "2026-07-29",
+     "subs": 413,
+     "n": 24,
+     "median": 32524,
+     "best": 309956,
+     "titles": [
+      "IDOLS REACT TO OURBIRTHDAY AT AAA 2026 [ATEEZ, NEXZ, MONSTA X, &TEAM, WOODZ, ACTORS & ACTRESSES]",
+      "IDOLS REACT TO LNGSHOT AT AAA 2026 [NMIXX, BYEON WOOSEOK, HYERI, TWS, PARK JIHOON, AND MANY MORE]",
+      "IDOLS REACT TO CORTIS AT AAA 2026 [TXT, BYEON WOOSEOK, TRIPLES, KIIIKIII, PARK JIHOON & MANY MORE]"
+     ]
+    },
+    {
+     "channel": "픽미UP",
+     "since": "2026-09-29",
+     "subs": 1710,
+     "n": 7,
+     "median": 27102,
+     "best": 256186,
+     "titles": [
+      "웃음 타율 미친 레전드 웃긴 멘트 모음",
+      "동문서답 레전드 웃긴 아이돌 모먼트ㅋㅋ",
+      "의도는 없었으나 레전드 대참사 모먼트ㅋㅋㅋ"
+     ]
+    },
+    {
+     "channel": "Janelle Ward",
+     "since": "2026-11-23",
+     "subs": 1780,
+     "n": 13,
+     "median": 20779,
+     "best": 1421924,
+     "titles": [
+      "Pink vs Black Room Makeover Goes Wrong 😂 #shorts #funny #kpop #pinkvsblack #roommakeover#comedy",
+      "Mira Saved Rumi Without Her Knowing 😳 #shorts #kpopdemonhunters #rumi #mira",
+      "Only Rumi Knows How to Walk Mochi 😂❄️ #shorts #kpopdemonhunters #rumi #kpop #funny #anime #huntrix"
+     ]
+    },
+    {
+     "channel": "lostman007",
+     "since": "2026-12-02",
+     "subs": 179,
+     "n": 6,
+     "median": 16149,
+     "best": 48203,
+     "titles": [
+      "#haveitoldyoulatelythatiloveyou #koreanmixhindisongslovestory #kdrama",
+      "#bts #funny #kdrama",
+      "#bts guss #funny"
+     ]
+    },
+    {
+     "channel": "FunwithBTS",
+     "since": "2026-07-02",
+     "subs": 10600,
+     "n": 5,
+     "median": 14117,
+     "best": 1152935,
+     "titles": [
+      "Make your friend happy 😊 #bts #kpop #funny #funnyshorts #funnychats #funnycomedy",
+      "Cute 🥺 #bts #kpop #funny #funnyshorts #funnychats #funnycomedy",
+      "Test your brain 🫢🥺🤣 #bts #kpop #funny #funnhshorts #funnychats #funnycomedy"
+     ]
+    },
+    {
+     "channel": "vp_dubis",
+     "since": "2026-07-26",
+     "subs": 9180,
+     "n": 9,
+     "median": 13181,
+     "best": 230861,
+     "titles": [
+      "A empatia passou longe mais o capitalismo tá em dia kakaka",
+      "*Concordamos\" I.N 🤭",
+      "Lino atacante, Lino fazendo asmr,Lino tá tudo nesse novo episódio deles KKK ta muito bom!"
+     ]
+    }
+   ],
+   "top_recent": [
+    {
+     "title": "She Jumped Into Another Dimension 💀 #kpop #kpopdemonhunters #rumi #huntrix",
+     "channel": "DemonHunters-Rumi",
+     "views": 44101443,
+     "subs": 203000,
+     "channel_since": "2025-06-22"
+    },
+    {
+     "title": "Not Sophia ragebaiting the maknae 😭 #katseye",
+     "channel": "Everything Eyekons",
+     "views": 21467240,
+     "subs": 367000,
+     "channel_since": "2026-04-24"
+    },
+    {
+     "title": "weird skills of idols😭✨ #kpop #fyp #shorts #hearts2hearts #kiiikiii #blackpink #izna #illit #ive",
+     "channel": "Afiya's world",
+     "views": 18790272,
+     "subs": 129000,
+     "channel_since": "2022-04-07"
+    },
+    {
+     "title": "Manon is giving aegyo 😭 #katseye",
+     "channel": "Everything Eyekons",
+     "views": 16923419,
+     "subs": 367000,
+     "channel_since": "2026-04-24"
+    },
+    {
+     "title": "lucky girl caught Taehyung attention😩| #shorts #bts",
+     "channel": "BTS Utopian Island",
+     "views": 14523445,
+     "subs": 358000,
+     "channel_since": "2022-01-22"
+    },
+    {
+     "title": "twin, where have you been 😭#katseye #tws #megankatseye #hanjin #kpop #edit #funny #katseyeedit",
+     "channel": "evaksik",
+     "views": 14519822,
+     "subs": 18900,
+     "channel_since": "2024-04-09"
+    },
+    {
+     "title": "Idols with the WEIRDEST Sneezes 😂",
+     "channel": "Kimtopio",
+     "views": 13085322,
+     "subs": 72300,
+     "channel_since": "2025-09-05"
+    },
+    {
+     "title": "KATSEYE Members Made Sophia LAUGH😳",
+     "channel": "Danon Xe",
+     "views": 12460458,
+     "subs": 91000,
+     "channel_since": "2026-08-01"
+    },
+    {
+     "title": "Lara Didn’t Find It Funny 💔 #shorts #kpop",
+     "channel": "Kpop Times",
+     "views": 12412393,
+     "subs": 185000,
+     "channel_since": "2026-02-06"
+    },
+    {
+     "title": "Wonhee's emotions work differently lol",
+     "channel": "KPOPVERSE",
+     "views": 12232191,
+     "subs": 45000,
+     "channel_since": "2025-08-27"
+    },
+    {
+     "title": "When kpop idols turn mistakes into ICONIC moments",
+     "channel": "KPOPVERSE",
+     "views": 11899746,
+     "subs": 45000,
+     "channel_since": "2025-08-27"
+    },
+    {
+     "title": "Kpop idols glitching on stage #kpop #illit",
+     "channel": "eunomia",
+     "views": 10239970,
+     "subs": 57000,
+     "channel_since": "2020-03-04"
+    }
+   ],
+   "top_median": 9984008
+  },
+  "kpop_audition": {
+   "queries": [
+    "kpop audition",
+    "kpop survival show",
+    "kpop debut evaluation"
+   ],
+   "channels_seen": 95,
+   "new_channels_checked": 21,
+   "median_of_medians": 283,
+   "share_ge_1k": 0.29,
+   "share_ge_10k": 0.05,
+   "share_one_hit": 0.0,
+   "best_new": [
+    {
+     "channel": "𝓢aki ! 🎄",
+     "since": "2026-07-18",
+     "subs": 10400,
+     "n": 18,
+     "median": 90608,
+     "best": 2801251,
+     "titles": [
+      "obvious AI | #kpop #idolfacts #fyp",
+      "COME ON JUST SAY YEAH | #kpop #idolfacts",
+      "newjeans... #kpop #idolfacts"
+     ]
+    },
+    {
+     "channel": "STAGE VAR",
+     "since": "2026-07-28",
+     "subs": 630,
+     "n": 6,
+     "median": 6113,
+     "best": 13318,
+     "titles": [
+      "결혼식 날은 신랑 생일, 사회 유재석·축가 김종국… 「초고속 결혼」 소리 듣던 지예은이 요즘 뜬 이유",
+      "「아저씨, 그거 나예요」 500만 원 받은 4년 차 이삭토스트 알바생 이순채가 2,500만 뷰로 뜬 이유",
+      "「급속 노화」 소리 들은 배두나가 「난 맨얼굴이 예뻐」라고 한 이유… 피부과도 포기한 게으른 배우"
+     ]
+    },
+    {
+     "channel": "BTS CTG",
+     "since": "2026-10-09",
+     "subs": 359,
+     "n": 5,
+     "median": 2257,
+     "best": 3332,
+     "titles": [
+      "BTS’ Black Swan: The Fear of Losing Their Passion for Music #bts",
+      "The Mind of Kim Namjoon: More Than Just BTS's Leader #BTS",
+      "BTS ARMY Is Doing Something Beautiful After the Concert… 💜 #bts #btsarmy"
+     ]
+    },
+    {
+     "channel": "𝔞𝔵𝔩𝔢𝔫𝔫𝔫ৎ🧷",
+     "since": "2026-09-21",
+     "subs": 353,
+     "n": 19,
+     "median": 1489,
+     "best": 44618,
+     "titles": [
+      "{#wonhee} wonhee mogs stay mad! #kpop #hybelabels #illit #shorts  #viral #fypシ",
+      "{#kpop} Happy 300!! #viral #illit #fypシ #shorts #minju",
+      "#kpop #viral #fypシ #katseye #thatway"
+     ]
+    },
+    {
+     "channel": "Tracklore",
+     "since": "2026-12-01",
+     "subs": 50,
+     "n": 13,
+     "median": 1237,
+     "best": 1979,
+     "titles": [
+      "pick a gift 🎁 and see your K-pop idol life",
+      "POV: You're a K-pop idol — your phone on comeback day 📱🌙",
+      "POV: YOUR FIRST K-POP EVALUATION (YOU DECIDE what happens next)"
+     ]
+    },
+    {
+     "channel": "gemstone entertainment",
+     "since": "2026-12-11",
+     "subs": 10,
+     "n": 3,
+     "median": 1196,
+     "best": 1306,
+     "titles": [
+      "Audition before it’s too late or else…  #babymonster #blackpink #fypviralシ #illit  #kpop #twice",
+      "Audition before it’s too late  #blackpink #babymonster #kpop #twice #vpop  #fypviralシ",
+      "Audition now! #vpop #kpop #fypviralシ #blackpink #babymonster #twice"
+     ]
+    },
+    {
+     "channel": "OC3AN ENT.",
+     "since": "2026-10-29",
+     "subs": 78,
+     "n": 27,
+     "median": 884,
+     "best": 2150,
+     "titles": [
+      "Helena's Introduction #foryou #kpop #vpop #nerissa #viral #survivalshow #siren #fyp #fypシ゚viral",
+      "Victoria's introduction! #vpop #kpop #foryou #nerissa #viral #survivalshow #siren #fyp #shorts",
+      "Athalia's Introduction! #vpop #kpop #foryou #fypシ゚viral #nerissa #viral #survivalshow #siren #fyp"
+     ]
+    },
+    {
+     "channel": "𝙈𝙤𝙠𝙖 𝐄𝐧𝐭𝐞𝐫𝐭𝐚𝐢𝐧𝐦𝐞𝐧𝐭ৎ",
+     "since": "2026-08-06",
+     "subs": 819,
+     "n": 23,
+     "median": 737,
+     "best": 2798,
+     "titles": [
+      "💕 #illit #kpop #vpop #fy #fypシ゚viral #fypviral #fypviralシ #viralvideo #trending #goviral #viral",
+      "Stan @Dollette.Worldwide💕 #goviral #kpop #dance #vrpop #girlgroup #fyp #vrpop #h2h #fypシ",
+      "Finally🥹💕 #goviral #kpop #dance #trending #debutsoon #debut #fyp #vrpop #girlgroup #viral #fyp"
+     ]
+    }
+   ],
+   "top_recent": [
+    {
+     "title": "K-POP: THE DEBUT | Official Trailer (2027 Movie) 케이팝 슈퍼스타 | 공식 예고편 (2027 개봉작)",
+     "channel": "Paramount Pictures",
+     "views": 15190701,
+     "subs": 4540000,
+     "channel_since": "2006-03-02"
+    },
+    {
+     "title": "little dani lara and megan 🥹 :: #kpop #bts #katseye #blackpink #hercirclehasnolimit #katseyetrend",
+     "channel": "katseyeupd8tes",
+     "views": 9406615,
+     "subs": 30500,
+     "channel_since": "2025-12-30"
+    },
+    {
+     "title": "After my YG audition I was dancing and a kpop idol walked pass by🫪 !!! #ygaudition #fyp #kpop",
+     "channel": "K-Lavendermood",
+     "views": 7922144,
+     "subs": 6220,
+     "channel_since": "2026-02-21"
+    },
+    {
+     "title": "| She lost hope—but we didn't😢 | #illit #kpop #fyp",
+     "channel": "kpopsperityꨄ︎",
+     "views": 4498791,
+     "subs": 40100,
+     "channel_since": "2024-07-10"
+    },
+    {
+     "title": "CARMELLE - Sobra-Sobra (LIVE) | 🇵🇭 Philippines | WINNER of Eurovision Asia 2026 | #EurovisionAsia",
+     "channel": "Eurovision Song Contest",
+     "views": 4160532,
+     "subs": 7990000,
+     "channel_since": "2006-03-05"
+    },
+    {
+     "title": "The Betrayal In Bang Chan's Eyes Hearing Felix's Audition Story😭 #straykids #shorts",
+     "channel": "felixoxo",
+     "views": 3753230,
+     "subs": 145000,
+     "channel_since": "2020-07-21"
+    },
+    {
+     "title": "💓 #trendingshorts #kpopaudition   #kpop #indian #viralshorts #youtubeshorts  #korea #viral",
+     "channel": "Karnika [임빛나]",
+     "views": 3045558,
+     "subs": 158000,
+     "channel_since": "2024-09-21"
+    },
+    {
+     "title": "🥺 #trendingshorts  #kpop #viralshorts #youtubeshorts #korea #indian #kpopaudition #funny #dance",
+     "channel": "Karnika [임빛나]",
+     "views": 2405167,
+     "subs": 158000,
+     "channel_since": "2024-09-21"
+    },
+    {
+     "title": "🤩 #trendingshorts #kpopaudition   #kpop #viralshorts #youtubeshorts #korea #dance #trending",
+     "channel": "Karnika [임빛나]",
+     "views": 2064395,
+     "subs": 158000,
+     "channel_since": "2024-09-21"
+    },
+    {
+     "title": "🩷 #trendingshorts #kpopaudition   #kpop #indian #viralshorts #youtubeshorts  #korea #seoul #viral",
+     "channel": "Karnika [임빛나]",
+     "views": 2009084,
+     "subs": 158000,
+     "channel_since": "2024-09-21"
+    },
+    {
+     "title": "✨ #trendingshorts #kpopaudition   #kpop #viralshorts #youtubeshorts #korea #kpopidol  #trending",
+     "channel": "Karnika [임빛나]",
+     "views": 1759972,
+     "subs": 158000,
+     "channel_since": "2024-09-21"
+    },
+    {
+     "title": "❤️‍🔥 #trendingshorts #kpopaudition   #kpop #indian #viralshorts #youtubeshorts  #korea #dancer",
+     "channel": "Karnika [임빛나]",
+     "views": 1715737,
+     "subs": 158000,
+     "channel_since": "2024-09-21"
+    }
+   ],
+   "top_median": 1500505
+  }
+ },
+ "errors": []
+}
