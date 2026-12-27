@@ -596,7 +596,7 @@ def main() -> None:
     close = [a.split("=", 1)[1] for a in sys.argv if a.startswith("--close=") and a.split("=", 1)[1]]
     if close:  # "정리해줘": 지난 승인 카드를 목록에서 빼고 버튼을 지움 (새 메시지 없음)
         s.close_pending(keys=[k.strip() for k in close[0].split(",") if k.strip()])
-        reask = [a.split("=", 1)[1] for a in sys.argv if a.startswith("--reask=") and a.split("=", 1)[1]]
+    reask = [a.split("=", 1)[1] for a in sys.argv if a.startswith("--reask=") and a.split("=", 1)[1]]
     if reask:  # "다시 보내줘": 아직 안 누른 승인 요청을 새 메시지로 다시 보내고 바로 듣기 모드로
         for key in reask[0].split(","):
             key = key.strip()
