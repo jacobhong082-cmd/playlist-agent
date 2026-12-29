@@ -1,5 +1,5 @@
 {
- "style": "Children's picture book illustration, soft watercolor and gouache, warm pastel palette, gentle golden light, cute rounded characters. Strictly authentic late-Joseon KOREAN setting, historically accurate: Korean hanbok only (short jeogori jacket tied with a goreum ribbon bow, women wear a long full chima skirt, men wear baji trousers with ankle ties), straw sandals (jipsin). Korean architecture only: choga thatched houses with rounded straw roofs, mud-and-stone walls and low stone fences, or giwa hanok with gently curved tiled roofs, wooden maru porch, hanji paper doors with Korean wooden lattice, onggi earthenware jars, small round soban tables. Absolutely NO Chinese or Japanese elements: no kimono, no obi belt, no robes crossed with a wide sash, no hair buns on top of the head, no paper lanterns, no shoji/tatami/zabuton cushions, no geta, no conical rice hats, no ninja, no pagodas, no red Chinese pillars. No text, no letters, no watermark. Men look clearly male (young men with a masculine jaw and broad shoulders). Footwear: woven straw jipsin that cover the foot, never thong sandals. Floors: yellow oiled-paper jangpan or wooden maru, never mats with cloth borders (no tatami). Coins: small round brass yeopjeon with a square hole in the middle.",
+ "style": "Children's picture book illustration, soft watercolor and gouache, warm pastel palette, gentle golden light, cute rounded characters. Strictly authentic late-Joseon KOREAN setting, historically accurate: Korean hanbok only (short jeogori jacket tied with a goreum ribbon bow, women wear a long full chima skirt, men wear baji trousers with ankle ties), straw sandals (jipsin). Korean architecture only: choga thatched houses with rounded straw roofs, mud-and-stone walls and low stone fences, or giwa hanok with gently curved tiled roofs, wooden maru porch, hanji paper doors with Korean wooden lattice, onggi earthenware jars, small round soban tables. Absolutely NO Chinese or Japanese elements: no kimono, no obi belt, no robes crossed with a wide sash, no hair buns on top of the head, no paper lanterns, no shoji/tatami/zabuton cushions, no geta, no conical rice hats, no ninja, no pagodas, no red Chinese pillars. No text, no letters, no watermark. Men look clearly male (young men with a masculine jaw and broad shoulders). Footwear: woven straw jipsin that cover the foot, never thong sandals. Floors: yellow oiled-paper jangpan or wooden maru, never mats with cloth borders (no tatami). Coins: small round brass yeopjeon with a square hole in the middle. Korean kitchen (bueok): clay agungi fire-hole stove under a black iron gamasot set into a clay counter, wooden shelves with onggi jars, gourd dippers (bagaji) and woven baskets; NO Western frying pans, saucepans or stovepipe chimneys. Ondol room floor: smooth glossy yellow-brown oiled paper (jangpan) with no borders or seams, never tatami-like mats.",
  "hair": {
   "bachelor": "an unmarried young man (chonggak): his long black hair in ONE long braid hanging down his back tied with a small red daenggi ribbon, NO topknot, NO bun",
   "maiden": "an unmarried young woman: her long black hair in ONE long braid hanging down her back tied with a red daenggi ribbon, NO bun",
@@ -19,7 +19,7 @@
     "k_snail1_v2"
    ],
    "prompt": "Same farmer as the reference. Inside his humble choga kitchen (bueok) with a clay cooking stove holding a black iron cauldron (gamasot), he gently puts the snail into a big brown onggi water jar. Dim warm light.",
-   "v": 2
+   "v": 3
   },
   {
    "id": "k_snail3",
@@ -27,7 +27,7 @@
     "k_snail1_v2"
    ],
    "prompt": "Same farmer as the reference comes home and is surprised to find a small round soban table set with rice, soup and banchan side dishes on the ondol floor of his room. Light from a small Korean oil lamp dish (deungjan) on a wooden stand, hanji paper door.",
-   "v": 2
+   "v": 3
   },
   {
    "id": "k_snail4",
@@ -53,9 +53,10 @@
   {
    "id": "k_shade3",
    "refs": [
-    "k_shade1"
+    "k_shade2_v2"
    ],
-   "prompt": "Same two characters as the reference: in the evening the long shadow of the zelkova tree stretches across the yard onto the wooden maru porch of the rich man's tiled hanok; the young man with the long braid sits happily on the porch inside the shadow while the rich old man in black gat stares in shock. Orange sunset."
+   "prompt": "Same two characters as the reference: in the evening the long shadow of the zelkova tree stretches across the yard onto the wooden maru porch of the rich man's tiled hanok; the young man, {bachelor}, in a light-blue jeogori sits happily on the porch inside the shadow, while the rich old man, {elder}, in a WHITE dopo coat stands in shock. Orange sunset.",
+   "v": 2
   },
   {
    "id": "k_shade4",
