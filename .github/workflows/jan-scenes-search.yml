@@ -1,0 +1,24 @@
+name: 1월 장면 후보 검색 (임시, 읽기만)
+on:
+  push:
+    branches: [claude/jan-scenes-search]
+permissions:
+  contents: write
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - name: Pixabay 장면 후보 검색
+        env: { PIXABAY_API_KEY: "${{ secrets.PIXABAY_API_KEY }}" }
+        run: |
+          mapfile -t Q < <(grep -v '^#' music/jan-search.txt | sed '/^$/d')
+          python music/real/pixabay_search.py out "${Q[@]}"
+      - name: 전용 브랜치에 저장
+        run: |
+          git config user.name "playlist-bot"; git config user.email "actions@users.noreply.github.com"
+          mv out /tmp/out; git checkout -q --orphan jan-scenes-found && git rm -rqf . && cp -r /tmp/out/. . 
+          git add found.json pix && git commit -qm "jan scenes" && git push -qf origin jan-scenes-found
