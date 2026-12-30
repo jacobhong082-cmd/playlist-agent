@@ -38,6 +38,9 @@ if _same:
     s.notify("playlist", "이미 올라간 영상이에요 · 다시 올리지 않았어요", f"https://youtu.be/{_same[0]}\n같은 제목 영상이 채널에 이미 있어서 중복 업로드를 막았어요.")
     print("already uploaded", _same, "→ skip")
     sys.exit(0)
+if "qc" in meta and not meta["qc"].get("pass"):  # 자동 검수에 불합격한 영상은 올리지 않음
+    s.notify("playlist", "올리기 보류 · 자동 검수 불합격", "\n".join(meta["qc"].get("errors", [])), level="urgent")
+    sys.exit(0)
 assert meta.get("ai") is True and meta.get("made_for_kids") is False, "AI 표시/아동용 설정 확인 실패"
 vid = youtube.upload(f"{folder}/video.mp4", title=meta["title"], description=meta["description"],
                      tags=meta.get("tags") or ["late night jazz", "jazz playlist", "whiskey jazz", "city night", "Seoul night",

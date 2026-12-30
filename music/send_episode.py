@@ -29,6 +29,11 @@ if rel:
     body += f"\n\n전체 영상: {rel}"
 checks = [(meta.get("ai") is True, "AI 표시"), (meta.get("made_for_kids") is False, "아동용 아님"),
           (len(meta["tracks"]) >= 3, "챕터"), (mins >= 55, "1시간 분량")]
+qc = meta.get("qc") or {}
+if qc.get("pass"):  # 자동 검수 결과 (Jacob 12/30: 제작 → 검수 → 최종 승인)
+    checks.append((True, f"자동 검수 {len(qc['ok'])}개 통과"))
+    if qc.get("warnings"):
+        body = "⚠️ 확인해 주세요: " + " / ".join(qc["warnings"]) + "\n\n" + body
 key = f"pl-{meta['id']}" + (f"-{run_id[-6:]}" if run_id else "")
 if s.decision(key):  # 같은 회차를 다시 보낼 때: 이전 카드의 응답에 막히지 않도록 새 이름
     key += time.strftime("-%H%M")

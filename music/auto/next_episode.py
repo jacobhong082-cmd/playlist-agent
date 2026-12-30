@@ -149,13 +149,43 @@ def main():
         print("")
         return
     themes = [t for t in data["themes"] if t.get("genre", "night") == genre] or data["themes"]
-    done = sum(1 for e in old if any(e.get("theme") == t["key"] for t in themes))
-    th = themes[done % len(themes)]
-    if done >= len(themes) and genre in SEASONAL:  # 시즌 주제를 다 썼으면 같은 영상 반복 대신 쉼 (12/9 ep06 = ep02 반복)
+    uses = Counter(e.get("theme") for e in old)
+    if genre in SEASONAL and all(uses[t["key"]] for t in themes):  # 시즌 주제를 다 썼으면 같은 영상 반복 대신 쉼 (12/9 ep06 = ep02 반복)
         print("")
         return
     long = day.weekday() in sched.get("long_weekdays", [4])
     n_songs, sec = (64, 170) if long else (21, 170)  # Lyria 곡은 평균 약 2분 50초 → 3시간 = 64곡, 1시간 = 21곡 (12/23)
+
+    pool = json.load(open(AUTO / "clips.json"))["clips"]  # {tag: [clip ids]}
+    used = Counter(s.get("clip") for e in old for s in e["songs"])
+    # 예전 회차에 한 번이라도 쓴 장면·썸네일은 다시 안 씀 (Jacob 12/25 "사용했던 썸네일과 이미지는 중복으로 쓰지 않게 해줘")
+    old_clips = set(used) | {e.get("thumb_clip") for e in old}
+    pool = {t: [c for c in v if c not in old_clips] for t, v in pool.items()}
+    need = max(6, n_songs // 4)  # 1시간 6개, 3시간 16개 이상
+    cap = 18 if long else 8      # 한 회차가 쓰는 장면 수 상한: 3시간짜리 한 편이 남은 장면을 다 써 버리지 않게 (12/30)
+
+    def fresh_of(t):
+        return {c for g in t["tags"] for c in pool.get(g, [])}
+
+    # 가장 덜 쓴 주제부터, 새 장면이 충분한 주제를 고름 (한 주제의 장면이 모자라도 다음 주제로 넘어감)
+    order = sorted(themes, key=lambda t: (uses[t["key"]], themes.index(t)))
+    th = next((t for t in order if len(fresh_of(t)) >= need), None)
+    if th is None:
+        best = max(order, key=lambda t: len(fresh_of(t)))
+        n = len(fresh_of(best))
+        Path("skip_reason.txt").write_text(
+            f"아직 안 쓴 장면이 충분한 주제가 없어서 이번 회차는 건너뛰었어요 "
+            f"(가장 많은 {best['key']} 주제도 {n}개, 최소 {need}개 필요). 새 장면을 추가해야 해요.")
+        print(f"not enough fresh clips: {n}/{need}", file=sys.stderr)
+        print("")
+        return
+    chosen, i = [], 0  # 주제의 장면 종류를 돌아가며 cap 개까지만 고름
+    while len(chosen) < cap and any(set(pool.get(g, [])) - set(chosen) for g in th["tags"]):
+        c = next((c for c in pool.get(th["tags"][i % len(th["tags"])], []) if c not in chosen), None)
+        if c:
+            chosen.append(c)
+        i += 1
+    pool = {t: [c for c in v if c in chosen] for t, v in pool.items()}
 
     styles = GENRE_STYLES.get(genre, STYLES)
     body = styles[:-1]
@@ -183,20 +213,6 @@ def main():
     last = th["titles"][-1]  # 주제의 마지막 제목은 항상 마지막 곡으로
     titles = [t for t in titles if t != last][: n_songs - 1] + [last]
 
-    pool = json.load(open(AUTO / "clips.json"))["clips"]  # {tag: [clip ids]}
-    used = Counter(s.get("clip") for e in old for s in e["songs"])
-    # 예전 회차에 한 번이라도 쓴 장면·썸네일은 다시 안 씀 (Jacob 12/25 "사용했던 썸네일과 이미지는 중복으로 쓰지 않게 해줘")
-    old_clips = set(used) | {e.get("thumb_clip") for e in old}
-    pool = {t: [c for c in v if c not in old_clips] for t, v in pool.items()}
-    fresh = {c for t in th["tags"] for c in pool.get(t, [])}
-    need = max(6, n_songs // 4)  # 1시간 6개, 3시간 16개 이상
-    if len(fresh) < need:
-        Path("skip_reason.txt").write_text(
-            f"{th['key']} 주제에 아직 안 쓴 장면이 {len(fresh)}개뿐이라 이번 회차는 건너뛰었어요 "
-            f"(최소 {need}개 필요, {need - len(fresh)}개 부족). 새 장면을 추가해야 해요.")
-        print(f"not enough fresh clips: {len(fresh)}/{need}", file=sys.stderr)
-        print("")
-        return
     taken = set()
 
     def pick(tag):

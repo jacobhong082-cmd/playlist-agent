@@ -28,6 +28,7 @@ jobs:
       - name: 준비
         env:
           SRC: ${{ github.event_name == 'push' && 'music/real/candidates.json' || format('music/episodes/{0}.json', inputs.episode) }}
+          PIXABAY_API_KEY: ${{ secrets.PIXABAY_API_KEY }}
         run: |
           echo "SRC=$SRC" >> "$GITHUB_ENV"
           sudo apt-get update -q && sudo apt-get install -y -q ffmpeg

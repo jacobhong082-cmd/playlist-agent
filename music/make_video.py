@@ -152,9 +152,9 @@ def write_meta(ep, tracks, starts, total, missing, out):
     lines = [f"{ts(st)} {tr['title']}" for tr, st in zip(tracks, starts)]
     desc = (ep.get("story") or "Pour something warm, dim the lights, and let the night play on.") + \
         "\n\nTracklist\n" + "\n".join(lines) + \
-        "\n\nAll music in this video is original and was created with AI (ACE-Step), " \
+        f"\n\nAll music in this video is original and was created with AI ({'ACE-Step' if os.environ.get('ENGINE') == 'ace' else 'Google Lyria'}), " \
         f"then selected and arranged by {os.environ.get('CHANNEL_NAME', 'Yunseul Coffee')}. " + \
-        ("Footage: Pexels (free license), edited and color graded for this mix." if ep.get("visual") == "real"
+        ("Footage: Pexels and Pixabay (free license), edited and color graded for this mix." if ep.get("visual") == "real"
          else "The scene is an original illustration.")
     if ep.get("hashtags"):  # 설명 맨 끝 해시태그 3개 → 유튜브가 제목 위에 보여줌
         desc += "\n\n" + " ".join("#" + h for h in ep["hashtags"][:3])
