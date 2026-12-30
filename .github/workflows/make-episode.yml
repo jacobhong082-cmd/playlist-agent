@@ -173,6 +173,9 @@ jobs:
         run: python music/make_video.py music/episodes/$EP.json songs out clips
       - name: 장면 한눈에 보기 사진 (승인 카드용)
         run: python music/real/scene_grid.py music/episodes/$EP.json clips out/scenes.jpg || true
+      - name: 자동 검수 (길이·소리·화면·곡·썸네일·설정)
+        id: qc
+        run: python music/qc.py out music/episodes/$EP.json
       - name: 완성본 보관 (Actions 보관함, 90일)
         uses: actions/upload-artifact@v4
         with:
@@ -192,8 +195,15 @@ jobs:
         run: bash music/push_card.sh out "$EP" || true
       - id: rel
         run: echo "url=https://github.com/${{ github.repository }}/actions/runs/${{ github.run_id }}" >> "$GITHUB_OUTPUT"
-      - name: 텔레그램 미리보기 + 승인 버튼
-        if: github.event.inputs.ask != 'no'
+      - name: 검수 불합격 알림 (승인 버튼 없이 이유만)
+        if: steps.qc.outputs.pass != 'true'
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: python music/send_qc_fail.py out "${{ steps.rel.outputs.url }}"
+      - name: 텔레그램 미리보기 + 승인 버튼 (검수 통과한 것만)
+        if: steps.qc.outputs.pass == 'true' && github.event.inputs.ask != 'no'
         env:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
