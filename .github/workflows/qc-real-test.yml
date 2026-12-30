@@ -1,0 +1,16 @@
+name: 자동 검수 시험 (임시, 이미 만든 새해 영상)
+on:
+  push:
+    branches: [claude/qc-real-test]
+permissions: { contents: read, actions: read }
+jobs:
+  t:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc
+      - uses: actions/download-artifact@v4
+        with: { name: ep06-video, run-id: 51717537679, github-token: "${{ secrets.GITHUB_TOKEN }}", path: ep }
+      - run: sudo apt-get update -q && sudo apt-get install -y -q ffmpeg && pip install -q pillow
+      - run: time python music/qc.py ep music/episodes/ep06.json
