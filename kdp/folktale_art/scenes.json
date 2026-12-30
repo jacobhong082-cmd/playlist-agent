@@ -1,5 +1,5 @@
 {
- "style": "Children's picture book illustration, soft watercolor and gouache, warm pastel palette, gentle golden light, cute rounded characters. Strictly authentic late-Joseon KOREAN setting, historically accurate: Korean hanbok only (short jeogori jacket tied with a goreum ribbon bow, women wear a long full chima skirt, men wear baji trousers with ankle ties), straw sandals (jipsin). Korean architecture only: choga thatched houses with rounded straw roofs, mud-and-stone walls and low stone fences, or giwa hanok with gently curved tiled roofs, wooden maru porch, hanji paper doors with Korean wooden lattice, onggi earthenware jars, small round soban tables. Absolutely NO Chinese or Japanese elements: no kimono, no obi belt, no robes crossed with a wide sash, no hair buns on top of the head, no paper lanterns, no shoji/tatami/zabuton cushions, no geta, no conical rice hats, no ninja, no pagodas, no red Chinese pillars. No text, no letters, no watermark. Men look clearly male (young men with a masculine jaw and broad shoulders). Footwear: woven straw jipsin that cover the foot, never thong sandals. Floors: yellow oiled-paper jangpan or wooden maru, never mats with cloth borders (no tatami). Coins: small round brass yeopjeon with a square hole in the middle. Korean kitchen (bueok): clay agungi fire-hole stove under a black iron gamasot set into a clay counter, wooden shelves with onggi jars, gourd dippers (bagaji) and woven baskets; NO Western frying pans, saucepans or stovepipe chimneys. Ondol room floor: smooth glossy yellow-brown oiled paper (jangpan) with no borders or seams, never tatami-like mats.",
+ "style": "Children's picture book illustration, soft watercolor and gouache, warm pastel palette, gentle golden light, cute rounded characters. Strictly authentic late-Joseon KOREAN setting, historically accurate: Korean hanbok only (short jeogori jacket tied with a goreum ribbon bow, women wear a long full chima skirt, men wear baji trousers with ankle ties), straw sandals (jipsin). Korean architecture only: choga thatched houses with rounded straw roofs, mud-and-stone walls and low stone fences, or giwa hanok with gently curved tiled roofs, wooden maru porch, hanji paper doors with Korean wooden lattice, onggi earthenware jars, small round soban tables. Absolutely NO Chinese or Japanese elements: no kimono, no obi belt, no robes crossed with a wide sash, no hair buns on top of the head, no paper lanterns, no shoji/tatami/zabuton cushions, no geta, no conical rice hats, no ninja, no pagodas, no red Chinese pillars. No text, no letters, no watermark. Men look clearly male (young men with a masculine jaw and broad shoulders). Footwear: woven straw jipsin that cover the foot, never thong sandals. Floors: yellow oiled-paper jangpan or wooden maru, never mats with cloth borders (no tatami). Coins: small round brass yeopjeon with a square hole in the middle. Korean kitchen (bueok): clay agungi fire-hole stove under a black iron gamasot set into a clay counter, wooden shelves with onggi jars, gourd dippers (bagaji) and woven baskets; NO Western frying pans, saucepans or stovepipe chimneys. Ondol room floor: smooth glossy yellow-brown oiled paper (jangpan) with no borders or seams, never tatami-like mats. Nobody wears any hat indoors. Unmarried people have NO bun or half-up knot at all: all their hair is gathered into one braid at the nape.",
  "hair": {
   "bachelor": "an unmarried young man (chonggak): his long black hair in ONE long braid hanging down his back tied with a small red daenggi ribbon, NO topknot, NO bun",
   "maiden": "an unmarried young woman: her long black hair in ONE long braid hanging down her back tied with a red daenggi ribbon, NO bun",
@@ -7,6 +7,36 @@
   "elder": "an old Korean man with a small sangtu topknot under a black horsehair gat hat with a wide brim, white beard"
  },
  "scenes": [
+  {
+   "id": "k_snail3",
+   "refs": [
+    "k_snail1_v2"
+   ],
+   "prompt": "The same young farmer from the reference, {bachelor}, a young MAN in a white jeogori and baji, no hat, kneels in surprise on a smooth yellow-brown oiled-paper ondol floor beside a small round soban table set with rice, soup and banchan side dishes. A small deungjan oil lamp on a wooden stand, hanji paper door with Korean lattice.",
+   "v": 4
+  },
+  {
+   "id": "k_shade3",
+   "refs": [
+    "k_shade2_v2"
+   ],
+   "prompt": "Same characters as the reference: evening, the long shadow of the zelkova tree stretches across the yard onto the wooden maru porch of the rich man's tiled hanok. The young man, {bachelor}, wearing NO hat, in a light-blue jeogori, sits relaxed on the maru inside the shadow, holding nothing. The rich old man, {elder}, in a white dopo coat, stands in the yard in shock. Orange sunset.",
+   "v": 3
+  },
+  {
+   "id": "k_weaver1",
+   "refs": [],
+   "prompt": "Gyeonu and Jiknyeo, scene 1: by a river in green Korean countryside, a young herdsman, {bachelor}, in a light-blue jeogori leads a brown Korean ox (hanu) by a rope; above him on soft clouds the heavenly weaver princess Jiknyeo, {maiden}, in a pink jeogori with gold-patterned trim and a long lavender chima, smiles down at him.",
+   "v": 2
+  },
+  {
+   "id": "k_weaver2",
+   "refs": [
+    "k_weaver1_v2"
+   ],
+   "prompt": "Same princess as the reference: Jiknyeo sits at a traditional Korean wooden floor loom (beteul) on the clouds of the sky kingdom, weaving shimmering silk; long braid with red daenggi, pink jeogori and lavender chima. Stars twinkle.",
+   "v": 2
+  },
   {
    "id": "k_snail1",
    "refs": [],
@@ -19,14 +49,6 @@
     "k_snail1_v2"
    ],
    "prompt": "Same farmer as the reference. Inside his humble choga kitchen (bueok) with a clay cooking stove holding a black iron cauldron (gamasot), he gently puts the snail into a big brown onggi water jar. Dim warm light.",
-   "v": 3
-  },
-  {
-   "id": "k_snail3",
-   "refs": [
-    "k_snail1_v2"
-   ],
-   "prompt": "Same farmer as the reference comes home and is surprised to find a small round soban table set with rice, soup and banchan side dishes on the ondol floor of his room. Light from a small Korean oil lamp dish (deungjan) on a wooden stand, hanji paper door.",
    "v": 3
   },
   {
@@ -51,14 +73,6 @@
    "v": 2
   },
   {
-   "id": "k_shade3",
-   "refs": [
-    "k_shade2_v2"
-   ],
-   "prompt": "Same two characters as the reference: in the evening the long shadow of the zelkova tree stretches across the yard onto the wooden maru porch of the rich man's tiled hanok; the young man, {bachelor}, in a light-blue jeogori sits happily on the porch inside the shadow, while the rich old man, {elder}, in a WHITE dopo coat stands in shock. Orange sunset.",
-   "v": 2
-  },
-  {
    "id": "k_shade4",
    "refs": [
     "k_shade1"
@@ -66,28 +80,16 @@
    "prompt": "The same young man with the long braid and light-blue jeogori laughs with happy villagers (children in colorful saekdong-striped jeogori, grandmothers, farmers) in the cool shade of the big zelkova tree; a cut watermelon on a straw mat, a dog napping. The rich old man is NOT in the picture."
   },
   {
-   "id": "k_weaver1",
-   "refs": [],
-   "prompt": "Gyeonu and Jiknyeo, scene 1: by a river in green Korean countryside, a young herdsman, {bachelor}, in a light-blue jeogori leads a brown Korean ox (hanu) by a rope; above him on soft clouds the heavenly weaver princess Jiknyeo, {maiden}, in a pink jeogori with gold-patterned trim and a long lavender chima, smiles down at him."
-  },
-  {
-   "id": "k_weaver2",
-   "refs": [
-    "k_weaver1"
-   ],
-   "prompt": "Same princess as the reference: Jiknyeo sits at a traditional Korean wooden floor loom (beteul) on the clouds of the sky kingdom, weaving shimmering silk; long braid with red daenggi, pink jeogori and lavender chima. Stars twinkle."
-  },
-  {
    "id": "k_weaver3",
    "refs": [
-    "k_weaver1"
+    "k_weaver1_v2"
    ],
    "prompt": "Same two characters as the reference stand on opposite banks of a wide sparkling Milky Way river of stars in a deep blue night sky, reaching toward each other sadly; the herdsman with his brown ox on one side, the princess on the other; tears like small raindrops."
   },
   {
    "id": "k_weaver4",
    "refs": [
-    "k_weaver1"
+    "k_weaver1_v2"
    ],
    "prompt": "Same two characters as the reference meet in the middle of a bridge made entirely of black-and-white Korean magpies (kkachi) and crows with joined wings across the starry Milky Way, holding hands, happy. No wooden railing, the bridge is only birds."
   },
