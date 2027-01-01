@@ -31,7 +31,8 @@
    "refs": [
     "k_cow1"
    ],
-   "prompt": "The same young man with the long braid and pale green jeogori, now a hard worker, happily carries a big bundle of firewood on a Korean A-frame carrier (jige) on his back toward the brushwood gate of the choga house, where his mother smiles; a field of white Korean radishes (mu) nearby, sunset."
+   "prompt": "The same young man with the long braid and pale green jeogori, now a hard worker, happily carries a big bundle of firewood on a Korean A-frame carrier (jige) on his back toward the brushwood gate of the choga house, where his mother smiles; a field of white Korean radishes (mu) nearby, sunset. His hair is exactly as in the reference: one long single braid hanging down his back with a red daenggi ribbon; no topknot, no bun, no headband. He is clean-shaven.",
+   "gv": 2
   },
   {
    "id": "k_shade1",
@@ -74,9 +75,9 @@
    "refs": [
     "k_snail1_v2"
    ],
-   "prompt": "Same farmer as the reference. Inside his humble choga kitchen (bueok) with a clay cooking stove holding a black iron cauldron (gamasot), he gently puts the snail into a big brown onggi water jar. Dim warm light. The farmer is a slim, clean-shaven young Korean man about 20 years old: smooth face, no beard, no mustache.",
+   "prompt": "Same farmer as the reference. Inside his humble choga kitchen (bueok) with a clay cooking stove holding a black iron cauldron (gamasot), he gently puts the snail into a big brown onggi water jar. Dim warm light. The farmer is a slim, clean-shaven young Korean man about 20 years old: smooth face, no beard, no mustache. The kitchen is a traditional Joseon buottumak kitchen: packed-earth floor, earthen mud-plaster walls, a clay buttumak hearth with two agungi fire holes and a big black iron gamasot cauldron with a wooden lid, a wooden salgang shelf with onggi jars and gourd bagaji dippers. There is NO lamp, no light fixture, no glass object, no frying pan, no Western pot, no sink, no oven, no cabinets, no tiles, no mat.",
    "v": 3,
-   "gv": 3
+   "gv": 4
   },
   {
    "id": "k_snail3",
@@ -92,9 +93,9 @@
    "refs": [
     "k_snail1_v2"
    ],
-   "prompt": "Inside the same small choga kitchen (bueok) with a clay stove and black iron cauldron, a kind young woman, {maiden}, in a pale pink jeogori and green chima, steps out from behind the big brown onggi water jar. In the kitchen doorway the same young farmer from the reference, {bachelor}, peeks in, astonished and happy. The kitchen walls are plain earthen mud plaster and the floor is packed earth; no tiles anywhere. The farmer is a slim, clean-shaven young Korean man about 20 years old: smooth face, no beard, no mustache.",
+   "prompt": "Inside the same small choga kitchen (bueok) with a clay stove and black iron cauldron, a kind young woman, {maiden}, in a pale pink jeogori and green chima, steps out from behind the big brown onggi water jar. In the kitchen doorway the same young farmer from the reference, {bachelor}, peeks in, astonished and happy. The kitchen walls are plain earthen mud plaster and the floor is packed earth; no tiles anywhere. The farmer is a slim, clean-shaven young Korean man about 20 years old: smooth face, no beard, no mustache. The kitchen is a traditional Joseon buottumak kitchen: packed-earth floor, earthen mud-plaster walls, a clay buttumak hearth with two agungi fire holes and a big black iron gamasot cauldron with a wooden lid, a wooden salgang shelf with onggi jars and gourd bagaji dippers. There is NO lamp, no light fixture, no glass object, no frying pan, no Western pot, no sink, no oven, no cabinets, no tiles, no mat.",
    "v": 2,
-   "gv": 3
+   "gv": 4
   },
   {
    "id": "k_tiger1",
