@@ -330,5 +330,21 @@
   "title": "'Korea Word Search' 아직 안 올리셨나요?",
   "agent": "kdp",
   "asked": 1797745603.6934981
+ },
+ "pl-ep07-965444": {
+  "attach": [
+   {
+    "chat": -1005908909533,
+    "mid": 666
+   },
+   {
+    "chat": -1005908909533,
+    "mid": 667
+   }
+  ],
+  "photo_id": "AgACAgUAAyEGAAMBYDLN3QACApxrNzogfEjctH1zlbisc6T3lCpEVQACSBRrG2rtwVVlNLnuzXb3iQEAAwIAA3kAAz0E",
+  "title": "[ep07] 새 플레이리스트 영상 어때요?",
+  "agent": "playlist",
+  "asked": 1798781472.643049
  }
 }
