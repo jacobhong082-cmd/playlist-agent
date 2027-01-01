@@ -1,5 +1,5 @@
 {
- "style": "Children's picture book illustration, soft watercolor and gouache, warm pastel palette, gentle golden light, cute rounded characters. Strictly authentic late-Joseon KOREAN setting, historically accurate: Korean hanbok only (short jeogori jacket tied with a goreum ribbon bow, women wear a long full chima skirt, men wear baji trousers with ankle ties), straw sandals (jipsin). Korean architecture only: choga thatched houses with rounded straw roofs, mud-and-stone walls and low stone fences, or giwa hanok with gently curved tiled roofs, wooden maru porch, hanji paper doors with Korean wooden lattice, onggi earthenware jars, small round soban tables. Absolutely NO Chinese or Japanese elements: no kimono, no obi belt, no robes crossed with a wide sash, no hair buns on top of the head, no paper lanterns, no shoji/tatami/zabuton cushions, no geta, no conical rice hats, no ninja, no pagodas, no red Chinese pillars. No text, no letters, no watermark. Men look clearly male (young men with a masculine jaw and broad shoulders). Footwear: woven straw jipsin that cover the foot, never thong sandals. Floors: yellow oiled-paper jangpan or wooden maru, never mats with cloth borders (no tatami). Coins: small round brass yeopjeon with a square hole in the middle. Korean kitchen (bueok): clay agungi fire-hole stove under a black iron gamasot set into a clay counter, wooden shelves with onggi jars, gourd dippers (bagaji) and woven baskets; NO Western frying pans, saucepans or stovepipe chimneys. Ondol room floor: smooth glossy yellow-brown oiled paper (jangpan) with no borders or seams, never tatami-like mats. Nobody wears any hat indoors. Unmarried people have NO bun or half-up knot at all: all their hair is gathered into one braid at the nape. Doors are Korean hanji paper doors with thin wooden lattice and simple iron ring handles, never Japanese sliding fusuma panels with round finger pulls. Lamps are a small open oil dish (deungjan) on a tall wooden stand, never glass-chimney lamps.",
+ "style": "Children's picture book illustration, soft watercolor and gouache, warm pastel palette, gentle golden light, cute rounded characters. Strictly authentic late-Joseon KOREAN setting, historically accurate: Korean hanbok only (short jeogori jacket tied with a goreum ribbon bow, women wear a long full chima skirt, men wear baji trousers with ankle ties), straw sandals (jipsin). Korean architecture only: choga thatched houses with rounded straw roofs, mud-and-stone walls and low stone fences, or giwa hanok with gently curved tiled roofs, wooden maru porch, hanji paper doors with Korean wooden lattice, onggi earthenware jars, small round soban tables. Absolutely NO Chinese or Japanese elements: no kimono, no obi belt, no robes crossed with a wide sash, no hair buns on top of the head, no paper lanterns, no shoji/tatami/zabuton cushions, no geta, no conical rice hats, no ninja, no pagodas, no red Chinese pillars. No text, no letters, no watermark. Men look clearly male (young men with a masculine jaw and broad shoulders). Footwear: woven straw jipsin that cover the foot, never thong sandals. Floors: yellow oiled-paper jangpan or wooden maru, never mats with cloth borders (no tatami). Coins: small round brass yeopjeon with a square hole in the middle. Korean kitchen (bueok): clay agungi fire-hole stove under a black iron gamasot set into a clay counter, wooden shelves with onggi jars, gourd dippers (bagaji) and woven baskets; NO Western frying pans, saucepans or stovepipe chimneys. Ondol room floor: smooth glossy yellow-brown oiled paper (jangpan) with no borders or seams, never tatami-like mats. Nobody wears any hat indoors. Unmarried people have NO bun or half-up knot at all: all their hair is gathered into one braid at the nape. Doors are Korean hanji paper doors with thin wooden lattice and simple iron ring handles, never Japanese sliding fusuma panels with round finger pulls. Lamps are a small open oil dish (deungjan) on a tall wooden stand, never glass-chimney lamps. All young men are clean-shaven with smooth faces: no beard, no mustache, no goatee, no stubble. They look like slim young Korean men around 20 years old.",
  "hair": {
   "bachelor": "an unmarried young man (chonggak): his long black hair in ONE long braid hanging down his back tied with a small red daenggi ribbon, NO topknot, NO bun",
   "maiden": "an unmarried young woman: her long black hair in ONE long braid hanging down her back tied with a red daenggi ribbon, NO bun",
@@ -65,34 +65,36 @@
   {
    "id": "k_snail1",
    "refs": [],
-   "prompt": "Uronggaksi (The Snail Bride) scene 1: {bachelor}, a poor farmer in plain white cotton jeogori and baji, kneels on a rice paddy ridge and holds up a small river snail in his palm, smiling. Behind him a small choga thatched house at the foot of soft mountains, late afternoon.",
-   "v": 2
+   "prompt": "Uronggaksi (The Snail Bride) scene 1: {bachelor}, a poor farmer in plain white cotton jeogori and baji, kneels on a rice paddy ridge and holds up a small river snail in his palm, smiling. Behind him a small choga thatched house at the foot of soft mountains, late afternoon. The farmer is a slim, clean-shaven young Korean man about 20 years old: smooth face, no beard, no mustache.",
+   "v": 2,
+   "gv": 3
   },
   {
    "id": "k_snail2",
    "refs": [
     "k_snail1_v2"
    ],
-   "prompt": "Same farmer as the reference. Inside his humble choga kitchen (bueok) with a clay cooking stove holding a black iron cauldron (gamasot), he gently puts the snail into a big brown onggi water jar. Dim warm light.",
-   "v": 3
+   "prompt": "Same farmer as the reference. Inside his humble choga kitchen (bueok) with a clay cooking stove holding a black iron cauldron (gamasot), he gently puts the snail into a big brown onggi water jar. Dim warm light. The farmer is a slim, clean-shaven young Korean man about 20 years old: smooth face, no beard, no mustache.",
+   "v": 3,
+   "gv": 3
   },
   {
    "id": "k_snail3",
    "refs": [
     "k_snail1_v2"
    ],
-   "prompt": "The same young farmer from the reference, {bachelor}, a young MAN in white jeogori, no hat, kneels in surprise beside a small round soban table set with rice, soup and banchan, on a smooth honey-colored oiled-paper ondol floor. Behind him a hinged hanji paper door with thin lattice and an iron ring handle. Warm afternoon daylight through the paper door. There is NO lamp, no candle, no glass object anywhere.",
+   "prompt": "The same young farmer from the reference, {bachelor}, a young MAN in white jeogori, no hat, kneels in surprise beside a small round soban table set with rice, soup and banchan, on a smooth honey-colored oiled-paper ondol floor. Behind him a hinged hanji paper door with thin lattice and an iron ring handle. Warm afternoon daylight through the paper door. There is NO lamp, no candle, no glass object anywhere. The farmer is a slim, clean-shaven young Korean man about 20 years old: smooth face, no beard, no mustache.",
    "v": 6,
-   "gv": 2
+   "gv": 3
   },
   {
    "id": "k_snail4",
    "refs": [
     "k_snail1_v2"
    ],
-   "prompt": "Inside the same small choga kitchen (bueok) with a clay stove and black iron cauldron, a kind young woman, {maiden}, in a pale pink jeogori and green chima, steps out from behind the big brown onggi water jar. In the kitchen doorway the same young farmer from the reference, {bachelor}, peeks in, astonished and happy. The kitchen walls are plain earthen mud plaster and the floor is packed earth; no tiles anywhere.",
+   "prompt": "Inside the same small choga kitchen (bueok) with a clay stove and black iron cauldron, a kind young woman, {maiden}, in a pale pink jeogori and green chima, steps out from behind the big brown onggi water jar. In the kitchen doorway the same young farmer from the reference, {bachelor}, peeks in, astonished and happy. The kitchen walls are plain earthen mud plaster and the floor is packed earth; no tiles anywhere. The farmer is a slim, clean-shaven young Korean man about 20 years old: smooth face, no beard, no mustache.",
    "v": 2,
-   "gv": 2
+   "gv": 3
   },
   {
    "id": "k_tiger1",
