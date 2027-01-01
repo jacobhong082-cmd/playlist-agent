@@ -1,0 +1,43 @@
+{
+ "body": "7번째 영상 (ep07) · 184분 · 처음 보내는 카드\n🆕 예전 회차에 없던 장면 16개 · 새 곡 이름 64/64\n🤖 자동으로 만든 회차예요 (3시간). 위 장면 사진을 보고 어색한 장면이 있으면 ❌를 눌러 주세요.\n\n🖼 이 사진 = 유튜브 썸네일 · 위 영상 = 미리보기\nCozy Coffee Shop Jazz ☕ Smooth Piano & Bossa Nova | 3 Hours of Cafe Music for Work, Study & Relax\n\n0:00 First Sip\n2:54 Warm Wooden Table\n5:45 Steam Over the Cup\n8:37 Corner Booth\n11:33 The Quiet Grinder\n14:27 Oat Milk Latte\n17:20 Notebook Open\n20:06 Soft Lamp Light\n23:02 Second Refill\n25:50 Afternoon Slowdown\n28:38 Milk Foam Heart\n31:31 Window Seat Reading\n34:25 Cinnamon Toast\n37:20 Espresso and Sunlight\n40:13 Pages Turning\n43:05 Sugar Cube\n45:53 Half Past Three\n48:48 Barista's Playlist\n51:40 Last Cup of the Day\n54:32 Morning Glow\n57:23 Sweet Crema\n60:20 Soft Breeze\n63:12 Little Joys\n66:07 Daylight Waltz\n68:59 Cozy Afternoon\n71:55 Sun Through the Blinds\n74:47 Caramel Drizzle\n77:37 Easy Monday\n80:27 Sunday Paper\n83:20 Warm Mug\n86:13 Go",
+ "attach": [
+  {
+   "chat": -1005908909533,
+   "mid": 666
+  },
+  {
+   "chat": -1005908909533,
+   "mid": 667
+  }
+ ],
+ "photo_id": "AgACAgUAAyEGAAMBYDLN3QACApxrNzogfEjctH1zlbisc6T3lCpEVQACSBRrG2rtwVVlNLnuzXb3iQEAAwIAA3kAAz0E",
+ "key": "pl-ep07-965444",
+ "agent": "playlist",
+ "title": "[ep07] 새 플레이리스트 영상 어때요?",
+ "asked": 1798781472.643049,
+ "message_id": 668,
+ "reminded": false,
+ "buttons": [
+  [
+   "✅ 올리기",
+   "approve"
+  ],
+  [
+   "🔁 다시 만들기",
+   "redo"
+  ],
+  [
+   "❌ 버리기",
+   "drop"
+  ]
+ ],
+ "on_choice": {
+  "workflow": "upload.yml",
+  "inputs": {
+   "run_id": "53078965444",
+   "episode": "ep07"
+  }
+ },
+ "snooze": {},
+ "repo": "jacobhong082-cmd/playlist-agent"
+}
