@@ -8,6 +8,74 @@
  },
  "scenes": [
   {
+   "id": "k_cow1",
+   "refs": [],
+   "prompt": "The Lazy Man Who Became a Cow, scene 1: {bachelor}, a lazy young man in a rumpled pale green jeogori and white baji, lies yawning on the wooden maru porch of a choga thatched house on a sunny afternoon, while his hardworking mother, {wife}, in a beige jeogori and gray chima sweeps the yard with a Korean straw broom behind him. Chickens, a persimmon tree, low stone fence."
+  },
+  {
+   "id": "k_cow2",
+   "refs": [
+    "k_cow1"
+   ],
+   "prompt": "The same lazy young man with the long braid meets a mysterious smiling old Korean man in a white durumagi coat and a black gat hat, white beard, sitting on a rock by a mountain path and carving a funny wooden cow mask (like a Korean talchum mask); the old man holds out the mask."
+  },
+  {
+   "id": "k_cow3",
+   "refs": [
+    "k_cow1"
+   ],
+   "prompt": "A brown Korean ox (hanu) with a sad funny face and a tiny braid with a red daenggi ribbon on its head pulls a Korean wooden plow (jaenggi) through a dry field, guided by a Korean farmer in white jeogori and baji with a white cloth headband (sugeon) tied around his forehead, sweat drops, mountains behind. Humorous."
+  },
+  {
+   "id": "k_cow4",
+   "refs": [
+    "k_cow1"
+   ],
+   "prompt": "The same young man with the long braid and pale green jeogori, now a hard worker, happily carries a big bundle of firewood on a Korean A-frame carrier (jige) on his back toward the brushwood gate of the choga house, where his mother smiles; a field of white Korean radishes (mu) nearby, sunset."
+  },
+  {
+   "id": "k_shade1",
+   "refs": [],
+   "prompt": "The Boy Who Bought a Shade, scene 1: a huge old zelkova tree in front of the tiled gate of a rich giwa hanok on a hot summer day. {elder}, a greedy rich man in a white dopo coat, naps in the shade fanning himself with a Korean round fan. At the edge of the shade stands {bachelor} in a light-blue jeogori and white baji, holding a small cloth pouch."
+  },
+  {
+   "id": "k_shade2",
+   "refs": [
+    "k_shade1"
+   ],
+   "prompt": "Same two characters as the reference: the greedy rich old man, {elder}, in a white dopo coat, laughs as he takes five small brass yeopjeon coins from the clever young man, {bachelor}, in a light-blue jeogori, under the big zelkova tree by the tiled gate.",
+   "v": 2
+  },
+  {
+   "id": "k_shade3",
+   "refs": [
+    "k_shade2_v2"
+   ],
+   "prompt": "Same characters as the reference: evening, the long shadow of the zelkova tree stretches across the yard onto the wooden maru porch of the rich man's tiled hanok. The young man, {bachelor}, wearing NO hat, in a light-blue jeogori, sits relaxed on the maru inside the shadow, holding nothing. The rich old man, {elder}, in a white dopo coat, stands in the yard in shock. Orange sunset.",
+   "v": 3
+  },
+  {
+   "id": "k_shade4",
+   "refs": [
+    "k_shade1"
+   ],
+   "prompt": "The same young man with the long braid and light-blue jeogori laughs with happy villagers (children in colorful saekdong-striped jeogori, grandmothers, farmers) in the cool shade of the big zelkova tree; a cut watermelon on a straw mat, a dog napping. The rich old man is NOT in the picture."
+  },
+  {
+   "id": "k_snail1",
+   "refs": [],
+   "prompt": "Uronggaksi (The Snail Bride) scene 1: {bachelor}, a poor farmer in plain white cotton jeogori and baji, kneels on a rice paddy ridge and holds up a small river snail in his palm, smiling. Behind him a small choga thatched house at the foot of soft mountains, late afternoon.",
+   "v": 2
+  },
+  {
+   "id": "k_snail2",
+   "refs": [
+    "k_snail1_v2"
+   ],
+   "prompt": "Same farmer as the reference. Inside his humble choga kitchen (bueok) with a clay cooking stove holding a black iron cauldron (gamasot), he gently puts the snail into a big brown onggi water jar. Dim warm light.",
+   "v": 3
+  },
+  {
    "id": "k_snail3",
    "refs": [
     "k_snail1_v2"
@@ -16,12 +84,12 @@
    "v": 6
   },
   {
-   "id": "k_weaver4",
+   "id": "k_snail4",
    "refs": [
-    "k_weaver1_v2"
+    "k_snail1_v2"
    ],
-   "prompt": "Low-angle view: a long arch made entirely of dozens of flying black-and-white magpies with outstretched overlapping wings, glowing against the starry Milky Way. The two lovers from the reference stand on the birds' backs at the top of the arch, reaching for each other's hands. The herdsman, {bachelor}, light-blue jeogori; the weaver princess, {maiden}, pink jeogori, lavender chima. Only sky and birds: no ground, no trees, no houses, no river bank, no wooden bridge.",
-   "v": 3
+   "prompt": "Inside the same small choga kitchen (bueok) with a clay stove and black iron cauldron, a kind young woman, {maiden}, in a pale pink jeogori and green chima, steps out from behind the big brown onggi water jar. In the kitchen doorway the same young farmer from the reference, {bachelor}, peeks in, astonished and happy.",
+   "v": 2
   },
   {
    "id": "k_tiger1",
@@ -48,16 +116,8 @@
    "refs": [
     "k_tiger2_v2"
    ],
-   "prompt": "The same cute Korean tiger runs in panic through the snowy night toward the mountains, eyes wide and funny, while a startled Joseon cow thief in shabby gray-white jeogori and baji with a cloth headband clings to its back. Snow flying, moonlight, pine trees. Funny, not scary. They are in a snowy pine forest on the mountain, away from the village; no houses.",
+   "prompt": "The same cute Korean tiger runs in panic through the snowy night toward the mountains, eyes wide and funny, while a startled Joseon cow thief in shabby gray-white jeogori and baji with a cloth headband clings to its back. Snow flying, moonlight, pine trees. Funny, not scary. They are in a snowy pine forest on the mountain, away from the village; no houses. The animal is clearly a TIGER: orange fur with black stripes, long striped tail, round tiger ears, no horns; it is not a cow or ox.",
    "v": 2
-  },
-  {
-   "id": "k_shade3",
-   "refs": [
-    "k_shade2_v2"
-   ],
-   "prompt": "Same characters as the reference: evening, the long shadow of the zelkova tree stretches across the yard onto the wooden maru porch of the rich man's tiled hanok. The young man, {bachelor}, wearing NO hat, in a light-blue jeogori, sits relaxed on the maru inside the shadow, holding nothing. The rich old man, {elder}, in a white dopo coat, stands in the yard in shock. Orange sunset.",
-   "v": 3
   },
   {
    "id": "k_weaver1",
@@ -74,48 +134,6 @@
    "v": 2
   },
   {
-   "id": "k_snail1",
-   "refs": [],
-   "prompt": "Uronggaksi (The Snail Bride) scene 1: {bachelor}, a poor farmer in plain white cotton jeogori and baji, kneels on a rice paddy ridge and holds up a small river snail in his palm, smiling. Behind him a small choga thatched house at the foot of soft mountains, late afternoon.",
-   "v": 2
-  },
-  {
-   "id": "k_snail2",
-   "refs": [
-    "k_snail1_v2"
-   ],
-   "prompt": "Same farmer as the reference. Inside his humble choga kitchen (bueok) with a clay cooking stove holding a black iron cauldron (gamasot), he gently puts the snail into a big brown onggi water jar. Dim warm light.",
-   "v": 3
-  },
-  {
-   "id": "k_snail4",
-   "refs": [
-    "k_snail1_v2"
-   ],
-   "prompt": "Inside the same small choga kitchen (bueok) with a clay stove and black iron cauldron, a kind young woman, {maiden}, in a pale pink jeogori and green chima, steps out from behind the big brown onggi water jar. In the kitchen doorway the same young farmer from the reference, {bachelor}, peeks in, astonished and happy.",
-   "v": 2
-  },
-  {
-   "id": "k_shade1",
-   "refs": [],
-   "prompt": "The Boy Who Bought a Shade, scene 1: a huge old zelkova tree in front of the tiled gate of a rich giwa hanok on a hot summer day. {elder}, a greedy rich man in a white dopo coat, naps in the shade fanning himself with a Korean round fan. At the edge of the shade stands {bachelor} in a light-blue jeogori and white baji, holding a small cloth pouch."
-  },
-  {
-   "id": "k_shade2",
-   "refs": [
-    "k_shade1"
-   ],
-   "prompt": "Same two characters as the reference: the greedy rich old man, {elder}, in a white dopo coat, laughs as he takes five small brass yeopjeon coins from the clever young man, {bachelor}, in a light-blue jeogori, under the big zelkova tree by the tiled gate.",
-   "v": 2
-  },
-  {
-   "id": "k_shade4",
-   "refs": [
-    "k_shade1"
-   ],
-   "prompt": "The same young man with the long braid and light-blue jeogori laughs with happy villagers (children in colorful saekdong-striped jeogori, grandmothers, farmers) in the cool shade of the big zelkova tree; a cut watermelon on a straw mat, a dog napping. The rich old man is NOT in the picture."
-  },
-  {
    "id": "k_weaver3",
    "refs": [
     "k_weaver1_v2"
@@ -123,30 +141,13 @@
    "prompt": "Same two characters as the reference stand on opposite banks of a wide sparkling Milky Way river of stars in a deep blue night sky, reaching toward each other sadly; the herdsman with his brown ox on one side, the princess on the other; tears like small raindrops."
   },
   {
-   "id": "k_cow1",
-   "refs": [],
-   "prompt": "The Lazy Man Who Became a Cow, scene 1: {bachelor}, a lazy young man in a rumpled pale green jeogori and white baji, lies yawning on the wooden maru porch of a choga thatched house on a sunny afternoon, while his hardworking mother, {wife}, in a beige jeogori and gray chima sweeps the yard with a Korean straw broom behind him. Chickens, a persimmon tree, low stone fence."
-  },
-  {
-   "id": "k_cow2",
+   "id": "k_weaver4",
    "refs": [
-    "k_cow1"
+    "k_weaver1_v2"
    ],
-   "prompt": "The same lazy young man with the long braid meets a mysterious smiling old Korean man in a white durumagi coat and a black gat hat, white beard, sitting on a rock by a mountain path and carving a funny wooden cow mask (like a Korean talchum mask); the old man holds out the mask."
-  },
-  {
-   "id": "k_cow3",
-   "refs": [
-    "k_cow1"
-   ],
-   "prompt": "A brown Korean ox (hanu) with a sad funny face and a tiny braid with a red daenggi ribbon on its head pulls a Korean wooden plow (jaenggi) through a dry field, guided by a Korean farmer in white jeogori and baji with a white cloth headband (sugeon) tied around his forehead, sweat drops, mountains behind. Humorous."
-  },
-  {
-   "id": "k_cow4",
-   "refs": [
-    "k_cow1"
-   ],
-   "prompt": "The same young man with the long braid and pale green jeogori, now a hard worker, happily carries a big bundle of firewood on a Korean A-frame carrier (jige) on his back toward the brushwood gate of the choga house, where his mother smiles; a field of white Korean radishes (mu) nearby, sunset."
+   "prompt": "Low-angle view: a long arch made entirely of dozens of flying black-and-white magpies with outstretched overlapping wings, glowing against the starry Milky Way. The two lovers from the reference stand on the birds' backs at the top of the arch, reaching for each other's hands. The herdsman, {bachelor}, light-blue jeogori; the weaver princess, {maiden}, pink jeogori, lavender chima. Only sky and birds: no ground, no trees, no houses, no river bank, no wooden bridge.",
+   "v": 3
   }
- ]
+ ],
+ "engine": "gemini"
 }

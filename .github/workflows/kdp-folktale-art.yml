@@ -17,7 +17,7 @@ concurrency:
 jobs:
   art:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 60
     steps:
       - uses: actions/checkout@v4
       - name: 그림 공장 열쇠 (YESSA와 같은 무료 공장, 다시 올리지 않음)
@@ -41,6 +41,7 @@ jobs:
           IMG_URL: https://yessa-img.jacobhong082.workers.dev
           IMG_KEY: ${{ steps.key.outputs.k }}
           OUT: ${{ github.workspace }}/art
+          GEMINI_IMG_KEY: ${{ secrets.LYRIA_API_KEY }}
         run: python kdp/folktale_art/make_art.py
       - name: 그림 올리기 (브랜치 folktale-art)
         if: always()

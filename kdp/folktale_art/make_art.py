@@ -23,7 +23,48 @@ def ref_b64(p):
     return base64.b64encode(b.getvalue()).decode()
 
 
+ENGINE = CFG.get("engine", "klein")   # "gemini" = 유료 Gemini (Jacob 승인 2027-01-01, 20장 약 1,200원)
+PRE = "g_" if ENGINE == "gemini" else ""
+
+
+def gemini_refs(s):
+    # 같은 이야기의 1번 장면을 참고로 넣어 인물·화풍을 맞춰요
+    tale = s["id"].rstrip("0123456789")
+    return [] if s["id"].endswith("1") else [f"g_{tale}1"]
+
+
+def draw_gemini(s):
+    refs = [OUT / f"{r}.jpg" for r in gemini_refs(s)]
+    if any(not p.exists() for p in refs):
+        return None
+    prompt = s["prompt"].format(**CFG.get("hair", {}))
+    text = ("Children's picture book illustration. " + CFG["style"] + " Scene: " + prompt +
+            (" Keep the same characters, faces, clothes and watercolor style as the reference image." if refs else ""))
+    parts = [{"inlineData": {"mimeType": "image/jpeg", "data": ref_b64(p)}} for p in refs] + [{"text": text}]
+    body = json.dumps({"contents": [{"parts": parts}],
+                       "generationConfig": {"responseModalities": ["IMAGE"], "imageConfig": {"aspectRatio": "1:1"}}}).encode()
+    url = "https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-image:generateContent"
+    last = ""
+    for i in range(3):
+        req = urllib.request.Request(url, body, {"Content-Type": "application/json", "x-goog-api-key": os.environ["GEMINI_IMG_KEY"]})
+        try:
+            with urllib.request.urlopen(req, timeout=180) as r:
+                j = json.loads(r.read())
+            for part in j["candidates"][0]["content"]["parts"]:
+                if part.get("inlineData"):
+                    return base64.b64decode(part["inlineData"]["data"])
+            last = str(j)[:300]
+        except urllib.error.HTTPError as e:
+            last = f"{e.code} {e.read().decode(errors='ignore')[:300]}"
+        except Exception as e:
+            last = str(e)
+        time.sleep(5 * (i + 1))
+    raise RuntimeError(last)
+
+
 def draw(s):
+    if ENGINE == "gemini":
+        return draw_gemini(s)
     refs = [ref_path(r) for r in s["refs"]]
     if None in refs:
         return None   # 참고할 그림이 아직 없음 → 다음에
@@ -51,12 +92,12 @@ def draw(s):
     raise RuntimeError(last)
 
 
-MAX = int(os.environ.get("MAX_IMAGES", "6"))   # 하루 무료 몫(약 1만 뉴런)을 넘지 않게
+MAX = int(os.environ.get("MAX_IMAGES", "24" if ENGINE == "gemini" else "6"))   # 하루 무료 몫(약 1만 뉴런)을 넘지 않게
 made = 0
 for s in CFG["scenes"]:
     if made >= MAX:
         break
-    p = OUT / (f"{s['id']}_v{s['v']}.jpg" if s.get("v") else f"{s['id']}.jpg")
+    p = OUT / (f"g_{s['id']}.jpg" if PRE else (f"{s['id']}_v{s['v']}.jpg" if s.get("v") else f"{s['id']}.jpg"))
     if p.exists():
         continue
     try:
@@ -68,7 +109,9 @@ for s in CFG["scenes"]:
         break
     if img is None:
         print(f"  {s['id']} 참고 그림 대기"); continue
+    if PRE:  # Gemini 그림은 크기가 제각각이라 1024로 맞춰 저장
+        im = Image.open(io.BytesIO(img)).convert('RGB'); b = io.BytesIO(); im.save(b, 'JPEG', quality=93); img = b.getvalue()
     p.write_bytes(img); made += 1
     print(f"  {s['id']} ✓")
-left = [s["id"] for s in CFG["scenes"] if not (OUT / (f"{s['id']}_v{s['v']}.jpg" if s.get("v") else f"{s['id']}.jpg")).exists()]
+left = [s["id"] for s in CFG["scenes"] if not (OUT / (f"g_{s['id']}.jpg" if PRE else (f"{s['id']}_v{s['v']}.jpg" if s.get("v") else f"{s['id']}.jpg"))).exists()]
 print(f"이번에 {made}장, 남은 장면 {len(left)}: {left}")
