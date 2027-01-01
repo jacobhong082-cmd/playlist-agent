@@ -51,8 +51,9 @@
    "refs": [
     "k_shade2_v2"
    ],
-   "prompt": "Same characters as the reference: evening, the long shadow of the zelkova tree stretches across the yard onto the wooden maru porch of the rich man's tiled hanok. The young man, {bachelor}, wearing NO hat, in a light-blue jeogori, sits relaxed on the maru inside the shadow, holding nothing. The rich old man, {elder}, in a white dopo coat, stands in the yard in shock. Orange sunset.",
-   "v": 3
+   "prompt": "Same characters as the reference: evening, the long shadow of the zelkova tree stretches across the yard onto the wooden maru porch of the rich man's tiled hanok. The young man, {bachelor}, wearing NO hat, in a light-blue jeogori, sits relaxed on the maru inside the shadow, holding nothing. The rich old man, {elder}, in a white dopo coat, stands in the yard in shock. Orange sunset. The young man's hair is one long single braid down his back with a red daenggi ribbon; he has no topknot and no bun.",
+   "v": 3,
+   "gv": 2
   },
   {
    "id": "k_shade4",
@@ -80,16 +81,18 @@
    "refs": [
     "k_snail1_v2"
    ],
-   "prompt": "Close-up from slightly above: the same young farmer from the reference, {bachelor}, a young MAN in white jeogori, no hat, kneels in surprise beside a small round soban table set with rice, soup and banchan. The table fills the frame so little floor shows; the visible floor is one seamless glossy honey-colored oiled-paper surface, no mats, no lines, no borders. Behind him one hinged hanji paper door with thin lattice and an iron ring handle. A small open oil dish lamp on a tall wooden stand.",
-   "v": 6
+   "prompt": "The same young farmer from the reference, {bachelor}, a young MAN in white jeogori, no hat, kneels in surprise beside a small round soban table set with rice, soup and banchan, on a smooth honey-colored oiled-paper ondol floor. Behind him a hinged hanji paper door with thin lattice and an iron ring handle. Warm afternoon daylight through the paper door. There is NO lamp, no candle, no glass object anywhere.",
+   "v": 6,
+   "gv": 2
   },
   {
    "id": "k_snail4",
    "refs": [
     "k_snail1_v2"
    ],
-   "prompt": "Inside the same small choga kitchen (bueok) with a clay stove and black iron cauldron, a kind young woman, {maiden}, in a pale pink jeogori and green chima, steps out from behind the big brown onggi water jar. In the kitchen doorway the same young farmer from the reference, {bachelor}, peeks in, astonished and happy.",
-   "v": 2
+   "prompt": "Inside the same small choga kitchen (bueok) with a clay stove and black iron cauldron, a kind young woman, {maiden}, in a pale pink jeogori and green chima, steps out from behind the big brown onggi water jar. In the kitchen doorway the same young farmer from the reference, {bachelor}, peeks in, astonished and happy. The kitchen walls are plain earthen mud plaster and the floor is packed earth; no tiles anywhere.",
+   "v": 2,
+   "gv": 2
   },
   {
    "id": "k_tiger1",
@@ -108,8 +111,9 @@
   {
    "id": "k_tiger3",
    "refs": [],
-   "prompt": "Inside a cozy Korean ondol room with a hanji paper door with Korean wooden lattice, a young mother, {wife}, in a pale yellow jeogori and indigo chima, gives a dried persimmon to her baby in a small colorful jeogori, who stops crying and smiles. The floor is one seamless glossy honey-colored oiled-paper surface, no mats, no borders, no cushions; the mother sits directly on it. Her hair is pulled back into a low chignon at the nape of the neck (never on top of the head) with a long binyeo pin. A small open oil dish lamp on a tall wooden stand. Only the dark silhouette of tiger ears shows on the paper door; no tiger visible through it.",
-   "v": 2
+   "prompt": "Inside a Korean ondol room on a winter night, a young mother, {wife}, in a pale yellow jeogori and indigo chima, sits on a honey-colored oiled-paper floor and gives a dried persimmon to her baby in a colorful jeogori, who stops crying and smiles. Soft moonlight glows through a hinged hanji paper lattice door; on the paper door is the dark silhouette of a tiger's head with round ears. There is NO lamp, no candle, no glass object anywhere.",
+   "v": 2,
+   "gv": 2
   },
   {
    "id": "k_tiger4",

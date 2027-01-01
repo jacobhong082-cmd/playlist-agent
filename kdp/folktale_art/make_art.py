@@ -97,7 +97,7 @@ made = 0
 for s in CFG["scenes"]:
     if made >= MAX:
         break
-    p = OUT / (f"g_{s['id']}.jpg" if PRE else (f"{s['id']}_v{s['v']}.jpg" if s.get("v") else f"{s['id']}.jpg"))
+    p = OUT / ((f"g_{s['id']}_v{s['gv']}.jpg" if s.get('gv') else f"g_{s['id']}.jpg") if PRE else (f"{s['id']}_v{s['v']}.jpg" if s.get("v") else f"{s['id']}.jpg"))
     if p.exists():
         continue
     try:
@@ -113,5 +113,5 @@ for s in CFG["scenes"]:
         im = Image.open(io.BytesIO(img)).convert('RGB'); b = io.BytesIO(); im.save(b, 'JPEG', quality=93); img = b.getvalue()
     p.write_bytes(img); made += 1
     print(f"  {s['id']} ✓")
-left = [s["id"] for s in CFG["scenes"] if not (OUT / (f"g_{s['id']}.jpg" if PRE else (f"{s['id']}_v{s['v']}.jpg" if s.get("v") else f"{s['id']}.jpg"))).exists()]
+left = [s["id"] for s in CFG["scenes"] if not (OUT / ((f"g_{s['id']}_v{s['gv']}.jpg" if s.get('gv') else f"g_{s['id']}.jpg") if PRE else (f"{s['id']}_v{s['v']}.jpg" if s.get("v") else f"{s['id']}.jpg"))).exists()]
 print(f"이번에 {made}장, 남은 장면 {len(left)}: {left}")
