@@ -1,159 +1,174 @@
 {
- "style": "Children's picture book illustration, soft watercolor and gouache, warm pastel palette, gentle golden light, cute rounded characters. Strictly authentic late-Joseon KOREAN setting, historically accurate: Korean hanbok only (short jeogori jacket tied with a goreum ribbon bow, women wear a long full chima skirt, men wear baji trousers with ankle ties), straw sandals (jipsin). Korean architecture only: choga thatched houses with rounded straw roofs, mud-and-stone walls and low stone fences, or giwa hanok with gently curved tiled roofs, wooden maru porch, hanji paper doors with Korean wooden lattice, onggi earthenware jars, small round soban tables. Absolutely NO Chinese or Japanese elements: no kimono, no obi belt, no robes crossed with a wide sash, no hair buns on top of the head, no paper lanterns, no shoji/tatami/zabuton cushions, no geta, no conical rice hats, no ninja, no pagodas, no red Chinese pillars. No text, no letters, no watermark. Men look clearly male (young men with a masculine jaw and broad shoulders). Footwear: woven straw jipsin that cover the foot, never thong sandals. Floors: yellow oiled-paper jangpan or wooden maru, never mats with cloth borders (no tatami). Coins: small round brass yeopjeon with a square hole in the middle. Korean kitchen (bueok): clay agungi fire-hole stove under a black iron gamasot set into a clay counter, wooden shelves with onggi jars, gourd dippers (bagaji) and woven baskets; NO Western frying pans, saucepans or stovepipe chimneys. Ondol room floor: smooth glossy yellow-brown oiled paper (jangpan) with no borders or seams, never tatami-like mats. Nobody wears any hat indoors. Unmarried people have NO bun or half-up knot at all: all their hair is gathered into one braid at the nape. Doors are Korean hanji paper doors with thin wooden lattice and simple iron ring handles, never Japanese sliding fusuma panels with round finger pulls. Lamps are a small open oil dish (deungjan) on a tall wooden stand, never glass-chimney lamps. All young men are clean-shaven with smooth faces: no beard, no mustache, no goatee, no stubble. They look like slim young Korean men around 20 years old.",
+ "style": "Children's picture book illustration, soft watercolor and gouache, warm pastel palette, gentle golden light, cute rounded characters. Strictly authentic late-Joseon KOREAN setting, historically accurate: Korean hanbok only (short jeogori jacket tied with a goreum ribbon bow, women wear a long full chima skirt, men wear baji trousers with ankle ties), straw sandals (jipsin). Korean architecture only: choga thatched houses with rounded straw roofs, mud-and-stone walls and low stone fences, or giwa hanok with gently curved tiled roofs, wooden maru porch, hanji paper doors with Korean wooden lattice, onggi earthenware jars, small round soban tables. Absolutely NO Chinese or Japanese elements: no kimono, no obi belt, no robes crossed with a wide sash, no hair buns on top of the head, no paper lanterns, no shoji/tatami/zabuton cushions, no geta, no conical rice hats, no ninja, no pagodas, no red Chinese pillars. No text, no letters, no watermark. Men look clearly male (young men with a masculine jaw and broad shoulders). Footwear: woven straw jipsin that cover the foot, never thong sandals. Floors: yellow oiled-paper jangpan or wooden maru, never mats with cloth borders (no tatami). Coins: small round brass yeopjeon with a square hole in the middle. Korean kitchen (bueok): clay agungi fire-hole stove under a black iron gamasot set into a clay counter, wooden shelves with onggi jars, gourd dippers (bagaji) and woven baskets; NO Western frying pans, saucepans or stovepipe chimneys. Ondol room floor: smooth glossy yellow-brown oiled paper (jangpan) with no borders or seams, never tatami-like mats. Nobody wears any hat indoors. Unmarried people have NO bun or half-up knot at all: all their hair is gathered into one braid at the nape. An unmarried young man's braid is tied with a plain BLACK cloth daenggi ribbon (never red, never decorated); only girls and young unmarried women wear a red daenggi. Married men wear a small sangtu topknot with a black manggeon headband; married women wear a low jjok chignon at the nape with a binyeo hairpin. Men never have a hairpin or stick in their hair. Doors are Korean hanji paper doors with thin wooden lattice and simple iron ring handles, never Japanese sliding fusuma panels with round finger pulls. Lamps are a small open oil dish (deungjan) on a tall wooden stand, never glass-chimney lamps. All young men are clean-shaven with smooth faces: no beard, no mustache, no goatee, no stubble. They look like slim young Korean men around 20 years old. Nobody wears shoes indoors: inside rooms people are barefoot or in white beoseon socks, and straw shoes are left on the stone step below the maru. Trees are Korean red pines (sonamu) with twisted reddish trunks and flat, umbrella-like crowns, zelkova or persimmon trees; never Christmas-tree-shaped firs. Night scenes look clearly like night: deep navy sky, a pale silver moon, soft moonlight and dark shadows; the moon never looks like a bright sun. The night sky never shows spiral galaxies, nebulae or planets; the Milky Way is a soft band of countless tiny stars. Dried persimmons (gotgam) are PEELED, flattened, dark orange-brown, threaded in vertical rows on straw strings. Korean kitchen stoves hold only round black iron gamasot cauldrons with wooden lids set into the clay hearth, with open fire-holes in front; never flat black plates, griddles, burners or cooktops.",
  "hair": {
-  "bachelor": "an unmarried young man (chonggak): his long black hair in ONE long braid hanging down his back tied with a small red daenggi ribbon, NO topknot, NO bun",
+  "bachelor": "an unmarried young man (chonggak), clean-shaven: his long black hair in ONE long braid hanging down his back tied with a small plain BLACK cloth daenggi ribbon (not red), NO topknot, NO bun, NO hairpin",
   "maiden": "an unmarried young woman: her long black hair in ONE long braid hanging down her back tied with a red daenggi ribbon, NO bun",
   "wife": "a married Korean woman: hair parted in the middle and tied in a low chignon at the nape of the neck held by a long binyeo hairpin (jjokjin-meori), NOT on top of the head",
-  "elder": "an old Korean man with a small sangtu topknot under a black horsehair gat hat with a wide brim, white beard"
+  "elder": "an old Korean man with a small sangtu topknot under a black horsehair gat hat with a wide brim, white beard",
+  "husband": "a married young man, clean-shaven: a small sangtu topknot on the crown with a black horsehair manggeon headband across the forehead, no braid, no hat",
+  "bride": "a married young woman: hair parted in the middle and tied in a low jjok chignon at the nape with a long binyeo hairpin, no braid"
  },
  "scenes": [
   {
    "id": "k_cow1",
    "refs": [],
-   "prompt": "The Lazy Man Who Became a Cow, scene 1: {bachelor}, a lazy young man in a rumpled pale green jeogori and white baji, lies yawning on the wooden maru porch of a choga thatched house on a sunny afternoon, while his hardworking mother, {wife}, in a beige jeogori and gray chima sweeps the yard with a Korean straw broom behind him. Chickens, a persimmon tree, low stone fence."
+   "prompt": "The Lazy Boy Who Became an Ox, scene 1: {bachelor}, a lazy young man in a rumpled pale green jeogori and white baji, barefoot, lies yawning on the wooden maru porch of a choga thatched house on a sunny afternoon, his straw shoes on the stone step below; nothing in his hair except the braid with its black daenggi. His hardworking mother, {wife}, in a beige jeogori and gray chima, sweeps the yard with a Korean straw broom. Chickens, a persimmon tree, low stone fence.",
+   "gv": 5
   },
   {
    "id": "k_cow2",
    "refs": [
     "k_cow1"
    ],
-   "prompt": "The same lazy young man with the long braid meets a mysterious smiling old Korean man in a white durumagi coat and a black gat hat, white beard, sitting on a rock by a mountain path and carving a funny wooden cow mask (like a Korean talchum mask); the old man holds out the mask."
+   "prompt": "The same lazy young man as the reference, {bachelor}, pale green jeogori, meets a mysterious smiling old Korean man in a white durumagi coat and a black gat hat, white beard, sitting on a rock by a mountain path, carving a funny wooden ox mask (like a Korean talchum mask); the old man holds out the mask.",
+   "gv": 5
   },
   {
    "id": "k_cow3",
    "refs": [
     "k_cow1"
    ],
-   "prompt": "A brown Korean ox (hanu) with a sad funny face and a tiny braid with a red daenggi ribbon on its head pulls a Korean wooden plow (jaenggi) through a dry field, guided by a Korean farmer in white jeogori and baji with a white cloth headband (sugeon) tied around his forehead, sweat drops, mountains behind. Humorous."
+   "prompt": "A brown Korean hanwoo ox with a sad, funny face pulls a traditional Korean wooden plow (jaenggi) through a dry field. A curved wooden yoke (meongae) rests on top of the ox's neck just in front of the shoulders, and two ropes run from the yoke back to the plow, which a Korean farmer in white jeogori and baji with a white cloth headband holds by its handle. Nothing is tied to the ox's head or horns. Sweat drops, mountains behind. Humorous.",
+   "gv": 5
   },
   {
    "id": "k_cow4",
    "refs": [
     "k_cow1"
    ],
-   "prompt": "The same young man with the long braid and pale green jeogori, now a hard worker, happily carries a big bundle of firewood on a Korean A-frame carrier (jige) on his back toward the brushwood gate of the choga house, where his mother smiles; a field of white Korean radishes (mu) nearby, sunset. His hair is exactly as in the reference: one long single braid hanging down his back with a red daenggi ribbon; no topknot, no bun, no headband. He is clean-shaven.",
-   "gv": 2
+   "prompt": "The same young man as the reference, {bachelor}, pale green jeogori, now a hard worker, walks home at sunset carrying a big bundle of firewood on a Korean jige: an A-frame carrier made of two long wooden poles with short branch prongs, worn with straw shoulder straps, with a forked wooden prop stick in his hand. Not a backpack. At the brushwood gate of the choga house his mother, {wife}, smiles; a field of white Korean radishes with green leaves nearby.",
+   "gv": 5
   },
   {
    "id": "k_shade1",
    "refs": [],
-   "prompt": "The Boy Who Bought a Shade, scene 1: a huge old zelkova tree in front of the tiled gate of a rich giwa hanok on a hot summer day. {elder}, a greedy rich man in a white dopo coat, naps in the shade fanning himself with a Korean round fan. At the edge of the shade stands {bachelor} in a light-blue jeogori and white baji, holding a small cloth pouch."
+   "prompt": "The Young Man Who Bought the Shade, scene 1: a huge old zelkova tree in front of the tiled gate of a rich giwa hanok on a hot summer day. {elder}, a greedy rich man in a white dopo coat, sits up in the shade on a straw mat, frowning angrily, pointing away and shouting. At the very edge of the shade, {bachelor} in a light-blue jeogori and white baji sits on the ground resting, surprised. The old man is clearly angry, not smiling.",
+   "gv": 5
   },
   {
    "id": "k_shade2",
    "refs": [
     "k_shade1"
    ],
-   "prompt": "Same two characters as the reference: the greedy rich old man, {elder}, in a white dopo coat, laughs as he takes five small brass yeopjeon coins from the clever young man, {bachelor}, in a light-blue jeogori, under the big zelkova tree by the tiled gate.",
-   "v": 2
+   "prompt": "Same two characters as the reference: the greedy rich old man, {elder}, in a white dopo coat, laughs as he takes five small brass yeopjeon coins with square holes from the clever young man, {bachelor}, in a light-blue jeogori, under the big zelkova tree by the tiled gate. The young man's braid with its black daenggi is visible.",
+   "v": 2,
+   "gv": 5
   },
   {
    "id": "k_shade3",
    "refs": [
     "k_shade2_v2"
    ],
-   "prompt": "Same characters as the reference: evening, the long shadow of the zelkova tree stretches across the yard onto the wooden maru porch of the rich man's tiled hanok. The young man, {bachelor}, wearing NO hat, in a light-blue jeogori, sits relaxed on the maru inside the shadow, holding nothing. The rich old man, {elder}, in a white dopo coat, stands in the yard in shock. Orange sunset. The young man's hair is one long single braid down his back with a red daenggi ribbon; he has no topknot and no bun.",
+   "prompt": "Same characters as the reference: late afternoon, the long shadow of the zelkova tree stretches across the yard onto the wooden maru porch of the rich man's tiled hanok. The young man, {bachelor}, no hat, barefoot in white beoseon socks, sits relaxed on the maru inside the shadow, his straw shoes neatly on the stone step below. The rich old man, {elder}, in a white dopo coat, stands in the yard in shock. Orange afternoon light.",
    "v": 3,
-   "gv": 2
+   "gv": 5
   },
   {
    "id": "k_shade4",
    "refs": [
     "k_shade1"
    ],
-   "prompt": "The same young man with the long braid and light-blue jeogori laughs with happy villagers (children in colorful saekdong-striped jeogori, grandmothers, farmers) in the cool shade of the big zelkova tree; a cut watermelon on a straw mat, a dog napping. The rich old man is NOT in the picture."
+   "prompt": "Under the cool shade of the big zelkova tree, happy villagers rest together: children in colorful saekdong-striped jeogori, grandmothers, farmers, the same young man, {bachelor}, in his light-blue jeogori, and the rich old man, {elder}, now laughing kindly and handing out slices of watermelon. A cut watermelon on a straw mat, a dog napping.",
+   "gv": 5
   },
   {
    "id": "k_snail1",
    "refs": [],
-   "prompt": "Uronggaksi (The Snail Bride) scene 1: {bachelor}, a poor farmer in plain white cotton jeogori and baji, kneels on a rice paddy ridge and holds up a small river snail in his palm, smiling. Behind him a small choga thatched house at the foot of soft mountains, late afternoon. The farmer is a slim, clean-shaven young Korean man about 20 years old: smooth face, no beard, no mustache.",
+   "prompt": "The Snail Bride, scene 1: {bachelor}, a poor farmer in plain white cotton jeogori and baji and straw jipsin, kneels on a rice paddy ridge and holds up a small freshwater snail in his palm, smiling. Behind him a small choga thatched house at the foot of soft green mountains, late afternoon. The black daenggi ribbon at the end of his braid is clearly visible.",
    "v": 2,
-   "gv": 3
+   "gv": 5
   },
   {
    "id": "k_snail2",
    "refs": [
     "k_snail1_v2"
    ],
-   "prompt": "Same farmer as the reference. Inside his humble choga kitchen (bueok) with a clay cooking stove holding a black iron cauldron (gamasot), he gently puts the snail into a big brown onggi water jar. Dim warm light. The farmer is a slim, clean-shaven young Korean man about 20 years old: smooth face, no beard, no mustache. The kitchen is a traditional Joseon buottumak kitchen: packed-earth floor, earthen mud-plaster walls, a clay buttumak hearth with two agungi fire holes and a big black iron gamasot cauldron with a wooden lid, a wooden salgang shelf with onggi jars and gourd bagaji dippers. There is NO lamp, no light fixture, no glass object, no frying pan, no Western pot, no sink, no oven, no cabinets, no tiles, no mat.",
+   "prompt": "Same farmer as the reference, {bachelor}. Inside his humble choga kitchen (bueok): packed-earth floor, mud-plaster walls, a clay buttumak hearth with two agungi fire holes in front, each holding a round black iron gamasot cauldron with a wooden lid, a wooden shelf with onggi jars and gourd dippers. He gently puts the snail into a big brown onggi water jar. Dim warm light. There is nothing flat, square or black on top of the hearth except the round cauldrons; no lamp.",
    "v": 3,
-   "gv": 4
+   "gv": 5
   },
   {
    "id": "k_snail3",
    "refs": [
     "k_snail1_v2"
    ],
-   "prompt": "The same young farmer from the reference, {bachelor}, a young MAN in white jeogori, no hat, kneels in surprise beside a small round soban table set with rice, soup and banchan, on a smooth honey-colored oiled-paper ondol floor. Behind him a hinged hanji paper door with thin lattice and an iron ring handle. Warm afternoon daylight through the paper door. There is NO lamp, no candle, no glass object anywhere. The farmer is a slim, clean-shaven young Korean man about 20 years old: smooth face, no beard, no mustache.",
+   "prompt": "The same young farmer from the reference, {bachelor}, barefoot in white beoseon socks, kneels in surprise on a smooth honey-colored oiled-paper ondol floor beside a small round wooden soban table set with a bowl of rice, soup and three side dishes. No cushion, no shoes in the room. Behind him a hinged hanji paper door with thin wooden lattice and an iron ring handle; his straw shoes sit outside on the stone step. Warm afternoon daylight. No lamp, no candle, no glass.",
    "v": 6,
-   "gv": 3
+   "gv": 5
   },
   {
    "id": "k_snail4",
    "refs": [
     "k_snail1_v2"
    ],
-   "prompt": "Inside the same small choga kitchen (bueok) with a clay stove and black iron cauldron, a kind young woman, {maiden}, in a pale pink jeogori and green chima, steps out from behind the big brown onggi water jar. In the kitchen doorway the same young farmer from the reference, {bachelor}, peeks in, astonished and happy. The kitchen walls are plain earthen mud plaster and the floor is packed earth; no tiles anywhere. The farmer is a slim, clean-shaven young Korean man about 20 years old: smooth face, no beard, no mustache. The kitchen is a traditional Joseon buottumak kitchen: packed-earth floor, earthen mud-plaster walls, a clay buttumak hearth with two agungi fire holes and a big black iron gamasot cauldron with a wooden lid, a wooden salgang shelf with onggi jars and gourd bagaji dippers. There is NO lamp, no light fixture, no glass object, no frying pan, no Western pot, no sink, no oven, no cabinets, no tiles, no mat.",
+   "prompt": "Inside the same choga kitchen: packed-earth floor, mud-plaster walls, clay hearth with round black iron gamasot cauldrons with wooden lids (nothing flat or square on the hearth). A kind young woman, {maiden}, in a pale pink jeogori and green chima, steps out from behind the big brown onggi water jar. In the kitchen doorway the same young farmer from the reference, {bachelor}, peeks in, astonished and happy. No lamp, no tiles.",
    "v": 2,
-   "gv": 4
+   "gv": 5
   },
   {
    "id": "k_tiger1",
    "refs": [],
-   "prompt": "The Tiger and the Dried Persimmon, scene 1: a small Korean mountain village of choga thatched houses with rounded straw roofs, mud walls and low stone fences on a snowy winter night; warm light through hanji paper doors; strings of small flattened dried persimmons (gotgam) tied in rows hang from a pole under the eaves; a big full moon, snowy pine trees. No people at all. The dried persimmons are dark brownish-orange, wrinkled and flat, hung vertically like beads on straw ropes; they do not glow and do not look like lanterns. No lanterns anywhere.",
-   "v": 2
+   "prompt": "The Tiger and the Dried Persimmon, scene 1: a small Korean mountain village of choga thatched houses with rounded straw roofs, mud walls and low stone fences on a snowy winter NIGHT: deep navy sky, a round pale silver full moon, stars, dark blue shadows on the snow, warm faint glow through hanji paper doors. Under the eaves, rows of peeled, flattened dark orange-brown dried persimmons (gotgam) threaded on vertical straw strings. Snow-covered Korean red pines with flat crowns on the hills. No people.",
+   "v": 2,
+   "gv": 5
   },
   {
    "id": "k_tiger2",
    "refs": [
     "k_tiger1_v2"
    ],
-   "prompt": "In the same snowy Korean village, a big Korean tiger with round friendly cartoon eyes (cute, not scary), orange with black stripes, crouches beside the low stone fence outside the glowing hanji paper door of a choga house, ears perked, listening. No people visible; only the tiger outside the closed door.",
-   "v": 2
+   "prompt": "The same snowy Korean village at NIGHT as the reference (deep navy sky, pale silver moon, dark shadows): a big Korean tiger with round friendly cartoon eyes, orange with black stripes, crouches beside the low stone fence outside the faintly glowing hanji paper door of a choga house, ears perked, listening. No people visible.",
+   "v": 2,
+   "gv": 5
   },
   {
    "id": "k_tiger3",
    "refs": [],
-   "prompt": "Inside a Korean ondol room on a winter night, a young mother, {wife}, in a pale yellow jeogori and indigo chima, sits on a honey-colored oiled-paper floor and gives a dried persimmon to her baby in a colorful jeogori, who stops crying and smiles. Soft moonlight glows through a hinged hanji paper lattice door; on the paper door is the dark silhouette of a tiger's head with round ears. There is NO lamp, no candle, no glass object anywhere.",
+   "prompt": "Inside a dim Korean ondol room at NIGHT, lit only by pale moonlight through a hinged hanji paper lattice door: a young mother, {wife}, in a pale yellow jeogori and indigo chima, sits on the oiled-paper floor in white beoseon socks and gives a peeled dried persimmon to her baby in a colorful saekdong jeogori, who stops crying and smiles. On the paper door only a faint, soft shadow of two round tiger ears peeks in at the bottom corner, subtle and mysterious. No lamp, no candle, no glass.",
    "v": 2,
-   "gv": 2
+   "gv": 5
   },
   {
    "id": "k_tiger4",
    "refs": [
     "k_tiger2_v2"
    ],
-   "prompt": "The same cute Korean tiger runs in panic through the snowy night toward the mountains, eyes wide and funny, while a startled Joseon cow thief in shabby gray-white jeogori and baji with a cloth headband clings to its back. Snow flying, moonlight, pine trees. Funny, not scary. They are in a snowy pine forest on the mountain, away from the village; no houses. The animal is clearly a TIGER: orange fur with black stripes, long striped tail, round tiger ears, no horns; it is not a cow or ox.",
-   "v": 2
+   "prompt": "The same cute Korean tiger runs in panic through a snowy forest of Korean red pines at NIGHT (deep navy sky, pale silver moon, dark shadows), eyes wide and funny, while a startled Joseon cow thief in shabby gray-white jeogori and baji with a cloth headband clings to its back. Snow flying. Funny, not scary. The animal is clearly a TIGER: orange fur, black stripes, long striped tail.",
+   "v": 2,
+   "gv": 5
   },
   {
    "id": "k_weaver1",
    "refs": [],
-   "prompt": "Gyeonu and Jiknyeo, scene 1: by a river in green Korean countryside, a young herdsman, {bachelor}, in a light-blue jeogori leads a brown Korean ox (hanu) by a rope; above him on soft clouds the heavenly weaver princess Jiknyeo, {maiden}, in a pink jeogori with gold-patterned trim and a long lavender chima, smiles down at him.",
-   "v": 2
+   "prompt": "The Herdsman and the Weaver, scene 1: by a river in green Korean countryside, the young herdsman Gyeonu, {bachelor}, in a light-blue jeogori, leads a brown Korean hanwoo ox by a rope; above him on soft clouds the heavenly weaver princess Jiknyeo, {maiden}, in a pink jeogori with gold trim and a long lavender chima, smiles down at him. Daytime.",
+   "v": 2,
+   "gv": 5
   },
   {
    "id": "k_weaver2",
    "refs": [
     "k_weaver1_v2"
    ],
-   "prompt": "Same princess as the reference: Jiknyeo sits at a traditional Korean wooden floor loom (beteul) on the clouds of the sky kingdom, weaving shimmering silk; long braid with red daenggi, pink jeogori and lavender chima. Stars twinkle.",
-   "v": 2
+   "prompt": "The same two characters as the reference, now married: Gyeonu is {husband} in a light-blue jeogori; Jiknyeo is {bride} in a pink jeogori and lavender chima. On the soft clouds of the sky kingdom they laugh together over a picnic of rice cakes, forgetting their work: behind them a large traditional Korean wooden floor loom (beteul, a long sloping wooden frame with a low seat and a half-woven cloth) stands idle with a tiny spider web, and the brown ox wanders off eating flowers. Daytime, soft light.",
+   "v": 2,
+   "gv": 5
   },
   {
    "id": "k_weaver3",
    "refs": [
     "k_weaver1_v2"
    ],
-   "prompt": "Same two characters as the reference stand on opposite banks of a wide sparkling Milky Way river of stars in a deep blue night sky, reaching toward each other sadly; the herdsman with his brown ox on one side, the princess on the other; tears like small raindrops."
+   "prompt": "The same married couple as the reference: Gyeonu, {husband}, light-blue jeogori, with his brown ox on one bank; Jiknyeo, {bride}, pink jeogori, lavender chima, far away on the opposite bank. Between them flows a very WIDE river made of countless tiny stars across a deep navy night sky. They are far apart, reaching out sadly, hands nowhere near each other; tears like small raindrops. No spiral galaxies, no planets.",
+   "gv": 5
   },
   {
    "id": "k_weaver4",
    "refs": [
     "k_weaver1_v2"
    ],
-   "prompt": "Low-angle view: a long arch made entirely of dozens of flying black-and-white magpies with outstretched overlapping wings, glowing against the starry Milky Way. The two lovers from the reference stand on the birds' backs at the top of the arch, reaching for each other's hands. The herdsman, {bachelor}, light-blue jeogori; the weaver princess, {maiden}, pink jeogori, lavender chima. Only sky and birds: no ground, no trees, no houses, no river bank, no wooden bridge.",
-   "v": 3
+   "prompt": "Low-angle view at night: a neat arched bridge made of many flying birds side by side, both black-and-white MAGPIES and all-black CROWS mixed together, every bird clearly shaped with its own two wings, against a soft band of countless tiny stars (the Milky Way) in a deep navy sky. On top of the bird bridge the married couple from the reference meet and hold hands: Gyeonu, {husband}, light-blue jeogori; Jiknyeo, {bride}, pink jeogori, lavender chima. No spiral galaxies, no planets, no ground, no wooden bridge.",
+   "v": 3,
+   "gv": 5
   }
  ],
  "engine": "gemini"
