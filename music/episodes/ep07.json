@@ -14,7 +14,7 @@
    "bpm": 84,
    "keyscale": "D major",
    "instrumental": true,
-   "clip": "4349485"
+   "clip": "px225363"
   },
   {
    "slug": "ep07_02_warm_wooden_table",
@@ -174,7 +174,7 @@
    "bpm": 64,
    "keyscale": "Db major",
    "instrumental": true,
-   "clip": "4349485"
+   "clip": "px225363"
   },
   {
    "slug": "ep07_18_barista_s_playlist",
@@ -334,7 +334,7 @@
    "bpm": 86,
    "keyscale": "Bb major",
    "instrumental": true,
-   "clip": "4349485"
+   "clip": "px225363"
   },
   {
    "slug": "ep07_34_gentle_start",
@@ -494,7 +494,7 @@
    "bpm": 90,
    "keyscale": "C major",
    "instrumental": true,
-   "clip": "4349485"
+   "clip": "px225363"
   },
   {
    "slug": "ep07_50_milk_foam_heart_ii",
@@ -669,5 +669,6 @@
   "CoffeeShopJazz"
  ],
  "length": "3h",
- "check_note": "🤖 자동으로 만든 회차예요 (3시간). 위 장면 사진을 보고 어색한 장면이 있으면 ❌를 눌러 주세요."
+ "check_note": "🤖 자동으로 만든 회차예요 (3시간). 위 장면 사진을 보고 어색한 장면이 있으면 ❌를 눌러 주세요.",
+ "thumb_clip": "px225363"
 }
