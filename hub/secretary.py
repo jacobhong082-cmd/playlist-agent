@@ -247,9 +247,23 @@ def esc(s) -> str:
 
 
 # ---------------------------------------------------------------- 보고 · 실패
+def alert_on(name: str) -> bool:
+    """agents.json hub_alerts 에서 끈 알림 종류면 False (적혀 있지 않으면 켜진 것).
+    result = 버튼 누른 뒤 결과 안내·확인 부탁, failures = ❗실패 알림 (주식 저장소는 따로라 영향 없음)."""
+    try:
+        from pathlib import Path
+        cfg = json.loads((Path(__file__).parent / "agents.json").read_text()).get("hub_alerts", {})
+        return bool(cfg.get(name, True))
+    except Exception:
+        return True
+
+
 def notify(agent: str, title: str, body: str = "", level: str = "normal",
-           photo: str | None = None, link: str | None = None) -> dict | None:
-    """진행 보고. level: urgent(소리) / normal(무음) / log(기록만)."""
+           photo: str | None = None, link: str | None = None, kind: str | None = None) -> dict | None:
+    """진행 보고. level: urgent(소리) / normal(무음) / log(기록만). kind 를 주면 그 종류가 꺼져 있을 때 안 보냄."""
+    if kind and not alert_on(kind):
+        print(f"(알림 꺼짐 [{kind}]: {title})")
+        return None
     text = f"{_tag(agent)}\n<b>{esc(title)}</b>"
     if body:
         text += f"\n{esc(body)}"
@@ -264,6 +278,9 @@ def notify(agent: str, title: str, body: str = "", level: str = "normal",
 def fail(agent: str, job: str, reason: str, retry: tuple[str, str] | None = None,
          link: str | None = None, auto_retry_note: str | None = None) -> dict | None:
     """실패 알림 (소리 남). retry=(저장소 이름, 워크플로 파일) 을 주면 '🔁 지금 다시' 버튼이 붙습니다."""
+    if not alert_on("failures"):
+        print(f"(실패 알림 꺼짐: {job} · {reason[:200]})")
+        return None
     text = f"{_tag(agent)} · ❗ <b>실패</b>\n<b>{esc(job)}</b> 작업이 멈췄어요\n원인: {esc(reason)[:400]}"
     if auto_retry_note:
         text += f"\n→ {esc(auto_retry_note)}"

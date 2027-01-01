@@ -7,10 +7,10 @@ import secretary as s  # noqa: E402
 
 folder, choice = sys.argv[1], sys.argv[2]
 if choice == "drop":
-    s.notify("playlist", "이번 영상은 버렸어요", "다음 회차를 기다려 주세요.")
+    s.notify("playlist", "이번 영상은 버렸어요", "다음 회차를 기다려 주세요.", kind="result")
     sys.exit(0)
 if choice == "redo":
-    s.notify("playlist", "다시 만들기 접수", "Claude가 곡과 장면을 바꿔 새로 만들어 보낼게요.")
+    s.notify("playlist", "다시 만들기 접수", "Claude가 곡과 장면을 바꿔 새로 만들어 보낼게요.", kind="result")
     sys.exit(0)
 if not all(os.environ.get(k, "").strip() for k in ("GOOGLE_CLIENT_ID", "GOOGLE_CLIENT_SECRET", "GOOGLE_REFRESH_TOKEN")):
     s.notify("playlist", "승인 접수 · 유튜브 연결이 아직 필요해요",
@@ -35,7 +35,7 @@ _items = requests.get(youtube.YT + "/playlistItems", params={"part": "snippet", 
                       headers=_h, timeout=30).json().get("items", [])
 _same = [i["snippet"]["resourceId"]["videoId"] for i in _items if i["snippet"]["title"].strip() == meta["title"].strip()]
 if _same:
-    s.notify("playlist", "이미 올라간 영상이에요 · 다시 올리지 않았어요", f"https://youtu.be/{_same[0]}\n같은 제목 영상이 채널에 이미 있어서 중복 업로드를 막았어요.")
+    s.notify("playlist", "이미 올라간 영상이에요 · 다시 올리지 않았어요", f"https://youtu.be/{_same[0]}\n같은 제목 영상이 채널에 이미 있어서 중복 업로드를 막았어요.", kind="result")
     print("already uploaded", _same, "→ skip")
     sys.exit(0)
 assert meta.get("ai") is True and meta.get("made_for_kids") is False, "AI 표시/아동용 설정 확인 실패"
@@ -49,5 +49,5 @@ print("uploaded", vid)
 extra = ""
 if getattr(youtube.upload, "thumbnail_error", None):
     extra = "\n⚠️ 썸네일은 못 넣었어요: 채널 전화 인증(youtube.com/verify)을 한 번 해 주시면 다음부터 자동으로 들어가요."
-s.notify("playlist", "유튜브에 올렸어요 🎉", f"https://youtu.be/{vid}\n고정 댓글(곡 목록)과 하트는 유튜브 앱에서 직접 눌러 주세요." + extra)
+s.notify("playlist", "유튜브에 올렸어요 🎉", f"https://youtu.be/{vid}\n고정 댓글(곡 목록)과 하트는 유튜브 앱에서 직접 눌러 주세요." + extra, kind="result")
 print("uploaded", vid)

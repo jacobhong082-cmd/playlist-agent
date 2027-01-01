@@ -2,6 +2,8 @@
  "_설명": "📋 현황 버튼에 나오는 목록. 새 에이전트를 만들면 여기에 한 줄 추가하면 됩니다. paused=true 면 '잠시 멈춤'으로 표시.",
  "kdp_royalty_per_book": 3.15,
  "_kdp_설명": "책 한 권당 로열티(달러). $9.99 · 8.5x11 흑백 108쪽 이하 기준 추정치(60% − 인쇄비 약 $2.84). 가격이 바뀌면 고쳐 주세요.",
+ "hub_alerts": {"sunday_close": false, "remind_pending": false, "reminders": false, "result": false, "failures": true},
+ "_hub_alerts_설명": "🟢 비서실 방 알림 켜기/끄기 (Jacob 2027-01-01: 전부 필요 없음). sunday_close = 일요일 20:00 KDP 판매 질문 + 주간 성적표, remind_pending = 안 누른 승인 24시간 뒤 다시 알림, reminders = 예약 리마인더, result = 버튼 누른 뒤 결과 안내(올렸어요 🎉, 출간 기록 등)·LIVE 확인·자동 회차 건너뜀, failures = ❗실패 알림. true 로 바꾸면 다시 켜져요. 메뉴 버튼 답(현황 등)은 누를 때만 와서 그대로 둬요.",
  "always_listen": true,
  "_always_listen_설명": "true = 비서실이 항상 깨어 있어서 메뉴 버튼(현황 등)도 언제 눌러도 바로 반응. false = 승인 대기가 있을 때만.",
  "agents": [

@@ -217,17 +217,17 @@ def handle_choice(book_id: str, redo: int, choice: str):
         ask_approval(book_id, redo + 1)
     elif choice == "drop":
         mark(book_id, status="dropped")
-        s.notify(AGENT, "❌ 이 책은 건너뛸게요", book_id)
+        s.notify(AGENT, "❌ 이 책은 건너뛸게요", book_id, kind="result")
     elif choice == "posted":
         mark(book_id, status="posted", posted=time.strftime("%Y-%m-%d"))
-        s.notify(AGENT, "✅ 출간 기록했어요", "아마존에 보이기까지 보통 72시간이에요. 3일 뒤 일요일 점검 때 확인 알림을 드릴게요.")
+        s.notify(AGENT, "✅ 출간 기록했어요", "아마존에 보이기까지 보통 72시간이에요. 3일 뒤 일요일 점검 때 확인 알림을 드릴게요.", kind="result")
     elif choice == "draft":
         mark(book_id, status="draft_saved", draft_saved=time.strftime("%Y-%m-%d"))
         s.notify(AGENT, "📝 초안 저장으로 기록했어요", "이 책 '아직 안 올리셨나요?' 알림은 멈출게요. "
-                 "파일을 고쳐서 다시 보내 드릴 때 그때 Publish 하시면 돼요.")
+                 "파일을 고쳐서 다시 보내 드릴 때 그때 Publish 하시면 돼요.", kind="result")
     elif choice == "later":
         mark(book_id, status="delivered_waiting")
-        s.notify(AGENT, "⏰ 알겠어요", "다음 일요일에 다시 여쭤볼게요. 파일과 문구는 위 메시지에 그대로 있어요.")
+        s.notify(AGENT, "⏰ 알겠어요", "다음 일요일에 다시 여쭤볼게요. 파일과 문구는 위 메시지에 그대로 있어요.", kind="result")
 
 
 def weekly():
@@ -237,11 +237,11 @@ def weekly():
     for bid, rec in data.items():
         if rec.get("status") == "posted" and not rec.get("live_checked") and rec.get("posted", today) < today:
             s.notify(AGENT, "🔎 아마존 확인 부탁", f"'{spec_of(bid)['title']}' 이 KDP Bookshelf 에서 'LIVE' 인지 봐 주세요. "
-                     "'In review' 면 조금 더 기다리고, 'Action required' 면 메일 내용을 Claude에게 보내 주세요.")
+                     "'In review' 면 조금 더 기다리고, 'Action required' 면 메일 내용을 Claude에게 보내 주세요.", kind="result")
             mark(bid, live_checked=today)
     # 받아 두고 아직 안 올린 책이 있으면 새 책 대신 그 책을 다시 물어봄
     for bid, rec in data.items():
-        if rec.get("status") in WAITING and bid not in held():
+        if rec.get("status") in WAITING and bid not in held() and s.alert_on("remind_pending"):
             s.close_pending(prefix=f"kdp-{bid}-posted")  # 지난주 같은 질문 카드는 정리 (같은 책 카드가 쌓이지 않게)
             s.ask(AGENT, f"kdp-{bid}-posted-{today}", f"'{spec_of(bid)['title']}' 아직 안 올리셨나요?",
                   "지난번 보낸 파일·문구로 올리면 돼요. Publish 까지 눌렀으면 ✅, 초안 저장만 했으면 📝",

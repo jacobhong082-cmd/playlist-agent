@@ -497,7 +497,13 @@ def send_weekly_once(week: str, why: str) -> bool:
     return ok
 
 
+def hub_alert_on(name: str) -> bool:
+    return s.alert_on(name)
+
+
 def sunday_close(now: datetime | None = None) -> None:
+    if not hub_alert_on("sunday_close"):  # 비서실 방 알림 꺼짐
+        return
     now = now or datetime.now(KST)
     if now.weekday() != 6 or (now.hour, now.minute) < ASK_AT:
         return
@@ -550,6 +556,9 @@ def send_due_reminders() -> None:
                                         "message_id": (msg or {}).get("message_id", item.get("message_id"))})
                     sent += 1
                     continue
+                if not hub_alert_on("reminders"):  # 비서실 방 예약 알림 꺼짐 → 보내지 않고 지움
+                    sent += 1
+                    continue
                 s.notify(it.get("agent", "hub"), it["title"], it.get("body", ""), level="urgent")
                 sent += 1
                 continue
@@ -562,6 +571,8 @@ def send_due_reminders() -> None:
 
 
 def remind_pending() -> None:
+    if not hub_alert_on("remind_pending"):  # 비서실 방 알림 꺼짐
+        return
     for it in pending_items():
         if it.get("reminded") or time.time() - it.get("asked", 0) < 24 * 3600:
             continue
@@ -688,6 +699,8 @@ def keep_listening() -> None:
     """agents.json 의 always_listen 이 true 이면 항상, 아니면 하루 안에 보낸 승인 요청이 남아 있을 때, 이번 작업이 끝나자마자 다음 듣기 작업을 이어서 켬.
     GitHub 5분 예약이 거의 안 돌아서, 승인 대기가 있는 동안은 언제 눌러도 바로 반응하게 하려는 것.
     승인 대기가 없거나 하루가 지나면 멈춤 (그 뒤엔 리마인드 + 예약 확인)."""
+    if not hub_alert_on("reminders"):  # 비서실 방 알림 꺼짐
+        return
     always = json.loads((Path(__file__).parent / "agents.json").read_text()).get("always_listen", False)
     fresh = [it for it in pending_items() if time.time() - it.get("asked", 0) < 24 * 3600]
     if not fresh and not always:
