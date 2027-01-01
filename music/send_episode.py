@@ -23,6 +23,20 @@ tracks = "\n".join(f"{t['start'] // 60}:{t['start'] % 60:02d} {t['title']}" for 
 body = f"🖼 이 사진 = 유튜브 썸네일 · 위 영상 = 미리보기\n{meta['title']}\n\n{tracks}"
 if meta.get("check_note"):
     body = meta["check_note"] + "\n\n" + body
+# Gemini(Lyria) 잔액 추정 (Jacob 1/2: 쓰고 남은 금액 알려주기)
+try:
+    import subprocess
+    subprocess.run(["git", "fetch", "-q", "origin", "lyria-ledger"], check=True)
+    L = json.loads(subprocess.run(["git", "show", "origin/lyria-ledger:ledger.json"], capture_output=True, text=True, check=True).stdout)
+    mine = [e for e in L["entries"] if e.get("what", "").startswith(meta["id"] + " ")]
+    made = sum(e.get("songs", 0) for e in mine)
+    cost = sum(e["krw"] for e in mine)
+    line = f"💳 이번 작곡 {made}곡 약 {cost:,}원 · Gemini 남은 잔액 추정 약 {L['balance_krw']:,}원"
+    if L["balance_krw"] < 64 * L["krw_per_song"]:
+        line += f"\n⚠️ 3시간 편(약 {64 * L['krw_per_song']:,}원)에는 모자라요. 충전이 필요해요"
+    body += "\n\n" + line
+except Exception as e:
+    print("ledger skip", e)
 if meta.get("missing"):
     body += f"\n\n⚠️ 빠진 곡: {', '.join(meta['missing'])}"
 if rel:
