@@ -12,16 +12,43 @@
    "refs": [
     "k_snail1_v2"
    ],
-   "prompt": "The same young farmer from the reference, {bachelor}, a young MAN in a white jeogori and baji, no hat, kneels in surprise on a smooth yellow-brown oiled-paper ondol floor beside a small round soban table set with rice, soup and banchan side dishes. A small deungjan oil lamp on a wooden stand, hanji paper door with Korean lattice.",
-   "v": 5
+   "prompt": "Close-up from slightly above: the same young farmer from the reference, {bachelor}, a young MAN in white jeogori, no hat, kneels in surprise beside a small round soban table set with rice, soup and banchan. The table fills the frame so little floor shows; the visible floor is one seamless glossy honey-colored oiled-paper surface, no mats, no lines, no borders. Behind him one hinged hanji paper door with thin lattice and an iron ring handle. A small open oil dish lamp on a tall wooden stand.",
+   "v": 6
   },
   {
    "id": "k_weaver4",
    "refs": [
-    "k_weaver3",
     "k_weaver1_v2"
    ],
-   "prompt": "Same two characters as the reference meet in the middle of a bridge made ONLY of the backs and joined wings of many black-and-white magpies and crows, floating in the starry Milky Way; no wood, no planks, no railing. The herdsman, {bachelor}, has his long single braid with red daenggi (no short hair). The weaver princess, {maiden}, in a pink jeogori and lavender chima.",
+   "prompt": "Low-angle view: a long arch made entirely of dozens of flying black-and-white magpies with outstretched overlapping wings, glowing against the starry Milky Way. The two lovers from the reference stand on the birds' backs at the top of the arch, reaching for each other's hands. The herdsman, {bachelor}, light-blue jeogori; the weaver princess, {maiden}, pink jeogori, lavender chima. Only sky and birds: no ground, no trees, no houses, no river bank, no wooden bridge.",
+   "v": 3
+  },
+  {
+   "id": "k_tiger1",
+   "refs": [],
+   "prompt": "The Tiger and the Dried Persimmon, scene 1: a small Korean mountain village of choga thatched houses with rounded straw roofs, mud walls and low stone fences on a snowy winter night; warm light through hanji paper doors; strings of small flattened dried persimmons (gotgam) tied in rows hang from a pole under the eaves; a big full moon, snowy pine trees. No people at all. The dried persimmons are dark brownish-orange, wrinkled and flat, hung vertically like beads on straw ropes; they do not glow and do not look like lanterns. No lanterns anywhere.",
+   "v": 2
+  },
+  {
+   "id": "k_tiger2",
+   "refs": [
+    "k_tiger1_v2"
+   ],
+   "prompt": "In the same snowy Korean village, a big Korean tiger with round friendly cartoon eyes (cute, not scary), orange with black stripes, crouches beside the low stone fence outside the glowing hanji paper door of a choga house, ears perked, listening. No people visible; only the tiger outside the closed door.",
+   "v": 2
+  },
+  {
+   "id": "k_tiger3",
+   "refs": [],
+   "prompt": "Inside a cozy Korean ondol room with a hanji paper door with Korean wooden lattice, a young mother, {wife}, in a pale yellow jeogori and indigo chima, gives a dried persimmon to her baby in a small colorful jeogori, who stops crying and smiles. The floor is one seamless glossy honey-colored oiled-paper surface, no mats, no borders, no cushions; the mother sits directly on it. Her hair is pulled back into a low chignon at the nape of the neck (never on top of the head) with a long binyeo pin. A small open oil dish lamp on a tall wooden stand. Only the dark silhouette of tiger ears shows on the paper door; no tiger visible through it.",
+   "v": 2
+  },
+  {
+   "id": "k_tiger4",
+   "refs": [
+    "k_tiger2_v2"
+   ],
+   "prompt": "The same cute Korean tiger runs in panic through the snowy night toward the mountains, eyes wide and funny, while a startled Joseon cow thief in shabby gray-white jeogori and baji with a cloth headband clings to its back. Snow flying, moonlight, pine trees. Funny, not scary. They are in a snowy pine forest on the mountain, away from the village; no houses.",
    "v": 2
   },
   {
@@ -94,32 +121,6 @@
     "k_weaver1_v2"
    ],
    "prompt": "Same two characters as the reference stand on opposite banks of a wide sparkling Milky Way river of stars in a deep blue night sky, reaching toward each other sadly; the herdsman with his brown ox on one side, the princess on the other; tears like small raindrops."
-  },
-  {
-   "id": "k_tiger1",
-   "refs": [],
-   "prompt": "The Tiger and the Dried Persimmon, scene 1: a small Korean mountain village of choga thatched houses with rounded straw roofs, mud walls and low stone fences on a snowy winter night; warm light through hanji paper doors; strings of small flattened dried persimmons (gotgam) tied in rows hang from a pole under the eaves; a big full moon, snowy pine trees."
-  },
-  {
-   "id": "k_tiger2",
-   "refs": [
-    "k_tiger1"
-   ],
-   "prompt": "In the same snowy Korean village, a big Korean tiger with round friendly cartoon eyes (cute, not scary), orange with black stripes, crouches beside the low stone fence outside the glowing hanji paper door of a choga house, ears perked, listening."
-  },
-  {
-   "id": "k_tiger3",
-   "refs": [
-    "k_tiger1"
-   ],
-   "prompt": "Inside a cozy Korean ondol room with yellow-brown oiled paper floor (jangpan) and a hanji paper door with Korean wooden lattice, a young mother, {wife}, in a pale yellow jeogori and indigo chima, sits on the floor and gives a dried persimmon to her baby in a small colorful jeogori, who stops crying and smiles. A small deungjan oil lamp on a wooden stand. The shadow of tiger ears on the paper door."
-  },
-  {
-   "id": "k_tiger4",
-   "refs": [
-    "k_tiger2"
-   ],
-   "prompt": "The same cute Korean tiger runs in panic through the snowy night toward the mountains, eyes wide and funny, while a startled Joseon cow thief in shabby gray-white jeogori and baji with a cloth headband clings to its back. Snow flying, moonlight, pine trees. Funny, not scary."
   },
   {
    "id": "k_cow1",
