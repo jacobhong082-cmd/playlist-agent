@@ -1,0 +1,37 @@
+name: 🩷 YESSA Kaggle 무료 GPU 영상 시험
+on:
+  push:
+    branches: [claude/yessa-faces]
+    paths: ["yessa-kaggle/**"]
+  workflow_dispatch:
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    permissions: { contents: write }
+    env:
+      KAGGLE_API_TOKEN: ${{ secrets.KAGGLE_API_TOKEN }}
+      KID: jacobhong082/yessa-wan-test
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install -q "kaggle>=1.8"
+      - name: Kaggle에 작업 보내기
+        run: kaggle kernels push -p yessa-kaggle/wan
+      - name: 끝날 때까지 기다리기
+        run: |
+          for i in $(seq 1 320); do
+            s=$(kaggle kernels status $KID 2>&1 | tail -1); echo "$(date -u +%H:%M) $s"
+            echo "$s" | grep -qiE "complete|error|cancel" && break
+            sleep 60
+          done
+      - name: 결과 받기
+        if: always()
+        run: |
+          mkdir -p out && kaggle kernels output $KID -p out || true
+          ls -la out; tail -40 out/*.log 2>/dev/null || true
+      - name: 결과 저장 (yessa-scene-preview/kaggle)
+        if: always()
+        run: |
+          git fetch -q origin yessa-scene-preview && git checkout -q yessa-scene-preview
+          mkdir -p kaggle && cp out/*.mp4 out/*.log kaggle/ 2>/dev/null || true
+          git add kaggle && git -c user.name=yessa-agent -c user.email=yessa-agent@users.noreply.github.com commit -qm "Kaggle Wan 시험 결과" && git push -q origin yessa-scene-preview || echo "nothing to save"
