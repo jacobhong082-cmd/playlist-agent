@@ -258,8 +258,7 @@ def weekly():
         print("이번 주 공장에서 만들 책 없음 (다음 책은 Claude 스레드에서 준비 중)")
         return
     if not todo:
-        s.notify(AGENT, "📚 다음 책 재료가 떨어졌어요", "계획표의 책을 모두 만들었어요. Claude에게 '다음 KDP 책 만들어 줘'라고 해 주세요.",
-                 level="urgent")
+        print("만들 책이 계획표에 없음 (동화책 등은 Claude 스레드에서 직접 만듦) → 알림 없이 끝")
         return
     ask_approval(todo[0], 0)
 
