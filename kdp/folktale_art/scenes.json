@@ -40,8 +40,8 @@
    "refs": [
     "k_cow1"
    ],
-   "prompt": "The same young man as the reference, {bachelor}, pale green jeogori, now a hard worker, walks home at sunset carrying a Korean jige on his back: a wooden A-frame carrier made of two long straight poles joined by crossbars, with two short branch prongs sticking out behind, worn with straw shoulder straps; a tall stack of firewood is tied onto the prongs. In his hand he holds the jige's forked wooden prop stick (jigetdaegi). Not a backpack, no pitchfork. At the brushwood gate of the choga house his mother, {wife}, smiles; a field of white Korean radishes with green leaves nearby.",
-   "gv": 6,
+   "prompt": "The same young man as the reference, {bachelor}, pale green jeogori, now a hard worker, walks home at sunset, seen from the side so his back is clearly visible. On his back he wears a Korean jige: a simple wooden A-frame carrier pressed flat against his back, held by two straw straps over both shoulders. A big bundle of firewood is tied ON the frame, touching his back and rising above his head, so clearly he is carrying it. Both of his hands hold the shoulder straps in front of his chest. His hands hold nothing else: no stick, no tool, no rake. At the brushwood gate of the choga house his mother, {wife}, smiles; a field of white Korean radishes with green leaves nearby.",
+   "gv": 7,
    "grefs": [
     "g_k_cow1_v6"
    ]
