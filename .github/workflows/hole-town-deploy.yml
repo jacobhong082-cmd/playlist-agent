@@ -1,0 +1,47 @@
+name: hole-town-deploy
+# Deploys the Hole Town game + friend-battle server (Cloudflare Worker "hole-town").
+# Runs only when hole-town-game/ changes. Does not touch the Jarvis worker.
+on:
+  push:
+    branches: [claude/project-thread-cdie3o]
+    paths: ["hole-town-game/**", ".github/workflows/hole-town-deploy.yml"]
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency: hole-town-deploy
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - name: Deploy
+        uses: cloudflare/wrangler-action@v3
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          workingDirectory: hole-town-game
+          wranglerVersion: "4.169.1"
+          command: deploy
+      - name: Check the address works
+        env:
+          CF_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CF_ACCOUNT: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: |
+          sub=$(curl -s -H "Authorization: Bearer ${CF_TOKEN}" "https://api.cloudflare.com/client/v4/accounts/${CF_ACCOUNT}/workers/subdomain" | python3 -c 'import sys,json; print(json.load(sys.stdin)["result"]["subdomain"])')
+          url="https://hole-town.${sub}.workers.dev"
+          sleep 10
+          page=$(curl -s -o /dev/null -w "%{http_code}" "$url/")
+          cat > /tmp/ws.mjs <<'JS'
+          const u=process.argv[2].replace('https','wss')+'/ws/TEST';
+          const ws=new WebSocket(u);const t=setTimeout(()=>{console.log('ws timeout');process.exit(0)},10000);
+          ws.onmessage=e=>{console.log('ws ok',e.data.slice(0,60));clearTimeout(t);ws.close();process.exit(0)};
+          ws.onerror=e=>{console.log('ws error');process.exit(0)};
+          JS
+          wsr=$(node /tmp/ws.mjs "$url")
+          echo "url=$url page=$page $wsr" | tee hole-town-game/DEPLOYED.txt
+          git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add hole-town-game/DEPLOYED.txt
+          git commit -m "hole-town deploy result [skip ci]" || true
+          git push || true
