@@ -20,16 +20,16 @@ function daily(){const s=S(),t=today();if(!s.daily||s.daily.d!==t){
 
 function render(){const dl=daily();const el=$('daily');if(!el)return;
  el.innerHTML='<div class="dh">'+T("Today's missions","오늘의 미션")+'</div>'+dl.m.map(m=>{const p=POOL[m.i];const pct=Math.min(100,Math.round(m.got/p.n*100));
-  return '<div class="dm'+(m.done?' ok':'')+'"><span>'+(m.done?'✅ ':'')+T(p.e,p.ko)+'</span><b>'+(m.done?T('Done','완료'):Math.min(m.got,p.n)+'/'+p.n)+'</b><i style="width:'+pct+'%"></i><em>🪙'+p.r+'</em></div>'}).join('')+
+  return '<div class="dm'+(m.done?' ok':'')+'"><span>'+(m.done?X.EI('e_ok')+' ':'')+T(p.e,p.ko)+'</span><b>'+(m.done?T('Done','완료'):Math.min(m.got,p.n)+'/'+p.n)+'</b><i style="width:'+pct+'%"></i><em>'+X.EI('coin')+p.r+'</em></div>'}).join('')+
   '<div class="dc">'+T('Gift calendar','선물 달력')+' · '+T('day ','')+(S().cal?S().cal.n:0)+T('/7','/7일째')+'</div>'}
 
 // called from endRound
 window.EX={onEnd(r){const s=S(),dl=daily();const msgs=[];let coins=0;
  s.stats=s.stats||{};
  const add={cnt:r.cnt,wins:r.rank===1?1:0,kos:r.kos,items:r.items,stars:r.st,rounds:1,gems:r.gems};
- for(const m of dl.m){if(m.done)continue;const p=POOL[m.i];m.got+=add[p.k]||0;if(m.got>=p.n){m.done=true;coins+=p.r;msgs.push('🎯 '+T(p.e,p.ko)+' +'+p.r)}}
+ for(const m of dl.m){if(m.done)continue;const p=POOL[m.i];m.got+=add[p.k]||0;if(m.got>=p.n){m.done=true;coins+=p.r;msgs.push(X.EI('e_target')+' '+T(p.e,p.ko)+' +'+p.r)}}
  if(!dl.all&&dl.m.every(m=>m.done)){dl.all=true;coins+=100;msgs.push(T('All missions done! +100','오늘 미션 전부 완료! +100'))}
- let best='';if(r.score>(s.bestScore||0)){if(s.bestScore)best=T('🏅 New best score!','🏅 최고 기록 경신!');s.bestScore=r.score}
+ let best='';if(r.score>(s.bestScore||0)){if(s.bestScore)best=X.EI('e_best')+' '+T('New best score!','최고 기록 경신!');s.bestScore=r.score}
  let near='';if(r.rank>1&&r.gap>0)near=T('Only '+r.gap+' points from 1st!','1등까지 겨우 '+r.gap+'점!');
  s.coins+=coins;X.save();
  return {near,best,msgs,coins}},
@@ -38,13 +38,13 @@ window.EX={onEnd(r){const s=S(),dl=daily();const msgs=[];let coins=0;
 // 7-day gift calendar: opens on the first visit of a new day. Skipped days are fine.
 function calendar(){const s=S(),t=today();s.cal=s.cal||{n:0,last:''};if(s.cal.last===t||window.__bot)return;
  s.cal.n=s.cal.n%7+1;s.cal.last=t;X.save();const n=s.cal.n;
- $('gDays').innerHTML=GIFTS.map((g,i)=>'<div class="gd'+(i+1<n?' past':i+1===n?' now':'')+'"><small>'+T('Day ','')+(i+1)+T('','일')+'</small>'+(g==='char'?'<img src="img/ch_lion.png" alt="">':'🪙<b>'+g+'</b>')+'</div>').join('');
+ $('gDays').innerHTML=GIFTS.map((g,i)=>'<div class="gd'+(i+1<n?' past':i+1===n?' now':'')+'"><small>'+T('Day ','')+(i+1)+T('','일')+'</small>'+(g==='char'?'<img src="img/k_giraffe.png" alt="">':X.EI('coin')+'<b>'+g+'</b>')+'</div>').join('');
  $('gT').textContent=T('Day '+n+' gift','선물 '+n+'일째');
  $('gOk').onclick=()=>{X.A();const g=GIFTS[n-1];let txt;
   if(g==='char'){const locked=X.SKINS.map((k,i)=>({k,i})).filter(o=>!(s.owned||[0]).includes(o.i)).sort((a,b)=>a.k.c-b.k.c)[0];
-    if(locked){s.owned=[...(s.owned||[0]),locked.i];txt=T('New character: '+locked.k.n,'새 캐릭터: '+locked.k.kn)}else{s.coins+=500;txt='+500 🪙'}}
-  else{s.coins+=g;txt='+'+g+' 🪙'}
-  X.save();X.renderSkins();document.querySelectorAll('.cc').forEach(e=>e.textContent=s.coins);$('gOk').textContent=txt;setTimeout(()=>$('ovGift').classList.remove('on'),900);render()};
+    if(locked){s.owned=[...(s.owned||[0]),locked.i];txt=T('New character: '+locked.k.n,'새 캐릭터: '+locked.k.kn)}else{s.coins+=500;txt='+500 '+X.EI('coin')}}
+  else{s.coins+=g;txt='+'+g+' '+X.EI('coin')}
+  X.save();X.renderSkins();document.querySelectorAll('.cc').forEach(e=>e.textContent=s.coins);$('gOk').innerHTML=txt;setTimeout(()=>$('ovGift').classList.remove('on'),900);render()};
  $('gOk').textContent=T('Open gift','선물 받기');$('ovGift').classList.add('on')}
 
 function init(){render();calendar();$('gOk')&&0}

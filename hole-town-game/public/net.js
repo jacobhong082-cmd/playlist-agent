@@ -40,8 +40,8 @@ const isHost=()=>NET.me&&NET.me===NET.host;NET.isHost=isHost;
 function lobby(show){$('ovLobby').classList.toggle('on',show);if(show){$('ovStart').classList.remove('on');$('ovEnd').classList.remove('on')}else $('ovStart').classList.add('on')}
 function drawLobby(){
  $('lbCode').textContent=NET.code;$('lbLink').textContent=link();
- $('lbList').innerHTML=NET.roster.map(p=>'<div class="'+(p.id===NET.me?'me':'')+'"><img src="img/'+SKINS[p.skin||0].ch+'.png" alt="">'+esc(p.name)+(p.id===NET.host?' 👑':'')+(p.id===NET.me?T(' (you)',' (나)'):'')+'</div>').join('')+
-  Array.from({length:4-NET.roster.length},()=>'<div class="cpu">🤖 '+T('Computer','컴퓨터')+'</div>').join('');
+ $('lbList').innerHTML=NET.roster.map(p=>'<div class="'+(p.id===NET.me?'me':'')+'"><img src="img/'+SKINS[p.skin||0].ch+'.png" alt="">'+esc(p.name)+(p.id===NET.host?' '+X.EI('e_crown'):'')+(p.id===NET.me?T(' (you)',' (나)'):'')+'</div>').join('')+
+  Array.from({length:4-NET.roster.length},()=>'<div class="cpu">'+X.EI('e_cpu')+' '+T('Computer','컴퓨터')+'</div>').join('');
  const h=isHost();$('lbGo').style.display=h?'':'none';
  $('lbSt').textContent=h?(NET.roster.length>1?T('Everyone in? Tap Start!','다 모였으면 시작을 눌러요!'):T('Send the link to friends. You can also start now.','친구에게 링크를 보내요. 지금 시작해도 돼요.')):T('Waiting for the host to start…','방장이 시작하길 기다리는 중…');
 }
@@ -97,7 +97,7 @@ NET.stepRemote=function(sc,rv,dt){
    rv.cool=3000;if(rv.rank===1){const st=Math.round(rv.score*.2);sc.bonus=(sc.bonus||0)+st}h.area+=rv.area*.5;h.r=Math.sqrt(h.area);sc.coinsRound+=30;sc.kos=(sc.kos||0)+1;bigTxt('K.O.! +30');sc.cameras.main.shake(250,.012);sc.flame.emitParticleAt(rv.x,rv.y,20);gulp(200);
    if(rv.ai){send({t:'ko',id:rv.rid});rv.dead=3500}}
  else if(rv.r>h.r*1.15&&dd<rv.r-h.r*.3&&!(h.inv>0)&&!(sc.buff.shield>0)){
-   if(sc.myRank===1){sc.bonus=(sc.bonus||0)-Math.round((sc.eaten+(sc.bonus||0))*.2)}const give=h.area*.5;const r0=30+X.S.up.size*5;h.area=Math.max(r0*r0,h.area*.35);h.r=Math.sqrt(h.area);h.inv=2500;sc.dizzy=1200;
+   if(sc.myRank===1){sc.bonus=(sc.bonus||0)-Math.round((sc.eaten+(sc.bonus||0))*.2)}const give=h.area*.5;const r0=X.baseR();h.area=Math.max(r0*r0,h.area*.35);h.r=Math.sqrt(h.area);h.inv=2500;sc.dizzy=1200;
    send({t:'eaten',by:rv.rid,a:give});
    bigTxt(T('GULPED by '+rv.name+'!',rv.name+'에게 먹혔다!'));sc.cameras.main.shake(300,.015);sc.cameras.main.flash(200,255,60,60);[300,220,150].forEach((f,i)=>nt(f,i*.1,.2,'sawtooth',.12))}
 };
