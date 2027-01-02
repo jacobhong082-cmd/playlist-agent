@@ -1,41 +1,44 @@
-[{"stream_name":"stderr","time":27.958285375,"data":"ERROR: pip's dependency resolver does not currently take into account all the packages that are installed. This behaviour is the source of the following dependency conflicts.\n"}
-,{"stream_name":"stderr","time":27.958328391,"data":"litellm 1.109.1 requires huggingface-hub\u003c2.0,\u003e=0.34.0, but you have huggingface-hub 2.9.0 which is incompatible.\n"}
-,{"stream_name":"stderr","time":27.958333287,"data":"datasets 4.8.5 requires huggingface-hub\u003c2.0,\u003e=0.25.0, but you have huggingface-hub 2.9.0 which is incompatible.\n"}
-,{"stream_name":"stderr","time":27.95833615,"data":"moviepy 1.0.3 requires decorator\u003c5.0,\u003e=4.0.2, but you have decorator 5.3.1 which is incompatible.\n"}
-,{"stream_name":"stderr","time":27.958338904,"data":"gradio 6.30.0 requires pillow\u003c13.0,\u003e=8.0, but you have pillow 13.0.0 which is incompatible.\n"}
-,{"stream_name":"stderr","time":40.536192442,"data":"Disabling torchao because diffusers requires `torchao\u003e=0.15.0` but found version 0.10.0. Upgrade it with `pip install -U 'torchao\u003e=0.15.0'`.\n"}
-,{"stream_name":"stdout","time":52.221627759,"data":"[   51.2s] gpu Tesla T4 bf16 True\n"}
-,{"stream_name":"stderr","time":52.419611622,"data":"/usr/local/lib/python3.13/dist-packages/huggingface_hub/utils/_validators.py:205: UserWarning: The `local_dir_use_symlinks` argument is deprecated and ignored in `hf_hub_download`. Downloading to a local directory does not use symlinks anymore.\n"}
-,{"stream_name":"stderr","time":52.419661085,"data":"  warnings.warn(\n"}
-,{"stream_name":"stderr","time":52.477055642,"data":"Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.\n"}
-,{"stream_name":"stderr","time":70.620184413,"data":"The config attributes {'clip_output': False} were passed to AutoencoderKLWan, but are not expected and will be ignored. Please verify your config.json configuration file.\n"}
-,{"stream_name":"stderr","time":70.700472853,"data":"/usr/local/lib/python3.13/dist-packages/diffusers/utils/deprecation_utils.py:23: FutureWarning: `torch_dtype` is deprecated and will be removed in version 1.0.0. Please use `dtype` instead.\n"}
-,{"stream_name":"stderr","time":70.700495053,"data":"  deprecate(\"torch_dtype\", \"1.0.0\", _TORCH_DTYPE_DEPRECATION_MESSAGE)\n"}
-,{"stream_name":"stderr","time":211.019159053,"data":"\rFetching 18 files:   0%|          | 0/18 [00:00\u003c?, ?it/s]\rFetching 18 files:  17%|█▋        | 3/18 [00:00\u003c00:00, 25.00it/s]\rFetching 18 files:  44%|████▍     | 8/18 [00:00\u003c00:00, 19.90it/s]\rFetching 18 files:  50%|█████     | 9/18 [00:11\u003c00:00, 19.90it/s]\rFetching 18 files:  56%|█████▌    | 10/18 [00:39\u003c00:45,  5.69s/it]\rFetching 18 files:  67%|██████▋   | 12/18 [00:39\u003c00:24,  4.06s/it]\rFetching 18 files:  67%|██████▋   | 12/18 [00:51\u003c00:24,  4.06s/it]\rFetching 18 files:  72%|███████▏  | 13/18 [02:19\u003c01:42, 20.56s/it]\rFetching 18 files: 100%|██████████| 18/18 [02:19\u003c00:00,  7.78s/it]\n"}
-,{"stream_name":"stderr","time":215.059193949,"data":"\rLoading pipeline components...:   0%|          | 0/5 [00:00\u003c?, ?it/s]\rLoading pipeline components...:  20%|██        | 1/5 [00:02\u003c00:08,  2.02s/it]\rLoading pipeline components...:  40%|████      | 2/5 [00:03\u003c00:05,  1.87s/it]\n"}
-,{"stream_name":"stderr","time":215.173625908,"data":"\rLoading weights:   0%|          | 0/242 [00:00\u003c?, ?it/s]\u001b[A\n"}
-,{"stream_name":"stderr","time":215.277283898,"data":"\rLoading weights:   6%|▌         | 14/242 [00:00\u003c00:01, 122.62it/s]\u001b[A\n"}
-,{"stream_name":"stderr","time":215.378217266,"data":"\rLoading weights:  27%|██▋       | 65/242 [00:00\u003c00:00, 331.14it/s]\u001b[A\n"}
-,{"stream_name":"stderr","time":215.486318383,"data":"\rLoading weights:  52%|█████▏    | 125/242 [00:00\u003c00:00, 446.84it/s]\u001b[A\n"}
-,{"stream_name":"stderr","time":215.593594816,"data":"\rLoading weights:  71%|███████   | 171/242 [00:00\u003c00:00, 438.33it/s]\u001b[A\n"}
-,{"stream_name":"stderr","time":215.595549528,"data":"\rLoading weights:  96%|█████████▋| 233/242 [00:00\u003c00:00, 489.10it/s]\u001b[A\rLoading weights: 100%|██████████| 242/242 [00:00\u003c00:00, 451.38it/s]\n"}
-,{"stream_name":"stderr","time":215.720688998,"data":"\rLoading pipeline components...:  80%|████████  | 4/5 [00:04\u003c00:00,  1.05it/s]\n"}
-,{"stream_name":"stderr","time":228.113327571,"data":"\rLoading checkpoint shards:   0%|          | 0/5 [00:00\u003c?, ?it/s]\u001b[A\n"}
-,{"stream_name":"stderr","time":245.565292869,"data":"\rLoading checkpoint shards:  20%|██        | 1/5 [00:12\u003c00:49, 12.39s/it]\u001b[A\n"}
-,{"stream_name":"stderr","time":265.019694568,"data":"\rLoading checkpoint shards:  40%|████      | 2/5 [00:29\u003c00:46, 15.37s/it]\u001b[A\n"}
-,{"stream_name":"stderr","time":284.310200238,"data":"\rLoading checkpoint shards:  60%|██████    | 3/5 [00:49\u003c00:34, 17.23s/it]\u001b[A\n"}
-,{"stream_name":"stderr","time":285.725901657,"data":"\rLoading checkpoint shards:  80%|████████  | 4/5 [01:08\u003c00:18, 18.05s/it]\u001b[A\n"}
-,{"stream_name":"stderr","time":285.726066014,"data":"\rLoading checkpoint shards: 100%|██████████| 5/5 [01:10\u003c00:00, 12.05s/it]\u001b[A\rLoading checkpoint shards: 100%|██████████| 5/5 [01:10\u003c00:00, 14.00s/it]\n"}
-,{"stream_name":"stderr","time":285.73230096,"data":"\rLoading pipeline components...: 100%|██████████| 5/5 [01:14\u003c00:00, 22.34s/it]\rLoading pipeline components...: 100%|██████████| 5/5 [01:14\u003c00:00, 14.94s/it]\n"}
-,{"stream_name":"stdout","time":285.780290942,"data":"[  284.8s] loaded torch.bfloat16\n"}
-,{"stream_name":"stdout","time":365.124762315,"data":"[  364.1s] OOM at 73\n"}
-,{"stream_name":"stderr","time":365.124787838,"data":"\r  0%|          | 0/30 [00:00\u003c?, ?it/s]\r  0%|          | 0/30 [00:13\u003c?, ?it/s]\n"}
-,{"stream_name":"stdout","time":366.081571333,"data":"[  365.1s] OOM at 49\n"}
-,{"stream_name":"stdout","time":366.081685034,"data":"[  365.1s] end\n"}
-,{"stream_name":"stderr","time":374.117028888,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
-,{"stream_name":"stderr","time":374.117057962,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
-,{"stream_name":"stderr","time":374.335882381,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
-,{"stream_name":"stderr","time":374.335910819,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
-,{"stream_name":"stderr","time":375.155273201,"data":"[NbConvertApp] Converting notebook __script__.ipynb to html\n"}
-,{"stream_name":"stderr","time":376.081947765,"data":"[NbConvertApp] Writing 282678 bytes to __results__.html\n"}
+[{"stream_name":"stderr","time":31.263499859,"data":"ERROR: pip's dependency resolver does not currently take into account all the packages that are installed. This behaviour is the source of the following dependency conflicts.\n"}
+,{"stream_name":"stderr","time":31.263541603,"data":"litellm 1.109.1 requires huggingface-hub\u003c2.0,\u003e=0.34.0, but you have huggingface-hub 2.9.0 which is incompatible.\n"}
+,{"stream_name":"stderr","time":31.263547519,"data":"datasets 4.8.5 requires huggingface-hub\u003c2.0,\u003e=0.25.0, but you have huggingface-hub 2.9.0 which is incompatible.\n"}
+,{"stream_name":"stderr","time":31.263551484,"data":"moviepy 1.0.3 requires decorator\u003c5.0,\u003e=4.0.2, but you have decorator 5.3.1 which is incompatible.\n"}
+,{"stream_name":"stderr","time":31.26355565,"data":"gradio 6.30.0 requires pillow\u003c13.0,\u003e=8.0, but you have pillow 13.0.0 which is incompatible.\n"}
+,{"stream_name":"stderr","time":49.12594071,"data":"Disabling torchao because diffusers requires `torchao\u003e=0.15.0` but found version 0.10.0. Upgrade it with `pip install -U 'torchao\u003e=0.15.0'`.\n"}
+,{"stream_name":"stdout","time":63.086662318,"data":"[   61.8s] gpu Tesla T4 bf16 True\n"}
+,{"stream_name":"stderr","time":63.254677894,"data":"/usr/local/lib/python3.13/dist-packages/huggingface_hub/utils/_validators.py:205: UserWarning: The `local_dir_use_symlinks` argument is deprecated and ignored in `hf_hub_download`. Downloading to a local directory does not use symlinks anymore.\n"}
+,{"stream_name":"stderr","time":63.254705711,"data":"  warnings.warn(\n"}
+,{"stream_name":"stderr","time":63.298226813,"data":"Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.\n"}
+,{"stream_name":"stderr","time":82.334745476,"data":"The config attributes {'clip_output': False} were passed to AutoencoderKLWan, but are not expected and will be ignored. Please verify your config.json configuration file.\n"}
+,{"stream_name":"stderr","time":82.436194085,"data":"/usr/local/lib/python3.13/dist-packages/diffusers/utils/deprecation_utils.py:23: FutureWarning: `torch_dtype` is deprecated and will be removed in version 1.0.0. Please use `dtype` instead.\n"}
+,{"stream_name":"stderr","time":82.436224155,"data":"  deprecate(\"torch_dtype\", \"1.0.0\", _TORCH_DTYPE_DEPRECATION_MESSAGE)\n"}
+,{"stream_name":"stderr","time":223.617002933,"data":"\rFetching 18 files:   0%|          | 0/18 [00:00\u003c?, ?it/s]\rFetching 18 files:  22%|██▏       | 4/18 [00:00\u003c00:00, 35.14it/s]\rFetching 18 files:  44%|████▍     | 8/18 [00:00\u003c00:00, 19.00it/s]\rFetching 18 files:  50%|█████     | 9/18 [00:10\u003c00:00, 19.00it/s]\rFetching 18 files:  56%|█████▌    | 10/18 [01:24\u003c01:39, 12.49s/it]\rFetching 18 files:  67%|██████▋   | 12/18 [01:24\u003c00:52,  8.80s/it]\rFetching 18 files:  67%|██████▋   | 12/18 [01:40\u003c00:52,  8.80s/it]\rFetching 18 files:  72%|███████▏  | 13/18 [02:20\u003c01:25, 17.10s/it]\rFetching 18 files: 100%|██████████| 18/18 [02:20\u003c00:00,  7.83s/it]\n"}
+,{"stream_name":"stderr","time":226.084544527,"data":"\rLoading pipeline components...:   0%|          | 0/5 [00:00\u003c?, ?it/s]\rLoading pipeline components...:  20%|██        | 1/5 [00:02\u003c00:08,  2.21s/it]\n"}
+,{"stream_name":"stderr","time":226.192368985,"data":"\rLoading weights:   0%|          | 0/242 [00:00\u003c?, ?it/s]\u001b[A\n"}
+,{"stream_name":"stderr","time":226.29721487,"data":"\rLoading weights:  10%|▉         | 24/242 [00:00\u003c00:00, 223.09it/s]\u001b[A\n"}
+,{"stream_name":"stderr","time":226.398223514,"data":"\rLoading weights:  27%|██▋       | 65/242 [00:00\u003c00:00, 320.78it/s]\u001b[A\n"}
+,{"stream_name":"stderr","time":226.508249677,"data":"\rLoading weights:  45%|████▌     | 109/242 [00:00\u003c00:00, 371.87it/s]\u001b[A\n"}
+,{"stream_name":"stderr","time":226.615864651,"data":"\rLoading weights:  61%|██████    | 147/242 [00:00\u003c00:00, 361.22it/s]\u001b[A\n"}
+,{"stream_name":"stderr","time":226.636705354,"data":"\rLoading weights:  89%|████████▉ | 215/242 [00:00\u003c00:00, 459.49it/s]\u001b[A\rLoading weights: 100%|██████████| 242/242 [00:00\u003c00:00, 438.49it/s]\n"}
+,{"stream_name":"stderr","time":228.902613945,"data":"\rLoading pipeline components...:  40%|████      | 2/5 [00:03\u003c00:04,  1.39s/it]\rLoading pipeline components...:  60%|██████    | 3/5 [00:05\u003c00:03,  1.68s/it]\n"}
+,{"stream_name":"stderr","time":243.204459151,"data":"\rLoading checkpoint shards:   0%|          | 0/5 [00:00\u003c?, ?it/s]\u001b[A\n"}
+,{"stream_name":"stderr","time":258.77311405,"data":"\rLoading checkpoint shards:  20%|██        | 1/5 [00:14\u003c00:57, 14.30s/it]\u001b[A\n"}
+,{"stream_name":"stderr","time":278.440316578,"data":"\rLoading checkpoint shards:  40%|████      | 2/5 [00:29\u003c00:45, 15.05s/it]\u001b[A\n"}
+,{"stream_name":"stderr","time":297.732046619,"data":"\rLoading checkpoint shards:  60%|██████    | 3/5 [00:49\u003c00:34, 17.16s/it]\u001b[A\n"}
+,{"stream_name":"stderr","time":299.146881627,"data":"\rLoading checkpoint shards:  80%|████████  | 4/5 [01:08\u003c00:17, 18.00s/it]\u001b[A\n"}
+,{"stream_name":"stderr","time":299.14748832,"data":"\rLoading checkpoint shards: 100%|██████████| 5/5 [01:10\u003c00:00, 12.02s/it]\u001b[A\rLoading checkpoint shards: 100%|██████████| 5/5 [01:10\u003c00:00, 14.05s/it]\n"}
+,{"stream_name":"stderr","time":299.152570562,"data":"\rLoading pipeline components...: 100%|██████████| 5/5 [01:15\u003c00:00, 20.68s/it]\rLoading pipeline components...: 100%|██████████| 5/5 [01:15\u003c00:00, 15.11s/it]\n"}
+,{"stream_name":"stdout","time":299.200886548,"data":"[  297.9s] loaded torch.bfloat16\n"}
+,{"stream_name":"stdout","time":299.200908578,"data":"[  297.9s] vae tiling on\n"}
+,{"stream_name":"stderr","time":381.345211893,"data":"\r  0%|          | 0/25 [00:00\u003c?, ?it/s]\r  0%|          | 0/25 [00:13\u003c?, ?it/s]\n"}
+,{"stream_name":"stdout","time":381.360025156,"data":"[  380.1s] OOM at 49 480x832  ['    out = torch.nn.functional.scaled_dot_product_attention(', '        query=query,', '    ...\u003c6 lines\u003e...', '        enable_gqa=enable_gqa,', '    )']\n"}
+,{"stream_name":"stdout","time":382.234721528,"data":"[  381.0s] OOM at 49 384x672  ['        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^', '        non_blocking,', '        ^^^^^^^^^^^^^', '    )', '    ^']\n"}
+,{"stream_name":"stderr","time":1370.843244592,"data":"\r  0%|          | 0/25 [00:00\u003c?, ?it/s]\r  4%|▍         | 1/25 [00:37\u003c15:07, 37.80s/it]\r  8%|▊         | 2/25 [01:16\u003c14:47, 38.57s/it]\r 12%|█▏        | 3/25 [01:55\u003c14:10, 38.64s/it]\r 16%|█▌        | 4/25 [02:34\u003c13:31, 38.65s/it]\r 20%|██        | 5/25 [03:12\u003c12:52, 38.62s/it]\r 24%|██▍       | 6/25 [03:51\u003c12:15, 38.70s/it]\r 28%|██▊       | 7/25 [04:30\u003c11:36, 38.71s/it]\r 32%|███▏      | 8/25 [05:09\u003c10:58, 38.74s/it]\r 36%|███▌      | 9/25 [05:47\u003c10:18, 38.68s/it]\r 40%|████      | 10/25 [06:26\u003c09:40, 38.70s/it]\r 44%|████▍     | 11/25 [07:05\u003c09:01, 38.68s/it]\r 48%|████▊     | 12/25 [07:43\u003c08:22, 38.67s/it]\r 52%|█████▏    | 13/25 [08:22\u003c07:43, 38.63s/it]\r 56%|█████▌    | 14/25 [09:00\u003c07:04, 38.62s/it]\r 60%|██████    | 15/25 [09:39\u003c06:26, 38.60s/it]\r 64%|██████▍   | 16/25 [10:18\u003c05:47, 38.61s/it]\r 68%|██████▊   | 17/25 [10:56\u003c05:08, 38.61s/it]\r 72%|███████▏  | 18/25 [11:35\u003c04:29, 38.54s/it]\r 76%|███████▌  | 19/25 [12:14\u003c03:51, 38.64s/it]\r 80%|████████  | 20/25 [12:52\u003c03:12, 38.53s/it]\r 84%|████████▍ | 21/25 [13:31\u003c02:34, 38.60s/it]\r 88%|████████▊ | 22/25 [14:09\u003c01:55, 38.51s/it]\r 92%|█████████▏| 23/25 [14:48\u003c01:17, 38.61s/it]\r 96%|█████████▌| 24/25 [15:26\u003c00:38, 38.56s/it]\r100%|██████████| 25/25 [16:05\u003c00:00, 38.54s/it]\r100%|██████████| 25/25 [16:05\u003c00:00, 38.60s/it]\n"}
+,{"stream_name":"stdout","time":1569.131619994,"data":"[ 1567.8s] done 49 frames 384x672 25 steps seq\n"}
+,{"stream_name":"stdout","time":1569.131673343,"data":"[ 1567.8s] end\n"}
+,{"stream_name":"stderr","time":1582.675442135,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":1582.675491457,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":1583.018116619,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":1583.018146672,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":1585.22053835,"data":"[NbConvertApp] Converting notebook __script__.ipynb to html\n"}
+,{"stream_name":"stderr","time":1586.349530284,"data":"[NbConvertApp] Writing 286354 bytes to __results__.html\n"}
 ]
