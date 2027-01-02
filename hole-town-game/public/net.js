@@ -30,7 +30,7 @@ function on(m){
  if(m.t==='start'){begin(m);return}
  const sc=X.G;if(!sc||!NET.playing)return;
  if(m.t==='st')remote(sc,m);
- else if(m.t==='ko'&&isHost()){const rv=sc.rivals.find(r=>r.aid===m.id);if(rv&&!rv.dead)rv.dead=3500}
+ else if(m.t==='ko'&&isHost()){const rv=sc.rivals.find(r=>r.aid===m.id);if(rv&&!rv.dead){if(rv.rank===1)rv.score*=.8;rv.dead=3500}}
  else if(m.t==='eaten'&&isHost()){const rv=sc.rivals.find(r=>r.aid===m.by);if(rv){rv.area+=m.a;rv.r=Math.sqrt(rv.area)}}
  else if(m.t==='freeze'){sc.netFrozen=6000;if(isHost())sc.buff.freeze=6000;bigTxt(T('FROZEN by '+m.n+'!',m.n+'의 얼음!'));sc.cameras.main.flash(200,160,220,255)}
 }
@@ -94,10 +94,10 @@ NET.stepRemote=function(sc,rv,dt){
  if(rv.dead||!sc.running)return;
  const dd=Math.hypot(h.x-rv.x,h.y-rv.y);
  if(!(rv.inv>0)&&!(rv.cool>0)&&h.r>rv.r*1.15&&dd<h.r-rv.r*.3){
-   rv.cool=3000;h.area+=rv.area*.5;h.r=Math.sqrt(h.area);sc.coinsRound+=30;sc.kos=(sc.kos||0)+1;bigTxt('K.O.! +30');sc.cameras.main.shake(250,.012);sc.flame.emitParticleAt(rv.x,rv.y,20);gulp(200);
+   rv.cool=3000;if(rv.rank===1){const st=Math.round(rv.score*.2);sc.bonus=(sc.bonus||0)+st}h.area+=rv.area*.5;h.r=Math.sqrt(h.area);sc.coinsRound+=30;sc.kos=(sc.kos||0)+1;bigTxt('K.O.! +30');sc.cameras.main.shake(250,.012);sc.flame.emitParticleAt(rv.x,rv.y,20);gulp(200);
    if(rv.ai){send({t:'ko',id:rv.rid});rv.dead=3500}}
  else if(rv.r>h.r*1.15&&dd<rv.r-h.r*.3&&!(h.inv>0)&&!(sc.buff.shield>0)){
-   const give=h.area*.5;const r0=30+X.S.up.size*5;h.area=Math.max(r0*r0,h.area*.35);h.r=Math.sqrt(h.area);h.inv=2500;sc.dizzy=1200;
+   if(sc.myRank===1){sc.bonus=(sc.bonus||0)-Math.round((sc.eaten+(sc.bonus||0))*.2)}const give=h.area*.5;const r0=30+X.S.up.size*5;h.area=Math.max(r0*r0,h.area*.35);h.r=Math.sqrt(h.area);h.inv=2500;sc.dizzy=1200;
    send({t:'eaten',by:rv.rid,a:give});
    bigTxt(T('GULPED by '+rv.name+'!',rv.name+'에게 먹혔다!'));sc.cameras.main.shake(300,.015);sc.cameras.main.flash(200,255,60,60);[300,220,150].forEach((f,i)=>nt(f,i*.1,.2,'sawtooth',.12))}
 };
@@ -105,9 +105,9 @@ NET.stepRemote=function(sc,rv,dt){
 NET.tick=function(sc,time,dt){
  sc.netFrozen=Math.max(0,(sc.netFrozen||0)-dt);
  if(time-NET.lastSend<100)return;NET.lastSend=time;const h=sc.hole;
- const m={t:'st',x:Math.round(h.x),y:Math.round(h.y),r:Math.round(h.r*10)/10,sc:sc.eaten,inv:h.inv>0?1:0};
+ const m={t:'st',x:Math.round(h.x),y:Math.round(h.y),r:Math.round(h.r*10)/10,sc:Math.round(sc.eaten+(sc.bonus||0)),inv:h.inv>0?1:0};
  if(NET.out.length){m.e=NET.out;NET.out=[];if(NET.who){m.w=NET.who;NET.who=null}}
- if(isHost())m.ai=sc.rivals.filter(r=>r.aid).map(r=>({id:r.aid,n:r.name,k:r.skin,x:Math.round(r.x),y:Math.round(r.y),r:Math.round(r.r*10)/10,sc:r.score,d:r.dead>0?1:0}));
+ if(isHost())m.ai=sc.rivals.filter(r=>r.aid).map(r=>({id:r.aid,n:r.name,k:r.skin,x:Math.round(r.x),y:Math.round(r.y),r:Math.round(r.r*10)/10,sc:Math.round(r.score),d:r.dead>0?1:0}));
  send(m);
 };
 // end screen: same friends again
