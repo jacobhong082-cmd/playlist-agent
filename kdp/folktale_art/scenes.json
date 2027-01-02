@@ -1,19 +1,19 @@
 {
- "style": "Children's picture book illustration, soft watercolor and gouache, warm pastel palette, gentle golden light, cute rounded characters. Strictly authentic late-Joseon KOREAN setting, historically accurate: Korean hanbok only (short jeogori jacket tied with a goreum ribbon bow, women wear a long full chima skirt, men wear baji trousers with ankle ties), straw sandals (jipsin). Korean architecture only: choga thatched houses with rounded straw roofs, mud-and-stone walls and low stone fences, or giwa hanok with gently curved tiled roofs, wooden maru porch, hanji paper doors with Korean wooden lattice, onggi earthenware jars, small round soban tables. Absolutely NO Chinese or Japanese elements: no kimono, no obi belt, no robes crossed with a wide sash, no hair buns on top of the head, no paper lanterns, no shoji/tatami/zabuton cushions, no geta, no conical rice hats, no ninja, no pagodas, no red Chinese pillars. No text, no letters, no watermark. Men look clearly male (young men with a masculine jaw and broad shoulders). Footwear: woven straw jipsin that cover the foot, never thong sandals. Floors: yellow oiled-paper jangpan or wooden maru, never mats with cloth borders (no tatami). Coins: small round brass yeopjeon with a square hole in the middle. Korean kitchen (bueok): clay agungi fire-hole stove under a black iron gamasot set into a clay counter, wooden shelves with onggi jars, gourd dippers (bagaji) and woven baskets; NO Western frying pans, saucepans or stovepipe chimneys. Ondol room floor: smooth glossy yellow-brown oiled paper (jangpan) with no borders or seams, never tatami-like mats. Nobody wears any hat indoors. Unmarried people have NO bun or half-up knot at all: all their hair is gathered into one braid at the nape. An unmarried young man's braid is tied with a plain BLACK cloth daenggi ribbon (never red, never decorated); only girls and young unmarried women wear a red daenggi. Married men wear a small sangtu topknot with a black manggeon headband; married women wear a low jjok chignon at the nape with a binyeo hairpin. Men never have a hairpin or stick in their hair. Doors are Korean hanji paper doors with thin wooden lattice and simple iron ring handles, never Japanese sliding fusuma panels with round finger pulls. Lamps are a small open oil dish (deungjan) on a tall wooden stand, never glass-chimney lamps. All young men are clean-shaven with smooth faces: no beard, no mustache, no goatee, no stubble. They look like slim young Korean men around 20 years old. Nobody wears shoes indoors: inside rooms people are barefoot or in white beoseon socks, and straw shoes are left on the stone step below the maru. Trees are Korean red pines (sonamu) with twisted reddish trunks and flat, umbrella-like crowns, zelkova or persimmon trees; never Christmas-tree-shaped firs. Night scenes look clearly like night: deep navy sky, a pale silver moon, soft moonlight and dark shadows; the moon never looks like a bright sun. The night sky never shows spiral galaxies, nebulae or planets; the Milky Way is a soft band of countless tiny stars. Dried persimmons (gotgam) are PEELED, flattened, dark orange-brown, threaded in vertical rows on straw strings. Korean kitchen stoves hold only round black iron gamasot cauldrons with wooden lids set into the clay hearth, with open fire-holes in front; never flat black plates, griddles, burners or cooktops.",
+ "style": "Children's picture book illustration, soft watercolor and gouache, warm pastel palette, gentle golden light, cute rounded characters. Strictly authentic late-Joseon KOREAN setting, historically accurate: Korean hanbok only (short jeogori jacket tied with a goreum ribbon bow, women wear a long full chima skirt, men wear baji trousers with ankle ties), straw sandals (jipsin). Korean architecture only: choga thatched houses with rounded straw roofs, mud-and-stone walls and low stone fences, or giwa hanok with gently curved tiled roofs, wooden maru porch, hanji paper doors with Korean wooden lattice, onggi earthenware jars, small round soban tables. Absolutely NO Chinese or Japanese elements: no kimono, no obi belt, no robes crossed with a wide sash, no hair buns on top of the head, no paper lanterns, no shoji/tatami/zabuton cushions, no geta, no conical rice hats, no ninja, no pagodas, no red Chinese pillars. No text, no letters, no watermark, no artist signature or initials anywhere. Men look clearly male (young men with a masculine jaw and broad shoulders). Footwear: woven straw jipsin that cover the foot, never thong sandals. Floors: yellow oiled-paper jangpan or wooden maru, never mats with cloth borders (no tatami). Coins: small round brass yeopjeon with a square hole in the middle. Korean kitchen (bueok): clay agungi fire-hole stove under a black iron gamasot set into a clay counter, wooden shelves with onggi jars, gourd dippers (bagaji) and woven baskets; NO Western frying pans, saucepans or stovepipe chimneys. Ondol room floor: smooth glossy yellow-brown oiled paper (jangpan) with no borders or seams, never tatami-like mats. Nobody wears any hat indoors. Unmarried people have NO bun or half-up knot at all: all their hair is gathered into one braid at the nape. An unmarried young man's braid is tied with a plain BLACK cloth daenggi ribbon (never red, never decorated); only girls and young unmarried women wear a red daenggi. Married men wear a small sangtu topknot with a black manggeon headband; married women wear a low jjok chignon at the nape. Doors are Korean hanji paper doors with thin wooden lattice and simple iron ring handles, never Japanese sliding fusuma panels with round finger pulls. Lamps are a small open oil dish (deungjan) on a tall wooden stand, never glass-chimney lamps. All young men are clean-shaven with smooth faces: no beard, no mustache, no goatee, no stubble. They look like slim young Korean men around 20 years old. Nobody wears shoes indoors: inside rooms people are barefoot or in white beoseon socks, and straw shoes are left on the stone step below the maru. Trees are Korean red pines (sonamu) with twisted reddish trunks and flat, umbrella-like crowns, zelkova or persimmon trees; never Christmas-tree-shaped firs. Night scenes look clearly like night: deep navy sky, a pale silver moon, soft moonlight and dark shadows; the moon never looks like a bright sun. The night sky never shows spiral galaxies, nebulae or planets; the Milky Way is a soft band of countless tiny stars. Dried persimmons (gotgam) are PEELED, flattened, dark orange-brown, threaded in vertical rows on straw strings. Korean kitchen stoves hold only round black iron gamasot cauldrons with wooden lids set into the clay hearth, with open fire-holes in front; never flat black plates, griddles, burners or cooktops.",
  "hair": {
-  "bachelor": "an unmarried young man (chonggak), clean-shaven: his long black hair in ONE long braid hanging down his back tied with a small plain BLACK cloth daenggi ribbon (not red), NO topknot, NO bun, NO hairpin",
+  "bachelor": "an unmarried young man (chonggak), clean-shaven: his long black hair in ONE long braid hanging down his back, tied at the end with a small plain BLACK cloth daenggi ribbon (not red); nothing else in his hair",
   "maiden": "an unmarried young woman: her long black hair in ONE long braid hanging down her back tied with a red daenggi ribbon, NO bun",
-  "wife": "a married Korean woman: hair parted in the middle and tied in a low chignon at the nape of the neck held by a long binyeo hairpin (jjokjin-meori), NOT on top of the head",
+  "wife": "a married Korean woman: hair parted in the middle and gathered into a neat low bun at the nape of the neck, NOT on top of the head",
   "elder": "an old Korean man with a small sangtu topknot under a black horsehair gat hat with a wide brim, white beard",
-  "husband": "a married young man, clean-shaven: a small sangtu topknot on the crown with a black horsehair manggeon headband across the forehead, no braid, no hat",
-  "bride": "a married young woman: hair parted in the middle and tied in a low jjok chignon at the nape with a long binyeo hairpin, no braid"
+  "husband": "a married young man, completely clean-shaven with a smooth chin: all his hair pulled up into one small sangtu topknot on the crown with a black manggeon headband across the forehead; NO braids and no loose hair at all",
+  "bride": "a married young woman: hair parted in the middle and gathered into a neat low bun at the nape of the neck; her hair is NOT braided"
  },
  "scenes": [
   {
    "id": "k_cow1",
    "refs": [],
-   "prompt": "The Lazy Boy Who Became an Ox, scene 1: {bachelor}, a lazy young man in a rumpled pale green jeogori and white baji, barefoot, lies yawning on the wooden maru porch of a choga thatched house on a sunny afternoon, his straw shoes on the stone step below; nothing in his hair except the braid with its black daenggi. His hardworking mother, {wife}, in a beige jeogori and gray chima, sweeps the yard with a Korean straw broom. Chickens, a persimmon tree, low stone fence.",
-   "gv": 5
+   "prompt": "The Lazy Boy Who Became an Ox, scene 1: {bachelor}, a lazy young man in a rumpled pale green jeogori and white baji, barefoot, lies yawning on the wooden maru porch of a choga thatched house on a sunny afternoon, his straw shoes on the stone step below. His hardworking mother, {wife}, in a beige jeogori and gray chima, sweeps the yard with a Korean straw broom. Chickens, a persimmon tree, low stone fence.",
+   "gv": 6
   },
   {
    "id": "k_cow2",
@@ -21,23 +21,30 @@
     "k_cow1"
    ],
    "prompt": "The same lazy young man as the reference, {bachelor}, pale green jeogori, meets a mysterious smiling old Korean man in a white durumagi coat and a black gat hat, white beard, sitting on a rock by a mountain path, carving a funny wooden ox mask (like a Korean talchum mask); the old man holds out the mask.",
-   "gv": 5
+   "gv": 6,
+   "grefs": [
+    "g_k_cow1_v6"
+   ]
   },
   {
    "id": "k_cow3",
    "refs": [
     "k_cow1"
    ],
-   "prompt": "A brown Korean hanwoo ox with a sad, funny face pulls a traditional Korean wooden plow (jaenggi) through a dry field. A curved wooden yoke (meongae) rests on top of the ox's neck just in front of the shoulders, and two ropes run from the yoke back to the plow, which a Korean farmer in white jeogori and baji with a white cloth headband holds by its handle. Nothing is tied to the ox's head or horns. Sweat drops, mountains behind. Humorous.",
-   "gv": 5
+   "prompt": "A brown Korean hanwoo ox with a sad, funny face pulls a traditional Korean wooden plow (jaenggi) through a dry field. A curved wooden yoke (meongae) rests on top of the ox's neck just in front of the shoulders, and two ropes run from the yoke back to the plow. The plow is held by a stern MIDDLE-AGED farmer with a short gray beard, a sangtu topknot and a white cloth headband, in white jeogori and baji. Only the ox and this one farmer are in the picture: no young man, no woman, no chickens. Nothing is tied to the ox's head or horns. Sweat drops on the ox, mountains behind. Humorous.",
+   "gv": 6,
+   "grefs": []
   },
   {
    "id": "k_cow4",
    "refs": [
     "k_cow1"
    ],
-   "prompt": "The same young man as the reference, {bachelor}, pale green jeogori, now a hard worker, walks home at sunset carrying a big bundle of firewood on a Korean jige: an A-frame carrier made of two long wooden poles with short branch prongs, worn with straw shoulder straps, with a forked wooden prop stick in his hand. Not a backpack. At the brushwood gate of the choga house his mother, {wife}, smiles; a field of white Korean radishes with green leaves nearby.",
-   "gv": 5
+   "prompt": "The same young man as the reference, {bachelor}, pale green jeogori, now a hard worker, walks home at sunset carrying a Korean jige on his back: a wooden A-frame carrier made of two long straight poles joined by crossbars, with two short branch prongs sticking out behind, worn with straw shoulder straps; a tall stack of firewood is tied onto the prongs. In his hand he holds the jige's forked wooden prop stick (jigetdaegi). Not a backpack, no pitchfork. At the brushwood gate of the choga house his mother, {wife}, smiles; a field of white Korean radishes with green leaves nearby.",
+   "gv": 6,
+   "grefs": [
+    "g_k_cow1_v6"
+   ]
   },
   {
    "id": "k_shade1",
@@ -76,7 +83,8 @@
    "refs": [],
    "prompt": "The Snail Bride, scene 1: {bachelor}, a poor farmer in plain white cotton jeogori and baji and straw jipsin, kneels on a rice paddy ridge and holds up a small freshwater snail in his palm, smiling. Behind him a small choga thatched house at the foot of soft green mountains, late afternoon. The black daenggi ribbon at the end of his braid is clearly visible.",
    "v": 2,
-   "gv": 5
+   "gv": 5,
+   "prompt_sandal": " On his feet are traditional woven straw jipsin that cover the toes and sides of the foot like a woven shoe, tied with straw cords; not slides or slippers."
   },
   {
    "id": "k_snail2",
@@ -149,17 +157,21 @@
    "refs": [
     "k_weaver1_v2"
    ],
-   "prompt": "The same two characters as the reference, now married: Gyeonu is {husband} in a light-blue jeogori; Jiknyeo is {bride} in a pink jeogori and lavender chima. On the soft clouds of the sky kingdom they laugh together over a picnic of rice cakes, forgetting their work: behind them a large traditional Korean wooden floor loom (beteul, a long sloping wooden frame with a low seat and a half-woven cloth) stands idle with a tiny spider web, and the brown ox wanders off eating flowers. Daytime, soft light.",
+   "prompt": "The heavenly weaver princess Jiknyeo and the herdsman Gyeonu, now a married couple: Gyeonu is {husband} in a light-blue jeogori; Jiknyeo is {bride} in a pink jeogori and lavender chima. On the soft clouds of the sky kingdom they laugh together over a picnic of rice cakes, forgetting their work: behind them a large traditional Korean wooden floor loom (beteul): a long frame sloping down toward a low wooden bench, with a half-woven white cloth, not a box-shaped frame stands idle with a tiny spider web, and the brown ox wanders off eating flowers. Daytime, soft light.",
    "v": 2,
-   "gv": 5
+   "gv": 6,
+   "grefs": []
   },
   {
    "id": "k_weaver3",
    "refs": [
     "k_weaver1_v2"
    ],
-   "prompt": "The same married couple as the reference: Gyeonu, {husband}, light-blue jeogori, with his brown ox on one bank; Jiknyeo, {bride}, pink jeogori, lavender chima, far away on the opposite bank. Between them flows a very WIDE river made of countless tiny stars across a deep navy night sky. They are far apart, reaching out sadly, hands nowhere near each other; tears like small raindrops. No spiral galaxies, no planets.",
-   "gv": 5
+   "prompt": "The same married couple as the reference (same topknot and low bun hairstyles): Gyeonu, {husband}, light-blue jeogori, with his brown ox on one bank; Jiknyeo, {bride}, pink jeogori, lavender chima, far away on the opposite bank. Between them flows a very WIDE river made of countless tiny stars across a deep navy night sky. They are far apart, reaching out sadly, hands nowhere near each other; tears like small raindrops. No spiral galaxies, no planets.",
+   "gv": 6,
+   "grefs": [
+    "g_k_weaver2_v6"
+   ]
   },
   {
    "id": "k_weaver4",
@@ -168,7 +180,10 @@
    ],
    "prompt": "Low-angle view at night: a neat arched bridge made of many flying birds side by side, both black-and-white MAGPIES and all-black CROWS mixed together, every bird clearly shaped with its own two wings, against a soft band of countless tiny stars (the Milky Way) in a deep navy sky. On top of the bird bridge the married couple from the reference meet and hold hands: Gyeonu, {husband}, light-blue jeogori; Jiknyeo, {bride}, pink jeogori, lavender chima. No spiral galaxies, no planets, no ground, no wooden bridge.",
    "v": 3,
-   "gv": 5
+   "gv": 5,
+   "grefs": [
+    "g_k_weaver4_v5"
+   ]
   }
  ],
  "engine": "gemini"

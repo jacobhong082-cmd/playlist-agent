@@ -30,6 +30,8 @@ PRE = "g_" if ENGINE == "gemini" else ""
 def gemini_refs(s):
     # 같은 이야기의 1번 장면을 참고로 넣어 인물·화풍을 맞춰요
     tale = s["id"].rstrip("0123456789")
+    if "grefs" in s:
+        return s["grefs"]
     if s["id"].endswith("1"):
         return []
     first = next(x for x in CFG["scenes"] if x["id"] == f"{tale}1")
