@@ -110,6 +110,14 @@ body,button,input{font-family:Outfit,Fredoka,system-ui,sans-serif}
 #lbList div{background:rgba(255,255,255,.07)!important;color:var(--txt)}#lbList div.cpu{color:var(--sub)}#lbList div.me{outline:2px solid var(--gold)}
 .lbc b{color:var(--gold)}.lbl{color:var(--sub)}.lbn input{background:rgba(255,255,255,.08);color:#fff;border:1px solid var(--line)}
 #joy{background:rgba(23,21,43,.25);border:2px solid rgba(255,255,255,.45)}#joy i{background:rgba(255,255,255,.9)}
+#daily{margin:10px 0 6px;text-align:left}.dh{font:700 13px Outfit;color:var(--sub);margin:0 2px 6px}
+.dm{position:relative;overflow:hidden;display:flex;justify-content:space-between;align-items:center;gap:8px;background:rgba(255,255,255,.06);border:1px solid var(--line);border-radius:12px;padding:7px 10px;margin:5px 0;font:600 13px Outfit;color:var(--txt)}
+.dm b{font-weight:700;color:var(--sub);margin-left:auto}.dm em{font-style:normal;color:var(--gold);font-weight:700}.dm i{position:absolute;left:0;bottom:0;height:3px;background:linear-gradient(90deg,var(--gold),#ff9f5a)}.dm.ok{opacity:.6}
+.dc{font:600 12px Outfit;color:var(--sub);text-align:center;margin-top:6px}
+#eX{margin:6px 0;font:700 14px Outfit;color:var(--gold)}#eX div{margin:3px 0}
+#gDays{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:14px 0}.gd{background:rgba(255,255,255,.06);border:1px solid var(--line);border-radius:14px;padding:8px 4px;font:700 15px Outfit;color:var(--gold);display:flex;flex-direction:column;align-items:center;gap:2px}.gd small{color:var(--sub);font-weight:600}.gd img{width:34px}.gd.past{opacity:.4}.gd.now{outline:2px solid var(--gold);background:rgba(255,194,75,.14)}
+.card{max-height:calc(100dvh - 20px);overflow-y:auto;overscroll-behavior:contain;touch-action:pan-y;padding:18px 16px}
+.card h1{font-size:38px}.card p{margin:4px 0 8px}.up{padding:7px 4px!important}.up>img{width:28px!important;height:28px!important}.up .cost img{width:15px!important;height:15px!important}.sk b{width:40px!important;height:40px!important}.sk b img{width:30px!important;height:30px!important}.skins{gap:6px!important;margin:8px 0!important}.dm{padding:6px 10px;margin:4px 0}
 @media (prefers-reduced-motion:reduce){.card,#big.go{animation:none}}
 </style>
 </head>
@@ -133,6 +141,7 @@ body,button,input{font-family:Outfit,Fredoka,system-ui,sans-serif}
   <div class="coinrow"><img src="img/coin.png" alt=""><span class="cc">0</span></div>
   <div id="shop"></div>
   <div class="skins"></div>
+  <div id="daily"></div>
   <button class="btn big" id="bPlay">PLAY</button>
   <div><button class="btn vs" id="bVs">👫 Battle friends</button></div>
 </div></div>
@@ -147,11 +156,12 @@ body,button,input{font-family:Outfit,Fredoka,system-ui,sans-serif}
   <button class="btn big" id="lbGo">Start</button>
   <div><button class="btn gray" id="lbBack">Leave</button></div>
 </div></div>
+<div class="ov" id="ovGift"><div class="card"><h2 id="gT">Gift</h2><div id="gDays"></div><button class="btn big" id="gOk">Open gift</button></div></div>
 <div class="ov" id="ovEnd"><div class="card">
   <h2 id="eT">Time's up!</h2>
   <div class="stars" id="eS"></div>
   <p id="eP"></p>
-  <div id="rk"></div><div class="coinrow"><img src="img/coin.png" alt="">+<span id="eC">0</span></div>
+  <div id="rk"></div><div id="eX"></div><div class="coinrow"><img src="img/coin.png" alt="">+<span id="eC">0</span></div>
   <div id="shop2" style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:12px 0"></div><div class="skins"></div>
   <div><button class="btn big" id="bNext">Next town</button></div>
   <div><button class="btn gray" id="bRetry">Try again</button> <button class="btn gray" id="bLeave" style="display:none">Leave room</button></div>
@@ -342,7 +352,7 @@ class Town extends Phaser.Scene{
   // mission
   const MS=[{k:tw.drive.filter(x=>SIZE[x]>=50),e:'Eat {n} vehicles',ko:'탈것 {n}대 먹기',n:6},{k:tw.walk,e:'Eat {n} walkers',ko:'걸어 다니는 친구 {n}명 먹기',n:8},{k:tw.small,e:'Eat {n} snacks & toys',ko:'작은 물건 {n}개 먹기',n:40},{k:[...tw.big,...tw.huge],e:'Eat {n} buildings',ko:'건물 {n}채 먹기',n:3}];
   const m=MS[(level-1)%MS.length];this.mission={keys:m.k,n:m.n+Math.floor(level/4)*2,got:0,done:false,txt:(KO?m.ko:m.e)};this.mission.reward=60+level*15;
-  this.pws=[];this.pwT=5000;this.buff={mag:0,shield:0,giant:0,freeze:0,slow:0};this.gAdd=0;this.bonus=0;this.myRank=1;this.gems=0;this.rankShown=0;this.fever=false;
+  this.pws=[];this.pwT=5000;this.buff={mag:0,shield:0,giant:0,freeze:0,slow:0};this.gAdd=0;this.bonus=0;this.myRank=1;this.gems=0;this.cnt=0;this.items=0;this.kos=0;this.gemGot=0;this.rankShown=0;this.fever=false;
   this.cameras.main.setBounds(0,0,W,H);this.cameras.main.centerOn(this.hole.x,this.hole.y);this.cameras.main.setZoom(1.25);
   $('lvl').textContent=KO?tw.k:tw.n;updMission(this);
   this.timeLeft=90+S.up.time*10;this.running=false;updHud(this);
@@ -433,7 +443,7 @@ class Town extends Phaser.Scene{
    pw_bomb:[T('BOOM! Shrunk','펑! 작아졌다'),()=>{const r0=30+S.up.size*5;h.area=Math.max(r0*r0,h.area*.72);h.r=Math.sqrt(h.area);this.cameras.main.shake(280,.012);this.flame.emitParticleAt(h.x,h.y,22)}],
    pw_snail:[T('Slowed down!','느려졌다!'),()=>{this.buff.slow=4000}],
    pw_gem:[T('COMEBACK GEM!','역전 보석!'),()=>{const lead=Math.max(...ranking(this).map(e=>e.sc));const g=Math.max(60,Math.round((lead-myScore(this))*.35));this.bonus=(this.bonus||0)+g;floatTxt(this,h.x,h.y-h.r,'+'+g);this.cameras.main.flash(220,120,240,255)}]}[pw.k];
-  L[1]();bigTxt(L[0]);if(pw.k==='pw_bomb'||pw.k==='pw_snail'){[300,220].forEach((f,i)=>nt(f,i*.1,.2,'sawtooth',.1));updMission(this);return}[784,1047,1319,1568].forEach((f,i)=>nt(f,i*.06,.15,'square',.08));this.spark.emitParticleAt(h.x,h.y,18);updMission(this)}
+  L[1]();bigTxt(L[0]);if(pw.k==='pw_bomb'||pw.k==='pw_snail'){[300,220].forEach((f,i)=>nt(f,i*.1,.2,'sawtooth',.1));updMission(this);return}if(pw.k==='pw_gem')this.gemGot=(this.gemGot||0)+1;else this.items=(this.items||0)+1;[784,1047,1319,1568].forEach((f,i)=>nt(f,i*.06,.15,'square',.08));this.spark.emitParticleAt(h.x,h.y,18);updMission(this)}
  updRivals(time,dt){const h=this.hole,k=dt/1000,diff=.58+Math.min(S.level-1,8)*.04,rg0=.35+Math.min(S.level-1,8)*.06;
   for(const rv of this.rivals){
    if(rv.net){NET.stepRemote(this,rv,dt);continue}
@@ -460,7 +470,7 @@ class Town extends Phaser.Scene{
    for(const o2 of this.rivals){if(o2===rv||o2.dead||o2.net)continue;if(rv.r>o2.r*1.15&&Math.hypot(o2.x-rv.x,o2.y-rv.y)<rv.r-o2.r*.3){if(o2.rank===1){const st=Math.round(o2.score*.2);o2.score-=st;rv.score+=st}o2.dead=3500;rv.area+=o2.area*.5;rv.r=Math.sqrt(rv.area)}}
   }
   if(!this.rkT||time>this.rkT){this.rkT=time+400;updRank(this);updMission(this)}}
- eat(o){o.gone=true;this.bonus=(this.bonus||0)+o.val*(CB[this.myRank||1]-1);window.NET&&NET.playing&&NET.eatOut(o.id);const h=this.hole;this.eaten+=o.val;this.coinsRound+=Math.max(1,Math.round(o.val/18))*(this.buff.x2>0?2:1);
+ eat(o){o.gone=true;this.cnt=(this.cnt||0)+1;this.bonus=(this.bonus||0)+o.val*(CB[this.myRank||1]-1);window.NET&&NET.playing&&NET.eatOut(o.id);const h=this.hole;this.eaten+=o.val;this.coinsRound+=Math.max(1,Math.round(o.val/18))*(this.buff.x2>0?2:1);
   const ms=this.mission;if(!ms.done&&ms.keys.includes(o.key)){ms.got++;if(ms.got>=ms.n){ms.done=true;this.coinsRound+=ms.reward;bigTxt(T('MISSION CLEAR!','미션 성공!'));[523,659,784,1047,1319].forEach((f,i)=>nt(f,i*.09,.25,'triangle',.16));this.spark.emitParticleAt(h.x,h.y,24)}updMission(this)}
   h.area+=o.s*o.s*GROW*(this.fever?1.5:1);h.r=Math.sqrt(h.area);gulp(o.s);
   o.sh.destroy();o.im.setDepth(-4);
@@ -496,6 +506,7 @@ function endRound(sc){if(!sc.running)return;sc.running=false;const p=pctOf(sc);c
  $('eP').textContent=T('You swallowed '+p+'% of '+sc.tw.n,sc.tw.k+'의 '+p+'%를 삼켰어요');
  const rk=ranking(sc).findIndex(e=>e.me)+1;$('rk').innerHTML=ranking(sc).map((e,i)=>'<div class="'+(e.me?'me':'')+'">'+['🥇','🥈','🥉','4.'][i]+'<img src="img/'+SKINS[e.skin].ch+'.png" alt="">'+e.n+'</div>').join('');if(rk===1){S.coins+=50}$('eP').textContent+=' · '+T('Rank #'+rk,rk+'위')+(rk===1?T(' 👑 +50',' 👑 +50'):'');$('eC').textContent=got+(rk===1?50:0);$('bNext').style.display=st?'':'none';
  $('bRetry').textContent=st?T('Play again','다시 하기'):T('Try again','다시 도전');
+ {const rkl=ranking(sc);const ex=window.EX&&EX.onEnd({st,rank:rk,cnt:sc.cnt||0,kos:sc.kos||0,items:sc.items||0,gems:sc.gemGot||0,score:myScore(sc),gap:rk>1?rkl[0].sc-myScore(sc):0});if(ex){$('eX').innerHTML=[ex.near,ex.best,...ex.msgs].filter(Boolean).map(t=>'<div>'+t+'</div>').join('');if(ex.coins)$('eC').textContent=(+$('eC').textContent)+ex.coins;EX.render()}}
  renderShop($('shop2'));renderSkins();if(window.NET&&NET.playing)NET.onEnd();else{$('bRetry').disabled=false;$('bLeave').style.display='none'}$('ovEnd').classList.add('on')}
 // ---------- shop ----------
 const UPS=[{k:'size',img:'bolt',n:'Size',kn:'크기'},{k:'speed',img:'coin',n:'Speed',kn:'속도'},{k:'time',img:'stopwatch',n:'Time',kn:'시간'}];
@@ -519,11 +530,12 @@ function renderSkins(){S.owned=S.owned||[0];document.querySelectorAll('.skins').
 renderShop($('shop'));renderSkins();
 new Phaser.Game({type:Phaser.AUTO,parent:'game',backgroundColor:'#7cc46a',scale:{mode:Phaser.Scale.RESIZE,width:window.innerWidth,height:window.innerHeight},scene:Town,render:{antialias:true}});
 // test/bot hooks
-window.HT={CB,T,SKINS,A,music,countdown,updHud,bigTxt,gulp,nt,W,H,get S(){return S},get G(){return G}};
+window.HT={CB,T,SKINS,save,renderSkins,A,music,countdown,updHud,bigTxt,gulp,nt,W,H,get S(){return S},get G(){return G}};
 window.__h={get sc(){return G},get S(){return S},start,endRound:()=>G&&endRound(G),
  botStep(){const sc=G;if(!sc||!sc.running)return;const h=sc.hole;let best=null,bd=1e9;for(const o of sc.objs){if(o.gone||o.s>=h.r*1.85)continue;const d=Math.hypot(o.x-h.x,o.y-h.y)/(o.val+2);if(d<bd){bd=d;best=o}}sc.botT=best?{x:best.x,y:best.y}:null}};
 })();
 </script>
 <script src="net.js"></script>
+<script src="extras.js"></script>
 </body>
 </html>
