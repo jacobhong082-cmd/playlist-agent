@@ -66,6 +66,11 @@ jobs:
         env:
           LYRIA_API_KEY: ${{ secrets.LYRIA_API_KEY }}
         run: python3 music/lyria_compose.py "music/episodes/$EP.json" out a/audio
+      - name: 잔액 장부 (이번에 만든 곡 수만큼 빼기)
+        if: always()
+        run: |
+          n=$(ls out/*.mp3 2>/dev/null | wc -l)
+          python3 music/lyria_ledger.py add "$EP 작곡 (run ${{ github.run_id }})" "$n" || true
       - name: 곡 저장 (episode 브랜치)
         if: always()
         run: |
