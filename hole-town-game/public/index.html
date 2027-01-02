@@ -274,7 +274,7 @@ function fanfare(){[523,659,784,1047,1319].forEach((f,i)=>nt(f,i*.11,.3,'triangl
 
 // ---------- Phaser scene ----------
 let G=null;
-const W=2800,H=4400;let GROW=.07;
+const W=2800,H=4400;let GROW=.045;
 class Town extends Phaser.Scene{
  constructor(){super('town')}
  preload(){this.load.on('progress',v=>{const b=$('bPlay');if(b&&!G)b.textContent=(KO?'불러오는 중 ':'Loading ')+Math.round(v*100)+'%'});this.load.atlas('atlas','atlas.png','atlas.json')}
@@ -342,7 +342,7 @@ class Town extends Phaser.Scene{
   this.roadsY.forEach(cy=>{for(let x=80;x<W;x+=240+r()*200){const o=add(pick(tw.drive),x,cy+(r()<.5?-20:20));if(o){o.mv={t:'car',vx:(o.y>cy?-1:1)*(60+r()*50),vy:0};o.im.setFlipX(o.mv.vx>0)}}});
   // people & animals wander inside blocks
   blocks.forEach(b=>{for(let i=0;i<5;i++){const o=add(pick(tw.walk),b.x+40+r()*(b.w-80),b.y+40+r()*(b.h-80));if(o){o.mv={t:'walk',b,vx:0,vy:0,ph:r()*6,next:0}}}});
-  this.movers=this.objs.filter(o=>o.mv);
+  this.movers=this.objs.filter(o=>o.mv);this._rf={add,pick,tw,blocks,r};this.waves=0;
   this.ctime=0;this.leftT=0;this.total=this.objs.reduce((a,o)=>a+o.val,0);this.eaten=0;this.coinsRound=0;this.nextUp=1.35;
   // hole
   const startR=baseR();this.hole={x:W/2,y:H/2+(this.roadsY.length?0:0),r:startR,vis:startR,area:startR*startR};
@@ -363,8 +363,12 @@ class Town extends Phaser.Scene{
   this.pws=[];this.pwT=5000;this.buff={mag:0,shield:0,giant:0,freeze:0,slow:0};this.gAdd=0;this.bonus=0;this.myRank=1;this.gems=0;this.cnt=0;this.items=0;this.kos=0;this.gemGot=0;this.rankShown=0;this.fever=false;
   this.cameras.main.setBounds(0,0,W,H);this.cameras.main.centerOn(this.hole.x,this.hole.y);this.cameras.main.setZoom(1.25);
   $('lvl').textContent=KO?tw.k:tw.n;updMission(this);
-  this.timeLeft=90+S.up.time*10;this.running=false;updHud(this);
+  this.timeLeft=120+S.up.time*10;this.running=false;updHud(this);
  }
+ wave(){this.waves++;const {add,pick,tw,blocks,r}=this._rf;const n0=this.objs.length;const h=this.hole;
+  blocks.forEach(b=>{const sp=(k,c)=>{for(let i=0;i<c;i++){const x=b.x+30+r()*(b.w-60),y=b.y+30+r()*(b.h-60);if(Math.hypot(x-h.x,y-h.y)<h.r*2.5)continue;const o=add(k(),x,y);if(o&&k===W0){o.mv={t:'walk',b,vx:0,vy:0,ph:r()*6,next:0}}}};const W0=()=>pick(tw.walk);sp(()=>pick(tw.big),2);sp(()=>pick(tw.huge),1);sp(()=>pick(tw.small),5);sp(W0,2)});
+  const nw=this.objs.slice(n0);nw.forEach(o=>{o.im.setScale(o.im.scaleX*.2);this.tweens.add({targets:o.im,scaleX:o.im.scaleX*5,scaleY:o.im.scaleY*5,duration:450,ease:'Back.Out'})});this.movers=this.objs.filter(o=>o.mv&&!o.gone);
+  bigTxt(T('New buildings arrived!','새 건물이 도착했어요!'));[523,659,784].forEach((f,i)=>nt(f,i*.1,.2,'triangle',.15))}
  drawHole(){this.hg.clear();this.fg.clear();for(const rv of this.rivals||[])if(!rv.dead)this.drawOne(rv,SKINS[rv.skin],rv);if(!(this.hole.inv>0&&Math.floor(this.hole.inv/120)%2))this.drawOne(this.hole,SKINS[S.skin||0],this);if(this.buff&&this.buff.shield>0){const h=this.hole;this.fg.lineStyle(Math.max(4,h.vis*.08),0x6fe3ff,.55+.35*Math.sin(this.swirl*10)).strokeCircle(h.x,h.y,h.vis*1.3)}}
  drawOne(h,K,st){const g=this.hg,t=this.swirl;const R=h.vis;
   g.fillStyle(0x000000,.22).fillEllipse(h.x,h.y+R*.12,R*2.35,R*2.2);
@@ -399,7 +403,7 @@ class Town extends Phaser.Scene{
    const hop=(m.t==='walk'&&(m.vx||m.vy))?Math.abs(Math.sin(ts*9+m.ph))*o.s*.12:(m.t==='car'?Math.sin(ts*20+o.x)*.8:0);
    if(!o.pulled){o.im.setPosition(o.x,o.y-hop).setDepth(o.y)}o.sh.setPosition(o.x,o.y+o.s*.32).setDepth(o.y-1)}
   if(this.running){
-   this.timeLeft-=dt/1000;if(this.timeLeft<=0){this.timeLeft=0;endRound(this)}if(!this.ctime&&this.timeLeft<20&&this.running){this.ctime=1;bigTxt(T('COMEBACK TIME! Catch-up bonus x2','역전 타임! 추격 보너스 2배'))}this.leftT=(this.leftT||0)-dt;if(this.leftT<=0&&this.running){this.leftT=500;const left=this.objs.reduce((a,o)=>a+(o.gone?0:o.val),0);if(left<=this.total*.03){const tb=Math.round(this.timeLeft*2);this.coinsRound+=tb;bigTxt(T('Town cleared! +'+tb+' time bonus','마을을 다 먹었어요! 남은 시간 보너스 +'+tb));endRound(this)}}
+   this.timeLeft-=dt/1000;if(this.timeLeft<=0){this.timeLeft=0;endRound(this)}if(!this.ctime&&this.timeLeft<20&&this.running){this.ctime=1;bigTxt(T('COMEBACK TIME! Catch-up bonus x2','역전 타임! 추격 보너스 2배'))}this.leftT=(this.leftT||0)-dt;if(this.leftT<=0&&this.running){this.leftT=500;const left=this.objs.reduce((a,o)=>a+(o.gone?0:o.val),0);if(!NETON()&&this.waves<4&&left<this.total*.45&&this.timeLeft>20){this.wave()}else if(left<=this.total*.03){const tb=Math.round(this.timeLeft*2);this.coinsRound+=tb;bigTxt(T('Town cleared! +'+tb+' time bonus','마을을 다 먹었어요! 남은 시간 보너스 +'+tb));endRound(this)}}
    const wasG=this.buff.giant>0;for(const k in this.buff)this.buff[k]=Math.max(0,this.buff[k]-dt);if(wasG&&!(this.buff.giant>0)&&this.gAdd){h.area=Math.max(h.area-this.gAdd,900);h.r=Math.sqrt(h.area);this.gAdd=0}h.inv=Math.max(0,(h.inv||0)-dt);
    if(this.gems<3&&this.timeLeft<[60,35,12][this.gems]){this.gems++;if(this.myRank>1){this.spawnPw('pw_gem');bigTxt(T('Comeback chance!','역전 찬스!'))}}
    if(!this.fever&&this.timeLeft<15){this.fever=true;bigTxt(T('FEVER TIME!','피버 타임!'));this.cameras.main.flash(250,255,120,60)}
