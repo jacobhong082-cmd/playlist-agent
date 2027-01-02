@@ -1,0 +1,34 @@
+{
+ "_설명": "Day 100 장면 2·3·5 다시 (Jacob 12/27 승인, 약 165원)",
+ "episode": "day100v2",
+ "model": "gemini",
+ "style": "Vertical 9:16 cinematic still from a realistic Korean web drama, shot on a phone-style camera, natural soft light, clean healthy skin, all characters are adult women in their early twenties, modest fully covered everyday clothes, no text, no logos, no watermark.",
+ "scenes": [
+  {
+   "id": "s2_ceo",
+   "refs": [
+    "hajin",
+    "serin",
+    "danbi",
+    "nao"
+   ],
+   "prompt": "Wide shot of an old basement dance practice room, door sign 'ROOM 7'. EXACTLY FIVE people are in the frame: one tired middle-aged Korean man in a cheap suit (the agency CEO) taping a paper to the mirror on the right, and FOUR young women standing in a loose row on the left, all four fully visible, facing him. From left to right: HAJIN (black zip-up track jacket, white t-shirt, black wide track pants), SERIN (grey hoodie, grey joggers), DANBI (oversized cream knit sweater, light blue jeans), NAO (lavender sweatshirt, beige wide pants). Each woman must match her reference photo. They look serious and anxious. Do not leave anyone out."
+  },
+  {
+   "id": "s3_react",
+   "refs": [
+    "skye",
+    "serin",
+    "nao"
+   ],
+   "prompt": "Medium shot, three young women reacting with BIG, exaggerated K-drama shock in a basement practice room. Center front: REESE with eyes wide open, jaw dropped, both hands on her head. Left: SERIN glaring with a furious scowl, pointing forward, mouth open shouting. Right: NAO with a blank confused face, head tilted, one finger raised as if asking 'what?'. REESE wears a navy varsity jacket over a black t-shirt and black joggers; SERIN wears a grey hoodie and grey joggers; NAO wears a lavender sweatshirt and beige wide pants. Strong comedic expressions."
+  },
+  {
+   "id": "s5_night",
+   "refs": [
+    "hajin"
+   ],
+   "prompt": "Night. Camera faces away from the mirror wall so there are NO reflections. Only ONE person in the whole frame: HAJIN sits alone on the wooden floor hugging her knees, seen from the side, looking up at a white paper with 'D-100' taped on the wall above her. Dark room lit by one dim lamp, blue tones. She wears a black zip-up track jacket, white t-shirt, black wide track pants. Worried, lonely, cinematic."
+  }
+ ]
+}

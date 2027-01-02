@@ -1,0 +1,8 @@
+name = "yessa-img"
+main = "worker.js"
+compatibility_date = "2025-06-01"
+workers_dev = true
+
+# Cloudflare Workers AI 무료 사용량(하루 1만 뉴런, 넘으면 그날은 멈출 뿐 돈은 안 나감)으로 그림을 만들어요.
+[ai]
+binding = "AI"

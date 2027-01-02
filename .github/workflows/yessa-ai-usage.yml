@@ -1,0 +1,24 @@
+name: 🩷 YESSA 무료 그림 사용량 확인
+
+# 사용량만 읽어요 (그림은 만들지 않아요). yessa/usage/** 를 고쳐 올리면 실행돼요.
+on:
+  push:
+    branches: ["claude/**"]
+    paths: ["yessa/usage/**", ".github/workflows/yessa-ai-usage.yml"]
+
+jobs:
+  usage:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Workers AI 사용량 (지난 48시간, 시간별)
+        env:
+          T: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          A: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: |
+          since=$(date -u -d '-48 hours' +%Y-%m-%dT%H:00:00Z); until=$(date -u +%Y-%m-%dT%H:%M:00Z)
+          q='query($a:String!,$s:Time!,$u:Time!){viewer{accounts(filter:{accountTag:$a}){aiInferenceAdaptiveGroups(limit:200,filter:{datetime_geq:$s,datetime_leq:$u},orderBy:[datetimeHour_ASC]){count sum{totalNeurons} dimensions{datetimeHour modelId}}}}}'
+          jq -n --arg q "$q" --arg a "$A" --arg s "$since" --arg u "$until" '{query:$q,variables:{a:$a,s:$s,u:$u}}' > body.json
+          curl -s https://api.cloudflare.com/client/v4/graphql -H "Authorization: Bearer $T" -H "Content-Type: application/json" --data @body.json > out.json
+          jq -r '.errors // empty' out.json
+          jq -r '.data.viewer.accounts[0].aiInferenceAdaptiveGroups[]? | "\(.dimensions.datetimeHour) \(.dimensions.modelId) 호출=\(.count) neurons=\(.sum.totalNeurons)"' out.json
